@@ -3,7 +3,7 @@ import { create } from 'storybook/theming';
 // Storybook UI theme, using the lojo token values (design-system/tokens.css)
 export default create({
   base: 'light',
-  brandTitle: '<span style="display:inline-flex;align-items:center;gap:8px;font-family:Outfit,system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;color:#241A14"><img src="brand/lojo-icon-128.png" alt="" width="28" height="28" style="border-radius:24%">lojo.ai <span style="color:#6E5A4E;font-weight:700;font-size:13px;letter-spacing:0">Design System</span></span>',
+  brandTitle: '<span style="display:inline-flex;align-items:center;gap:8px;font-family:Outfit,system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;color:#241A14"><img src="brand/lojo-app-icon.svg" alt="" width="28" height="28">lojo.ai <span style="color:#6E5A4E;font-weight:700;font-size:13px;letter-spacing:0">Design System</span></span>',
   brandUrl: 'https://priyamvadakh.github.io/lojo/',
   brandTarget: '_blank',
 

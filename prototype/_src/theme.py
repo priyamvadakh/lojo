@@ -50,13 +50,15 @@ SEG_JS = r"""
 # tokens + overrides for things that use fixed light colours
 DARK_BASE = r"""
   :root[data-theme="dark"]{
-    --ink:#F2EBE5; --bg:#15100D; --bg-soft:#231B16; --panel:#1C1612;
-    --line:rgba(255,236,222,.08); --line-2:rgba(255,236,222,.16); --muted:#B3A398; --cream:#F6EEE6;
-    --amber-soft:#3B2F1A; --success:#6BC08F; --error:#EC7B7B; --info:#86AEDD;
+    /* lojo colour tokens, dark (Figma: Dark.tokens.json); --ink, --panel, --line… follow them */
+    --color-bg-canvas:#100D0C; --color-bg-surface:#181412; --color-bg-subtle:#221D1A; --color-bg-brand:#E45A72; --color-bg-brand-hover:#EE8FA0; --color-bg-brand-soft:#3A1018; --color-bg-brand-faint:#3A1018; --color-bg-peach-soft:#3A2620; --color-bg-accent:#7FC7A9; --color-bg-accent-soft:#0A2A21; --color-bg-accent-faint:#0A2A21; --color-bg-action:#E45A72; --color-bg-action-hover:#EE8FA0; --color-bg-draft:#221D1A; --pill-bg:rgba(255,255,255,.07); --pill-bg-hover:rgba(255,255,255,.12); --color-bg-inverse:#F8F6F5;
+    --color-text-primary:#F8F6F5; --color-text-secondary:#D6CCC8; --color-text-tertiary:#B3A7A3; --color-text-brand:#EE8FA0; --color-text-brand-highlight:#E45A72; --color-text-accent:#7FC7A9; --color-text-on-brand:#100D0C; --color-text-inverse:#221D1A; --color-text-on-accent-soft:#D8F1E7;
+    --color-border-default:#332D2A; --color-border-strong:#463F3C; --color-border-brand:#862437; --color-border-accent:#135241; --color-border-focus:#E45A72; --color-border-list:#332D2A;
+    --color-status-success:#7FC7A9; --color-status-success-soft:#0A2A21; --color-status-warning:#D99A2B; --color-status-warning-soft:#3A2620; --color-status-error:#EE8FA0; --color-status-error-soft:#3A1018; --color-status-info:#3E6FA6; --color-status-info-soft:#221D1A;
     color-scheme:dark;
   }
   :root[data-theme="dark"] body{background-color:#120E0B;background-image:radial-gradient(rgba(255,236,222,.06) 1px,transparent 1.3px)}
-  :root[data-theme="dark"] a:where(:not(.nav-item):not(.btn):not(.also):not(.tile):not(.pop__row):not(.logo):not(.stat)){color:#F29BAA}
+  :root[data-theme="dark"] a:where(:not(.nav-item):not(.btn):not(.also):not(.tile):not(.pop__row):not(.logo):not(.stat)){color:#EE8FA0}
   :root[data-theme="dark"] .btn--grad{color:#fff}
   :root[data-theme="dark"] .btn--primary kbd{background:rgba(21,16,13,.1);border-color:rgba(21,16,13,.3);color:#15100D}
   :root[data-theme="dark"] .btn--primary,:root[data-theme="dark"] .chip[aria-pressed="true"],:root[data-theme="dark"] .ptab[aria-selected="true"],:root[data-theme="dark"] .ptab[aria-selected="true"] .n,:root[data-theme="dark"] .toast{color:#15100D}
@@ -64,7 +66,7 @@ DARK_BASE = r"""
   :root[data-theme="dark"] .btn--danger{background:transparent}
   :root[data-theme="dark"] .text{background:var(--bg-soft);color:var(--ink)}
   :root[data-theme="dark"] .text::placeholder{color:#7F7068}
-  :root[data-theme="dark"] .badge--rose{background:rgba(232,93,117,.18);color:#F29BAA}
+  :root[data-theme="dark"] .badge--rose{background:rgba(198,60,84,.18);color:#EE8FA0}
   :root[data-theme="dark"] .badge--amber{color:#E3C27A}
   :root[data-theme="dark"] .badge--muted{background:rgba(255,236,222,.08)}
 """
@@ -74,34 +76,34 @@ DARK_APP = r"""
   :root[data-theme="dark"] .nav-item.is-active{background:rgba(255,177,153,.14);color:#FFC7B2}
   :root[data-theme="dark"] .nav-item.is-active svg{color:#FFC7B2}
   :root[data-theme="dark"] .head{background:rgba(18,14,11,.88)}
-  :root[data-theme="dark"] .sec__head h2,:root[data-theme="dark"] .hello h1{color:#F29BAA}
+  :root[data-theme="dark"] .sec__head h2,:root[data-theme="dark"] .hello h1{color:#EE8FA0}
   :root[data-theme="dark"] .sec,:root[data-theme="dark"] .card{box-shadow:0 16px 30px -28px rgba(0,0,0,.7)}
-  :root[data-theme="dark"] .tile--soft{background:var(--bg-soft)}
-  :root[data-theme="dark"] .tile--ok{background:#15241A;border-color:#24402E}
-  :root[data-theme="dark"] .tile--ok .tile__val{color:#8FD3A8}
-  :root[data-theme="dark"] .tile--warn{background:#2A2012;border-color:#4A3A1E}
-  :root[data-theme="dark"] .tile--warn .tile__val{color:#E3C27A}
+  :root[data-theme="dark"] .tile--soft{background:rgba(30,122,92,.12);border-color:rgba(30,122,92,.3)}
+  :root[data-theme="dark"] .tile--ok{background:rgba(30,122,92,.16);border-color:rgba(30,122,92,.35)}
+  :root[data-theme="dark"] .tile--ok .tile__val{color:#7FC7A9}
+  :root[data-theme="dark"] .tile--warn{background:rgba(198,60,84,.14);border-color:rgba(198,60,84,.32)}
+  :root[data-theme="dark"] .tile--warn .tile__val{color:#EE8FA0}
   :root[data-theme="dark"] .tile--bad{background:#2B1618;border-color:#4C2429}
-  :root[data-theme="dark"] .tip{background:#F29BAA;color:#15100D}
+  :root[data-theme="dark"] .tip{background:#EE8FA0;color:#15100D}
   :root[data-theme="dark"] .tip::after,:root[data-theme="dark"] .htip::after{background:#F2EBE5;color:#15100D}
-  :root[data-theme="dark"] .next__main{background:linear-gradient(135deg,#2A1B1C,var(--panel) 60%)}
+  :root[data-theme="dark"] .next__main{background:var(--panel)}
   :root[data-theme="dark"] .todo li.is-hot{background:#2A2012;border-color:#4A3A1E}
   :root[data-theme="dark"] .vs blockquote{background:var(--bg-soft)}
   :root[data-theme="dark"] .vs blockquote.warn{background:#2A2012}
   :root[data-theme="dark"] .scope{background:#15241A;border-color:#24402E}
   :root[data-theme="dark"] .strip{background:rgba(28,22,18,.7)}
   :root[data-theme="dark"] .bulk.is-on{background:#2A1B1C}
-  :root[data-theme="dark"] .item.is-picked{background:rgba(232,93,117,.1)}
+  :root[data-theme="dark"] .item.is-picked{background:rgba(198,60,84,.1)}
   :root[data-theme="dark"] .quote.is-warn,:root[data-theme="dark"] .src--warn{background:#2A2012}
   :root[data-theme="dark"] .done-note.ok{background:rgba(107,192,143,.1)}
   :root[data-theme="dark"] .qrow:hover{background:var(--bg-soft)}
   :root[data-theme="dark"] .msg--me,:root[data-theme="dark"] .am--me{color:#15100D}
   :root[data-theme="dark"] .am--miss,:root[data-theme="dark"] .msg--bot.miss{background:#2A2012}
-  :root[data-theme="dark"] .fab{box-shadow:0 18px 36px -14px rgba(232,93,117,.5)}
+  :root[data-theme="dark"] .fab{box-shadow:0 18px 36px -14px rgba(198,60,84,.5)}
   :root[data-theme="dark"] .gauge .g-bg{stroke:rgba(255,236,222,.1)}
   :root[data-theme="dark"] .mini .m-track{stroke:rgba(255,236,222,.1)}
   :root[data-theme="dark"] .mini text{fill:var(--ink)}
   :root[data-theme="dark"] .loopdlg{background:var(--panel)}
   :root[data-theme="dark"] .lp__n{background:var(--panel)}
-  :root[data-theme="dark"] .lp svg circle[fill="#FBF1F2"]{fill:#2A1B1C}
+  :root[data-theme="dark"] .lp svg circle[fill="#FFF2EF"]{fill:#2A1B1C}
 """

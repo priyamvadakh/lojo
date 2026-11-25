@@ -1,4 +1,4 @@
-.logo-mark{display:block;border-radius:24%}
+.logo-mark,.logo-cloud{display:block}
 .logo-lockup{display:inline-flex;align-items:center;gap:var(--space-8);color:var(--ink);text-decoration:none}
 .logo-lockup b{font-family:var(--display);font-weight:var(--weight-heavy);font-size:var(--text-160);letter-spacing:var(--tracking-tight);line-height:1}
 .logo-row{display:flex;align-items:flex-end;gap:var(--space-22);flex-wrap:wrap}

@@ -1,4 +1,4 @@
-import { LogoMark, LogoLockup, CLOUD } from './logo.js';
+import { LogoMark, LogoMarkOutline, LogoCloud, LogoLockup, CLOUD, ICON } from './logo.js';
 import { Guidelines } from '../guidelines.js';
 
 const tile = (tone, inner, cap) => `<figure style="margin:0;display:grid;gap:var(--space-8)"><div class="logo-tile logo-tile--${tone}">${inner}</div><figcaption class="sub">${cap}</figcaption></figure>`;
@@ -10,6 +10,8 @@ export const Logo = {
   render: () => grid([
     tile('light', LogoLockup(), 'Lockup: icon + “lojo.ai” wordmark (sidebar, emails)'),
     tile('light', LogoMark({ size: 64 }), 'App icon: favicon, avatars, small spaces'),
+    tile('light', LogoMarkOutline({ size: 64 }), 'App icon, outline: alternative where the filled icon feels heavy'),
+    tile('light', LogoCloud({ size: 72 }), 'Cloud mark, red: on its own on light backgrounds'),
     tile('brand', `<img src="${CLOUD}" alt="" width="56" height="56">`, 'Cloud mark: white, only on the brand gradient (Ask lojo button)'),
   ]),
 };
@@ -34,15 +36,15 @@ export const Guideline = {
   name: 'Do and don’t',
   parameters: { controls: { disable: true }, actions: { disable: true }, interactions: { disable: true } },
   render: () => Guidelines({
-    intro: 'The icon is a raster image: always use the supplied files, never redraw it.',
+    intro: 'Always use the supplied SVG files, never redraw the icon or the cloud.',
     rules: [
       {
         do: { example: LogoLockup(), text: 'Use the icon and wordmark at their natural proportions.' },
-        dont: { example: `<span class="logo-lockup"><img class="logo-mark" src="brand/lojo-icon-320.png" alt="" width="60" height="26"><b>lojo.ai</b></span>`, text: 'Don’t stretch or squash the icon.' },
+        dont: { example: `<span class="logo-lockup"><img class="logo-mark" src="${ICON}" alt="" width="60" height="26"><b>lojo.ai</b></span>`, text: 'Don’t stretch or squash the icon.' },
       },
       {
         do: { example: `<div class="logo-tile logo-tile--dark" style="min-height:0;min-width:0">${LogoLockup()}</div>`, text: 'Place it on plain light, cream or dark backgrounds.' },
-        dont: { example: `<div class="logo-tile" style="min-height:0;min-width:0;background:var(--brand-gradient)">${LogoLockup()}</div>`, text: 'Don’t put the coral icon on the brand gradient. Use the white cloud mark there.' },
+        dont: { example: `<div class="logo-tile" style="min-height:0;min-width:0;background:var(--brand-gradient)">${LogoLockup()}</div>`, text: 'Don’t put the red icon on the brand gradient. Use the white cloud mark there.' },
       },
       {
         do: { example: `<span class="logo-lockup">${LogoMark({ size: 26 })}<b>lojo.ai</b></span>`, text: 'Write the name in lowercase: lojo.ai or lojo.' },

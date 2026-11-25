@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lojo — The company brain that never stops learning</title>
 <meta name="description" content="lojo is an agentic AI platform that sources, understands, organizes, and distributes everything your company knows — automatically, and always up to date.">
-<link rel="icon" type="image/png" href="assets/lojo-icon-128.png">
-<link rel="apple-touch-icon" href="assets/lojo-icon-320.png">
+<link rel="icon" type="image/svg+xml" href="assets/lojo-app-icon.svg">
+<link rel="apple-touch-icon" href="assets/lojo-app-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,34 +16,34 @@
 <style>
   :root{
     /* brand duotone */
-    --rose:#e85d75;
+    --rose:#c63c54;
     --peach:#ffb199;
-    --grad:linear-gradient(135deg,var(--rose),var(--peach));
-    --rose-ink:#bf3b55;
+    --grad:var(--rose);
+    --rose-ink:#a82e45;
 
     /* neutrals */
-    --ink:#241a14;
+    --ink:#221d1a;
     --bg:#ffffff;
-    --bg-2:#faf9f7;
+    --bg-2:#f8f6f5;
     --surface:#ffffff;
     --card:#ffffff;
-    --bubble:#f5f3f0;
+    --bubble:#f3eeec;
     --card-hover:#ffffff;
-    --muted:#6b5f57;
-    --faint:#8c8079;
-    --line:rgba(36,26,20,.08);
-    --line-2:rgba(36,26,20,.14);
-    --nav-bg:rgba(255,250,247,.8);
-    --nav-border:rgba(36,26,20,.07);
-    --bar-bg:#faf9f7;
-    --hl:rgba(255,177,153,.75);
-    --on-grad:#241a14;
-    --footer-bg:#241a14;
-    --shadow:rgba(36,26,20,.3);
+    --muted:#5e5552;
+    --faint:#776c68;
+    --line:rgba(34,29,26,.08);
+    --line-2:rgba(34,29,26,.14);
+    --nav-bg:#ffffff;
+    --nav-border:rgba(34,29,26,.07);
+    --bar-bg:#f8f6f5;
+    --hl:#FFD9D1;
+    --on-grad:#221d1a;
+    --footer-bg:#221d1a;
+    --shadow:rgba(34,29,26,.3);
     color-scheme:light;
 
     /* functional */
-    --success:#3f8f5f;
+    --success:#1e7a5c;
     --warning:#d99a2b;
     --error:#c64545;
     --info:#3e6fa6;
@@ -58,11 +58,11 @@
   }
 
   :root[data-theme="dark"]{
-    --rose-ink:#ff8fa0;
+    --rose-ink:#ee8fa0;
     --ink:#f6eee6;
     --bg:#16100c;
     --bg-2:#1e1510;
-    --surface:#241a14;
+    --surface:#221d1a;
     --card:#211812;
     --card-hover:#2a1f18;
     --muted:#bfb0a5;
@@ -73,17 +73,17 @@
     --nav-border:rgba(255,236,222,.15);
     --bar-bg:#1d1510;
     --bubble:#2c2019;
-    --hl:rgba(232,93,117,.42);
+    --hl:rgba(198,60,84,.42);
     --footer-bg:#0f0a07;
     --shadow:rgba(0,0,0,.6);
     color-scheme:dark;
   }
   :root[data-theme="dark"] .tcard{background:var(--card)}
   :root[data-theme="dark"] #g-top stop:nth-child(1){stop-color:#3a2a22}
-  :root[data-theme="dark"] #g-top stop:nth-child(2){stop-color:#2c1f19}
+  :root[data-theme="dark"] #g-top stop:nth-child(2){stop-color:#3a2a22}
   :root[data-theme="dark"] #g-left stop:nth-child(1){stop-color:#2e211a}
-  :root[data-theme="dark"] #g-left stop:nth-child(2){stop-color:#1c140f}
-  :root[data-theme="dark"] #g-right stop:nth-child(1){stop-color:#241a14}
+  :root[data-theme="dark"] #g-left stop:nth-child(2){stop-color:#2e211a}
+  :root[data-theme="dark"] #g-right stop:nth-child(1){stop-color:#221d1a}
   :root[data-theme="dark"] #g-right stop:nth-child(2){stop-color:#140e0a}
   :root[data-theme="dark"] .tcard .art svg [stroke^="rgba(255,255,255"]{opacity:.25}
   :root[data-theme="dark"] .tcard .art svg [fill^="rgba(255,255,255"]{opacity:.2}
@@ -106,9 +106,7 @@
   h3{font-size:1.1rem;font-weight:700;letter-spacing:-.01em;line-height:1.3}
   h1 em{
     font-style:normal;
-    background:linear-gradient(100deg,var(--rose) 20%,#f28a7a 100%);
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:var(--rose);
+    color:var(--rose);
   }
   h2 em{font-style:normal;color:var(--rose-ink)}
   p{margin:0}
@@ -139,7 +137,7 @@
   .sec-head .lede{margin-inline:auto}
   .sec-brain{
     width:28px;height:28px;display:inline-grid;place-items:center;flex:none;
-    border-radius:22%;background:url(assets/lojo-icon-128.png) center/104% no-repeat;
+    border-radius:22%;background:url(assets/lojo-app-icon.svg) center/104% no-repeat;
     animation:brainGlow 2.8s ease-in-out infinite;
   }
   @keyframes brainGlow{
@@ -169,7 +167,7 @@
     -webkit-backdrop-filter:blur(18px) saturate(1.5);
     border:1px solid var(--nav-border);
     border-radius:999px;
-    box-shadow:0 1px 2px rgba(36,26,20,.04),0 12px 32px -18px rgba(36,26,20,.18);
+    box-shadow:0 1px 2px rgba(34,29,26,.04),0 12px 32px -18px rgba(34,29,26,.18);
     transition:max-width .5s cubic-bezier(.2,.8,.2,1),height .4s ease,padding .45s ease,
       background-color .35s ease,border-color .35s ease,border-radius .45s ease,box-shadow .4s ease;
   }
@@ -191,7 +189,7 @@
     font-size:.97rem;font-weight:500;letter-spacing:.005em;color:var(--muted);text-decoration:none;
     padding:10px 13px;border-radius:999px;transition:color .2s ease,background-color .2s ease;
   }
-  .nav a.link:hover{color:var(--ink);background:rgba(232,93,117,.06)}
+  .nav a.link:hover{color:var(--ink);background:rgba(198,60,84,.06)}
   :root[data-theme="dark"] .nav a.link:hover{background:var(--line)}
   .nav a.link.is-active{color:var(--ink)}
   .nav a.link.is-active::after{
@@ -204,7 +202,7 @@
     background:transparent;border:1px solid var(--line-2);color:var(--ink);cursor:pointer;
     transition:background-color .2s ease,border-color .2s ease,transform .3s ease;
   }
-  .theme-toggle:hover{background:rgba(232,93,117,.06)}
+  .theme-toggle:hover{background:rgba(198,60,84,.06)}
   :root[data-theme="dark"] .theme-toggle:hover{background:var(--line)}
   .theme-toggle:active{transform:scale(.92)}
   .theme-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -213,7 +211,7 @@
   :root[data-theme="dark"] .theme-toggle .i-moon{display:none}
   .nav .btn--sm{padding:13px 24px;font-size:.95rem}
   .nav .signin{font-size:.97rem;font-weight:600;color:var(--ink);text-decoration:none;padding:10px 16px;margin-right:4px;border-radius:999px;transition:background-color .2s ease}
-  .nav .signin:hover{background:rgba(232,93,117,.06)}
+  .nav .signin:hover{background:rgba(198,60,84,.06)}
   :root[data-theme="dark"] .nav .signin:hover{background:var(--line)}
   @media (max-width:560px){.nav .signin{padding:10px 8px}.theme-toggle{margin-inline:4px}.nav .btn--sm{display:none}.nav{padding-inline:12px 8px}}
   @media (max-width:1240px){.nav__links{gap:0}.nav a.link{padding:10px 9px;font-size:.92rem}.nav .brand{margin-right:12px}}
@@ -227,10 +225,10 @@
     transition:transform .18s ease, box-shadow .18s ease, background .18s;
   }
   .btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px -14px var(--shadow)}
-  .btn--grad{background:var(--grad);border-color:transparent;color:var(--on-grad)}
-  .btn--grad:hover{box-shadow:0 12px 28px -12px rgba(232,93,117,.6)}
+  .btn--grad{background:var(--rose);border-color:transparent;color:#fff}
+  .btn--grad:hover{box-shadow:0 12px 28px -12px rgba(198,60,84,.6)}
   .btn--ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line-2)}
-  .btn--ghost:hover{background:#fff;box-shadow:0 10px 24px -16px rgba(36,26,20,.35)}
+  .btn--ghost:hover{background:#fff;box-shadow:0 10px 24px -16px rgba(34,29,26,.35)}
   .btn--sm{padding:9px 18px;font-size:.86rem}
 
   /* ---------- hero ---------- */
@@ -254,10 +252,10 @@
   .vlines{position:absolute;inset:0;pointer-events:none;overflow:hidden}
   .vlines i{
     position:absolute;top:0;bottom:0;width:1px;
-    background:rgba(36,26,20,.05);
+    background:rgba(34,29,26,.05);
   }
   .vlines i::after{
-    content:"";position:absolute;left:0;width:1px;height:130px;top:-140px;
+    content:"";display:none;position:absolute;left:0;width:1px;height:130px;top:-140px;
     background:linear-gradient(180deg,transparent,rgba(255,177,153,.95),transparent);
     animation:fall 4.6s linear infinite;
   }
@@ -268,7 +266,7 @@
   .vlines i:nth-child(5){left:76%}
   .vlines i:nth-child(6){left:92%}
   .vlines i:nth-child(2)::after,.vlines i:nth-child(5)::after{
-    background:linear-gradient(180deg,transparent,rgba(232,93,117,.7),transparent);
+    background:linear-gradient(180deg,transparent,rgba(198,60,84,.7),transparent);
   }
   .vlines i:nth-child(1)::after{animation-delay:0s}
   .vlines i:nth-child(2)::after{animation-delay:1.2s;animation-duration:5.4s}
@@ -327,18 +325,18 @@
     border:1px solid var(--line-2);
     background:var(--surface);
     font-size:.86rem;font-weight:500;color:var(--ink);white-space:nowrap;
-    box-shadow:0 6px 16px -12px rgba(36,26,20,.3);
+    box-shadow:0 6px 16px -12px rgba(34,29,26,.3);
   }
   .chip i{width:6px;height:6px;border-radius:50%;background:var(--peach);flex:none}
   .col--out .chip i{background:var(--rose)}
 
   .rail{position:relative;height:2px;background:
-    repeating-linear-gradient(90deg,rgba(36,26,20,.18) 0 4px,transparent 4px 10px);}
+    repeating-linear-gradient(90deg,rgba(34,29,26,.18) 0 4px,transparent 4px 10px);}
   .rail span{
     position:absolute;top:50%;left:0;width:6px;height:6px;
     margin-top:-3px;margin-left:-3px;
     border-radius:50%;background:var(--rose);
-    box-shadow:0 0 10px 2px rgba(232,93,117,.4);
+    box-shadow:0 0 10px 2px rgba(198,60,84,.4);
     animation:flowX 2.6s linear infinite;
   }
   .rail span:nth-child(2){animation-delay:.86s}
@@ -366,14 +364,14 @@
   .brain{
     position:relative;width:150px;height:150px;
     border-radius:22%;overflow:hidden;
-    box-shadow:0 24px 50px -22px rgba(232,93,117,.55);
+    box-shadow:0 24px 50px -22px rgba(198,60,84,.55);
   }
   .brain img{display:block;width:104%;height:104%;margin:-2%;object-fit:cover}
   @media (max-width:900px){
     .stream{grid-template-columns:1fr;justify-items:center;gap:0}
     .col{align-items:center!important;flex-direction:row;flex-wrap:wrap;justify-content:center}
     .rail{width:2px;height:52px;margin-block:16px;background:
-      repeating-linear-gradient(180deg,rgba(36,26,20,.18) 0 4px,transparent 4px 10px);}
+      repeating-linear-gradient(180deg,rgba(34,29,26,.18) 0 4px,transparent 4px 10px);}
     .rail span{left:50%;top:0;margin:-3px 0 0 -3px;animation-name:flowY}
     .brain{width:116px;height:116px}
     .core{flex-direction:column;align-items:center;gap:14px}
@@ -418,13 +416,13 @@
     text-align:left;
     transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
   }
-  .card:hover{transform:translateY(-3px);background:var(--card-hover);border-color:rgba(232,93,117,.3);box-shadow:0 18px 40px -26px rgba(36,26,20,.35)}
+  .card:hover{transform:translateY(-3px);background:var(--card-hover);border-color:rgba(198,60,84,.3);box-shadow:0 18px 40px -26px rgba(34,29,26,.35)}
   .card p{color:var(--muted);font-size:.95rem;margin-top:8px}
   .card .ico{
     width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
     background:var(--grad);margin:0 0 18px;
   }
-  .card .ico svg{width:20px;height:20px;stroke:var(--surface);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card .ico svg{width:20px;height:20px;stroke:#1E7A5C;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
   /* ---------- moments marquee ---------- */
   .moments{
@@ -457,7 +455,7 @@
   .chatcard{width:min(580px,100%);text-align:left}
   .chatcard{
     background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
-    box-shadow:0 40px 80px -48px rgba(232,93,117,.45);
+    box-shadow:0 40px 80px -48px rgba(198,60,84,.45);
     overflow:hidden;
   }
   .chatcard__bar{
@@ -469,7 +467,7 @@
   }
   .chatcard__bar i{
     width:24px;height:24px;flex:none;border-radius:22%;
-    background:url(assets/lojo-icon-128.png) center/104% no-repeat;
+    background:url(assets/lojo-app-icon.svg) center/104% no-repeat;
   }
   .chat{padding:20px 18px 24px;display:grid;gap:14px;min-height:308px;align-content:start}
   .msg{display:flex;gap:11px;align-items:flex-start;opacity:0;transform:translateY(8px);
@@ -481,7 +479,7 @@
     font-family:var(--display);font-weight:600;font-size:.72rem;color:var(--ink);
     background:var(--bubble);border:1px solid var(--line);
   }
-  .msg--lojo .msg__ava{background:url(assets/lojo-icon-128.png) center/104% no-repeat;border:none;border-radius:22%}
+  .msg--lojo .msg__ava{background:url(assets/lojo-app-icon.svg) center/104% no-repeat;border:none;border-radius:22%}
   .msg--lojo .msg__ava svg{display:none}
   .msg__body{min-width:0}
   .msg__who{
@@ -494,14 +492,14 @@
     padding:11px 14px;font-size:.92rem;line-height:1.5;
   }
   .msg--lojo .msg__txt{
-    background:rgba(232,93,117,.06);
-    border:1px solid rgba(232,93,117,.2);
+    background:rgba(198,60,84,.06);
+    border:1px solid rgba(198,60,84,.2);
   }
   .msg__src{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
   .src{
     font-family:var(--body);font-size:.68rem;font-weight:700;letter-spacing:.02em;
     padding:4px 9px;border-radius:7px;
-    border:1px solid rgba(232,93,117,.3);color:var(--rose-ink);
+    border:1px solid rgba(198,60,84,.3);color:var(--rose-ink);
     background:rgba(255,177,153,.18);white-space:nowrap;
   }
   .typing{display:inline-flex;gap:4px;padding:4px 0}
@@ -520,7 +518,7 @@
     background:var(--card);border:1px solid var(--line);border-radius:16px;
     overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease;
   }
-  .step[open]{background:var(--card-hover);border-color:rgba(232,93,117,.3);box-shadow:0 18px 40px -28px rgba(36,26,20,.35)}
+  .step[open]{background:var(--card-hover);border-color:rgba(198,60,84,.3);box-shadow:0 18px 40px -28px rgba(34,29,26,.35)}
   .step summary{
     list-style:none;cursor:pointer;
     display:flex;align-items:center;gap:18px;
@@ -539,7 +537,7 @@
     transition:transform .3s ease,color .3s ease,border-color .3s ease;
     font-size:.8rem;line-height:1;
   }
-  .step[open] .step__chev{transform:rotate(45deg);color:var(--rose-ink);border-color:rgba(232,93,117,.4)}
+  .step[open] .step__chev{transform:rotate(45deg);color:var(--rose-ink);border-color:rgba(198,60,84,.4)}
   .step__body{padding:0 24px 24px 62px;display:grid;gap:14px}
   .step__body p{color:var(--muted);font-size:.97rem;max-width:56ch}
   .step__tags{display:flex;flex-wrap:wrap;gap:8px}
@@ -563,10 +561,16 @@
     font-family:var(--body);font-size:.8rem;font-weight:700;letter-spacing:.06em;
     padding:8px 13px;border-radius:9px;border:1px solid var(--line-2);background:var(--bg);
   }
-  .lang--more{background:var(--grad);border-color:transparent;color:var(--on-grad)}
+  .lang--more{background:var(--rose);border-color:transparent;color:#fff}
 
   /* ---------- security ---------- */
   .secure{background:var(--bg-2);border-block:1px solid var(--line)}
+  :root:not([data-theme="dark"]) .secure{background:#F2FBF7;border-color:#D8F1E7}
+  :root:not([data-theme="dark"]) .moments{background:#FFF1EC;border-color:#FFD9D1}
+  :root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .card:hover{background:#fff}
+  :root:not([data-theme="dark"]) .card .ico{background:#E4F5EF}
+  :root[data-theme="dark"] .card .ico{background:rgba(30,122,92,.2)}
+  :root[data-theme="dark"] .card .ico svg{stroke:#7FC7A9}
 
   /* ---------- team carousel ---------- */
   .teamsrow{
@@ -588,17 +592,17 @@
       var(--surface);
     display:flex;flex-direction:column;
     position:relative;overflow:hidden;
-    box-shadow:0 20px 40px -30px rgba(36,26,20,.4);
+    box-shadow:0 20px 40px -30px rgba(34,29,26,.4);
   }
   .tcard{
     opacity:.6;
     transition:transform .35s ease,border-color .35s ease,opacity .45s ease,box-shadow .45s ease;
   }
-  .tcard:hover{opacity:1;border-color:rgba(232,93,117,.4)}
+  .tcard:hover{opacity:1;border-color:rgba(198,60,84,.4)}
   .tcard.d0{
     transform:scale(1.07) translateY(-10px);z-index:5;opacity:1;
-    border-color:rgba(232,93,117,.35);
-    box-shadow:0 30px 60px -28px rgba(232,93,117,.5);
+    border-color:rgba(198,60,84,.35);
+    box-shadow:0 30px 60px -28px rgba(198,60,84,.5);
   }
   .tcard.d1{transform:scale(.97);z-index:4;opacity:.9}
   .tcard.d2{transform:scale(.9);z-index:3;opacity:.6}
@@ -606,7 +610,7 @@
   .tcard .art{flex:1;display:grid;place-items:center}
   .tcard .art svg{
     width:clamp(104px,10.5vw,134px);height:clamp(104px,10.5vw,134px);
-    filter:drop-shadow(0 16px 20px rgba(36,26,20,.14));
+    filter:drop-shadow(0 16px 20px rgba(34,29,26,.14));
     animation:floaty 6.5s ease-in-out infinite;
   }
   .tcard:nth-child(2) .art svg{animation-delay:-1.4s}
@@ -627,7 +631,7 @@
   .faq details{
     background:var(--card);border:1px solid var(--line);border-radius:16px;
   }
-  .faq details[open]{border-color:rgba(232,93,117,.3);background:var(--card-hover)}
+  .faq details[open]{border-color:rgba(198,60,84,.3);background:var(--card-hover)}
   .faq summary{
     list-style:none;cursor:pointer;padding:18px 22px;
     font-family:var(--display);font-weight:600;font-size:1.05rem;
@@ -661,7 +665,7 @@
     display:grid;gap:13px;
     background:var(--surface);border:1px solid var(--line);
     border-radius:20px;padding:clamp(22px,3vw,30px);
-    box-shadow:0 30px 60px -40px rgba(36,26,20,.35);
+    box-shadow:0 30px 60px -40px rgba(34,29,26,.35);
   }
   .form__row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
   .field{display:grid;gap:7px}
@@ -678,14 +682,14 @@
   .field textarea{resize:vertical;min-height:86px;line-height:1.5}
   .field input::placeholder,.field textarea::placeholder{color:var(--faint)}
   .field input:focus,.field textarea:focus{
-    outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(232,93,117,.18);background:var(--surface);
+    outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(198,60,84,.18);background:var(--surface);
   }
   .form .btn{width:100%;justify-content:center;margin-top:5px}
   .form__note{font-size:.8rem;color:var(--faint);text-align:center;margin-top:2px}
   .form__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .form__ok{
     display:none;text-align:center;padding:12px 14px;border-radius:12px;
-    background:rgba(63,143,95,.1);border:1px solid rgba(63,143,95,.35);
+    background:rgba(30,122,92,.1);border:1px solid rgba(30,122,92,.35);
     font-size:.92rem;color:var(--success);font-weight:600;
   }
   .form.sent .form__ok{display:block}
@@ -727,24 +731,24 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="lojo-grad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e85d75"/>
-      <stop offset="1" stop-color="#ffb199"/>
+      <stop offset="0" stop-color="#c63c54"/>
+      <stop offset="1" stop-color="#c63c54"/>
     </linearGradient>
     <linearGradient id="g-top" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffe6da"/>
-      <stop offset="1" stop-color="#ffd2c0"/>
+      <stop offset="0" stop-color="#FFD9D1"/>
+      <stop offset="1" stop-color="#FFD9D1"/>
     </linearGradient>
     <linearGradient id="g-left" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fffaf6"/>
-      <stop offset="1" stop-color="#fde3d6"/>
+      <stop offset="0" stop-color="#FFF1EC"/>
+      <stop offset="1" stop-color="#FFF1EC"/>
     </linearGradient>
     <linearGradient id="g-right" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffd9c9"/>
-      <stop offset="1" stop-color="#f9c3ae"/>
+      <stop offset="0" stop-color="#FFC6B8"/>
+      <stop offset="1" stop-color="#FFC6B8"/>
     </linearGradient>
     <radialGradient id="g-spot" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="rgba(232,93,117,.28)"/>
-      <stop offset="1" stop-color="rgba(232,93,117,0)"/>
+      <stop offset="0" stop-color="rgba(198,60,84,.1)"/>
+      <stop offset="1" stop-color="rgba(198,60,84,.1)"/>
     </radialGradient>
   </defs>
 </svg>
@@ -752,8 +756,8 @@
 <header id="site-header">
   <nav class="nav" aria-label="Primary">
     <a class="brand" href="#top" aria-label="lojo home">
-      <img class="mark" src="assets/lojo-icon-128.png" alt="" width="34" height="34">
-      <span class="wordmark">lojo</span>
+      <img class="mark" src="assets/lojo-app-icon.svg" alt="" width="34" height="34">
+      <span class="wordmark">lojo<i style="color:#E45A72;font-style:normal">.</i></span>
     </a>
     <span class="spacer"></span>
     <div class="nav__links">
@@ -770,7 +774,7 @@
       <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
     </button>
     <a class="signin" href="prototype/login.html">Sign in</a>
-    <a class="btn btn--sm" href="#demo">Book a demo</a>
+    <a class="btn btn--grad btn--sm" href="#demo">Book a demo</a>
   </nav>
 </header>
 
@@ -798,7 +802,7 @@
       <div class="rail"><span></span><span></span><span></span></div>
       <div class="core">
         <p class="core__cap core__cap--top">One source of truth</p>
-        <div class="brain"><img src="assets/lojo-icon-320.png" alt="" width="150" height="150"></div>
+        <div class="brain"><img src="assets/lojo-app-icon.svg" alt="" width="150" height="150"></div>
         <p class="core__cap core__cap--bot">Always current</p>
       </div>
       <div class="rail rail--out"><span></span><span></span><span></span></div>
@@ -1037,7 +1041,7 @@
           <ellipse cx="70" cy="120" rx="44" ry="9" fill="url(#g-spot)"/>
           <path d="M55 46 v-7 a8 8 0 0 1 8-8 h14 a8 8 0 0 1 8 8 v7" fill="none" stroke="url(#lojo-grad)" stroke-width="5.5" stroke-linecap="round"/>
           <rect x="27" y="46" width="86" height="62" rx="13" fill="url(#g-left)" stroke="url(#lojo-grad)" stroke-width="1.5"/>
-          <path d="M27 72 h86" stroke="rgba(232,93,117,.45)" stroke-width="1.3"/>
+          <path d="M27 72 h86" stroke="rgba(198,60,84,.45)" stroke-width="1.3"/>
           <rect x="61" y="65" width="18" height="14" rx="4" fill="url(#lojo-grad)"/>
           <path d="M34 54 q12 -4 24 -4" stroke="rgba(255,255,255,.85)" stroke-width="2" fill="none" stroke-linecap="round"/>
         </svg></div>
@@ -1082,7 +1086,7 @@
           <rect x="59" y="28" width="22" height="9" rx="3.5" fill="url(#g-top)" stroke="url(#lojo-grad)" stroke-width="1.3"/>
           <rect x="39" y="37" width="62" height="76" rx="13" fill="url(#g-left)" stroke="url(#lojo-grad)" stroke-width="1.5"/>
           <circle cx="70" cy="63" r="12" fill="url(#lojo-grad)"/>
-          <path d="M52 88 h36 M57 99 h26" stroke="rgba(36,26,20,.18)" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M52 88 h36 M57 99 h26" stroke="rgba(34,29,26,.18)" stroke-width="3.4" stroke-linecap="round"/>
           <path d="M45 44 q9 -3 18 -3" stroke="rgba(255,255,255,.85)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
         </svg></div>
         <div class="cap">
@@ -1175,8 +1179,8 @@
 </section>
 
 <footer>
-  <img class="mark" src="assets/lojo-icon-128.png" alt="" width="34" height="34">
-  <span class="wordmark">lojo</span>
+  <img class="mark" src="assets/lojo-app-icon.svg" alt="" width="34" height="34">
+  <span class="wordmark">lojo<i style="color:#E45A72;font-style:normal">.</i></span>
   <span class="spacer"></span>
   <a href="#how">Product</a>
   <a href="#faq">FAQ</a>
@@ -1254,7 +1258,7 @@
         const path = document.createElementNS(NS, 'path');
         path.setAttribute('d', d);
         path.setAttribute('fill', 'none');
-        path.setAttribute('stroke', 'rgba(36,26,20,.16)');
+        path.setAttribute('stroke', 'rgba(34,29,26,.16)');
         path.setAttribute('stroke-width', '1.5');
         path.setAttribute('stroke-dasharray', '4 7');
         path.setAttribute('id', 'pipe-' + n);
@@ -1288,7 +1292,7 @@
         const r = ch.getBoundingClientRect();
         pipe(r.right - sr.left + 6, r.top + r.height / 2 - sr.top,
              br.left - sr.left - 8, br.top + br.height / 2 - sr.top,
-             '#e85d75', 'rgba(232,93,117,.6)');
+             '#c63c54', 'rgba(198,60,84,.6)');
       });
       document.querySelectorAll('.col--out .chip').forEach(ch => {
         const r = ch.getBoundingClientRect();

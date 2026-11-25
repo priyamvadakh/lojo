@@ -3,24 +3,53 @@ from theme import HEAD_JS, SEG_CSS, SEG_HTML, SEG_JS, DARK_BASE, DARK_APP
 
 CSS = r"""
   :root{
-    --rose:#E85D75; --peach:#FFB199; --brand-gradient:linear-gradient(135deg,#E85D75,#FFB199);
-    --ink:#241A14; --bg:#FFFFFF; --bg-soft:#F7F4F1; --panel:#FFFFFF;
-    --line:rgba(36,26,20,.08); --line-2:rgba(36,26,20,.16); --muted:#6E5A4E; --cream:#F6EEE6;
-    --amber:#C9A24A; --amber-soft:#F4EAD3;
-    --success:#3F8F5F; --warning:#D99A2B; --error:#C64545; --info:#3E6FA6;
+    /* lojo colour tokens (Figma: Light.tokens.json). Dark values: theme.py. */
+    --color-bg-canvas:#FEFEFD; --color-bg-surface:#FFFFFF; --color-bg-subtle:#F8F6F5; --color-bg-brand:#C63C54; --color-bg-brand-hover:#A82E45; --color-bg-brand-soft:#FEE9E6; --color-bg-brand-faint:#FFF2EF; --color-bg-peach-soft:#FFD9D1; --color-bg-accent:#1E7A5C; --color-bg-accent-soft:#E4F5EF; --color-bg-accent-faint:#F2FBF7; --color-bg-action:#A82E45; --color-bg-action-hover:#862437; --color-bg-draft:#FAFAFA; --pill-bg:#F1EEEC; --pill-bg-hover:#E9E4E1; --color-bg-inverse:#221D1A;
+    --color-text-primary:#221D1A; --color-text-secondary:#5E5552; --color-text-tertiary:#776C68; --color-text-brand:#C63C54; --color-text-brand-highlight:#E45A72; --color-text-accent:#1E7A5C; --color-text-on-brand:#FFFFFF; --color-text-inverse:#FFFFFF; --color-text-on-accent-soft:#3F4A45;
+    --color-border-default:#EEE5E2; --color-border-strong:#D6CCC8; --color-border-brand:#F7C3CC; --color-border-accent:#D8F1E7; --color-border-focus:#C63C54; --color-border-list:#E9E9E9;
+    --color-status-success:#1E7A5C; --color-status-success-soft:#E4F5EF; --color-status-warning:#D99A2B; --color-status-warning-soft:#FBF1DE; --color-status-error:#C64545; --color-status-error-soft:#FBE9E7; --color-status-info:#3E6FA6; --color-status-info-soft:#E8EFF7;
+    /* the prototype's names, now drawn from the tokens */
+    --rose:var(--color-bg-brand); --peach:#FFB199; --brand-gradient:linear-gradient(135deg,#C63C54,#FFB199);
+    --ink:var(--color-text-primary); --bg:var(--color-bg-canvas); --bg-soft:var(--color-bg-subtle); --panel:var(--color-bg-surface);
+    --line:var(--color-border-default); --line-2:var(--color-border-strong); --muted:var(--color-text-secondary); --cream:#F6EEE6;
+    --amber:#C9A24A; --amber-soft:var(--color-status-warning-soft);
+    --success:var(--color-status-success); --warning:var(--color-status-warning); --error:var(--color-status-error); --info:var(--color-status-info);
     --display:"Outfit",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif; --side:252px;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{font-size:15px}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:13.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:#B73C54;font-weight:600;text-decoration:none}
+  a{color:var(--color-text-brand);font-weight:600;text-decoration:none}
   a:hover{text-decoration:underline}
   button,input,select,textarea{font:inherit;color:inherit}
   [hidden]{display:none!important}
+  /* skeletons: neutral blocks with a soft moving highlight, for anything that is loading */
+  .skel{display:block;border-radius:8px;background:linear-gradient(90deg,var(--color-bg-subtle) 0%,var(--color-border-default) 40%,var(--color-bg-subtle) 80%);background-size:300% 100%;animation:skel 1.4s ease-in-out infinite}
+  .skel--line{height:12px;border-radius:6px}
+  .skel--title{height:18px;border-radius:7px}
+  .skel--pill{height:30px;border-radius:999px}
+  .skel--circle{border-radius:50%}
+  .skel + .skel{margin-top:8px}
+  @keyframes skel{0%{background-position:100% 0}100%{background-position:0 0}}
+  @media (prefers-reduced-motion:reduce){.skel{animation:none}}
+  .lnr{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:36px 22px!important;border:0!important;background:none!important}
+  .lnr .lnr__img{width:150px;max-width:70%;height:auto;margin-bottom:8px}
+  .lnr--doc .lnr__img{width:380px;max-width:85%;margin-bottom:14px}
+  .lnr--doc .lnr__t{font-size:1.35rem}
+  .lnr--doc .lnr__s{font-size:.92rem;max-width:360px}
+  /* right panel: centred in the middle of the panel */
+  .detail .lnr--doc{flex:1 0 auto;min-height:100%;margin:0!important;justify-content:center}
+  .lnr .lnr__t{display:block;font-family:var(--display);font-size:1.15rem;font-weight:700;color:var(--ink)}
+  .lnr .lnr__s{display:block;max-width:300px;font-size:.86rem;line-height:1.5;color:var(--muted)}
+  .lnr .lnr__a{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+  .lnr .lnr__f{display:inline-flex;align-items:center;gap:7px}
+  .lnr .lnr__f svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .lnr__clear{height:32px;padding:0 16px;border:0;border-radius:999px;background:var(--color-bg-subtle);font:inherit;font-size:.82rem;font-weight:700;color:var(--ink);cursor:pointer}
+  .lnr__clear:hover{background:var(--color-border-default)}
   svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
   /* ---------- canvas ---------- */
-  body{background-color:#FDFCFB;background-image:radial-gradient(rgba(36,26,20,.07) 1px,transparent 1.3px);background-size:22px 22px}
+  body{background-color:#FFFFFF;background-image:radial-gradient(rgba(36,26,20,.07) 1px,transparent 1.3px);background-size:22px 22px}
 
   /* ---------- sidebar: floating light panel (identical on every POC screen) ---------- */
   .side{position:fixed;top:12px;left:12px;bottom:12px;width:var(--side);z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -32px rgba(36,26,20,.35);display:flex;flex-direction:column;padding:16px 14px;overflow:visible;transition:width .3s cubic-bezier(.2,.8,.2,1)}
@@ -37,7 +66,7 @@ CSS = r"""
   .pop.npop{position:fixed;left:calc(var(--side) + 22px);top:12px;width:380px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;padding:0;overflow:hidden;z-index:45}
   .npop__h{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
   .npop__h b{font-family:var(--display);font-size:1rem}
-  .npop__h button{border:0;background:none;color:#B73C54;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;padding:0}
+  .npop__h button{border:0;background:none;color:#A82E45;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;padding:0}
   .npop__h button:disabled{color:var(--muted);cursor:default}
   .npop__list{list-style:none;margin:0;padding:6px;overflow:auto}
   .npop__list a{display:grid;grid-template-columns:10px 1fr;gap:2px 12px;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none}
@@ -46,19 +75,19 @@ CSS = r"""
   .npop__list a.is-read::before{background:transparent}
   .npop__list b{font-size:.88rem;font-weight:600}
   .npop__list a.is-read b{font-weight:500}
-  .npop__list a.is-err b{color:#B73C54}
+  .npop__list a.is-err b{color:#A82E45}
   .npop__list span{grid-column:2;font-size:.76rem;color:var(--muted)}
   .npop__empty{padding:28px 18px;text-align:center;font-size:.84rem;color:var(--muted)}
   .npop__f{display:grid;gap:8px;padding:12px 18px 14px;border-top:1px solid var(--line);font-size:.8rem}
   .npop__f label{display:flex;align-items:center;gap:10px;cursor:pointer}
   .npop__f input{width:16px;height:16px;accent-color:var(--rose);margin:0}
   body.is-collapsed .nwrap{margin:0}
-  .side__brand{display:flex;align-items:center;gap:8px;height:52px;padding:0 6px;margin-left:-2px;border-radius:9px;color:var(--ink);text-decoration:none}
+  .side__brand{display:flex;align-items:center;gap:9px;height:52px;padding:0 6px;margin-left:-2px;border-radius:9px;color:var(--ink);text-decoration:none}
   .side__brand b{font-family:var(--display);font-weight:700;font-size:.95rem;letter-spacing:-.01em}
   .side__brand:hover{background:var(--bg-soft)}
   .side__brand:hover{text-decoration:none}
-  .side__brand img{width:58px;height:48px;object-fit:contain;flex:none;display:block}
-  .side__brand b{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.01em;line-height:1}
+  .side__brand img{width:38px;height:38px;object-fit:contain;flex:none;display:block}
+  .side__brand b{font-family:var(--display);font-weight:800;font-size:1.4rem;letter-spacing:-.02em;line-height:1}
   body.is-collapsed .side__top{flex-direction:column;gap:10px;margin:0 0 14px}
   body.is-collapsed .side__brand b{display:none}
   .side__brand b span{color:var(--muted);font-weight:700}
@@ -66,7 +95,7 @@ CSS = r"""
   .me{position:relative}
   .side__user{display:flex;align-items:center;gap:12px;width:100%;padding:6px;border:0;background:none;border-radius:12px;cursor:pointer;text-align:left}
   .side__user:hover{background:var(--bg-soft)}
-  .side__ava{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--brand-gradient);color:#fff;font-family:var(--display);font-weight:800;font-size:.95rem;text-shadow:0 1px 2px rgba(142,47,69,.25)}
+  .side__ava{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--brand-gradient);color:#fff;font-family:var(--display);font-weight:800;font-size:.95rem;text-shadow:0 1px 2px rgba(134,36,55,.25)}
   .side__who b{display:block;font-size:.92rem;line-height:1.25}
   .side__who{flex:1;min-width:0}
   .side__who b,.side__sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -74,7 +103,7 @@ CSS = r"""
   .side__org{width:40px;height:40px;border-radius:11px;flex:none}
   .side__org--co{display:grid;place-items:center;background:var(--ink);color:#fff;font-family:var(--display);font-weight:800;font-size:1.05rem}
   /* avatars everywhere: people are circles, companies and workspaces are rounded squares; colour comes from the name */
-  .avt1{background:linear-gradient(135deg,#E85D75,#FFB199)!important}
+  .avt1{background:linear-gradient(135deg,#C63C54,#FFB199)!important}
   .avt2{background:linear-gradient(135deg,#7B5CF0,#C4AEFF)!important}
   .avt3{background:linear-gradient(135deg,#E39A12,#FFD978)!important}
   .avt4{background:linear-gradient(135deg,#3F8F5F,#9ED8B0)!important}
@@ -137,8 +166,8 @@ CSS = r"""
   /* ---------- page ---------- */
   .wrap{max-width:1240px;margin:0 auto;padding:28px 36px 72px}
   .label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin:0}
-  .head{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-28px -36px 26px;padding:18px 36px 18px;background:rgba(251,250,249,.9);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid var(--line);box-shadow:0 12px 14px -16px rgba(36,26,20,.25)}
-  .head h1{font-family:var(--display);font-weight:700;font-size:1.75rem;letter-spacing:-.02em;line-height:1.15;margin:6px 0 4px}
+  .head{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-28px -36px 22px;padding:11px 36px 11px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid var(--line);box-shadow:0 12px 14px -16px rgba(36,26,20,.25)}
+  .head h1{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.02em;line-height:1.15;margin:3px 0 0}
   .head p{margin:0;color:var(--muted);max-width:64ch}
   .htip{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;vertical-align:middle;border-radius:50%;border:1.5px solid var(--line-2);color:var(--muted);font:700 .7rem/1 var(--body);font-style:normal;letter-spacing:0;cursor:help;transition:border-color .15s ease,color .15s ease}
   .htip:hover,.htip:focus-visible{border-color:#FFB199;color:#8A4B2F;outline:none}
@@ -148,7 +177,7 @@ CSS = r"""
   .card{border:1px solid var(--line);border-radius:16px;background:var(--panel)}
   .sec{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px 22px;margin-bottom:22px;box-shadow:0 16px 30px -28px rgba(36,26,20,.3)}
   .sec__head{display:flex;align-items:baseline;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-  .sec__head h2{margin:0;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8E2F45}
+  .sec__head h2{margin:0;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#862437}
   .sec__head span{color:var(--muted);font-size:.86rem}
   .sec__head a{margin-left:auto;font-size:.82rem;color:var(--ink)}
   .card__head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -158,20 +187,27 @@ CSS = r"""
   .sub{color:var(--muted);font-size:.84rem;margin:0}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font-weight:600;font-size:.86rem;cursor:pointer;white-space:nowrap;text-decoration:none;border:1px solid transparent;transition:box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
   .btn:hover{text-decoration:none}
-  .btn--primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .btn--primary:hover{box-shadow:0 10px 22px -14px rgba(36,26,20,.8)}
-  .btn--grad{background:linear-gradient(135deg,#C7385B,#DE5A70);color:#fff;font-weight:700}
-  .btn--grad:hover{box-shadow:0 12px 26px -12px rgba(232,93,117,.7)}
+  /* primary actions use the action token everywhere (dark rose; rose 400 in dark mode) */
+  .btn--primary{background:var(--color-bg-action);color:var(--color-text-on-brand);border-color:var(--color-bg-action)}
+  .btn--primary:hover{background:var(--color-bg-action-hover);border-color:var(--color-bg-action-hover);box-shadow:0 10px 22px -14px rgba(134,36,55,.8)}
+  .btn--primary kbd{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:inherit}
+  .btn--grad{background:linear-gradient(135deg,#C63C54,#E45A72);color:#fff;font-weight:700}
+  .btn--grad:hover{box-shadow:0 12px 26px -12px rgba(198,60,84,.7)}
   .btn--secondary{background:var(--panel);color:var(--ink);border-color:var(--line-2)}
   .btn--secondary:hover{border-color:rgba(36,26,20,.3);background:var(--bg-soft)}
   .btn--ghost{background:none;color:var(--muted);padding:0 12px}
   .btn--ghost:hover{background:var(--bg-soft);color:var(--ink)}
   .btn--danger{background:var(--panel);color:var(--error);border-color:rgba(198,69,69,.35)}
+  /* danger is never colour alone: destructive buttons carry an icon (trash, or archive for retire) */
+  .btn--danger::before{content:"";width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6'/%3E%3Cpath d='M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2'/%3E%3Cpath d='M10 11v6M14 11v6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6'/%3E%3Cpath d='M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2'/%3E%3Cpath d='M10 11v6M14 11v6'/%3E%3C/svg%3E") center/contain no-repeat}
+  #retGo::before,[data-a="retireold"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='5' x='2' y='3' rx='1'/%3E%3Cpath d='M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'/%3E%3Cpath d='M10 12h4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='5' x='2' y='3' rx='1'/%3E%3Cpath d='M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'/%3E%3Cpath d='M10 12h4'/%3E%3C/svg%3E")}
+  /* error text always starts with an alert icon */
+  .ferr:not(:empty)::before,.why::before,.kterr::before,.tfail::before,.fstate::before,.hist li span::before,.done-note.no::before,.vdlg__hint.is-err::before{content:"";display:inline-block;width:1.05em;height:1.05em;margin-right:.35em;vertical-align:-.17em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E") center/contain no-repeat}
   .btn--danger:hover{background:rgba(198,69,69,.06)}
   .btn--sm{height:32px;padding:0 13px;font-size:.8rem}
   .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
   .badge{display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 8px;border-radius:999px;font-size:.64rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
-  .badge--rose{background:rgba(232,93,117,.1);color:#B73C54}
+  .badge--rose{background:rgba(198,60,84,.1);color:#A82E45}
   .badge--amber{background:var(--amber-soft);color:#8A6212}
   .badge--ok{background:rgba(63,143,95,.12);color:var(--success)}
   .badge--err{background:rgba(198,69,69,.1);color:var(--error)}
@@ -186,7 +222,7 @@ CSS = r"""
   select{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A6C66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:16px 16px!important;padding-right:38px!important;cursor:pointer;text-overflow:ellipsis}
   select::-ms-expand{display:none}
 
-  .text:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(232,93,117,.16)}
+  .text:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(198,60,84,.16)}
   .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px}
   .tab{border:0;background:none;padding:10px 12px;margin-bottom:-1px;border-bottom:2px solid transparent;font-weight:600;font-size:.88rem;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
   .tab:hover{color:var(--ink)}
@@ -195,7 +231,7 @@ CSS = r"""
   .tab[aria-selected="true"] .n{background:var(--rose);color:#fff}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{border:1px solid var(--line-2);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:.8rem;cursor:pointer}
-  .chip:hover{border-color:var(--rose);color:#B73C54}
+  .chip:hover{border-color:var(--rose);color:#A82E45}
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   .empty{text-align:center;padding:36px 20px;color:var(--muted)}
   .empty b{display:block;font-family:var(--display);font-size:1.05rem;color:var(--ink);margin-bottom:4px}
@@ -216,7 +252,7 @@ CSS = r"""
   .ptab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   .ptab[aria-selected="true"] .n{background:rgba(255,255,255,.18);color:#fff}
   .drop{display:grid;justify-items:center;gap:8px;text-align:center;padding:34px 20px;border:1.5px dashed var(--line-2);border-radius:14px;background:var(--panel);transition:border-color .15s ease,background-color .15s ease}
-  .drop.is-over{border-color:var(--rose);background:rgba(232,93,117,.04)}
+  .drop.is-over{border-color:var(--rose);background:rgba(198,60,84,.04)}
   .drop .ico{width:44px;height:44px;border-radius:12px;background:var(--bg-soft);display:grid;place-items:center}
   .drop .ico svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .drop strong{font-size:1rem}
@@ -234,7 +270,7 @@ CSS = r"""
   .app b{display:block;font-size:.9rem;line-height:1.3}
   .app .k{color:var(--muted);font-size:.78rem}
   .app.is-busy{opacity:1;border-color:var(--rose)}
-  .app.is-on{border-color:var(--rose);box-shadow:0 0 0 3px rgba(232,93,117,.14)}
+  .app.is-on{border-color:var(--rose);box-shadow:0 0 0 3px rgba(198,60,84,.14)}
   .app.is-on::after{content:"✓";position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--rose);color:#fff;font-size:.7rem;font-weight:700;display:grid;place-items:center}
   .mono{width:36px;height:36px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.02em}
   .mono.logo{background:var(--panel);border:1px solid var(--line)}
@@ -285,7 +321,7 @@ CSS = r"""
   .pbar{grid-column:1/-1;height:4px;border-radius:4px;background:rgba(36,26,20,.06);overflow:hidden}
   .pbar i{display:block;height:100%;width:0;background:var(--brand-gradient);transition:width .4s ease}
   .agent{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-  .ava-agent{width:40px;height:40px;border-radius:22%;background:url(assets/lojo-icon.png) center/104% no-repeat;flex:none}
+  .ava-agent{width:40px;height:40px;border-radius:22%;background:url(assets/lojo-icon.svg) center/104% no-repeat;flex:none}
   .agico{display:block;flex:none;width:30px;height:30px}
   .agico svg{width:100%;height:100%;display:block;border-radius:24%;box-shadow:0 4px 10px -6px rgba(36,26,20,.5)}
   .agent b{display:block;font-size:.95rem}
@@ -301,11 +337,11 @@ CSS = r"""
   .q__body p{margin:0}
   .q__drafting{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.9rem;margin-top:10px}
   .q__actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-  .q.is-picked{border-color:rgba(232,93,117,.45);box-shadow:0 0 0 3px rgba(232,93,117,.08)}
+  .q.is-picked{border-color:rgba(198,60,84,.45);box-shadow:0 0 0 3px rgba(198,60,84,.08)}
   .q.is-approved{border-color:rgba(63,143,95,.35)}
   .q.is-final{border-color:rgba(198,69,69,.3)}
   .q.is-flash{animation:qflash 1.8s ease}
-  @keyframes qflash{0%,40%{box-shadow:0 0 0 4px rgba(232,93,117,.25)}100%{box-shadow:none}}
+  @keyframes qflash{0%,40%{box-shadow:0 0 0 4px rgba(198,60,84,.25)}100%{box-shadow:none}}
   .srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
   .meter{flex:1;min-width:200px}
@@ -313,7 +349,7 @@ CSS = r"""
   .meter span{color:var(--muted);font-size:.86rem;margin-left:6px}
   .meter .pbar{margin-top:8px;height:6px}
   .selbar{display:flex;align-items:center;gap:8px;padding:10px 14px;margin-bottom:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-  .selbar.is-on{border-color:rgba(232,93,117,.35);background:rgba(232,93,117,.04)}
+  .selbar.is-on{border-color:rgba(198,60,84,.35);background:rgba(198,60,84,.04)}
   .selbar label{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:600;cursor:pointer}
   .selbar .spacer{flex:1}
   .pick{width:18px;height:18px;margin:0;accent-color:var(--rose);cursor:pointer;flex:none}
@@ -325,8 +361,8 @@ CSS = r"""
   @media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.file{grid-template-columns:36px minmax(0,1fr)}.file > :nth-child(n+3){grid-column:2}.own{flex-direction:column}}
 
   /* ---------- Ask lojo FAB ---------- */
-  .fab{position:fixed;right:24px;bottom:24px;z-index:50;width:58px;height:58px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--brand-gradient);box-shadow:0 18px 36px -14px rgba(232,93,117,.8);display:grid;place-items:center;transition:transform .2s ease,box-shadow .2s ease}
-  .fab:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 22px 40px -14px rgba(232,93,117,.9)}
+  .fab{position:fixed;right:24px;bottom:24px;z-index:50;width:58px;height:58px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--rose);box-shadow:0 18px 36px -14px rgba(198,60,84,.8);display:grid;place-items:center;transition:transform .2s ease,box-shadow .2s ease}
+  .fab:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 22px 40px -14px rgba(198,60,84,.9)}
   .fab img{width:38px;height:38px;filter:drop-shadow(0 2px 3px rgba(150,40,60,.25))}
   .fab::after{content:"Ask lojo";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:8px 12px;border-radius:10px;background:var(--ink);color:#fff;font-size:.82rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease}
   .fab:hover::after,.fab:focus-visible::after{opacity:1;transform:translate(0,-50%)}
@@ -360,7 +396,7 @@ CSS = r"""
   .askp__ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .askp-bg{position:fixed;inset:0;z-index:49;background:rgba(36,26,20,.32);backdrop-filter:blur(3px);animation:fadeIn .2s ease}
   @keyframes fadeIn{from{opacity:0}}
-  .askp__intro{justify-self:center;width:100%;max-width:640px;padding:18px 20px;border:1px solid rgba(232,93,117,.28);border-radius:16px;background:linear-gradient(180deg,rgba(232,93,117,.06),transparent);font-size:.84rem}
+  .askp__intro{justify-self:center;width:100%;max-width:640px;padding:18px 20px;border:1px solid rgba(198,60,84,.28);border-radius:16px;background:linear-gradient(180deg,rgba(198,60,84,.06),transparent);font-size:.84rem}
   .awb{justify-self:start;max-width:85%;padding:12px 15px;border-radius:14px;background:var(--bg-soft);font-size:.92rem;line-height:1.5}
   .askp__foot .chips{gap:6px}
   .askp__foot .chip{height:auto;min-height:32px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);font-size:.82rem;text-align:left;line-height:1.35}
@@ -376,8 +412,8 @@ CSS = r"""
   .askp__intro p{margin:0;color:var(--muted)}
   .askp__links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .askp__links a{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);font-size:.76rem;font-weight:700;color:var(--ink);text-decoration:none}
-  .askp__links a:first-child{background:linear-gradient(135deg,#C7385B,#DE5A70);border-color:transparent;color:#fff}
-  .askp__links a:hover{box-shadow:0 8px 18px -12px rgba(232,93,117,.8)}
+  .askp__links a:first-child{background:linear-gradient(135deg,#C63C54,#E45A72);border-color:transparent;color:#fff}
+  .askp__links a:hover{box-shadow:0 8px 18px -12px rgba(198,60,84,.8)}
   .arow2{display:flex;gap:8px;align-items:flex-end;justify-self:start;max-width:92%}
   .arow2 .am{max-width:none}
   .arow2 .agico{width:24px;height:24px}
@@ -413,7 +449,7 @@ CSS = r"""
   /* answers: the asked-for fact first, then the rest */
   .fact{display:grid;gap:6px;margin:2px 0 8px;max-width:440px}
   .fact__row{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
-  .fact__ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(232,93,117,.1);color:#C7385B;flex:none}
+  .fact__ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(198,60,84,.1);color:#C63C54;flex:none}
   .fact__ic svg,.srcbox__ic svg,.fact__cp svg,.aacts svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .fact__v{flex:1;min-width:0}
   .fact__v small{display:block;font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -425,7 +461,7 @@ CSS = r"""
   .more{margin-top:4px;font-size:.92em}
   .more summary{cursor:pointer;color:var(--muted);font-size:.78rem;font-weight:700;list-style-position:inside}
   .more .md{margin-top:6px}
-  .md a,.am a,.msg a{color:#B73C54;font-weight:600}
+  .md a,.am a,.msg a{color:#A82E45;font-weight:600}
   .srcbox{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(63,143,95,.07);border:1px solid rgba(63,143,95,.18)}
   .srcbox__ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(63,143,95,.14);color:var(--success);flex:none}
   .srcbox small{display:block;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--success)}
@@ -435,10 +471,10 @@ CSS = r"""
   .aacts{display:flex;gap:4px;margin-top:8px}
   .aacts button{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 8px;border-radius:8px;border:0;background:none;color:var(--muted);font:inherit;font-size:.72rem;font-weight:600;cursor:pointer}
   .aacts button:hover{background:var(--panel);color:var(--ink)}
-  .aacts button.is-on{color:#C7385B;background:rgba(232,93,117,.1)}
+  .aacts button.is-on{color:#C63C54;background:rgba(198,60,84,.1)}
   .aacts .down svg{transform:rotate(180deg)}
   .composer{display:block;border:1px solid var(--line-2);border-radius:18px;background:var(--panel);padding:12px 12px 10px 16px;box-shadow:0 8px 24px -20px rgba(36,26,20,.5);transition:border-color .15s ease,box-shadow .15s ease}
-  .composer:focus-within{border-color:rgba(232,93,117,.55);box-shadow:0 0 0 3px rgba(232,93,117,.12)}
+  .composer:focus-within{border-color:rgba(198,60,84,.55);box-shadow:0 0 0 3px rgba(198,60,84,.12)}
   .composer textarea{display:block;width:100%;border:0;outline:0;resize:none;background:none;font:inherit;font-size:.95rem;line-height:1.45;color:var(--ink);min-height:24px;max-height:160px;padding:2px 0}
   .composer textarea::placeholder{color:var(--muted);opacity:.8}
   .composer__bar{display:flex;align-items:center;gap:6px;margin-top:8px}
@@ -456,19 +492,19 @@ CSS = r"""
   .clip{flex:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--line-2);background:var(--panel);display:grid;place-items:center;cursor:pointer;color:var(--muted)}
   .clip:hover{color:var(--ink);border-color:rgba(36,26,20,.3);background:var(--bg-soft)}
   .clip svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  .cdoc{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:12px;border:1px solid rgba(232,93,117,.3);background:rgba(232,93,117,.05)}
+  .cdoc{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:12px;border:1px solid rgba(198,60,84,.3);background:rgba(198,60,84,.05)}
   .cdoc[hidden]{display:none}
   .cdoc__f{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font-size:.82rem}
-  .cdoc__f svg{width:15px;height:15px;fill:none;stroke:#C7385B;stroke-width:1.9;flex:none}
+  .cdoc__f svg{width:15px;height:15px;fill:none;stroke:#C63C54;stroke-width:1.9;flex:none}
   .cdoc__f b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .cdoc__f em{font-style:normal;color:var(--muted);white-space:nowrap}
   .cdoc button{border:0;background:none;width:26px;height:26px;border-radius:8px;color:var(--muted);cursor:pointer;font-size:1rem}
   .cdoc button:hover{background:var(--panel);color:var(--ink)}
   .is-drop:not(.askp){position:relative}
   .is-drop::before{content:"";position:absolute;inset:0;z-index:6;border-radius:inherit;background:rgba(255,241,236,.82);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);pointer-events:none;animation:fadeIn .15s ease}
-  .is-drop::after{content:"Drop to ask about it";white-space:pre;position:absolute;inset:14px;z-index:7;border:2px dashed rgba(232,93,117,.7);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:70px;text-align:center;font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.8;color:#B73C54;pointer-events:none;
+  .is-drop::after{content:"Drop to ask about it";white-space:pre;position:absolute;inset:14px;z-index:7;border:2px dashed rgba(198,60,84,.7);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:70px;text-align:center;font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.8;color:#A82E45;pointer-events:none;
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E85D75' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M7 9l5-5 5 5'/%3E%3Cpath d='M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3'/%3E%3C/svg%3E") center calc(50% - 34px)/44px 44px no-repeat;animation:dropPulse 1.4s ease-in-out infinite}
-  @keyframes dropPulse{50%{border-color:rgba(232,93,117,.35)}}
+  @keyframes dropPulse{50%{border-color:rgba(198,60,84,.35)}}
   .is-drop::before{background:rgba(255,241,236,.9)}
   .is-drop .askp__foot::after{content:"Images, PDF, DOCX, Markdown or TXT";position:absolute;left:0;right:0;top:calc(50% + 12px);z-index:8;text-align:center;font-size:.8rem;font-weight:500;color:var(--muted);pointer-events:none}
   :root[data-theme="dark"] .is-drop::before{background:rgba(30,22,18,.85)}
@@ -479,7 +515,7 @@ CSS = r"""
   .cdoc__ph{display:grid;place-items:center;width:100%;height:100%}
   .cdoc__ph svg{width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:1.8}
   .cdoc--img .cdoc__x{position:absolute;top:-8px;right:-8px;width:22px!important;height:22px!important;border-radius:50%!important;background:var(--ink)!important;color:#fff!important;font-size:.85rem!important;line-height:1;display:grid;place-items:center;box-shadow:0 4px 10px -4px rgba(36,26,20,.6)}
-  .cdoc--img .cdoc__x:hover{background:#B73C54!important}
+  .cdoc--img .cdoc__x:hover{background:#A82E45!important}
   .cdoc__meta{display:flex;flex-direction:column;min-width:0;font-size:.82rem}
   .cdoc__meta b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .cdoc__meta em{font-style:normal;color:var(--muted);font-size:.74rem}
@@ -499,6 +535,10 @@ CSS = r"""
   .fab::after{content:"Ask lojo  ⌘K"!important;white-space:pre}
   .askp__head{gap:12px;padding:14px 14px 14px 16px}
   .askp__head .agico{width:36px;height:36px}
+  .askp__mascot{--size:40px;flex:none;margin:-4px 0}
+  .askp.is-full .askp__mascot{--size:52px}
+  .arow2__m{--size:30px;flex:none}
+  .askp.is-full .arow2__m,.askp.is-page .arow2__m{--size:34px}
   .askp__id{min-width:0}
   .askp__id b{display:block;font-family:var(--display);font-size:1rem;font-weight:700;letter-spacing:-.01em}
   .askp__id > span{display:flex!important;align-items:center;gap:6px;font-size:.74rem;color:var(--muted);white-space:nowrap}
@@ -533,31 +573,31 @@ CSS = r"""
   /* welcome */
   .aw{display:grid;justify-items:center;text-align:center;gap:10px;padding:18px 6px 6px;max-width:520px;margin:0 auto;width:100%}
   .aw__ava{width:52px;height:52px;display:block}
-  .aw__ava svg{width:100%;height:100%;border-radius:24%;box-shadow:0 12px 24px -14px rgba(232,93,117,.8)}
+  .aw__ava svg{width:100%;height:100%;border-radius:24%;box-shadow:0 12px 24px -14px rgba(198,60,84,.8)}
   .aw h3{margin:6px 0 0;font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:-.01em}
   .aw p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.55}
   .aw__list{display:grid;gap:8px;width:100%;margin-top:10px}
   .aw__q{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font:inherit;font-size:.86rem;color:var(--ink);cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
-  .aw__q:hover{border-color:rgba(232,93,117,.4);box-shadow:0 10px 20px -16px rgba(232,93,117,.8);transform:translateY(-1px)}
-  .aw__qi{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(232,93,117,.08);color:#C7385B;font-weight:800;font-size:.8rem}
+  .aw__q:hover{border-color:rgba(198,60,84,.4);box-shadow:0 10px 20px -16px rgba(198,60,84,.8);transform:translateY(-1px)}
+  .aw__qi{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(198,60,84,.08);color:#C63C54;font-weight:800;font-size:.8rem}
   .aw__q em{font-style:normal;color:var(--muted);transition:transform .15s ease}
-  .aw__q:hover em{transform:translateX(3px);color:#C7385B}
+  .aw__q:hover em{transform:translateX(3px);color:#C63C54}
   .aw__tip{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:.76rem;color:var(--muted)}
   .aw__tip svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9}
-  .aw__link{font-size:.76rem;font-weight:600;color:#B73C54}
+  .aw__link{font-size:.76rem;font-weight:600;color:#A82E45}
   /* answers */
   .aacts{align-items:center;flex-wrap:wrap;margin-top:6px}
   .aacts button.is-done{color:var(--success)}
   .aacts .fb{font-size:.74rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:4px}
   .aacts .fb .why{font-weight:600}
   .aacts .whyb{height:24px!important;padding:0 9px!important;border-radius:999px!important;border:1px solid var(--line-2)!important;font-size:.72rem!important}
-  .aacts .whyb:hover{border-color:var(--rose)!important;color:#B73C54!important}
+  .aacts .whyb:hover{border-color:var(--rose)!important;color:#A82E45!important}
   .related{display:grid;gap:6px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2)}
   .related small{font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .rel{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}
   .rel span{color:var(--muted)}
-  .rel:hover{border-color:rgba(232,93,117,.4)}
-  .rel:hover span{color:#C7385B}
+  .rel:hover{border-color:rgba(198,60,84,.4)}
+  .rel:hover span{color:#C63C54}
   /* answers, quieter: compact fact rows, one-line source, actions on hover */
   .fact__row{gap:10px;padding:8px 8px 8px 10px;border-radius:10px}
   .fact__ic{width:28px;height:28px;border-radius:8px}
@@ -621,7 +661,7 @@ CSS = r"""
   .tour-veil{position:fixed;inset:0;z-index:90}
   body.touring .fab::after{display:none!important}
   .tour-veil.is-dim{background:rgba(36,26,20,.45)}
-  .tour-spot{position:fixed;z-index:91;pointer-events:none;box-shadow:0 0 0 9999px rgba(36,26,20,.45),0 0 0 3px rgba(255,255,255,.9),0 0 0 7px rgba(232,93,117,.55);transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease,opacity .2s ease}
+  .tour-spot{position:fixed;z-index:91;pointer-events:none;box-shadow:0 0 0 9999px rgba(36,26,20,.45),0 0 0 3px rgba(255,255,255,.9),0 0 0 7px rgba(198,60,84,.55);transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease,opacity .2s ease}
   .tour-card{position:fixed;z-index:92;width:min(340px,calc(100vw - 24px));padding:18px 18px 14px;border-radius:16px;background:var(--panel);box-shadow:0 30px 70px -24px rgba(36,26,20,.55);color:var(--ink);transition:left .3s ease,top .3s ease;animation:fadeIn .2s ease}
   .tour-card.is-center{left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 24px));padding:24px 24px 16px}
   .tour-card__top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -633,7 +673,7 @@ CSS = r"""
   .tour-card p b{color:var(--ink)}
   .tour-loop{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px}
   .tour-loop span{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--bg-soft);font-size:.74rem;font-weight:600;color:var(--ink)}
-  .tour-loop span.you{background:rgba(232,93,117,.1);color:#B73C54}
+  .tour-loop span.you{background:rgba(198,60,84,.1);color:#A82E45}
   .tour-loop em{font-style:normal;color:var(--muted);font-size:.8rem}
   .tour-dots{display:flex;gap:5px;margin:14px 0 12px}
   .tour-dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2)}
@@ -697,7 +737,7 @@ CSS = r"""
   .pop{width:270px}
   .ws-h{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 4px;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .ws-add{width:24px;height:24px;border-radius:7px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);font-size:1rem;line-height:1;cursor:pointer;display:grid;place-items:center}
-  .ws-add:hover{border-color:var(--rose);color:#B73C54}
+  .ws-add:hover{border-color:var(--rose);color:#A82E45}
   .ws-h em{font-style:normal;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--bg-soft);color:var(--muted);letter-spacing:0}
   /* long lists: capped height, fades top and bottom, and a hint, so it's clear the list scrolls */
   .ws-find{padding:2px 8px 6px}
@@ -719,7 +759,9 @@ CSS = r"""
   .ws-item:hover{background:var(--bg-soft)}
   .ws-item .ws-dot{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:.66rem;font-weight:800;color:#fff;background:var(--brand-gradient)}
   .ws-item .ws-dot.alt{background:linear-gradient(135deg,#7A8BA6,#B3C2D6)}
-  .ws-item .ws-n{flex:1;min-width:0}
+  .ws-item .ws-n{flex:1;min-width:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+  .ws-item .ws-n[aria-current]{cursor:default}
+  .ws-item .ws-n:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
   .ws-item .ws-n b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ws-item .ws-n span{display:block;font-size:.72rem;color:var(--muted)}
   .ws-item .ws-cur{font-size:.72rem;color:var(--success);font-weight:700}
@@ -803,7 +845,7 @@ ICONS = {
 NAV = [
   (None, [('overview', 'dashboard.html', 'Dashboard', None)]),
   ('<b>01</b> Source', [('documents', 'sources.html', 'Sources', None)]),
-  ('<b>02</b> Build', [('review', 'build.html', 'Build', 'navReview')]),
+  ('<b>02</b> Build', [('review', 'build.html', 'Build · Review', 'navReview')]),
   ('<b>03</b> Insights', [('questions', 'insights.html', 'Insights', 'navQuestions')]),
   ('<b>04</b> Distribute', [('approved', 'distribute.html', 'Distribute', 'navApproved'), ('chat', 'chat.html', 'Chat', None)]),
   ('Decide', [('readout', 'knowledge.html', 'Knowledge', None)]),
@@ -813,7 +855,7 @@ NAV_FLAT = [
   ('overview', 'dashboard.html', 'Dashboard', None, ''),
   ('loop', 'onboarding.html?loop=1', 'My loop', None, ''),
   ('documents', 'sources.html', 'Sources', None, '01'),
-  ('review', 'build.html', 'Build', 'navReview', ''),
+  ('review', 'build.html', 'Build · Review', 'navReview', ''),
   ('questions', 'insights.html', 'Insights', None, ''),
   ('approved', 'distribute.html', 'Distribute', None, ''),
   ('readout', 'knowledge.html', 'Knowledge', None, ''),
@@ -848,7 +890,7 @@ def sidebar(active, persona='admin'):
                 else '<span class="side__org side__org--co av--org" id="orgTile">' + me['org_name'][:1] + '</span>')
     out = ['<aside class="side" aria-label="Main navigation">',
            # lojo's own mark, beside the collapse button (super admin already shows it in the top-left)
-           '  <div class="side__top"><a class="side__brand" href="' + ('platform.html' if persona == 'super' else 'dashboard.html') + '" aria-label="lojo.ai home"><img src="assets/lojo-logo.svg" alt="" width="58" height="48"><b>lojo.ai</b></a>',
+           '  <div class="side__top"><a class="side__brand" href="' + ('platform.html' if persona == 'super' else 'dashboard.html') + '" aria-label="lojo home"><img src="assets/lojo-icon.svg" alt="" width="34" height="34"><b>lojo<i style="color:#E45A72;font-style:normal">.</i></b></a>',
            ('' if persona == 'super' else '  <div class="me nwrap"><button class="side__bell" id="bellBtn" type="button" aria-label="Notifications" aria-expanded="false" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><em class="side__belln" id="bellN" hidden></em></button>' +
             '<div class="pop npop" id="notifPop" role="dialog" aria-label="Notifications" hidden><div class="npop__h"><b>Notifications</b><button type="button" id="notifAll">Mark all read</button></div><ul class="npop__list" id="notifList"></ul>' +
             '<div class="npop__f"><label><input type="checkbox" id="notifMail" checked> Email me a daily summary</label><label><input type="checkbox" id="notifPush"> Browser notifications while lojo is open</label></div></div></div>'),
@@ -889,6 +931,7 @@ def sidebar(active, persona='admin'):
             '      <div class="pop pop--up" id="mePop" hidden>',
             '        <div class="pop__h" id="meEmail">' + me['email'] + '</div>',
             '        <a class="pop__row" href="' + ('account.html' if persona == 'super' else 'settings.html#profile') + '" id="meProfile">Your profile</a>',
+            ('' if persona == 'super' else '        <a class="pop__row" href="settings.html" id="meSettings">Settings</a>'),
             '        <a class="pop__row" href="login.html" id="signOut">Sign out</a>',
             '        <div class="pop__sep"></div>',
             '        <div class="ws-h">Prototype only</div>',
@@ -1048,7 +1091,7 @@ function score(query, text) {
 
 const SEED = () => ({
   v: 2,
-  workspaces: [{ id: 'w2', name: 'Oslo — Sandbox', slug: 'oslo-sandbox', region: 'Europe · Frankfurt' }, { id: 'w3', name: 'Oslo — Claims', slug: 'oslo-claims', region: 'Europe · Frankfurt' }, { id: 'w4', name: 'Oslo — Sales', slug: 'oslo-sales', region: 'Europe · Frankfurt' }, { id: 'w5', name: 'Oslo — Support UAE', slug: 'oslo-support-uae', region: 'Middle East · Dubai' }, { id: 'w6', name: 'Oslo — Vet partners', slug: 'oslo-vet-partners', region: 'Middle East · Dubai' }, { id: 'w7', name: 'Oslo — Archive 2025', slug: 'oslo-archive-2025', region: 'Europe · Frankfurt' }, { id: 'w1', name: 'Oslo', slug: 'oslo', region: 'Europe · Frankfurt', current: true }],
+  workspaces: [{ id: 'w8', name: 'Drapewell', slug: 'drapewell', region: 'Europe · Frankfurt' }, { id: 'w1', name: 'Oslo', slug: 'oslo', region: 'Europe · Frankfurt', current: true }],
   chat: { asked: 48, answered: 37, declined: 8, smalltalk: 3 },
   decisions: {
     r2: { status: 'approved', at: 'Mon 28 Sep' }, r3: { status: 'approved', at: 'Mon 28 Sep' }, r5: { status: 'approved', at: 'Mon 28 Sep' },
@@ -1079,10 +1122,15 @@ const SEED = () => ({
 });
 // People (admin) and Companies (super admin). ws: workspace id -> role
 const PEOPLE_SEED = () => [
-  { id: 'p1', name: 'Eric Ouisse', email: 'eric@oslo.com', title: 'Head of Support Operations', about: 'Owns the lojo rollout and approves answers.', ws: { w1: 'admin', w2: 'admin' }, status: 'member' },
+  { id: 'p1', name: 'Eric Ouisse', email: 'eric@oslo.com', title: 'Head of Support Operations', about: 'Owns the lojo rollout and approves answers.', ws: { w1: 'admin', w8: 'admin' }, status: 'member' },
   { id: 'p2', name: 'Lena Okafor', email: 'lena@oslo.com', title: 'Support Team Lead', about: 'Reviews drafts in Build every week.', ws: { w1: 'editor' }, status: 'member' },
-  { id: 'p3', name: 'Maria Eide', email: 'maria@oslo.com', title: 'Product Manager', about: 'Keeps product and pricing documents current.', ws: { w1: 'editor', w2: 'editor' }, status: 'member' },
+  { id: 'p3', name: 'Maria Eide', email: 'maria@oslo.com', title: 'Product Manager', about: 'Keeps product and pricing documents current.', ws: { w1: 'editor', w8: 'editor' }, status: 'member' },
   { id: 'p4', name: 'Jonas Lie', email: 'jonas@oslo.com', title: 'Account Executive', about: 'Uses Ask lojo before customer calls.', ws: { w1: 'viewer' }, status: 'member' },
+  { id: 'p6', name: 'Aisha Rahman', email: 'aisha@drapewell.ae', title: 'Customer Care Lead', about: 'Handles complaints, refunds, cancellations and warranty claims.', ws: { w8: 'editor' }, status: 'member' },
+  { id: 'p7', name: 'Omar Haddad', email: 'omar@drapewell.ae', title: 'Installation Manager', about: 'Runs the fitting teams: scheduling, installation, repairs, motors and remotes.', ws: { w8: 'editor' }, status: 'member' },
+  { id: 'p8', name: 'Nadia Karim', email: 'nadia@drapewell.ae', title: 'Sales Consultant', about: 'Prices, quotes, fabrics, offers and home measuring visits.', ws: { w8: 'editor' }, status: 'member' },
+  { id: 'p9', name: 'Sofie Berg', email: 'sofie@oslo.com', title: 'Billing Specialist', about: 'Invoices, refunds, chargebacks and payment questions.', ws: { w1: 'editor' }, status: 'member' },
+  { id: 'p10', name: 'Henrik Dahl', email: 'henrik@oslo.com', title: 'Solutions Engineer', about: 'SSO, SAML, security, data storage, exports and rate limits.', ws: { w1: 'editor' }, status: 'member' },
   { id: 'p5', name: 'Erik Nilsen', email: 'erik@oslo.com', ws: { w1: 'viewer' }, status: 'invited', sent: '5 hours ago' },
 ];
 const COMPANIES_SEED = () => [
@@ -1184,6 +1232,19 @@ function load() {
   return SEED();
 }
 let ST = load();
+// only two workspaces now: Oslo and Drapewell (sessions from before keep working)
+if (ST.workspaces) {
+  if (!ST.workspaces.some(w => w.slug === 'drapewell')) ST.workspaces.push({ id: 'w8', name: 'Drapewell', slug: 'drapewell', region: 'Europe · Frankfurt' });
+  if (!ST.workspaces.some(w => w.slug === 'oslo')) ST.workspaces.push({ id: 'w1', name: 'Oslo', slug: 'oslo', region: 'Europe · Frankfurt' });
+  ST.workspaces = ST.workspaces.filter(w => w.slug === 'oslo' || w.slug === 'drapewell');
+  if (!ST.workspaces.some(w => w.current)) ST.workspaces.find(w => w.slug === 'oslo').current = true;
+  // people added to the seed later (Drapewell' team) join sessions from before
+  if (ST.people) PEOPLE_SEED().filter(x => /^p([6-9]|10)$/.test(x.id) && !ST.people.some(p => p.id === x.id)).forEach(x => ST.people.push(x));
+  // roles in removed workspaces go too; the old second workspace's roles move to Drapewell
+  (ST.people || []).forEach(p => { const ws = p.ws || {};
+    if (ws.w2 && !ws.w8) ws.w8 = ws.w2;
+    Object.keys(ws).forEach(k => { if (!ST.workspaces.some(w => w.id === k)) delete ws[k]; }); });
+}
 // documents and drafts lojo made during the demo (a question added from a gap, drafted from the document sent for it)
 (ST.xdocs || []).forEach(d => { if (!DOCS.some(x => x.id === d.id)) DOCS.push(d); });
 (ST.xdrafts || []).forEach(d => { if (!DRAFTS.some(x => x.id === d.id)) DRAFTS.push(d); });
@@ -1238,6 +1299,64 @@ function sourceSummary() {
 }
 """
 
+POP_JS = r"""
+// Popovers grow out of the button that opened them, and fade away on close.
+// Every popover here opens by dropping the hidden attribute, so one watcher covers them all.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+  let lastHit = null;
+  document.addEventListener('pointerdown', (e) => { lastHit = e.target.closest('button, [role="button"], a, .chip, .tab') || e.target; }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') lastHit = document.activeElement; }, true);
+  const isPop = (el) => {
+    if (!(el instanceof HTMLElement) || el.matches('dialog, .toast, .mscrim, script, template, [data-noanim]')) return false;
+    if (/drw|drawer|scrim|tour/i.test(el.className)) return false;
+    const cs = getComputedStyle(el);
+    if (cs.position !== 'absolute' && cs.position !== 'fixed') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.width < innerWidth * .7 && r.height < innerHeight * .9;
+  };
+  const originFor = (el) => {
+    const r = el.getBoundingClientRect(), t = lastHit && lastHit.isConnected && !el.contains(lastHit) ? lastHit.getBoundingClientRect() : null;
+    if (!t) return { o: '50% 0', dy: -6 };
+    const x = Math.min(r.width, Math.max(0, t.left + t.width / 2 - r.left));
+    const above = t.top + t.height / 2 > r.top + r.height / 2;
+    return { o: x + 'px ' + (above ? r.height + 'px' : '0'), dy: above ? 6 : -6 };
+  };
+  const EASE = 'cubic-bezier(.2,.9,.25,1)';
+  const opened = (el) => {
+    if (!isPop(el)) return;
+    const { o, dy } = originFor(el);
+    el.__popO = o; el.__popDy = dy;
+    el.animate([{ opacity: 0, transform: `translateY(${dy}px) scale(.94)`, transformOrigin: o }, { opacity: 1, transform: 'none', transformOrigin: o }],
+      { duration: 200, easing: EASE });
+  };
+  const closed = (el, ghost) => {
+    if (!ghost) return;
+    ghost.animate([{ opacity: 1, transform: 'none', transformOrigin: el.__popO || '50% 0' },
+      { opacity: 0, transform: `translateY(${(el.__popDy || -6) / 2}px) scale(.97)`, transformOrigin: el.__popO || '50% 0' }],
+      { duration: 130, easing: 'ease-in', fill: 'forwards' }).onfinish = () => ghost.remove();
+  };
+  // A snapshot of each open popover, so a close can fade a copy while the real one is already hidden
+  const shown = new Set();
+  // ids stay (styles hang off them); the real one comes first, so getElementById still finds it
+  const snap = (el) => { const g = el.cloneNode(true);
+    g.setAttribute('aria-hidden', 'true'); g.inert = true; g.style.pointerEvents = 'none'; return g; };
+  const mo = new MutationObserver((list) => {
+    for (const m of list) {
+      const el = m.target;
+      if (m.oldValue !== null && !el.hidden) { opened(el); if (isPop(el)) shown.add(el); }
+      else if (m.oldValue === null && el.hidden && shown.has(el)) {
+        shown.delete(el);
+        if (!el.isConnected || !el.parentNode) continue;
+        el.hidden = false; const g = snap(el); el.hidden = true;   // copy it as it looked, then let it go
+        mo.takeRecords(); g.hidden = false; el.after(g); mo.takeRecords(); closed(el, g);
+      }
+    }
+  });
+  mo.observe(document.body, { attributes: true, attributeFilter: ['hidden'], attributeOldValue: true, subtree: true });
+})();
+"""
+
 HELPERS_JS = r"""
 // agents, shared by the dashboard widget and the Activity page
 const AG_STAGES = [['src', '01 Source', 'sources.html'], ['bld', '02 Build', 'build.html'], ['ins', '03 Insights', 'insights.html'], ['dis', '04 Distribute', 'distribute.html']];
@@ -1260,12 +1379,12 @@ const agAgo = (m) => m === null ? '—' : m < 1 ? 'Now' : m < 60 ? m + ' min ago
 // one colour per agent: [deep, light]
 const AVA_COL = {
   'Sync agent': ['#F2683C', '#FFC08F'], 'Indexer': ['#E39A12', '#FFD978'], 'Question finder': ['#7B5CF0', '#C4AEFF'], 'Gap finder': ['#2F74E8', '#9CC8FF'],
-  'Drafting agent': ['#2E9E5B', '#9BE3B4'], 'Rewrite agent': ['#B8357A', '#F6A3CB'], 'Chat agent': ['#E85D75', '#FFB199'], 'Publisher': ['#5B6B82', '#BAC5D4'],
+  'Drafting agent': ['#2E9E5B', '#9BE3B4'], 'Rewrite agent': ['#B8357A', '#F6A3CB'], 'Chat agent': ['#C63C54', '#C63C54'], 'Publisher': ['#5B6B82', '#BAC5D4'],
   'SOP builder': ['#0E8F99', '#8FE0E6'], 'Topic grouper': ['#5E8C2A', '#C3E39A'], 'Opportunity finder': ['#9A5B34', '#E9B892'],
 };
 // the white cloud cut from the lojo logo
-const CLOUD_BIG = '<image href="assets/lojo-cloud.png" x="6" y="6" width="32" height="32"/>';
-const CLOUD = '<image href="assets/lojo-cloud.png" x="9.5" y="9.5" width="25" height="25"/>';
+const CLOUD_BIG = '<image href="assets/lojo-cloud.svg" x="6" y="6" width="32" height="32"/>';
+const CLOUD = '<image href="assets/lojo-cloud.svg" x="9.5" y="9.5" width="25" height="25"/>';
 const AVA_JOB = {
   'Sync agent': '<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/>',
   'Indexer': '<path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5M2 18l10 5 10-5"/>',
@@ -1564,6 +1683,58 @@ function toast(msg) {
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400);
 }
 // G13: an action failed. Says what failed, keeps the user's work, offers a retry.
+// search found nothing: illustrated empty states.
+// Left list: drawer illustration + "No … found" + Clear search / Adjust filters.
+// Right panel (and other pages): document illustration + "Nothing matches" + Clear search.
+(function lojoNoResults() {
+  const SEL = '.empty, .kempty, #dvEmpty, .card.empty';
+  const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const searchBox = () => [...document.querySelectorAll('input[type=search], #kq, #lq')].find(x => x.offsetParent);
+  const tabWord = () => { const t = document.querySelector('.list .tabs .tab[aria-selected="true"]'); const k = t ? (t.dataset.k || t.dataset.f || '') : '';
+    return /approved/.test(k) ? 'approved answers' : /human|final/.test(k) ? 'questions' : 'drafts'; };
+  const deco = () => {
+    const q = searchBox(), qv = q ? q.value.trim() : '';
+    document.querySelectorAll(SEL).forEach(el => {
+      if (el.hidden || el.classList.contains('lnr')) return;
+      const inList = !!el.closest('.list'), inDetail = !!el.closest('.detail');
+      const nothing = /^\s*Nothing matches/.test(el.textContent);
+      if (!nothing && !(inDetail && qv && document.querySelector('.list .lnr'))) return;
+      el.classList.add('lnr');
+      if (inList) {
+        el.classList.add('lnr--list');
+        el.innerHTML = '<img class="lnr__img" src="assets/empty-list-search.svg" alt="" width="200" height="167">' +
+          '<b class="lnr__t">No ' + tabWord() + ' found</b>' +
+          '<span class="lnr__s">' + (qv ? 'We couldn’t find any results for “' + esc(qv) + '”.<br>' : '') + 'Try a different keyword or filter.</span>' +
+          '<span class="lnr__a">' + (qv ? '<button type="button" class="btn btn--primary btn--sm" data-lnr-clear>Clear search</button>' : '') +
+          '<button type="button" class="btn btn--secondary btn--sm lnr__f" data-lnr-filter><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>Adjust filters</button></span>';
+      } else {
+        el.classList.add('lnr--doc');
+        el.innerHTML = '<img class="lnr__img" src="assets/empty-detail-search.svg" alt="" width="300" height="189">' +
+          '<b class="lnr__t">Nothing matches</b><span class="lnr__s">No items fit your current search and filters.</span>' +
+          (qv ? '<span class="lnr__a"><button type="button" class="lnr__clear" data-lnr-clear>Clear search</button></span>' : '');
+      }
+    });
+  };
+  new MutationObserver(deco).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-lnr-clear]')) { const q = searchBox(); if (q) { q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); q.focus(); } }
+    if (e.target.closest('[data-lnr-filter]')) { const f = [...document.querySelectorAll('.lfdrop .kpill__b, #kfBtn, #lfBtn')].find(x => x.offsetParent); if (f) setTimeout(() => f.click(), 0); }
+  });
+  deco();
+})();
+// "/" jumps to the page's search on every page; the hint sits in the placeholder
+(function slashSearch() {
+  const SEL = 'input[type=search], input[placeholder^="Search"]';
+  const mark = () => document.querySelectorAll(SEL).forEach(i => { if (!/\(\s*\/\s*\)/.test(i.placeholder || '') && !i.closest('.pop, dialog, .lfmenu, .ktagmenu, .kasgmenu')) i.placeholder = (i.placeholder || 'Search') + '  ( / )'; });
+  new MutationObserver(mark).observe(document.documentElement, { childList: true, subtree: true }); mark();
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+    if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+    if (document.querySelector('dialog[open]')) return;
+    const q = [...document.querySelectorAll(SEL)].find(x => x.offsetParent && !x.disabled && !x.closest('.pop, .lfmenu'));
+    if (q) { e.preventDefault(); q.focus(); q.select(); }
+  });
+})();
 function toastError(msg, retry) {
   const t = $('toast');
   t.innerHTML = '<span>' + esc(msg) + '</span>' + (retry ? '<button type="button">Try again</button>' : '');
@@ -1631,7 +1802,7 @@ function roleView(role) {
   }, true);
 }
 function restrict(role, f, what) {
-  const NAMES = { 'build.html': 'Build', 'sources.html': 'Sources', 'insights.html': 'Insights', 'distribute.html': 'Distribute', 'people.html': 'Invite and manage people', 'readout.html': 'the Readout', 'dashboard.html': 'the Dashboard', 'activity.html': 'Activity' };
+  const NAMES = { 'build.html': 'Build · Review', 'sources.html': 'Sources', 'insights.html': 'Insights', 'distribute.html': 'Distribute', 'people.html': 'Invite and manage people', 'readout.html': 'the Readout', 'dashboard.html': 'the Dashboard', 'activity.html': 'Activity' };
   const admin = ST.people.find(p => p.id === 'p1') || { name: 'an Admin', email: '' };
   const why = role === 'viewer' ? 'Viewers ask lojo and read approved answers. Changing answers needs Editor access.' : 'Only Admins can do this.';
   let d = $('rsDlg'); if (!d) { d = document.createElement('dialog'); d.id = 'rsDlg'; d.className = 'dlg'; document.body.appendChild(d); }
@@ -1642,7 +1813,7 @@ function restrict(role, f, what) {
   d.showModal();
 }
 function noAccess(role, here) {
-  const NAMES = { 'build.html': 'Build', 'sources.html': 'Sources', 'insights.html': 'Insights', 'distribute.html': 'Distribute', 'activity.html': 'Activity', 'people.html': 'People', 'dashboard.html': 'the Dashboard' };
+  const NAMES = { 'build.html': 'Build · Review', 'sources.html': 'Sources', 'insights.html': 'Insights', 'distribute.html': 'Distribute', 'activity.html': 'Activity', 'people.html': 'People', 'dashboard.html': 'the Dashboard' };
   const admin = (ST.people.find(p => p.id === 'p1') || { name: 'an Admin', email: '' });
   const viewer = role === 'viewer';
   document.querySelector('main.wrap').innerHTML = '<section class="noacc"><p class="label">Oslo</p><h1>You can’t open ' + esc(NAMES[here] || 'this page') + '</h1>' +
@@ -1759,7 +1930,7 @@ if (document.body.dataset.persona !== 'super') {
     $('wsCount').textContent = wss.length;
     $('wsFindWrap').hidden = wss.length <= 5;
     $('wsList').innerHTML = shown.length ? shown.map((w) => '<li class="ws-item"><span class="ws-dot' + (wss.indexOf(w) % 2 ? ' alt' : '') + '">' + esc(w.name.split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).map(x => x[0]).join('').slice(0, 2).toUpperCase()) + '</span>' +
-      '<span class="ws-n"><b>' + esc(w.name) + '</b><span>' + esc(w.region) + '</span></span>' + (w.current ? '<span class="ws-cur">Current</span>' : '') +
+      '<button type="button" class="ws-n" data-go="' + w.id + '"' + (w.current ? ' aria-current="true"' : '') + ' title="' + (w.current ? 'You’re in this workspace' : 'Switch to ' + esc(w.name)) + '"><b>' + esc(w.name) + '</b><span>' + esc(w.region) + '</span></button>' + (w.current ? '<span class="ws-cur">Current</span>' : '') +
       '<button class="ws-del" type="button" data-del="' + w.id + '" aria-label="Delete ' + esc(w.name) + '" title="Delete workspace">' + TRASH + '</button></li>').join('')
       : '<li class="ws-none">No workspace matches “' + esc($('wsFind').value.trim()) + '”.</li>';
     $('wsList').scrollTop = 0;
@@ -1798,6 +1969,15 @@ if (document.body.dataset.persona !== 'super') {
   $('mePop').addEventListener('click', (e) => e.stopPropagation());
   $('orgPop').addEventListener('click', (e) => e.stopPropagation());
   $('wsList').addEventListener('click', (e) => {
+    const go = e.target.closest('[data-go]');
+    if (go) {
+      const w = ST.workspaces.find(x => x.id === go.dataset.go);
+      if (!w || w.current) return;
+      ST.workspaces.forEach(x => { x.current = x.id === w.id; }); save(); renderWs();
+      toast('Switched to ' + w.name);
+      setTimeout(() => location.reload(), 600);
+      return;
+    }
     const b = e.target.closest('[data-del]'); if (!b) return;
     const w = ST.workspaces.find(x => x.id === b.dataset.del);
     let dlg = $('wsDlg');
@@ -1865,12 +2045,15 @@ if (document.body.dataset.persona !== 'super') {
     $('askWelcome') && $('askWelcome').remove();
     const d = document.createElement('div'); d.className = 'am am--' + cls; d.innerHTML = html;
     let row = d;
-    if (cls.startsWith('bot')) { row = document.createElement('div'); row.className = 'arow2'; row.innerHTML = '<span class="agico">' + agentIcon('Chat agent') + '</span>'; row.appendChild(d); }
+    if (cls.startsWith('bot')) { row = document.createElement('div'); row.className = 'arow2'; row.innerHTML = '<lojo-mascot class="arow2__m" shape="cloud" expression="' + (/miss/.test(cls) ? 'calm' : 'smile') + '" aria-hidden="true"></lojo-mascot>'; row.appendChild(d); }
     log.appendChild(row); scroll(); return d;
   };
+  // the mascot in the header reacts to the conversation (mouth only, lojo smile)
+  let moodT = null;
+  const mood = (m, back) => { const el = $('askMascot'); if (!el || !el.mood) return; clearTimeout(moodT); el.mood(m); if (back) moodT = setTimeout(() => el.mood('idle'), back); };
   const typing = () => {
     const r = document.createElement('div'); r.className = 'arow2 is-typing';
-    r.innerHTML = '<span class="agico">' + agentIcon('Chat agent') + '</span><div class="am am--bot"><span class="dots"><i></i><i></i><i></i></span><span class="tt">Checking approved answers…</span></div>';
+    r.innerHTML = '<lojo-mascot class="arow2__m" shape="cloud" expression="calm" motion="tilt" aria-hidden="true"></lojo-mascot><div class="am am--bot"><span class="dots"><i></i><i></i><i></i></span><span class="tt">Checking approved answers…</span></div>';
     log.appendChild(r); scroll(); return r;
   };
   function meta() {
@@ -1896,29 +2079,29 @@ if (document.body.dataset.persona !== 'super') {
   function ask(q) {
     $('askSugg').innerHTML = ''; const w0 = $('askWelcome'); if (w0) w0.remove();
     say('me', esc(q));
-    const tp = typing();
+    const tp = typing(); mood('thinking');
     setTimeout(() => {
       tp.remove();
-      if (SMALLTALK.test(q)) { say('bot', esc(smalltalkReply(q))); countChat('smalltalk'); return; }
+      if (SMALLTALK.test(q)) { say('bot', esc(smalltalkReply(q))); countChat('smalltalk'); mood('happy', 1600); return; }
       // "Write the SOP for X": the SOP builder drafts it from approved answers and sends it to review
       const ws = q.match(/write (?:the |an? )?sop (?:for|on|about) (.+)/i);
       if (ws && window.LOJO_ROLE !== 'viewer') {
         const t = ws[1].replace(/[.?!]+$/, '');
         const rids = DRAFTS.filter(r => decision(r).status === 'approved').map(r => [r.id, score(t, allQuestions().find(x => x.id === r.qid).q + ' ' + answerOf(r)).c]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
-        if (!rids.length) { say('bot am--miss', '<div class="miss"><b>No approved answer covers “' + esc(t) + '” yet</b><p>Every step of an SOP needs a source. Approve an answer about it in Build first.</p></div>'); return; }
+        if (!rids.length) { mood('curious', 2400); say('bot am--miss', '<div class="miss"><b>No approved answer covers “' + esc(t) + '” yet</b><p>Every step of an SOP needs a source. Approve an answer about it in Build first.</p></div>'); return; }
         const me = ST.people.find(p => p.id === ROLE_PERSON[window.LOJO_ROLE || 'admin']);
         const sop = draftSop({ title: t.charAt(0).toUpperCase() + t.slice(1), rids, from: 'ask', by: me ? me.name : 'You' }); save();
-        say('bot', 'I drafted <b>' + esc(sop.title) + '</b> (' + sop.id + ') from ' + rids.length + ' approved answer' + (rids.length === 1 ? '' : 's') + ', in the 10-section template, with a source for every step. It’s in review: nobody sees it until it’s approved.<p style="margin:10px 0 0"><a class="btn btn--secondary btn--sm" href="sops.html?id=' + sop.id + '">Open the draft</a></p>');
+        mood('proud', 1800); say('bot', 'I drafted <b>' + esc(sop.title) + '</b> (' + sop.id + ') from ' + rids.length + ' approved answer' + (rids.length === 1 ? '' : 's') + ', in the 10-section template, with a source for every step. It’s in review: nobody sees it until it’s approved.<p style="margin:10px 0 0"><a class="btn btn--secondary btn--sm" href="sops.html?id=' + sop.id + '">Open the draft</a></p>');
         return;
       }
-      const d = window.__askDoc && window.__askDoc(q, store); if (d) { say('bot', d); countChat('answered'); return; }
+      const d = window.__askDoc && window.__askDoc(q, store); if (d) { say('bot', d); countChat('answered'); mood('happy', 1600); return; }
       let best = null, bs = 0;
       store().forEach(x => { const s = score(q, x.q + ' ' + x.a); if (s.c > 0 && s.s > bs) { best = x; bs = s.s; } });
-      if (best && bs >= 2) { setTimeout(liftRelated, 0); say('bot', answerHTML(q, best.a, best.q, best.r.src.map(([d, loc]) => srcChip(d, loc)).join(''))); countChat('answered'); }
+      if (best && bs >= 2) { setTimeout(liftRelated, 0); say('bot', answerHTML(q, best.a, best.q, best.r.src.map(([d, loc]) => srcChip(d, loc)).join(''))); countChat('answered'); mood('happy', 1600); }
       else {
         say('bot am--miss', '<div class="miss"><b>Not in approved knowledge yet</b><p>Nothing approved answers this, so I won’t guess. Send it to Insights and it can be answered and approved.</p>' +
           '<div class="miss__acts"><button type="button" class="btn btn--secondary btn--sm" data-sendq="' + esc(q) + '">Send to Insights</button><button type="button" class="btn btn--ghost btn--sm" data-rephrase="' + esc(q) + '">Rephrase</button></div></div>');
-        countChat('declined');
+        countChat('declined'); mood('curious', 2400);
       }
     }, 750);
   }
@@ -1978,10 +2161,10 @@ if (document.body.dataset.persona !== 'super') {
 })();
 """
 
-FAB_HTML = '''<button class="fab" id="fab" type="button" aria-label="Ask lojo" aria-expanded="false"><img src="assets/lojo-cloud.png" alt=""></button>
+FAB_HTML = '''<button class="fab" id="fab" type="button" aria-label="Ask lojo" aria-expanded="false"><img src="assets/lojo-cloud.svg" alt=""></button>
 <div class="askp-bg" id="askBg" hidden></div>
 <section class="askp" id="askp" hidden aria-label="Ask lojo">
-  <div class="askp__head"><span class="agico" data-agent="Chat agent"></span><div class="askp__id"><b>Ask lojo</b><span><i class="live"></i><span id="askMeta">Approved answers</span></span></div><span class="spacer"></span>
+  <div class="askp__head"><lojo-mascot class="askp__mascot" id="askMascot" shape="cloud" expression="smile" motion="breathe" aria-hidden="true"></lojo-mascot><div class="askp__id"><b>Ask lojo</b><span><i class="live"></i><span id="askMeta">Approved answers</span></span></div><span class="spacer"></span>
     <button class="hbtn" id="askHistBtn" type="button" aria-label="Chats" title="Chats"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></button>
     <button class="hbtn" id="askNew" type="button" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M12 8v7M8.5 11.5h7"/></svg></button>
     <button class="hbtn" id="askFull" type="button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
@@ -2011,7 +2194,7 @@ def page(active, title, css, body, js, desc='', persona='admin'):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · lojo</title>
-<link rel="icon" type="image/svg+xml" href="assets/lojo-logo.svg">
+<link rel="icon" type="image/svg+xml" href="assets/lojo-icon.svg">
 <script src="assets/oslo-pack.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2042,6 +2225,9 @@ def page(active, title, css, body, js, desc='', persona='admin'):
 {SEG_JS}
 {js}
 </script>
+<script>{POP_JS}</script>
+<script src="https://cdn.jsdelivr.net/npm/flubber@0.4.2/build/flubber.min.js"></script>
+<script src="assets/lojo-mascot.js"></script>
 <script src="assets/journey.js"></script>
 </body>
 </html>

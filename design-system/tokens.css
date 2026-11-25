@@ -1,33 +1,75 @@
 /* lojo design tokens
    Every value here is taken from the prototype's shared CSS (prototype/_src/shell.py and theme.py),
    so components built on these tokens render the same as the existing pages.
-   Light values sit on :root; dark values override them under :root[data-theme="dark"]. */
+   Light values sit on :root; dark values override them under :root[data-theme="dark"].
+   The --color-* tokens come from Figma (Color/Light.tokens.json and Dark.tokens.json);
+   the older names below now point at them, so both naming styles work. */
 
 :root{
+  /* ---------- colour: Figma tokens (light) ---------- */
+  --color-bg-canvas:#FEFEFD;
+  --color-bg-surface:#FFFFFF;
+  --color-bg-subtle:#F8F6F5;
+  --color-bg-brand:#C63C54;
+  --color-bg-brand-hover:#A82E45;
+  --color-bg-brand-soft:#FEE9E6;
+  --color-bg-brand-faint:#FFF2EF;
+  --color-bg-peach-soft:#FFD9D1;
+  --color-bg-accent:#1E7A5C;
+  --color-bg-accent-soft:#E4F5EF;
+  --color-bg-accent-faint:#F2FBF7;
+  --color-bg-action:#A82E45;
+  --color-bg-action-hover:#862437;
+  --color-bg-draft:#FAFAFA;
+  --color-bg-inverse:#221D1A;
+  --color-text-primary:#221D1A;
+  --color-text-secondary:#5E5552;
+  --color-text-tertiary:#776C68;
+  --color-text-brand:#C63C54;
+  --color-text-brand-highlight:#E45A72;
+  --color-text-accent:#1E7A5C;
+  --color-text-on-brand:#FFFFFF;
+  --color-text-inverse:#FFFFFF;
+  --color-text-on-accent-soft:#3F4A45;
+  --color-border-default:#EEE5E2;
+  --color-border-strong:#D6CCC8;
+  --color-border-brand:#F7C3CC;
+  --color-border-accent:#D8F1E7;
+  --color-border-focus:#C63C54;
+  --color-border-list:#E9E9E9;
+  --color-status-success:#1E7A5C;
+  --color-status-success-soft:#E4F5EF;
+  --color-status-warning:#D99A2B;
+  --color-status-warning-soft:#FBF1DE;
+  --color-status-error:#C64545;
+  --color-status-error-soft:#FBE9E7;
+  --color-status-info:#3E6FA6;
+  --color-status-info-soft:#E8EFF7;
+
   /* ---------- colour: brand ---------- */
-  --rose:#E85D75;
+  --rose:var(--color-bg-brand);
   --peach:#FFB199;
-  --brand-gradient:linear-gradient(135deg,#E85D75,#FFB199);
+  --brand-gradient:linear-gradient(135deg,#C63C54,#FFB199);
   --cta-gradient:linear-gradient(135deg,#C7385B,#DE5A70);   /* .btn--grad */
-  --rose-ink:#B73C54;          /* rose text on light surfaces (chip hover) */
-  --accent-text:#B73C54;       /* links, rose badge text */
+  --rose-ink:var(--color-text-brand);          /* rose text on light surfaces (chip hover) */
+  --accent-text:var(--color-text-brand);       /* links, rose badge text */
   --heading-accent:#8E2F45;    /* section headings */
   --accent-soft:#FFF0E8;       /* active nav background */
   --accent-ink:#8A4B2F;        /* active nav text and icon */
 
   /* ---------- colour: neutrals ---------- */
-  --ink:#241A14;
-  --on-ink:#FFFFFF;            /* text on an ink fill (primary button, pressed chip, toast) */
-  --on-brand:#FFFFFF;          /* text on a brand gradient */
-  --bg:#FFFFFF;
-  --bg-soft:#F7F4F1;
-  --panel:#FFFFFF;
-  --canvas:#FDFCFB;
+  --ink:var(--color-text-primary);
+  --on-ink:var(--color-text-inverse);            /* text on an ink fill (primary button, pressed chip, toast) */
+  --on-brand:var(--color-text-on-brand);          /* text on a brand gradient */
+  --bg:var(--color-bg-canvas);
+  --bg-soft:var(--color-bg-subtle);
+  --panel:var(--color-bg-surface);
+  --canvas:var(--color-bg-canvas);
   --canvas-dot:rgba(36,26,20,.07);
   --cream:#F6EEE6;
-  --muted:#6E5A4E;
-  --line:rgba(36,26,20,.08);
-  --line-2:rgba(36,26,20,.16);
+  --muted:var(--color-text-secondary);
+  --line:var(--color-border-default);
+  --line-2:var(--color-border-strong);
   --line-3:rgba(36,26,20,.3);  /* hover border */
   --neutral-tint:rgba(36,26,20,.06);
   --on-ink-tint:rgba(255,255,255,.18);   /* remove button inside an ink chip */
@@ -37,18 +79,18 @@
 
   /* ---------- colour: status ---------- */
   --amber:#C9A24A;
-  --amber-soft:#F4EAD3;
+  --amber-soft:var(--color-status-warning-soft);
   --amber-ink:#8A6212;
-  --success:#3F8F5F;
+  --success:var(--color-status-success);
   --success-tint:rgba(63,143,95,.12);
-  --warning:#D99A2B;
-  --error:#C64545;
+  --warning:var(--color-status-warning);
+  --error:var(--color-status-error);
   --error-tint:rgba(198,69,69,.1);
   --error-tint-soft:rgba(198,69,69,.06);
   --error-line:rgba(198,69,69,.35);
-  --info:#3E6FA6;
+  --info:var(--color-status-info);
   --info-tint:rgba(62,111,166,.1);
-  --rose-tint:rgba(232,93,117,.1);
+  --rose-tint:rgba(198,60,84,.1);
 
   /* ---------- colour: controls ---------- */
   --input-bg:var(--panel);
@@ -57,7 +99,7 @@
   --select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A6C66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 
   /* ---------- colour: avatars (picked from the name, see avatar.js) ---------- */
-  --avatar-1:linear-gradient(135deg,#E85D75,#FFB199);
+  --avatar-1:linear-gradient(135deg,#C63C54,#FFB199);
   --avatar-2:linear-gradient(135deg,#7B5CF0,#C4AEFF);
   --avatar-3:linear-gradient(135deg,#E39A12,#FFD978);
   --avatar-4:linear-gradient(135deg,#3F8F5F,#9ED8B0);
@@ -200,17 +242,17 @@
   --shadow-side:0 20px 40px -32px rgba(36,26,20,.35);
   --shadow-pop:0 24px 50px -24px rgba(36,26,20,.45);
   --shadow-primary-hover:0 10px 22px -14px rgba(36,26,20,.8);
-  --shadow-cta-hover:0 12px 26px -12px rgba(232,93,117,.7);
+  --shadow-cta-hover:0 12px 26px -12px rgba(198,60,84,.7);
   --shadow-toast:0 16px 40px -20px rgba(36,26,20,.7);
   --shadow-menu:0 18px 40px -20px rgba(36,26,20,.45);
   --shadow-segment:0 1px 3px rgba(36,26,20,.15);
   --shadow-agent:0 8px 14px -8px rgba(36,26,20,.45),inset 0 -3px 6px rgba(0,0,0,.12);
   --shadow-agent-job:0 2px 6px rgba(36,26,20,.22);
   --logo-drop-shadow:drop-shadow(0 2px 3px rgba(150,40,60,.25));
-  --focus-ring:0 0 0 3px rgba(232,93,117,.16);
+  --focus-ring:0 0 0 3px rgba(198,60,84,.16);
   /* glowing border, as on selected cards (.q.is-picked, .app.is-on) */
-  --glow-border:rgba(232,93,117,.45);
-  --shadow-glow:0 0 0 3px rgba(232,93,117,.08),0 8px 24px -12px rgba(232,93,117,.45);
+  --glow-border:rgba(198,60,84,.45);
+  --shadow-glow:0 0 0 3px rgba(198,60,84,.08),0 8px 24px -12px rgba(198,60,84,.45);
 
   /* ---------- motion and state ---------- */
   --duration-fast:.15s;
@@ -225,29 +267,55 @@
 
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --ink:#F2EBE5;
-  --on-ink:#15100D;
-  --bg:#15100D;
-  --bg-soft:#231B16;
-  --panel:#1C1612;
-  --canvas:#120E0B;
+  /* Figma tokens (dark); --ink, --bg, --panel, --line, --muted… follow them */
+  --color-bg-canvas:#100D0C;
+  --color-bg-surface:#181412;
+  --color-bg-subtle:#221D1A;
+  --color-bg-brand:#E45A72;
+  --color-bg-brand-hover:#EE8FA0;
+  --color-bg-brand-soft:#3A1018;
+  --color-bg-brand-faint:#3A1018;
+  --color-bg-peach-soft:#3A2620;
+  --color-bg-accent:#7FC7A9;
+  --color-bg-accent-soft:#0A2A21;
+  --color-bg-accent-faint:#0A2A21;
+  --color-bg-action:#E45A72;
+  --color-bg-action-hover:#EE8FA0;
+  --color-bg-draft:#221D1A;
+  --color-bg-inverse:#F8F6F5;
+  --color-text-primary:#F8F6F5;
+  --color-text-secondary:#D6CCC8;
+  --color-text-tertiary:#B3A7A3;
+  --color-text-brand:#EE8FA0;
+  --color-text-brand-highlight:#E45A72;
+  --color-text-accent:#7FC7A9;
+  --color-text-on-brand:#100D0C;
+  --color-text-inverse:#221D1A;
+  --color-text-on-accent-soft:#D8F1E7;
+  --color-border-default:#332D2A;
+  --color-border-strong:#463F3C;
+  --color-border-brand:#862437;
+  --color-border-accent:#135241;
+  --color-border-focus:#E45A72;
+  --color-border-list:#332D2A;
+  --color-status-success:#7FC7A9;
+  --color-status-success-soft:#0A2A21;
+  --color-status-warning:#D99A2B;
+  --color-status-warning-soft:#3A2620;
+  --color-status-error:#EE8FA0;
+  --color-status-error-soft:#3A1018;
+  --color-status-info:#3E6FA6;
+  --color-status-info-soft:#221D1A;
+  --on-brand:#FFFFFF;          /* stays white: --brand-gradient keeps its light colours in dark */
   --canvas-dot:rgba(255,236,222,.06);
-  --muted:#B3A398;
-  --line:rgba(255,236,222,.08);
-  --line-2:rgba(255,236,222,.16);
   --neutral-tint:rgba(255,236,222,.08);
   --on-ink-tint:rgba(21,16,13,.12);
   --head-glass:rgba(18,14,11,.88);
-  --accent-text:#F29BAA;
   --heading-accent:#F29BAA;
   --accent-soft:rgba(255,177,153,.14);
   --accent-ink:#FFC7B2;
-  --rose-tint:rgba(232,93,117,.18);
-  --amber-soft:#3B2F1A;
+  --rose-tint:rgba(228,90,114,.18);
   --amber-ink:#E3C27A;
-  --success:#6BC08F;
-  --error:#EC7B7B;
-  --info:#86AEDD;
   --input-bg:var(--bg-soft);
   --input-placeholder:#7F7068;
   --danger-bg:transparent;
