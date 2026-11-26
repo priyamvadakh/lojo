@@ -262,6 +262,14 @@
   .spin{display:inline-block;flex:none;width:14px;height:14px;border:0!important;border-radius:0;background:var(--color-bg-brand,#C63C54);vertical-align:-2px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;transform-origin:50% 100%;animation:lojoBounce .9s cubic-bezier(.4,0,.6,1) infinite}
   @keyframes lojoBounce{0%,100%{transform:translateY(0) scale(1.08,.9)}12%{transform:translateY(0) scale(1)}50%{transform:translateY(-38%) scale(.96,1.04)}88%{transform:translateY(0) scale(1)}}
   @keyframes spin{to{transform:rotate(360deg)}}
+  /* page loader: on every load (refresh) and while switching workspace */
+  .pgload{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--color-bg-surface,#fff);transition:opacity .3s ease}
+  .pgload.is-out{opacity:0;pointer-events:none}
+  .pgload .lojo-load{font-size:.86rem}
+  .pgload .lojo-load__c{width:60px;height:60px}
+  .pgload__logo{display:block;width:60px;height:60px;border-radius:16px;transform-origin:50% 100%;animation:lojoBounce .9s cubic-bezier(.4,0,.6,1) infinite;box-shadow:0 10px 22px -12px rgba(168,46,69,.6)}
+  @media (prefers-reduced-motion:reduce){.pgload__logo{animation:none}}
+  .pgload .lojo-load__c::after{width:40px;margin-left:-20px;bottom:-10px}
   /* a bigger one for longer waits, with a shadow that breathes under it */
   .lojo-load{display:inline-grid;justify-items:center;gap:10px;color:var(--muted);font-size:.82rem;font-weight:600}
   .lojo-load__c{position:relative;width:44px;height:44px}
@@ -824,6 +832,9 @@
   .toast.is-err{background:#FFF1F1;color:#8E1F1F;border:1px solid rgba(198,69,69,.35);pointer-events:auto}
   .toast.is-err::before{content:"!";width:20px;height:20px;border-radius:50%;background:var(--error);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;flex:none}
   .toast button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0;font-size:.86rem}
+  .toast.show:has(.toast__undo){pointer-events:auto}
+  .toast .toast__undo{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);text-decoration:none}
+  .toast .toast__undo:hover{background:rgba(255,255,255,.24)}
   :root[data-theme="dark"] .toast.is-err{background:#3A1A1A;color:#FFB4B4}
   /* ---------- connection badge (G18) ---------- */
   /* support mode: a super admin inside a company workspace */
@@ -1272,6 +1283,10 @@
 </style>
 </head>
 <body data-persona="admin">
+<div class="pgload" id="pgLoad" role="status" aria-live="polite"><span class="lojo-load"><span class="lojo-load__c"><img class="pgload__logo" src="assets/lojo-icon.svg" alt=""></span><span id="pgLoadT">Loading…</span></span></div>
+<script>(function(){try{var n=sessionStorage.getItem('lojo-switching');if(n){document.getElementById('pgLoadT').textContent='Opening '+n+'…';sessionStorage.removeItem('lojo-switching');}}catch(e){}
+var t0=Date.now(),done=function(){var el=document.getElementById('pgLoad');if(!el)return;setTimeout(function(){el.classList.add('is-out');setTimeout(function(){el.remove();},300);},Math.max(0,450-(Date.now()-t0)));};
+if(document.readyState==='complete')done();else addEventListener('load',done);})();</script>
 
 <aside class="side" aria-label="Main navigation">
   <div class="side__top"><a class="side__brand" href="dashboard.html" aria-label="lojo home"><img src="assets/lojo-icon.svg" alt="" width="34" height="34"><b>lojo<i style="color:#E45A72;font-style:normal">.</i></b></a>
@@ -1630,9 +1645,9 @@ const PEOPLE_SEED = () => [
   { id: 'p2', name: 'Lena Okafor', email: 'lena@oslo.com', title: 'Support Team Lead', about: 'Reviews drafts in Build every week.', ws: { w1: 'editor' }, status: 'member' },
   { id: 'p3', name: 'Maria Eide', email: 'maria@oslo.com', title: 'Product Manager', about: 'Keeps product and pricing documents current.', ws: { w1: 'editor', w8: 'editor' }, status: 'member' },
   { id: 'p4', name: 'Jonas Lie', email: 'jonas@oslo.com', title: 'Account Executive', about: 'Uses Ask lojo before customer calls.', ws: { w1: 'viewer' }, status: 'member' },
-  { id: 'p6', name: 'Aisha Rahman', email: 'aisha@drapewell.ae', title: 'Customer Care Lead', about: 'Handles complaints, refunds, cancellations and warranty claims.', ws: { w8: 'editor' }, status: 'member' },
-  { id: 'p7', name: 'Omar Haddad', email: 'omar@drapewell.ae', title: 'Installation Manager', about: 'Runs the fitting teams: scheduling, installation, repairs, motors and remotes.', ws: { w8: 'editor' }, status: 'member' },
-  { id: 'p8', name: 'Nadia Karim', email: 'nadia@drapewell.ae', title: 'Sales Consultant', about: 'Prices, quotes, fabrics, offers and home measuring visits.', ws: { w8: 'editor' }, status: 'member' },
+  { id: 'p6', name: 'Aisha Rahman', email: 'aisha@drapewell.co', title: 'Customer Care Lead', about: 'Handles complaints, refunds, cancellations and warranty claims.', ws: { w8: 'editor' }, status: 'member' },
+  { id: 'p7', name: 'Omar Haddad', email: 'omar@drapewell.co', title: 'Installation Manager', about: 'Runs the fitting teams: scheduling, installation, repairs, motors and remotes.', ws: { w8: 'editor' }, status: 'member' },
+  { id: 'p8', name: 'Nadia Karim', email: 'nadia@drapewell.co', title: 'Sales Consultant', about: 'Prices, quotes, fabrics, offers and home measuring visits.', ws: { w8: 'editor' }, status: 'member' },
   { id: 'p9', name: 'Sofie Berg', email: 'sofie@oslo.com', title: 'Billing Specialist', about: 'Invoices, refunds, chargebacks and payment questions.', ws: { w1: 'editor' }, status: 'member' },
   { id: 'p10', name: 'Henrik Dahl', email: 'henrik@oslo.com', title: 'Solutions Engineer', about: 'SSO, SAML, security, data storage, exports and rate limits.', ws: { w1: 'editor' }, status: 'member' },
   { id: 'p5', name: 'Erik Nilsen', email: 'erik@oslo.com', ws: { w1: 'viewer' }, status: 'invited', sent: '5 hours ago' },
@@ -2204,6 +2219,15 @@ function toast(msg) {
     if (q) { e.preventDefault(); q.focus(); q.select(); }
   });
 })();
+// a done action that can be taken back for a few seconds (bulk approve, bulk priority, …)
+function toastUndo(msg, undo) {
+  const t = $('toast');
+  t.classList.remove('is-err');
+  t.innerHTML = '<span>' + esc(msg) + '</span><button type="button" class="toast__undo">Undo</button>';
+  t.classList.add('show');
+  t.querySelector('button').onclick = () => { t.classList.remove('show'); undo(); };
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 7000);
+}
 function toastError(msg, retry) {
   const t = $('toast');
   t.innerHTML = '<span>' + esc(msg) + '</span>' + (retry ? '<button type="button">Try again</button>' : '');
@@ -2443,8 +2467,11 @@ if (document.body.dataset.persona !== 'super') {
       const w = ST.workspaces.find(x => x.id === go.dataset.go);
       if (!w || w.current) return;
       ST.workspaces.forEach(x => { x.current = x.id === w.id; }); save(); renderWs();
-      toast('Switched to ' + w.name);
-      setTimeout(() => location.reload(), 600);
+      // a full-page loader while the other workspace opens
+      try { sessionStorage.setItem('lojo-switching', w.name); } catch (err) {}
+      let pl = $('pgLoad'); if (!pl) { pl = document.createElement('div'); pl.className = 'pgload'; pl.id = 'pgLoad'; pl.setAttribute('role', 'status');
+        pl.innerHTML = '<span class="lojo-load"><span class="lojo-load__c"><img class="pgload__logo" src="assets/lojo-icon.svg" alt=""></span><span>Opening ' + esc(w.name) + '…</span></span>'; document.body.appendChild(pl); }
+      setTimeout(() => location.reload(), 350);
       return;
     }
     const b = e.target.closest('[data-del]'); if (!b) return;
@@ -2928,8 +2955,8 @@ function kurtSources() {
   return [
     mk({ id: 'notion', name: 'Notion', sub: 'Pages & wikis · 1 workspace connected', icon: ic('notion', 'var(--ink)'), line: 'Drapewell HQ · 103 pages · synced 13 Nov', connS: 'Connected by Manujith Wijesuriya · 11 Nov. lojo only reads.', fresh: 'Synced 13 Nov, 17:09', contrib: '103 pages', supplies: 'Pages and wikis from the Drapewell HQ workspace.', items: [],
       add: 'Connect another workspace', conns: [{ name: 'Drapewell HQ', meta: ['103 pages · 54 changed · synced 13 Nov, 17:09'], acts: ['Sync again', 'Change pages'] }] }),
-    mk({ id: 'website', name: 'Website', sub: 'Web pages · 1 website connected', icon: ic('website', '#3E6FA6'), line: 'drapewell.ae · 55 pages · synced 10 Nov', connS: 'Connected by Sadaf Farman · 10 Nov. lojo only reads.', fresh: 'Synced 10 Nov, 23:36', contrib: '55 pages', supplies: 'Public pages of https://drapewell.ae/, read like documents.', items: [],
-      add: 'Add another website', conns: [{ name: 'drapewell.ae', href: 'https://drapewell.ae/', meta: ['55 pages · 55 new · 5 skipped · synced 10 Nov, 23:36', 'Skipped: 5 the same as another one'], acts: ['Sync again'] }] }),
+    mk({ id: 'website', name: 'Website', sub: 'Web pages · 1 website connected', icon: ic('website', '#3E6FA6'), line: 'drapewell.co · 55 pages · synced 10 Nov', connS: 'Connected by Sadaf Farman · 10 Nov. lojo only reads.', fresh: 'Synced 10 Nov, 23:36', contrib: '55 pages', supplies: 'Public pages of https://drapewell.co/, read like documents.', items: [],
+      add: 'Add another website', conns: [{ name: 'drapewell.co', href: 'https://drapewell.co/', meta: ['55 pages · 55 new · 5 skipped · synced 10 Nov, 23:36', 'Skipped: 5 the same as another one'], acts: ['Sync again'] }] }),
     mk({ id: 'respondio', name: 'respond.io', sub: 'Chats · WhatsApp, Instagram and more', icon: ic('respondio', '#448AFF'), line: '10 days · 10 new · synced 24 Nov', connS: 'Connected by Lohith Pinto · 23 Nov. lojo only reads.', fresh: 'Synced 24 Nov, 16:00', contrib: '10 days of chats', supplies: 'Customer chats since 18 Nov 2026, analysed in Insights for new questions.', items: [],
       add: 'Replace the access token', conns: [{ name: 'respond.io', meta: ['10 days · 10 new · synced 24 Nov, 16:00'], acts: ['Sync again'] }] }),
   ];

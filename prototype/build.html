@@ -262,6 +262,14 @@
   .spin{display:inline-block;flex:none;width:14px;height:14px;border:0!important;border-radius:0;background:var(--color-bg-brand,#C63C54);vertical-align:-2px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;transform-origin:50% 100%;animation:lojoBounce .9s cubic-bezier(.4,0,.6,1) infinite}
   @keyframes lojoBounce{0%,100%{transform:translateY(0) scale(1.08,.9)}12%{transform:translateY(0) scale(1)}50%{transform:translateY(-38%) scale(.96,1.04)}88%{transform:translateY(0) scale(1)}}
   @keyframes spin{to{transform:rotate(360deg)}}
+  /* page loader: on every load (refresh) and while switching workspace */
+  .pgload{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--color-bg-surface,#fff);transition:opacity .3s ease}
+  .pgload.is-out{opacity:0;pointer-events:none}
+  .pgload .lojo-load{font-size:.86rem}
+  .pgload .lojo-load__c{width:60px;height:60px}
+  .pgload__logo{display:block;width:60px;height:60px;border-radius:16px;transform-origin:50% 100%;animation:lojoBounce .9s cubic-bezier(.4,0,.6,1) infinite;box-shadow:0 10px 22px -12px rgba(168,46,69,.6)}
+  @media (prefers-reduced-motion:reduce){.pgload__logo{animation:none}}
+  .pgload .lojo-load__c::after{width:40px;margin-left:-20px;bottom:-10px}
   /* a bigger one for longer waits, with a shadow that breathes under it */
   .lojo-load{display:inline-grid;justify-items:center;gap:10px;color:var(--muted);font-size:.82rem;font-weight:600}
   .lojo-load__c{position:relative;width:44px;height:44px}
@@ -824,6 +832,9 @@
   .toast.is-err{background:#FFF1F1;color:#8E1F1F;border:1px solid rgba(198,69,69,.35);pointer-events:auto}
   .toast.is-err::before{content:"!";width:20px;height:20px;border-radius:50%;background:var(--error);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;flex:none}
   .toast button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0;font-size:.86rem}
+  .toast.show:has(.toast__undo){pointer-events:auto}
+  .toast .toast__undo{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);text-decoration:none}
+  .toast .toast__undo:hover{background:rgba(255,255,255,.24)}
   :root[data-theme="dark"] .toast.is-err{background:#3A1A1A;color:#FFB4B4}
   /* ---------- connection badge (G18) ---------- */
   /* support mode: a super admin inside a company workspace */
@@ -1296,7 +1307,7 @@
   .kasgmenu .ktm__sep{margin:8px 10px}
   .kasgmenu .kasg__o{padding:9px 10px}
   .kasgmenu .kasg__o + .kasg__o{margin-top:2px}
-  .kasgbtn.is-on{padding-left:12px!important}
+  .kasgbtn.is-on{padding-left:12px!important;padding-right:4px!important}
   .kasg__lbl{font-size:.72rem;font-weight:600;opacity:.8;margin-right:2px}
   .kasgbtn.is-on .kasg__av{background:#fff;color:var(--color-bg-action,#A82E45);box-shadow:none}
   .kasg__q{display:flex;align-items:center;gap:8px;height:36px;margin:0 2px 4px;padding:0 12px;border-radius:9px;background:var(--color-bg-subtle)}
@@ -2057,6 +2068,9 @@
   .kevid .cl-row.is-used{margin:3px 0;padding:9px 12px;border-radius:9px;line-height:1.55}
   .kevid .cl-row.is-used + .cl-row.is-used{margin-top:6px}
   .badge--more{cursor:default;padding-left:7px;padding-right:7px}
+  .kpwhy{display:flex;align-items:center;gap:8px;margin:8px 0 0;font:500 .8rem/1.4 var(--body);letter-spacing:0;color:var(--muted)}
+  .kpwhy .prio{margin:0}
+  .kpwhy b{color:var(--ink);font-weight:650}
   /* list rows: the question on one line; a longer one ends in … and shows in full on hover */
   .list .items .item > b{display:block!important;-webkit-line-clamp:unset;line-clamp:unset;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .rside:has(.rwho){display:flex;flex-direction:column;align-items:flex-end;gap:6px}
@@ -2354,6 +2368,10 @@
 </style>
 </head>
 <body data-persona="admin">
+<div class="pgload" id="pgLoad" role="status" aria-live="polite"><span class="lojo-load"><span class="lojo-load__c"><img class="pgload__logo" src="assets/lojo-icon.svg" alt=""></span><span id="pgLoadT">Loading…</span></span></div>
+<script>(function(){try{var n=sessionStorage.getItem('lojo-switching');if(n){document.getElementById('pgLoadT').textContent='Opening '+n+'…';sessionStorage.removeItem('lojo-switching');}}catch(e){}
+var t0=Date.now(),done=function(){var el=document.getElementById('pgLoad');if(!el)return;setTimeout(function(){el.classList.add('is-out');setTimeout(function(){el.remove();},300);},Math.max(0,450-(Date.now()-t0)));};
+if(document.readyState==='complete')done();else addEventListener('load',done);})();</script>
 
 <aside class="side" aria-label="Main navigation">
   <div class="side__top"><a class="side__brand" href="dashboard.html" aria-label="lojo home"><img src="assets/lojo-icon.svg" alt="" width="34" height="34"><b>lojo<i style="color:#E45A72;font-style:normal">.</i></b></a>
@@ -2652,9 +2670,9 @@ const PEOPLE_SEED = () => [
   { id: 'p2', name: 'Lena Okafor', email: 'lena@oslo.com', title: 'Support Team Lead', about: 'Reviews drafts in Build every week.', ws: { w1: 'editor' }, status: 'member' },
   { id: 'p3', name: 'Maria Eide', email: 'maria@oslo.com', title: 'Product Manager', about: 'Keeps product and pricing documents current.', ws: { w1: 'editor', w8: 'editor' }, status: 'member' },
   { id: 'p4', name: 'Jonas Lie', email: 'jonas@oslo.com', title: 'Account Executive', about: 'Uses Ask lojo before customer calls.', ws: { w1: 'viewer' }, status: 'member' },
-  { id: 'p6', name: 'Aisha Rahman', email: 'aisha@drapewell.ae', title: 'Customer Care Lead', about: 'Handles complaints, refunds, cancellations and warranty claims.', ws: { w8: 'editor' }, status: 'member' },
-  { id: 'p7', name: 'Omar Haddad', email: 'omar@drapewell.ae', title: 'Installation Manager', about: 'Runs the fitting teams: scheduling, installation, repairs, motors and remotes.', ws: { w8: 'editor' }, status: 'member' },
-  { id: 'p8', name: 'Nadia Karim', email: 'nadia@drapewell.ae', title: 'Sales Consultant', about: 'Prices, quotes, fabrics, offers and home measuring visits.', ws: { w8: 'editor' }, status: 'member' },
+  { id: 'p6', name: 'Aisha Rahman', email: 'aisha@drapewell.co', title: 'Customer Care Lead', about: 'Handles complaints, refunds, cancellations and warranty claims.', ws: { w8: 'editor' }, status: 'member' },
+  { id: 'p7', name: 'Omar Haddad', email: 'omar@drapewell.co', title: 'Installation Manager', about: 'Runs the fitting teams: scheduling, installation, repairs, motors and remotes.', ws: { w8: 'editor' }, status: 'member' },
+  { id: 'p8', name: 'Nadia Karim', email: 'nadia@drapewell.co', title: 'Sales Consultant', about: 'Prices, quotes, fabrics, offers and home measuring visits.', ws: { w8: 'editor' }, status: 'member' },
   { id: 'p9', name: 'Sofie Berg', email: 'sofie@oslo.com', title: 'Billing Specialist', about: 'Invoices, refunds, chargebacks and payment questions.', ws: { w1: 'editor' }, status: 'member' },
   { id: 'p10', name: 'Henrik Dahl', email: 'henrik@oslo.com', title: 'Solutions Engineer', about: 'SSO, SAML, security, data storage, exports and rate limits.', ws: { w1: 'editor' }, status: 'member' },
   { id: 'p5', name: 'Erik Nilsen', email: 'erik@oslo.com', ws: { w1: 'viewer' }, status: 'invited', sent: '5 hours ago' },
@@ -3226,6 +3244,15 @@ function toast(msg) {
     if (q) { e.preventDefault(); q.focus(); q.select(); }
   });
 })();
+// a done action that can be taken back for a few seconds (bulk approve, bulk priority, …)
+function toastUndo(msg, undo) {
+  const t = $('toast');
+  t.classList.remove('is-err');
+  t.innerHTML = '<span>' + esc(msg) + '</span><button type="button" class="toast__undo">Undo</button>';
+  t.classList.add('show');
+  t.querySelector('button').onclick = () => { t.classList.remove('show'); undo(); };
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 7000);
+}
 function toastError(msg, retry) {
   const t = $('toast');
   t.innerHTML = '<span>' + esc(msg) + '</span>' + (retry ? '<button type="button">Try again</button>' : '');
@@ -3465,8 +3492,11 @@ if (document.body.dataset.persona !== 'super') {
       const w = ST.workspaces.find(x => x.id === go.dataset.go);
       if (!w || w.current) return;
       ST.workspaces.forEach(x => { x.current = x.id === w.id; }); save(); renderWs();
-      toast('Switched to ' + w.name);
-      setTimeout(() => location.reload(), 600);
+      // a full-page loader while the other workspace opens
+      try { sessionStorage.setItem('lojo-switching', w.name); } catch (err) {}
+      let pl = $('pgLoad'); if (!pl) { pl = document.createElement('div'); pl.className = 'pgload'; pl.id = 'pgLoad'; pl.setAttribute('role', 'status');
+        pl.innerHTML = '<span class="lojo-load"><span class="lojo-load__c"><img class="pgload__logo" src="assets/lojo-icon.svg" alt=""></span><span>Opening ' + esc(w.name) + '…</span></span>'; document.body.appendChild(pl); }
+      setTimeout(() => location.reload(), 350);
       return;
     }
     const b = e.target.closest('[data-del]'); if (!b) return;
@@ -3675,12 +3705,29 @@ if (document.body.dataset.persona !== 'super') {
 const PRIO_FLOOR = { 4: 4, 3: 2, 2: 1, 1: 1 };
 // the workspace's rules (Settings → Priority); areas are read once per page
 let PRIO_AREAS = null;
+// AI picks a question's area when the local helper (ai_server.py) is running; keywords are the fallback.
+// Answers are kept for the session, keyed by the question text.
+const AI_AREA_KEY = 'lojo-ai-areas', aiKey = (t) => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase();
+let AI_AREAS = (() => { try { return JSON.parse(sessionStorage.getItem(AI_AREA_KEY)) || {}; } catch (e) { return {}; } })();
+const aiPending = new Set(); let aiAreaDown = false;
+function aiArea(text) {
+  const k = aiKey(text); if (!k || aiAreaDown || k in AI_AREAS || aiPending.has(k)) return;
+  aiPending.add(k);
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+  fetch('http://127.0.0.1:8787', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
+    body: JSON.stringify({ action: 'classify', question: text, areas: prioRules().areas.map(a => a.name) }) })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
+      AI_AREAS[k] = j.text || 'none'; try { sessionStorage.setItem(AI_AREA_KEY, JSON.stringify(AI_AREAS)); } catch (e) {}
+      if (typeof window.__prioRefresh === 'function') window.__prioRefresh(text);
+    }).catch(() => { aiAreaDown = true; }).finally(() => { clearTimeout(t); aiPending.delete(k); });
+}
 const prioAreas = () => PRIO_AREAS || (PRIO_AREAS = prioRules().areas.map(a => [a.name, +a.level, prioRe(a.words)]).filter(a => a[2]));
 function lojoPrio(text, o) {
   o = o || {};
   if (o.drafting) return { lv: 0, area: '', why: ['lojo is still drafting it'], by: 'lojo' };
   const R = prioRules(), S = R.signals || {}, t = String(text || '').toLowerCase();
-  const hit = prioAreas().find(a => a[2].test(t)), area = hit ? hit[0] : 'No clear area', base = hit ? hit[1] : (+R.fallback || 2);
+  const ai = AI_AREAS[aiKey(text)], aiHit = ai && ai !== 'none' ? prioAreas().find(a => a[0] === ai) : null;
+  const hit = aiHit || (ai === 'none' ? null : prioAreas().find(a => a[2].test(t))), area = hit ? hit[0] : 'No clear area', base = hit ? hit[1] : (+R.fallback || 2);
   const why = [];
   if (base === 4) return { lv: 4, area, why: [area + ' is always urgent'], by: 'lojo' };
   if (base === 0) return { lv: 0, area, why: [], by: 'lojo' };
@@ -3692,8 +3739,24 @@ function lojoPrio(text, o) {
   if (why.length) lv++;
   if (!why.length && S.rare !== false && (o.asked || 1) <= 1 && (o.src || 0) >= 3) { lv--; why.push('rarely asked, well sourced'); }
   if (!hit) why.unshift('no clear area: check it');
+  if (aiHit) why.push('area picked by AI');
   lv = Math.max(PRIO_FLOOR[base] || 1, Math.min(3, lv));
   return { lv, area, why, by: 'lojo' };
+}
+// who "me" is in this prototype (the persona picked in the URL), for the Mine filter
+const ME_NAME = () => { const p = (ST.people || []).find(x => x.id === ({ admin: 'p1', editor: 'p2', viewer: 'p4' })[window.LOJO_ROLE || 'admin']); return p ? p.name : ''; };
+// the reason behind a draft's priority, in one line under its question
+function prioLine(p, auto) {
+  if (!p) return '';
+  const parts = p.by === 'you' ? ['set by you' + (auto && auto.lv !== p.lv ? ' · lojo suggested ' + PRIO_NAMES[auto.lv] : '')] : [p.area].concat(p.why || []).filter(Boolean);
+  return '<span class="kpwhy">' + prioIc(p) + '<span><b>' + PRIO_NAMES[p.lv] + '</b>' + (parts.length ? ' · ' + esc(parts.join(' · ')) : '') + '</span></span>';
+}
+// an empty list after a priority or assignee filter: say so plainly, not "Nothing matches"
+function filterEmpty(prio, asn, searching) {
+  if (searching) return '';
+  if (asn && asn.size === 1 && asn.has('me') && !(prio && prio.size)) return '<li class="empty kempty--ok"><b>Nothing assigned to you.</b>When someone asks you to review a draft, it shows here.</li>';
+  if (prio && prio.size && !(asn && asn.size)) return '<li class="empty kempty--ok"><b>No ' + [...prio].sort((a, b) => b - a).map(lv => PRIO_NAMES[lv]).join(' or ') + ' drafts.</b>' + (prio.has(4) || prio.has(3) ? 'Nice: nothing that important is waiting.' : 'Try another priority.') + '</li>';
+  return '';
 }
 // a question cut short by its row shows in full on hover
 document.addEventListener('mouseover', (e) => { const b = e.target.closest && e.target.closest('.list .items .item > b'); if (!b) return;
@@ -3740,7 +3803,7 @@ function prioIc(p, cls) {
   let left = 2;
   ['drapewell-review.js', 'drapewell-questions.js'].forEach(f => {
     const s = document.createElement('script');
-    s.src = 'assets/' + f + '?v=2f6b676a';   // a new build of the data gets a new URL, so no stale copy is used
+    s.src = 'assets/' + f + '?v=3fd45309';   // a new build of the data gets a new URL, so no stale copy is used
     s.onload = () => { if (!--left) start(window.DRAPEWELL_REVIEW, window.DRAPEWELL_QUESTIONS); };
     s.onerror = () => { root.innerHTML = '<p class="kempty">Couldn’t load the Drapewell data. Reload to try again.</p>'; };
     document.head.appendChild(s);
@@ -3881,16 +3944,19 @@ function prioIc(p, cls) {
   const ksrc = new Set();
   // priority: lojo's score, unless a reviewer set it (i.prio)
   const kprio = new Set();
+  const kasn = new Set();   // Filter → Assignee: 'me', 'none' or a person's name
+  const asnOk = (i) => !kasn.size || [...kasn].some(k => k === 'me' ? i.assigned && i.assigned === ME_NAME() : k === 'none' ? !i.assigned : i.assigned === k);
   let HOT = null;
   const hotAt = () => HOT != null ? HOT : (HOT = (() => { const a = ITEMS.filter(i => i.status !== 'approved').map(askedOf).sort((x, y) => y - x); return Math.max(3, a[Math.floor(a.length * 0.1)] || 3); })());
   const prioOf = (i) => {
     if (!i._p) { const n = askedOf(i); i._p = lojoPrio(i.q, { asked: n, hot: n >= hotAt(), conflict: !!i.conflict, gap: !!i.gap, src: i.src, drafting: i.status === 'open' && !i.draft }); }
     return i.prio == null ? i._p : Object.assign({}, i._p, { lv: i.prio, by: 'you' }); };
   const prioOk = (i) => !kprio.size || kprio.has(prioOf(i).lv);
+  window.__prioRefresh = (text) => { ITEMS.forEach(i => { if (aiKey(i.q) === aiKey(text)) delete i._p; }); if (!mode) draw(); };
   const SRC_KINDS = [['website', 'Website'], ['upload', 'Uploaded'], ['notion', 'Notion']];
   const srcOk = (i) => !ksrc.size || (i.sources || []).some(x => ksrc.has(x.origin));
   const qSrcOk = (q) => !ksrc.size || q.sources.some(x => ksrc.has(({ Uploaded: 'upload', Website: 'website', Notion: 'notion' })[x.origin] || String(x.origin).toLowerCase()));
-  const pass = (i) => (!kq || words(i).includes(kq)) && kindOk(i) && srcOk(i) && prioOk(i);
+  const pass = (i) => (!kq || words(i).includes(kq)) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i);
   const SORTS = [['prio', 'Priority'], ['new', 'Newest first'], ['old', 'Oldest first'], ['asked', 'Most asked'], ['most', 'Most sources'], ['fewest', 'Fewest sources'], ['approved', 'Recently approved']];
   const sortsFor = (tab) => SORTS.filter(([k]) => tab === 'approved' ? k !== 'new' && k !== 'old' && k !== 'prio' : tab === 'human' ? ['prio', 'new', 'old', 'asked'].includes(k) : k !== 'approved');
   const defSort = (tab) => tab === 'approved' ? 'approved' : 'prio';
@@ -3968,6 +4034,12 @@ function prioIc(p, cls) {
         const tn = (id) => qv ? qv.filter(q => qTagOk(q, id)).length : inTab.filter(i => match(i, id) && kindOk(i) && srcOk(i)).length;
         html = back('Tags') + box('data-tagall', 'All tags', tn('all'), !ktags.size) + S.tags.concat([{ id: 'none', name: 'No tag' }]).map(t => box('data-tagc="' + t.id + '"', t.name, tn(t.id), ktags.has(t.id))).join('') +
           '<a class="lfmanage" href="settings.html#tags">Manage tags in Settings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>';
+      } else if (fview === 'asn') {
+        const base = inTab.filter(i => match(i, ktag) && kindOk(i) && srcOk(i) && prioOk(i)), me = ME_NAME();
+        const people = [...new Set(base.map(i => i.assigned).filter(Boolean))].filter(n => n !== me).sort();
+        html = back('Assignee') + box('data-asnf="me"', 'Mine' + (me ? ' (' + me.split(' ')[0] + ')' : ''), base.filter(i => i.assigned && i.assigned === me).length, kasn.has('me')) +
+          box('data-asnf="none"', 'Unassigned', base.filter(i => !i.assigned).length, kasn.has('none')) +
+          people.map(n => box('data-asnf="' + esc(n) + '"', n, base.filter(i => i.assigned === n).length, kasn.has(n))).join('');
       } else if (fview === 'prio') {
         const base = inTab.filter(i => match(i, ktag) && kindOk(i) && srcOk(i));
         html = back('Priority') + [4, 3, 2, 1, 0].map(lv => '<label class="lfitem' + (base.some(i => prioOf(i).lv === lv) ? '' : ' is-zero') + '"><input type="checkbox" data-priof="' + lv + '"' + (kprio.has(lv) ? ' checked' : '') + '>' + prioIc({ lv }) + '<span>' + PRIO_NAMES[lv] + '</span><em>' + fmt(base.filter(i => prioOf(i).lv === lv).length) + '</em></label>').join('');
@@ -3982,18 +4054,19 @@ function prioIc(p, cls) {
         html = (open ? next('questions', 'Questions', kf.has('question') ? QF.find(x => x[0] === qf)[1] : fmt(qBase.length)) : '') +
           (S.tags.length ? next('tags', 'Tags', ktags.size === 1 ? ([...ktags][0] === 'none' ? 'No tag' : tagOf([...ktags][0]).name) : sel(ktags.size)) : '') +
           next('sources', 'Sources', ksrc.size === 1 ? SRC_KINDS.find(x => x[0] === [...ksrc][0])[1] : sel(ksrc.size)) +
-          (ktab !== 'approved' && !qMode() ? next('prio', 'Priority', kprio.size === 1 ? PRIO_NAMES[[...kprio][0]] : sel(kprio.size)) : '');
+          (ktab !== 'approved' && !qMode() ? next('asn', 'Assignee', kasn.size === 1 ? ({ me: 'Mine', none: 'Unassigned' })[[...kasn][0]] || [...kasn][0] : sel(kasn.size)) + next('prio', 'Priority', kprio.size === 1 ? PRIO_NAMES[[...kprio][0]] : sel(kprio.size)) : '');
       }
     }
     const tabKinds = gapTab ? [...kf].filter(k => ['gaps', 'gap', 'conflict'].includes(k)) : [];
-    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size);
+    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size);
     $('kfMenu').innerHTML = (html || '<p class="lfitem" style="cursor:default;color:var(--muted)">Nothing to filter here.</p>') +
       (active && fview === 'main' ? '<button type="button" class="lfclear" data-kfclear>Clear all</button>' : '');
     $('kfActive').hidden = !active;
     $('kfActive').innerHTML = [...kf].filter(k => !tabKinds.includes(k)).map(k => '<span class="lfchip">' + esc(label(k)) + '<button type="button" data-unkind="' + k + '" aria-label="Remove ' + esc(label(k)) + '">×</button></span>').join('') +
       (isN ? '' : [...ktags].map(id => { const n = id === 'none' ? 'No tag' : tagOf(id).name; return '<span class="lfchip">' + esc(n) + '<button type="button" data-untag="' + id + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
         [...ksrc].map(k => { const n = SRC_KINDS.find(x => x[0] === k)[1]; return '<span class="lfchip">' + n + '<button type="button" data-unsrcf="' + k + '" aria-label="Remove ' + n + '">×</button></span>'; }).join('') +
-        [...kprio].sort((a, b) => b - a).map(lv => '<span class="lfchip">' + PRIO_NAMES[lv] + '<button type="button" data-unpriof="' + lv + '" aria-label="Remove ' + PRIO_NAMES[lv] + '">×</button></span>').join('')) +
+        [...kasn].map(k => { const n = ({ me: 'Mine', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
+        [...kprio].sort((a, b) => b - a).map(lv => '<span class="lfchip">' + PRIO_NAMES[lv] + '<button type="button" data-unpriof=""' + lv + '" aria-label="Remove ' + PRIO_NAMES[lv] + '">×</button></span>').join('')) +
       (active > 1 ? '<button type="button" class="lfreset" data-kfclear>Reset</button>' : '');
     $('kfBtn').classList.toggle('is-on', active > 0);
     $('kfBtn').lastChild.textContent = active ? active : ''; $('kfBtn').setAttribute('aria-label', active ? 'Filter, ' + active + ' on' : 'Filter');
@@ -4092,10 +4165,14 @@ function prioIc(p, cls) {
     ok: (id) => !!BY[id] && BY[id].status === 'open' && !!BY[id].draft,
     all: () => (window.__kList || []).filter(x => BY[x.id] && BY[x.id].status === 'open' && BY[x.id].draft).map(x => x.id),
     approve: (ids) => { const now = new Date().toISOString(); ids.forEach(id => { const i = BY[id]; change(i, { status: 'approved', answer: i.answer || i.draft, at: now }); }); ksel = null; draw(); },
+    snapshot: (ids) => ids.map(id => ({ id, status: BY[id].status, answer: BY[id].answer, at: BY[id].at })),
+    restore: (snap) => { snap.forEach(x => change(BY[x.id], { status: x.status, answer: x.answer, at: x.at })); draw(); },
     // bulk tagging: which tags exist, how many of the picked drafts have one, add or remove it on all
     tags: () => S.tags.map(t => ({ id: t.id, name: t.name })),
     prioCount: (ids, lv) => ids.filter(id => BY[id] && prioOf(BY[id]).lv === lv).length,
     setPrio: (ids, lv) => { ids.forEach(id => { if (BY[id]) change(BY[id], { prio: lv }); }); draw(); },
+    prioSnap: (ids) => ids.map(id => [id, BY[id] ? BY[id].prio : null]),
+    prioRestore: (snap) => { snap.forEach(([id, v]) => { if (BY[id]) change(BY[id], { prio: v == null ? null : v }); }); draw(); },
     tagCount: (ids, tid) => ids.filter(id => BY[id] && tagsOf(BY[id]).includes(tid)).length,
     setTag: (ids, tid, add) => { ids.forEach(id => { const i = BY[id], cur = tagsOf(i); if (add === cur.includes(tid)) return; const t2 = add ? cur.concat(tid) : cur.filter(x => x !== tid); change(i, { tag_ids: t2, tag_id: t2[0] || null, tag_set_by: 'reviewer' }); }); draw(); },
     redraft: (ids) => { ids.forEach(id => change(BY[id], { redrafting: true })); draw();
@@ -4166,7 +4243,8 @@ function prioIc(p, cls) {
       html = list.slice(0, shown).map((x, n) =>
         (heads && starts[n] ? '<li class="lgrp" aria-hidden="true">' + starts[n][0] + '<em>' + fmt(starts[n][1]) + '</em></li>' : '') +
         (x.g ? needHtml(['gap', x.g]) : x.qq ? qCard(x.qq) : rowHtml(x))).join('') +
-        (!list.length ? '<li class="empty"><b>' + (kq || kf.size ? 'Nothing matches.' : ktag === 'all' ? 'Nothing here.' : 'No answers under this tag.') + '</b>' + (kq || kf.size ? 'Try other words or another filter.' : '') + '</li>' : '') +
+        (!list.length && filterEmpty(kprio, kasn, kq || kf.size || ksrc.size || ktags.size) ? filterEmpty(kprio, kasn, kq || kf.size || ksrc.size || ktags.size) : '') +
+        (!list.length && !filterEmpty(kprio, kasn, kq || kf.size || ksrc.size || ktags.size) ? '<li class="empty"><b>' + (kq || kf.size || kprio.size || kasn.size ? 'Nothing matches.' : ktag === 'all' ? 'Nothing here.' : 'No answers under this tag.') + '</b>' + (kq || kf.size || kprio.size || kasn.size ? 'Try other words or another filter.' : '') + '</li>' : '') +
         // infinite scroll: the next 50 load as you near the end
         (list.length > shown ? '<li class="kmore kmore--auto ksk__more" aria-live="polite"><span class="vh">Loading more… ' + fmt(shown) + ' of ' + fmt(list.length) + '</span>' + [86, 70].map(w => '<span class="ksk__row"><i class="skel skel--circle" style="width:22px;height:22px;flex:none"></i><span style="flex:1"><i class="skel skel--line" style="width:' + w + '%"></i><i class="skel skel--line" style="width:' + (w - 28) + '%"></i></span></span>').join('') + '</li>' : '');
     }
@@ -4332,7 +4410,7 @@ function prioIc(p, cls) {
   function assignPicker(i) {
     const who = i.assigned, ppl = PEOPLE();
     return '<div class="kasg"><button type="button" class="kasgbtn' + (who ? ' is-on' : '') + '" id="kAsgBtn" aria-haspopup="true" aria-expanded="false" title="' + (who ? 'Asked ' + esc(who) + ' to review it' : 'Ask someone to review it') + '" aria-label="' + (who ? 'Assigned to ' + esc(who) + '. Change' : 'Ask someone to review it') + '">' +
-      (who ? '<span class="kasg__lbl">Assigned</span><span class="kasg__av">' + initials(who) + '</span><span class="kasg__n">' + esc(who.split(' ')[0]) + '</span>' : PERSON_ADD + '<span class="kasg__n">Assign</span>') + '</button>' +
+      (who ? '<span class="kasg__lbl">Assigned</span><span class="kasg__n">' + esc(who.split(' ')[0]) + '</span><span class="kasg__av">' + initials(who) + '</span>' : PERSON_ADD + '<span class="kasg__n">Assign</span>') + '</button>' +
       '<div class="kasgmenu" id="kAsgMenu" role="menu" hidden><p class="ktm__h">Ask someone to review it</p>' +
       '<label class="kasg__q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="kAsgQ" type="text" placeholder="Search by name or role" autocomplete="off" aria-label="Search people"></label>' +
       '<p class="kasg__none" hidden>No one matches.</p>' +
@@ -4378,7 +4456,7 @@ function prioIc(p, cls) {
     let h = '<div class="khead"><div class="meta">' + (badges(i, true) || '<span class="badge badge--muted">Question</span>') + '</div>' +
       ((i.sources || []).length ? '<button type="button" class="ksrcbtn" data-srcs title="Sources: open the list" aria-label="' + plural(i.sources.length, 'source') + '. Open the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg><span>' + i.sources.length + '</span></button>' : '') +
       (i.status !== 'approved' ? prioPicker(i) : '') + tagPicker(i) + (i.status === 'open' || i.status === 'human' ? assignPicker(i) : '') + '</div>' +
-      '<h2>' + esc(i.q) + '</h2>' +
+      '<h2>' + esc(i.q) + (i.status !== 'approved' ? (aiArea(i.q), prioLine(prioOf(i), i._p)) : '') + '</h2>' +
       (i.gap && i.status === 'open' ? '<p class="kgap">🧩 The draft says your documents don’t cover part of this question. Add a source, or edit the answer yourself.</p>' : '');
     if (i.status === 'approved') {
       h += (isEditing() ? '<p class="seclbl">Editing the approved answer</p>' + editor(i, i.answer, 'Write the answer customers will get')
@@ -4592,9 +4670,10 @@ function prioIc(p, cls) {
     if (fv) { const to = fv.dataset.fview, from = fview; fview = to; drawFilter(); const f = to !== 'main' ? $('kfMenu').querySelector('.lfbackbtn') : $('kfMenu').querySelector('[data-fview="' + from + '"]'); if (f) f.focus(); return; }
     const ut = e.target.closest('[data-untag]'); if (ut) { ut.dataset.untag ? ktags.delete(ut.dataset.untag) : ktags.clear(); syncTag(); ksel = null; shown = PAGE; draw(); return; }
     const us = e.target.closest('[data-unsrcf]'); if (us) { ksrc.delete(us.dataset.unsrcf); ksel = null; shown = PAGE; draw(); return; }
+    const ua = e.target.closest('[data-unasnf]'); if (ua) { kasn.delete(ua.dataset.unasnf); ksel = null; shown = PAGE; draw(); return; }
     const up = e.target.closest('[data-unpriof]'); if (up) { kprio.delete(+up.dataset.unpriof); ksel = null; shown = PAGE; draw(); return; }
     const un = e.target.closest('[data-unkind]'); if (un) { kf.delete(un.dataset.unkind); if (un.dataset.unkind === 'question') qf = 'all'; ksel = null; shown = PAGE; draw(); return; }
-    if (e.target.closest('[data-kfclear]')) { kf.clear(); if (gapTab) ['gaps', 'gap', 'conflict'].forEach(k => kf.add(k)); ktags.clear(); ksrc.clear(); kprio.clear(); syncTag(); qf = 'all'; ksel = null; shown = PAGE; draw(); return; }
+    if (e.target.closest('[data-kfclear]')) { kf.clear(); if (gapTab) ['gaps', 'gap', 'conflict'].forEach(k => kf.add(k)); ktags.clear(); ksrc.clear(); kprio.clear(); kasn.clear(); syncTag(); qf = 'all'; ksel = null; shown = PAGE; draw(); return; }
     if (e.target.closest('#kfMenu')) return;
     const sb = e.target.closest('.ksrcb'); if (sb) { goSources(sb.dataset.srcof); return; }
     const so2 = e.target.closest('[data-src]'); if (so2) { openSource(+so2.dataset.src, so2); return; }
@@ -4682,6 +4761,8 @@ function prioIc(p, cls) {
     }
     const i = BY[ksel]; if (!i || mode || i.status !== ktab) return;
     if (k === 'p' && i.status !== 'approved' && $('kPrioBtn')) { e.preventDefault(); prioMenu(true); return; }
+    if (k === 't' && $('kTagBtn')) { e.preventDefault(); tagMenu(true); return; }
+    if (k === 'i' && $('kAsgBtn')) { e.preventDefault(); asgMenu(true); return; }
     if (i.status === 'open' && i.draft && ({ a: 1, e: 1, r: 1, l: 1 })[k]) { e.preventDefault(); act({ a: 'approve', e: 'write', r: 'reject', l: 'sop' }[k]); }
     else if (i.status === 'approved' && (k === 'e' || k === 'l')) { e.preventDefault(); act(k === 'e' ? 'write' : 'sop'); }
     else if ((i.status === 'human' || (i.status === 'open' && !i.draft)) && k === 'e') { e.preventDefault(); act('write'); }
@@ -4693,6 +4774,8 @@ function prioIc(p, cls) {
     if (e.target.closest('[data-srcall]')) { ksrc.clear(); ksel = null; shown = PAGE; draw(); return; }
     const sf = e.target.closest('[data-srcf]');
     if (sf) { sf.checked ? ksrc.add(sf.dataset.srcf) : ksrc.delete(sf.dataset.srcf); ksel = null; shown = PAGE; draw(); return; }
+    const af = e.target.closest('[data-asnf]');
+    if (af) { af.checked ? kasn.add(af.dataset.asnf) : kasn.delete(af.dataset.asnf); ksel = null; shown = PAGE; draw(); return; }
     const pf = e.target.closest('[data-priof]');
     if (pf) { pf.checked ? kprio.add(+pf.dataset.priof) : kprio.delete(+pf.dataset.priof); ksel = null; shown = PAGE; draw(); return; }
     const tc = e.target.closest('[data-tagc]');
@@ -4945,7 +5028,9 @@ let oqf = null, oqSel = null, oview = 'main';
 let ogapTab = false;   // the Gaps tab: drafts that rely on a gap or whose sources disagree
 const osrc = new Set();   // Filter → Sources: documents a draft cites
 // priority (Linear-style), scored by lojo; the list is ordered by it
-const oprio = new Set(), otagf = new Set();   // Filter → Priority, Filter → Tags
+const oprio = new Set(), otagf = new Set(), oasn = new Set();   // Filter → Priority, Tags, Assignee ('me', 'none' or a name)
+const oAsnOk = (r) => { const a = (ST.assigned || {})[r.id]; return !oasn.size || [...oasn].some(k => k === 'me' ? a && a === ME_NAME() : k === 'none' ? !a : a === k); };
+if (!window.DRAPEWELL_ON) window.__prioRefresh = (text) => { DRAFTS.forEach(r => { if (aiKey(Q(r)) === aiKey(text)) delete r._p; }); if (mode === 'view') render(); };
 const oPrio = (r) => { if (!r._p) r._p = lojoPrio(Q(r), { conflict: !!r.conflict, gap: isGap(r), src: r.src.length }); return r._p; };
 const OQF = [['all', 'All'], ['needs', 'Needs you'], ['you', 'From you'], ['out', 'Left out']];
 function oqState(q) {
@@ -4992,6 +5077,10 @@ function renderTagsQ() {
       (oqf ? '<button type="button" class="lfmanage" data-unoq>Show answers instead</button>' : '');
   } else if (oview === 'gaps') {
     html = back('Gaps') + TAGS.filter(t => t[0] === 'gap' || t[0] === 'conflict').map(([k, l, f]) => box('data-tag="' + k + '"', l, base.filter(f).length, ltags.has(k))).join('');
+  } else if (oview === 'oasn') {
+    const me = ME_NAME(), A = (r) => (ST.assigned || {})[r.id], people = [...new Set(base.map(A).filter(Boolean))].filter(n => n !== me).sort();
+    html = back('Assignee') + box('data-oasnf="me"', 'Mine' + (me ? ' (' + me.split(' ')[0] + ')' : ''), base.filter(r => A(r) && A(r) === me).length, oasn.has('me')) +
+      box('data-oasnf="none"', 'Unassigned', base.filter(r => !A(r)).length, oasn.has('none')) + people.map(n => box('data-oasnf="' + esc(n) + '"', n, base.filter(r => A(r) === n).length, oasn.has(n))).join('');
   } else if (oview === 'otags') {
     html = back('Tags') + O_TAGS.map(t => box('data-otagf="' + t.id + '"', t.name, base.filter(r => oTagsOf(r).includes(t.id)).length, otagf.has(t.id))).join('');
   } else if (oview === 'prio') {
@@ -5003,15 +5092,16 @@ function renderTagsQ() {
     oview = 'main';
     html = (tab === 'pending' ? next('questions', 'Questions', oqf ? OQF.find(x => x[0] === oqf)[1] : all.length) : '') +
       next('sources', 'Sources', osrc.size === 1 ? docShort([...osrc][0]) : sel(osrc.size)) +
-      (oqf ? '' : next('otags', 'Tags', otagf.size === 1 ? oTagName([...otagf][0]) : sel(otagf.size)) + next('prio', 'Priority', oprio.size === 1 ? PRIO_NAMES[[...oprio][0]] : sel(oprio.size)));
+      (oqf ? '' : next('oasn', 'Assignee', oasn.size === 1 ? ({ me: 'Mine', none: 'Unassigned' })[[...oasn][0]] || [...oasn][0] : sel(oasn.size)) + next('otags', 'Tags', otagf.size === 1 ? oTagName([...otagf][0]) : sel(otagf.size)) + next('prio', 'Priority', oprio.size === 1 ? PRIO_NAMES[[...oprio][0]] : sel(oprio.size)));
   }
   const tabTags = typeof ogapTab !== 'undefined' && ogapTab ? [...ltags].filter(k => k === 'gap' || k === 'conflict') : [];
-  const active = ltags.size - tabTags.length + (oqf ? 1 : 0) + osrc.size + oprio.size + otagf.size;
+  const active = ltags.size - tabTags.length + (oqf ? 1 : 0) + osrc.size + oprio.size + otagf.size + oasn.size;
   $('ltags').innerHTML = html + (active && oview === 'main' ? '<button type="button" class="lfclear" data-reset>Clear all</button>' : '');
   $('lfActive').hidden = !active;
   $('lfActive').innerHTML = (oqf ? '<span class="lfchip">Questions: ' + OQF.find(x => x[0] === oqf)[1] + '<button type="button" data-unoq aria-label="Remove the questions filter">×</button></span>' : '') +
     [...ltags].filter(k => !tabTags.includes(k)).map(k => '<span class="lfchip">' + TAGS.find(t => t[0] === k)[1] + '<button type="button" data-untag="' + k + '" aria-label="Remove ' + TAGS.find(t => t[0] === k)[1] + '">×</button></span>').join('') +
     [...osrc].map(d => '<span class="lfchip">' + esc(docShort(d)) + '<button type="button" data-unosrc="' + d + '" aria-label="Remove ' + esc(docShort(d)) + '">×</button></span>').join('') +
+    [...oasn].map(k => { const n = ({ me: 'Mine', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unoasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
     [...otagf].map(t => '<span class="lfchip">' + esc(oTagName(t)) + '<button type="button" data-unotagf="' + t + '" aria-label="Remove ' + esc(oTagName(t)) + '">×</button></span>').join('') +
     [...oprio].sort((a, b) => b - a).map(lv => '<span class="lfchip">' + PRIO_NAMES[lv] + '<button type="button" data-unoprio="' + lv + '" aria-label="Remove ' + PRIO_NAMES[lv] + '">×</button></span>').join('') +
     (active > 1 ? '<button type="button" class="lfreset" data-reset>Reset</button>' : '');
@@ -5111,7 +5201,7 @@ function renderList() {
   }
   const fl = showFailed() ? failedQs() : [];
   const drafting = tab === 'pending' ? ST.extra.filter(q => q.drafting) : [];
-  const list = (ltags.size === 1 && ltags.has('failed')) ? [] : DRAFTS.filter(inTab).filter(r => (tab !== 'pending' || ogapTab || !(isGap(r) || r.conflict)) && tagOk(r) && (!osrc.size || r.src.some(x => osrc.has(x[0]))) && (!oprio.size || oprio.has(oPrioNow(r).lv)) && (!otagf.size || oTagsOf(r).some(t => otagf.has(t))) && (!lq || (Q(r) + ' ' + answerOf(r)).toLowerCase().includes(lq)));
+  const list = (ltags.size === 1 && ltags.has('failed')) ? [] : DRAFTS.filter(inTab).filter(r => (tab !== 'pending' || ogapTab || !(isGap(r) || r.conflict)) && tagOk(r) && (!osrc.size || r.src.some(x => osrc.has(x[0]))) && (!oprio.size || oprio.has(oPrioNow(r).lv)) && (!otagf.size || oTagsOf(r).some(t => otagf.has(t))) && oAsnOk(r) && (!lq || (Q(r) + ' ' + answerOf(r)).toLowerCase().includes(lq)));
   if (tab !== 'approved') list.sort((a, b) => oPrioNow(b).lv - oPrioNow(a).lv);
   if (fsel && !fl.some(q => q.id === fsel)) fsel = null;
   if (!list.length && !fsel && fl.length) fsel = fl[0].id;
@@ -5130,8 +5220,8 @@ function renderList() {
   oq.forEach(q => { const n = (ST.asks || {})[q.id];
     rows.push('<li class="item has-av has-side' + (q.id === osel ? ' is-sel' : '') + '" data-oq="' + q.id + '">' + rowAv('question') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--muted">No source</span>' + (q.gap ? '<span class="badge badge--fromgap">From gap</span>' : '') + '</span><span class="rside">' + (n ? 'Asked ' + n + '×' : '') + '</span></li>'); });
   $('items').innerHTML = (list.length || fl.length || oq.length || drafting.length) ? rows.join('')
-    : (lq || ltags.size) ? '<li class="empty"><b>Nothing matches.</b>Try other words or another tag.</li>'
-    : '<li class="empty"><b>' + (tab === 'pending' ? 'Nothing to review.' : 'Nothing here yet.') + '</b>' + (tab === 'pending' ? 'The first batch is done.' : '') + '</li>';
+    : filterEmpty(oprio, oasn, lq || ltags.size || osrc.size || otagf.size) || ((lq || ltags.size || oprio.size || oasn.size || otagf.size) ? '<li class="empty"><b>Nothing matches.</b>Try other words or another filter.</li>'
+    : '<li class="empty"><b>' + (tab === 'pending' ? 'Nothing to review.' : 'Nothing here yet.') + '</b>' + (tab === 'pending' ? 'The first batch is done.' : '') + '</li>');
 }
 function renderGap() {
   const g = GAPS.find(x => x.id === gsel);
@@ -5264,7 +5354,7 @@ function renderDetail() {
   if (!r) { $('detail').innerHTML = '<div class="empty"><b>Nothing to review. The loop is running.</b>Approved answers are in the store; try them in Ask lojot.</div>'; return; }
   const d = decision(r), ans = answerOf(r);
   $('detail').classList.toggle('is-approved', d.status === 'approved');
-  let h = '<div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">' + badges(r) + '</div><h2>' + esc(Q(r)) + '</h2>';
+  let h = '<div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">' + badges(r) + '</div><h2>' + esc(Q(r)) + (d.status === 'pending' ? ((window.DRAPEWELL_ON || aiArea(Q(r))), prioLine(oPrioNow(r), oPrio(r))) : '') + '</h2>';
   const other = ST.others && ST.others[r.id], gs = gapsOf(r);
   // the answer relies on something the documents never explain: check it before approving
   if (gs.length && d.status !== 'approved') h += '<div class="gapnote">' + gs.map(g => '<div class="g' + (g.id === HL_GAP ? ' is-hl' : '') + '"><div><b>' + (g.id === HL_GAP ? 'From Insights · ' : 'Relies on a gap · ') + esc(g.term) + '.</b>' + esc(g.why) + ' Check this answer doesn’t rely on it.' +
@@ -5502,7 +5592,7 @@ const LOJO_AI = 'http://127.0.0.1:8787';
 let lojoAiDown = false;
 async function lojoAI(payload, stopSig) {
   if (lojoAiDown) return null;
-  const q = document.querySelector('.detail h2'); payload.question = q ? q.textContent.trim() : '';
+  const q = document.querySelector('.detail h2'); payload.question = q ? (q.firstChild && q.firstChild.nodeType === 3 ? q.firstChild.textContent : q.textContent).trim() : '';
   try {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 45000);
     if (stopSig) { if (stopSig.aborted) return null; stopSig.addEventListener('abort', () => ctl.abort()); }
@@ -5635,7 +5725,10 @@ new MutationObserver((muts) => muts.forEach(m => {
   }
   function clear() { all = false; confirmApprove = false; menu = null; picked.clear(); deco(); }
   function toggle(id) { if (all) { all = false; api().all().forEach(x => picked.add(x)); } picked.has(id) ? picked.delete(id) : picked.add(id); confirmApprove = false; deco(); }
-  function approve() { const a = api(), list2 = ids(); if (!list2.length) return; clear(); a.approve(list2); toast(fmtN(list2.length) + ' answer' + (list2.length === 1 ? '' : 's') + ' approved · live in Ask lojo'); }
+  // every bulk change can be undone from its toast for a few seconds
+  const undoable = (a, l, msg) => { const snap = a.snapshot ? a.snapshot(l) : null; return () => { if (!snap) return false; toastUndo(msg, () => { a.restore(snap); toast('Undone'); }); return true; }; };
+  function approve() { const a = api(), list2 = ids(); if (!list2.length) return; const done = undoable(a, list2, fmtN(list2.length) + ' answer' + (list2.length === 1 ? '' : 's') + ' approved · live in Ask lojo');
+    clear(); a.approve(list2); done() || toast(fmtN(list2.length) + ' answer' + (list2.length === 1 ? '' : 's') + ' approved · live in Ask lojo'); }
   document.addEventListener('click', (e) => {
     const c = e.target.closest('.list .items .bk'); if (c) { e.preventDefault(); e.stopPropagation(); toggle(c.closest('.item').dataset.id); return; }
     if (!e.target.closest('.bkbar')) { if (menu && !e.target.closest('.list .items')) { menu = null; bar(); } return; }
@@ -5643,7 +5736,9 @@ new MutationObserver((muts) => muts.forEach(m => {
     if (e.target.closest('[data-bulk-tag]')) { menu = menu === 'tag' ? null : 'tag'; confirmApprove = false; bar(); return; }
     if (e.target.closest('[data-bulk-prio]')) { menu = menu === 'prio' ? null : 'prio'; confirmApprove = false; bar(); return; }
     const ps = e.target.closest('[data-bulk-prioset]');
-    if (ps) { const a = api(), l = ids(), lv = +ps.dataset.bulkPrioset; a.setPrio(l, lv); menu = null; toast('Priority set to ' + PRIO_NAMES[lv] + ' on ' + fmtN(l.length) + ' draft' + (l.length === 1 ? '' : 's')); deco(); return; }
+    if (ps) { const a = api(), l = ids(), lv = +ps.dataset.bulkPrioset, before = a.prioSnap ? a.prioSnap(l) : null; a.setPrio(l, lv); menu = null;
+      const msg = 'Priority set to ' + PRIO_NAMES[lv] + ' on ' + fmtN(l.length) + ' draft' + (l.length === 1 ? '' : 's');
+      before ? toastUndo(msg, () => { a.prioRestore(before); toast('Undone'); }) : toast(msg); deco(); return; }
     const ts = e.target.closest('[data-bulk-tagset]');
     if (ts) { const a = api(), l = ids(), tid = ts.dataset.bulkTagset, add = a.tagCount(l, tid) < l.length, nm = (a.tags().find(t => t.id === tid) || {}).name;
       a.setTag(l, tid, add); toast((add ? 'Added ' : 'Removed ') + nm + (add ? ' to ' : ' from ') + fmtN(l.length) + ' draft' + (l.length === 1 ? '' : 's')); deco(); return; }
@@ -5655,11 +5750,31 @@ new MutationObserver((muts) => muts.forEach(m => {
     if (e.target.closest('[data-bulk-no]')) { confirmApprove = false; bar(); return; }
     if (e.target.closest('[data-bulk-redraft]')) { const a = api(), l = ids(); if (!l.length) return; clear(); toast(fmtN(l.length) + ' draft' + (l.length === 1 ? '' : 's') + ' queued for redrafting'); a.redraft(l); return; }
   }, true);
+  // Shift+J / Shift+K: tick the open draft, move, and tick the next one too (runs before the inbox's own J/K)
+  document.addEventListener('keydown', (e) => {
+    if (!e.shiftKey || (e.key !== 'J' && e.key !== 'K') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+    const its = [...document.querySelectorAll('.list .items .item[data-id]')].filter(x => x.offsetParent), n = its.findIndex(x => x.classList.contains('is-sel'));
+    const cur = its[n], nx = its[Math.max(0, Math.min(its.length - 1, n + (e.key === 'J' ? 1 : -1)))];
+    if (!cur || !api()) return; e.preventDefault(); e.stopImmediatePropagation();
+    if (api().ok(cur.dataset.id) && !picked.has(cur.dataset.id) && !all) toggle(cur.dataset.id);
+    if (nx && nx !== cur) { const id = nx.dataset.id; nx.click();
+      setTimeout(() => { if (api().ok(id) && !picked.has(id) && !all) toggle(id); const s3 = document.querySelector('.list .items .item.is-sel'); if (s3) s3.scrollIntoView({ block: 'nearest' }); }, 0); }
+  }, true);
   // X ticks the open draft; Esc clears the selection
   document.addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
     if (e.key === 'Escape' && menu) { menu = null; bar(); return; }
     if (e.key === 'Escape' && on()) { clear(); return; }
+    if (false) {
+      // Shift+J / Shift+K: tick the open draft, move, and tick the next one too
+      const its = [...document.querySelectorAll('.list .items .item[data-id]')].filter(x => x.offsetParent), n = its.findIndex(x => x.classList.contains('is-sel'));
+      const cur = its[n], nx = its[Math.max(0, Math.min(its.length - 1, n + (e.key === 'J' ? 1 : -1)))];
+      if (!cur || !api()) return; e.preventDefault(); e.stopImmediatePropagation();
+      if (api().ok(cur.dataset.id) && !picked.has(cur.dataset.id) && !all) toggle(cur.dataset.id);
+      if (nx && nx !== cur) { nx.click(); const id = nx.dataset.id; setTimeout(() => { if (api().ok(id) && !picked.has(id) && !all) toggle(id); const s3 = document.querySelector('.list .items .item.is-sel'); if (s3) s3.scrollIntoView({ block: 'nearest' }); }, 0); }
+      return;
+    }
     if (e.key.toLowerCase() === 'x' && !e.metaKey && !e.ctrlKey && !e.altKey) { const s2 = document.querySelector('.list .items .item.is-sel[data-id]'); if (s2 && api() && api().ok(s2.dataset.id)) { e.preventDefault(); toggle(s2.dataset.id); } }
   });
   let pend = false;
@@ -5841,7 +5956,7 @@ function oAssignPicker(r) {
   const opt = (x, sub, cls) => '<button type="button" class="kasg__o' + (cls || '') + '" role="menuitemradio" aria-checked="' + (x.name === who) + '" data-oassign="' + esc(x.name) + '" data-find="' + esc((x.name + ' ' + (x.title || '')).toLowerCase()) + '"><span class="kasg__av">' + O_INI(x.name) + '</span>' +
     '<span class="kasg__t"><b>' + esc(x.name) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (x.name === who ? '<svg class="ktm__ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>' : '') + '</button>';
   return '<div class="kasg"><button type="button" class="kasgbtn' + (who ? ' is-on' : '') + '" id="oAsgBtn" aria-haspopup="true" aria-expanded="false" title="' + (who ? 'Asked ' + esc(who) + ' to review it' : 'Ask someone to review it') + '">' +
-    (who ? '<span class="kasg__lbl">Assigned</span><span class="kasg__av">' + O_INI(who) + '</span><span class="kasg__n">' + esc(who.split(' ')[0]) + '</span>' : PADD + '<span class="kasg__n">Assign</span>') + '</button>' +
+    (who ? '<span class="kasg__lbl">Assigned</span><span class="kasg__n">' + esc(who.split(' ')[0]) + '</span><span class="kasg__av">' + O_INI(who) + '</span>' : PADD + '<span class="kasg__n">Assign</span>') + '</button>' +
     '<div class="kasgmenu" id="oAsgMenu" role="menu" hidden><p class="ktm__h">Ask someone to review it</p>' +
     '<label class="kasg__q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="oAsgQ" type="text" placeholder="Search by name or role" autocomplete="off" aria-label="Search people"></label>' +
     '<p class="kasg__none" hidden>No one matches.</p>' +
@@ -5946,8 +6061,10 @@ document.addEventListener('keydown', (e) => {
     else if (e.key === 'Enter' && e.target.id === 'oAsgQ') { e.preventDefault(); const f = its[0]; if (f) f.click(); }
     return;
   }
-  if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if ((e.target.closest && e.target.closest('input,textarea,select')) || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key.toLowerCase() === 'p' && $('oPrioBtn') && mode === 'view') { e.preventDefault(); e.stopImmediatePropagation(); oPrioMenu(true); }
+  if (e.key.toLowerCase() === 't' && !e.shiftKey && $('oTagBtn') && mode === 'view') { e.preventDefault(); e.stopImmediatePropagation(); oTagMenu(true); }
+  if (e.key.toLowerCase() === 'i' && $('oAsgBtn') && mode === 'view') { e.preventDefault(); e.stopImmediatePropagation(); oAsgMenu(true); }
 }, true);
 // Oslo tags: lojo picks one by topic; people add or remove them (ST.otags[id] = [tag ids] once changed)
 const O_TAGS = [
@@ -5960,6 +6077,8 @@ const O_TAGS = [
 const oTagsOf = (r) => { const o = (ST.otags || {})[r.id]; if (o) return o; const t = ['ot4', 'ot1', 'ot2', 'ot3'].map(id => O_TAGS.find(x => x.id === id)).find(x => x.re.test(Q(r))); return t ? [t.id] : []; };
 const oTagName = (id) => (O_TAGS.find(t => t.id === id) || {}).name;
 window.__oBulk = {
+  snapshot: (ids) => ids.map(id => ({ id, d: ST.decisions[id] ? JSON.parse(JSON.stringify(ST.decisions[id])) : null })),
+  restore: (snap) => { snap.forEach(x => { if (x.d) ST.decisions[x.id] = x.d; else delete ST.decisions[x.id]; }); save(); render(); },
   noManage: true,   // Oslo has no Settings → Tags page
   tags: () => O_TAGS.map(t => ({ id: t.id, name: t.name })),
   tagCount: (ids, tid) => ids.filter(id => { const r = DRAFTS.find(x => x.id === id); return r && oTagsOf(r).includes(tid); }).length,
@@ -5967,6 +6086,8 @@ window.__oBulk = {
     if (add === cur.includes(tid)) return; ST.otags[id] = add ? cur.concat(tid) : cur.filter(x => x !== tid); }); save(); render(); },
   prioCount: (ids, lv) => ids.filter(id => { const r = DRAFTS.find(x => x.id === id); return r && oPrioNow(r).lv === lv; }).length,
   setPrio: (ids, lv) => { ST.prio = ST.prio || {}; ids.forEach(id => { ST.prio[id] = lv; }); save(); render(); },
+  prioSnap: (ids) => ids.map(id => [id, (ST.prio || {})[id]]),
+  prioRestore: (snap) => { ST.prio = ST.prio || {}; snap.forEach(([id, v]) => { if (v == null) delete ST.prio[id]; else ST.prio[id] = v; }); save(); render(); },
   ok: (id) => { const r = DRAFTS.find(x => x.id === id); return !!r && decision(r).status === 'pending'; },
   all: () => DRAFTS.filter(inTab).filter(r => decision(r).status === 'pending').map(r => r.id),
   approve: (ids) => { const today = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
@@ -6196,6 +6317,7 @@ $('lfBtn').addEventListener('click', (e) => { e.stopPropagation(); const m = $('
 $('ltags').addEventListener('change', (e) => {
   const qr = e.target.closest('[data-oqf]'); if (qr) { oqf = qr.dataset.oqf; oqSel = null; refilter(); return; }
   if (e.target.closest('[data-osrcall]')) { osrc.clear(); refilter(); return; }
+  const oa = e.target.closest('[data-oasnf]'); if (oa) { oa.checked ? oasn.add(oa.dataset.oasnf) : oasn.delete(oa.dataset.oasnf); refilter(); return; }
   const ot = e.target.closest('[data-otagf]'); if (ot) { ot.checked ? otagf.add(ot.dataset.otagf) : otagf.delete(ot.dataset.otagf); refilter(); return; }
   const op = e.target.closest('[data-oprio]'); if (op) { op.checked ? oprio.add(+op.dataset.oprio) : oprio.delete(+op.dataset.oprio); refilter(); return; }
   const os = e.target.closest('[data-osrc-f]'); if (os) { os.checked ? osrc.add(os.dataset.osrcF) : osrc.delete(os.dataset.osrcF); refilter(); return; }
@@ -6203,7 +6325,7 @@ $('ltags').addEventListener('change', (e) => {
 // drill-in: Questions › and Back keep the menu open
 $('ltags').addEventListener('click', (e) => { const v = e.target.closest('[data-ofv]'); if (!v) return; e.stopPropagation(); const from = oview; oview = v.dataset.ofv; renderTags();
   const f = oview === 'main' ? $('ltags').querySelector('[data-ofv="' + from + '"]') : $('ltags').querySelector('.lfbackbtn'); if (f) f.focus(); });
-$('lfActive').addEventListener('click', (e) => { if (e.target.closest('[data-unoq]')) { oqf = null; oqSel = null; refilter(); } const u = e.target.closest('[data-unosrc]'); if (u) { osrc.delete(u.dataset.unosrc); refilter(); } const up = e.target.closest('[data-unoprio]'); if (up) { oprio.delete(+up.dataset.unoprio); refilter(); } const ut = e.target.closest('[data-unotagf]'); if (ut) { otagf.delete(ut.dataset.unotagf); refilter(); } });
+$('lfActive').addEventListener('click', (e) => { if (e.target.closest('[data-unoq]')) { oqf = null; oqSel = null; refilter(); } const u = e.target.closest('[data-unosrc]'); if (u) { osrc.delete(u.dataset.unosrc); refilter(); } const up = e.target.closest('[data-unoprio]'); if (up) { oprio.delete(+up.dataset.unoprio); refilter(); } const ut = e.target.closest('[data-unotagf]'); if (ut) { otagf.delete(ut.dataset.unotagf); refilter(); } const ua = e.target.closest('[data-unoasnf]'); if (ua) { oasn.delete(ua.dataset.unoasnf); refilter(); } });
 $('ltags').addEventListener('click', (e) => { if (e.target.closest('[data-unoq]')) { e.stopPropagation(); oqf = null; oqSel = null; refilter(); } });
 // go to top / bottom of the list
 { const L = $('items'), list = L.closest('.list');
@@ -6220,7 +6342,7 @@ $('detail').addEventListener('click', (e) => { const a = e.target.closest('[data
   if (a.dataset.oqa === 'back') { ST.matters[q.id] = true; save(); toast('Brought back'); render(); }
   else if (a.dataset.oqa === 'needs') go('needs');
   else if (a.dataset.oqa === 'human') go('final'); });
-$('ltags').addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('[data-reset]')) { ltags.clear(); if (ogapTab) { ltags.add('gap'); ltags.add('conflict'); } osrc.clear(); oprio.clear(); otagf.clear(); oqf = null; oqSel = null; refilter(); } });
+$('ltags').addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('[data-reset]')) { ltags.clear(); if (ogapTab) { ltags.add('gap'); ltags.add('conflict'); } osrc.clear(); oprio.clear(); otagf.clear(); oasn.clear(); oqf = null; oqSel = null; refilter(); } });
 $('lfActive').addEventListener('click', (e) => { const u = e.target.closest('[data-untag]'); if (u) { ltags.delete(u.dataset.untag); refilter(); } if (e.target.closest('[data-reset]')) { oqf = null; oqSel = null; ltags.clear(); if (ogapTab) { ltags.add('gap'); ltags.add('conflict'); } refilter(); } });
 document.addEventListener('click', (e) => { if (!e.target.closest('.lfdrop')) { $('ltags').hidden = true; $('lfBtn').setAttribute('aria-expanded', 'false'); } });
 document.querySelectorAll('#rtabs .tab[data-f]').forEach(t => t.addEventListener('click', () => {

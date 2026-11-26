@@ -6,6 +6,7 @@ keeps the key on your machine and calls Claude for three actions:
   write   - "Describe your answer": turn a rough note into a customer answer
   edit    - "Tell lojo what to change": apply an instruction to the current answer
   refine  - the chips: shorter / steps / friendly / grammar
+  classify - which priority area a customer question belongs to (Review → Priority)
 
 Run it (needs Python 3.10+):
   pip install anthropic
@@ -58,7 +59,32 @@ def build_prompt(body):
     return f"{q}Current answer:\n{text}\n\nThe team asks: {instruction}\n\nReturn the full revised answer."
 
 
+CLASSIFY = """You sort customer questions for a support team into one area from a fixed list.
+Reply with the area's exact name from the list and nothing else. If none of them fits, reply: none"""
+
+
+def classify(body):
+    areas = [a for a in (body.get("areas") or []) if isinstance(a, str) and a.strip()]
+    question = (body.get("question") or "").strip()
+    if not areas or not question:
+        raise ValueError("classify needs a question and a list of areas.")
+    response = client.messages.create(
+        model=MODEL,
+        max_tokens=64,
+        system=CLASSIFY,
+        output_config={"effort": "low"},
+        messages=[{"role": "user", "content": "Areas:\n" + "\n".join("- " + a for a in areas) + "\n\nQuestion: " + question}],
+    )
+    if response.stop_reason == "refusal":
+        raise ValueError("Claude declined this request.")
+    pick = "".join(b.text for b in response.content if b.type == "text").strip().strip(".").strip('"')
+    match = next((a for a in areas if a.lower() == pick.lower()), None)
+    return match or "none"
+
+
 def run(body):
+    if body.get("action") == "classify":
+        return classify(body)
     response = client.beta.messages.create(
         model=MODEL,
         max_tokens=16000,

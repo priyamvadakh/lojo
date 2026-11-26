@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build-storybook -- --output-dir _site/storybook && cp -R index.html assets prototype .nojekyll _site/ && rm -rf _site/prototype/_src",
+  "outputDirectory": "_site"
+}
