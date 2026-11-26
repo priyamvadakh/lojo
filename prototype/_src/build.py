@@ -3169,7 +3169,7 @@ REVIEW = dict(
   .lfx.is-out{opacity:0}
   .lfx__ht{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
   :root[data-theme="dark"] .lfx__ht{mix-blend-mode:screen}
-  .lfx__dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(30,122,92,.55) 1.05px,transparent 1.5px);background-size:7px 7px;
+  .lfx__dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(74,168,132,.28) 1.05px,transparent 1.5px);background-size:7px 7px;
     -webkit-mask:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%) 0 0/62% 90% no-repeat;mask:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%) 0 0/62% 90% no-repeat;
     animation:lfxDrift 3.2s ease-in-out infinite alternate}
   .lfx__dots--b{opacity:.7;-webkit-mask-size:48% 75%;mask-size:48% 75%;animation:lfxDrift2 2.6s ease-in-out infinite alternate}
@@ -5413,8 +5413,8 @@ new MutationObserver(() => ['mBar', 'kBar'].forEach(id => { const b = document.g
 function lfxHalftone(fx) {
   const cv = fx.querySelector('canvas'), ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
   const W = fx.offsetWidth, H = fx.offsetHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
-  const dark = document.documentElement.getAttribute('data-theme') === 'dark', col = dark ? '127,199,169' : '30,122,92';
-  const STEP = 8, MAXR = 2.4, still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark', col = dark ? '127,199,169' : '74,168,132';
+  const STEP = 8, MAXR = 1.9, still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
   const blob = (x, y, cx, cy, rx, ry) => Math.exp(-(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2));
   function frame(now) {
     if (!fx.isConnected) return;
@@ -5425,7 +5425,7 @@ function lfxHalftone(fx) {
     for (let y = STEP / 2; y < H; y += STEP) for (let x = STEP / 2; x < W; x += STEP) {
       const v = Math.min(1, blob(x, y, ax, ay, W * 0.28, H * 0.42) + 0.75 * blob(x, y, bx, by, W * 0.2, H * 0.34));
       if (v < 0.06) continue;
-      ctx.fillStyle = 'rgba(' + col + ',' + (0.1 + 0.38 * v).toFixed(2) + ')';
+      ctx.fillStyle = 'rgba(' + col + ',' + (0.04 + 0.2 * v).toFixed(2) + ')';
       ctx.beginPath(); ctx.arc(x, y, 0.35 + MAXR * v, 0, 6.2832); ctx.fill();
     }
     if (!still) requestAnimationFrame(frame);
