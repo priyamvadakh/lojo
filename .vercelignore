@@ -1,0 +1,5 @@
+node_modules
+_site
+storybook-static
+prototype/_src/data
+.env*
