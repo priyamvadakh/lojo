@@ -8,7 +8,7 @@
 <script src="assets/oslo-pack.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Proof-of-concept screen, scoped to the four-week build. Generated from one template so the sidebar stays identical. -->
 <script>
   (function () {
@@ -27,17 +27,17 @@
 <style>
   :root{
     /* lojo colour tokens (Figma: Light.tokens.json). Dark values: theme.py. */
-    --color-bg-canvas:#FEFEFD; --color-bg-surface:#FFFFFF; --color-bg-subtle:#F8F6F5; --color-bg-brand:#C63C54; --color-bg-brand-hover:#A82E45; --color-bg-brand-soft:#FEE9E6; --color-bg-brand-faint:#FFF2EF; --color-bg-peach-soft:#FFD9D1; --color-bg-accent:#1E7A5C; --color-bg-accent-soft:#E4F5EF; --color-bg-accent-faint:#F2FBF7; --color-bg-action:#A82E45; --color-bg-action-hover:#862437; --color-bg-draft:#FAFAFA; --pill-bg:#F1EEEC; --pill-bg-hover:#E9E4E1; --color-bg-inverse:#221D1A;
-    --color-text-primary:#221D1A; --color-text-secondary:#5E5552; --color-text-tertiary:#776C68; --color-text-brand:#C63C54; --color-text-brand-highlight:#E45A72; --color-text-accent:#1E7A5C; --color-text-on-brand:#FFFFFF; --color-text-inverse:#FFFFFF; --color-text-on-accent-soft:#3F4A45;
-    --color-border-default:#EEE5E2; --color-border-strong:#D6CCC8; --color-border-brand:#F7C3CC; --color-border-accent:#D8F1E7; --color-border-focus:#C63C54; --color-border-list:#E9E9E9;
-    --color-status-success:#1E7A5C; --color-status-success-soft:#E4F5EF; --color-status-warning:#D99A2B; --color-status-warning-soft:#FBF1DE; --color-status-error:#C64545; --color-status-error-soft:#FBE9E7; --color-status-info:#3E6FA6; --color-status-info-soft:#E8EFF7;
+    --color-bg-canvas:#F7F7F7; --color-bg-surface:#FFFFFF; --color-bg-subtle:#F2F2F2; --color-bg-brand:#C63C54; --color-bg-brand-hover:#A82E45; --color-bg-brand-soft:#FEE9E6; --color-bg-brand-faint:#FFF2EF; --color-bg-peach-soft:#FFD9D1; --color-bg-accent:#1E7A5C; --color-bg-accent-soft:#E4F5EF; --color-bg-accent-faint:#F2FBF7; --color-bg-action:#A82E45; --color-bg-action-hover:#862437; --color-bg-draft:#FAFAFA; --pill-bg:#F1EEEC; --pill-bg-hover:#E9E4E1; --color-bg-inverse:#1A1C1F;
+    --color-text-primary:#1A1C1F; --color-text-secondary:#6A6B6D; --color-text-tertiary:#858688; --color-text-brand:#C63C54; --color-text-brand-highlight:#E45A72; --color-text-accent:#1E7A5C; --color-text-on-brand:#FFFFFF; --color-text-inverse:#FFFFFF; --color-text-on-accent-soft:#3F4A45;
+    --color-border-default:#E0E0E0; --color-border-strong:#D1D1D1; --color-border-brand:#F7C3CC; --color-border-accent:#D8F1E7; --color-border-focus:#C63C54; --color-border-list:#EBEBEB;
+    --color-status-success:#1E7A5C; --color-status-success-soft:#E4F5EF; --color-status-warning:#D99A2B; --color-status-warning-soft:#FFE9D4; --color-status-error:#C64545; --color-status-error-soft:#FBE9E7; --color-status-info:#3E6FA6; --color-status-info-soft:#E8EFF7;
     /* the prototype's names, now drawn from the tokens */
     --rose:var(--color-bg-brand); --peach:#FFB199; --brand-gradient:linear-gradient(135deg,#C63C54,#FFB199);
     --ink:var(--color-text-primary); --bg:var(--color-bg-canvas); --bg-soft:var(--color-bg-subtle); --panel:var(--color-bg-surface);
     --line:var(--color-border-default); --line-2:var(--color-border-strong); --muted:var(--color-text-secondary); --cream:#F6EEE6;
     --amber:#C9A24A; --amber-soft:var(--color-status-warning-soft);
     --success:var(--color-status-success); --warning:var(--color-status-warning); --error:var(--color-status-error); --info:var(--color-status-info);
-    --display:"Outfit",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif; --side:252px;
+    --display:"Geist",system-ui,sans-serif; --body:"Geist",system-ui,sans-serif; --side:252px;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{font-size:15px}
@@ -76,10 +76,10 @@
   svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
   /* ---------- canvas ---------- */
-  body{background-color:#FFFFFF;background-image:radial-gradient(rgba(36,26,20,.07) 1px,transparent 1.3px);background-size:22px 22px}
+  body{background-color:#F7F7F7;background-image:radial-gradient(rgba(36,26,20,.07) 1px,transparent 1.3px);background-size:22px 22px}
 
   /* ---------- sidebar: floating light panel (identical on every POC screen) ---------- */
-  .side{position:fixed;top:12px;left:12px;bottom:12px;width:var(--side);z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -32px rgba(36,26,20,.35);display:flex;flex-direction:column;padding:16px 14px;overflow:visible;transition:width .3s cubic-bezier(.2,.8,.2,1)}
+  .side{position:fixed;top:12px;left:12px;bottom:12px;width:var(--side);z-index:30;background:#F7F7F7;border:0;border-radius:18px;box-shadow:0 20px 40px -32px rgba(36,26,20,.35);display:flex;flex-direction:column;padding:16px 14px;overflow:visible;transition:width .3s cubic-bezier(.2,.8,.2,1)}
   .side__collapse{width:34px;height:34px;border-radius:9px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;margin:0 0 14px 4px}
   .side__collapse:hover{background:var(--bg-soft);color:var(--ink)}
   .side__top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 14px;padding:0 0 12px;border-bottom:1px solid var(--line)}
@@ -186,6 +186,37 @@
   body.is-collapsed{--side:76px}
   body.is-collapsed .side__who,body.is-collapsed .nav-item .lbl,body.is-collapsed .nav-item .count,body.is-collapsed .nav-item .step,body.is-collapsed .product div{display:none}
   body.is-collapsed .nav-item{justify-content:center;padding:0}
+  .nav-item svg.i{width:20px;height:20px;stroke-width:1.75}
+  /* collapsed rail: nav icons sit in the middle of the rail; logo exactly centred */
+  body.is-collapsed .side__brand{margin-left:0;justify-content:center}
+  /* every page: one thin line under the title bar, like the inbox; no shadow */
+  main.wrap > .head,main.wrap > .kr > .head{border-bottom:1px solid var(--color-border-list)!important;box-shadow:none!important}
+  /* compact rail (collapsed): flush to the window on the page grey, small icons, grey active state */
+  @media (min-width:1001px){
+    body.is-collapsed{--side:60px}
+    body.is-collapsed .side{top:0;left:0;bottom:0;padding:12px 6px;border-radius:0;box-shadow:none;background:#F7F7F7}
+    body.is-collapsed .main{margin-left:var(--side)}
+    body.is-collapsed .side__top{gap:6px;margin:0 0 8px}
+    body.is-collapsed .side__brand{height:36px;padding:0}
+    body.is-collapsed .side__brand img{width:28px;height:28px}
+    body.is-collapsed .side__bell,body.is-collapsed .side__collapse{width:36px;height:36px;border-radius:10px}
+    body.is-collapsed .side__rule{margin:8px 10px}
+    body.is-collapsed .side__user{padding:0;min-height:0;height:40px;justify-content:center;background:none}
+    body.is-collapsed .side__org,body.is-collapsed .side__org--co{width:28px;height:28px;border-radius:8px;font-size:.8rem}
+    body.is-collapsed .side__ava{width:30px;height:30px;border-radius:50%;font-size:.78rem}
+    body.is-collapsed .side nav{gap:6px}
+    body.is-collapsed .nav-item{width:40px;height:40px;margin:0 auto;border-radius:12px;color:#5E5F61}
+    body.is-collapsed .nav-item:hover{background:#EBEBEB}
+    body.is-collapsed .nav-item.is-active,body.is-collapsed .nav-item.is-active:hover{background:#EBEBEB;color:#1A1C1F}
+    body.is-collapsed .nav-item.is-active svg{color:#1A1C1F}
+    body.is-collapsed .nav-item svg.i{width:19px;height:19px}
+  }
+  :root[data-theme="dark"] .side{background:var(--panel)}
+  .navtip{position:fixed;z-index:200;transform:translateY(-50%);display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:9px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:600 .8rem/1.2 var(--body);white-space:nowrap;box-shadow:0 10px 24px -12px rgba(0,0,0,.45);pointer-events:none;animation:navtipIn .12s ease}
+  .navtip[hidden]{display:none}
+  .navtip span{font-weight:500;opacity:.65}
+  .navtip::before{content:"";position:absolute;left:-4px;top:50%;width:8px;height:8px;background:inherit;transform:translateY(-50%) rotate(45deg);border-radius:1px}
+  @keyframes navtipIn{from{opacity:0;margin-left:-4px}to{opacity:1;margin-left:0}}
   body.is-collapsed .side__user{justify-content:center}
   body.is-collapsed .side__collapse svg{transform:scaleX(-1)}
   .main{margin-left:calc(var(--side) + 12px);min-height:100vh;transition:margin .3s cubic-bezier(.2,.8,.2,1)}
@@ -193,11 +224,23 @@
   /* ---------- page ---------- */
   .wrap{max-width:1240px;margin:0 auto;padding:28px 36px 72px}
   .label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin:0}
+  /* every page: one white panel next to the sidebar, using the full width and height */
+  @media (min-width:1001px){
+    .main > main.wrap{max-width:none;min-height:calc(100vh - 24px);margin:12px 12px 12px 0;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -34px rgba(36,26,20,.3)}
+    .main > main.wrap > .head:first-child{border-radius:17px 17px 0 0}
+    body.is-fs .main > main.wrap{margin-left:12px}
+    :root[data-theme="dark"] .main > main.wrap{background:var(--panel)}
+  }
   .head{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-28px -36px 22px;padding:11px 36px 11px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid var(--line);box-shadow:0 12px 14px -16px rgba(36,26,20,.25)}
   .head h1{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.02em;line-height:1.15;margin:3px 0 0}
   .head p{margin:0;color:var(--muted);max-width:64ch}
   .htip{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;vertical-align:middle;border-radius:50%;border:1.5px solid var(--line-2);color:var(--muted);font:700 .7rem/1 var(--body);font-style:normal;letter-spacing:0;cursor:help;transition:border-color .15s ease,color .15s ease}
   .htip:hover,.htip:focus-visible{border-color:#FFB199;color:#8A4B2F;outline:none}
+  /* the page tip is a light bulb, not an "i" */
+  .htip{font-size:0!important;border:0!important;color:var(--muted)}
+  .htip::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6M10 22h4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6M10 22h4'/%3E%3C/svg%3E") center/contain no-repeat}
+  .htip:hover,.htip:focus-visible{color:#C9A24A}
+  .htip::after{font-size:.82rem}
   .htip::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:-8px;width:max-content;max-width:340px;padding:10px 12px;border-radius:12px;background:var(--ink);color:#fff;font:500 .82rem/1.45 var(--body);letter-spacing:0;white-space:normal;box-shadow:0 14px 30px -18px rgba(36,26,20,.6);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:40}
   .htip:hover::after,.htip:focus-visible::after{opacity:1;transform:none}
   .head .spacer{flex:1}
@@ -235,7 +278,7 @@
   .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
   .badge{display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 8px;border-radius:999px;font-size:.64rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
   .badge--rose{background:rgba(198,60,84,.1);color:#A82E45}
-  .badge--amber{background:var(--amber-soft);color:#8A6212}
+  .badge--amber{background:var(--amber-soft);color:#8A3000}
   .badge--ok{background:rgba(63,143,95,.12);color:var(--success)}
   .badge--err{background:rgba(198,69,69,.1);color:var(--error)}
   .badge--info{background:rgba(62,111,166,.1);color:var(--info)}
@@ -1186,6 +1229,7 @@
 </head>
 <body data-persona="admin">
 <div class="pgload" id="pgLoad" role="status" aria-live="polite"><span class="lojo-load"><span class="lojo-load__c"><img class="pgload__logo" src="assets/lojo-cloud-mark.svg" alt=""></span><span id="pgLoadT">Loading…</span></span></div>
+<script>(function(){try{if(localStorage.getItem('lojo-side')!=='open')document.body.classList.add('is-collapsed');}catch(e){document.body.classList.add('is-collapsed');}})();</script>
 <script>(function(){try{var n=sessionStorage.getItem('lojo-switching');if(n){document.getElementById('pgLoadT').textContent='Opening '+n+'…';sessionStorage.removeItem('lojo-switching');}}catch(e){}
 var t0=Date.now(),done=function(){var el=document.getElementById('pgLoad');if(!el)return;setTimeout(function(){el.classList.add('is-out');setTimeout(function(){el.remove();},300);},Math.max(0,450-(Date.now()-t0)));};
 if(document.readyState==='complete')done();else addEventListener('load',done);})();</script>
@@ -1193,7 +1237,7 @@ if(document.readyState==='complete')done();else addEventListener('load',done);})
 <aside class="side" aria-label="Main navigation">
   <div class="side__top"><a class="side__brand" href="dashboard.html" aria-label="lojo home"><img src="assets/lojo-icon.svg" alt="" width="34" height="34"><b>lojo<i style="color:#E45A72;font-style:normal">.</i></b></a>
   <div class="me nwrap"><button class="side__bell" id="bellBtn" type="button" aria-label="Notifications" aria-expanded="false" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><em class="side__belln" id="bellN" hidden></em></button><div class="pop npop" id="notifPop" role="dialog" aria-label="Notifications" hidden><div class="npop__h"><b>Notifications</b><button type="button" id="notifAll">Mark all read</button></div><ul class="npop__list" id="notifList"></ul><div class="npop__f"><label><input type="checkbox" id="notifMail" checked> Email me a daily summary</label><label><input type="checkbox" id="notifPush"> Browser notifications while lojo is open</label></div></div></div>
-  <button class="side__collapse" id="collapse" type="button" aria-label="Collapse sidebar" aria-expanded="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/></svg></button>
+  <button class="side__collapse" id="collapse" type="button" aria-label="Collapse sidebar" aria-expanded="true"><svg class="i" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="4" stroke="currentColor" stroke-width="1.5"></rect><path d="M6 12.375C6 12.8582 6.39175 13.25 6.875 13.25C7.35825 13.25 7.75 12.8582 7.75 12.375L7.75 7.625C7.75 7.14175 7.35825 6.75 6.875 6.75C6.39175 6.75 6 7.14175 6 7.625L6 12.375Z" fill="currentColor"></path></svg></button>
   </div>
   <div class="me">
     <button class="side__user" id="orgBtn" type="button" aria-expanded="false" aria-haspopup="true"><span class="side__org side__org--co av--org" id="orgTile">O</span><span class="side__who"><b id="orgName">Oslo</b><span class="side__sub" id="orgSub">Oslo · 2 workspaces</span></span><svg class="side__chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
@@ -1213,21 +1257,21 @@ if(document.readyState==='complete')done();else addEventListener('load',done);})
   </div>
   <div class="side__rule"></div>
   <nav>
-    <a class="nav-item" href="dashboard.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span class="lbl">Dashboard</span></a>
-    <a class="nav-item" href="onboarding.html?loop=1"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span class="lbl">My loop</span></a>
-    <a class="nav-item" href="sources.html" title="01 Source"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span class="lbl">Sources</span></a>
-    <a class="nav-item" href="build.html" title="02 Build · Review"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span class="lbl">Build · Review</span><span class="count" id="navReview" hidden></span></a>
-    <a class="nav-item" href="insights.html" title="03 Insights"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg><span class="lbl">Insights</span></a>
-    <a class="nav-item" href="distribute.html" title="04 Distribute"><svg class="i" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span class="lbl">Distribute</span></a>
-    <a class="nav-item" href="knowledge.html" title="Decide"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lbl">Knowledge</span></a>
-    <a class="nav-item" href="sops.html" title="Decide"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10l1.5 1.5L13 9M9 16l1.5 1.5L13 15M15.5 10.5h.01M15.5 16.5h.01"/></svg><span class="lbl">SOPs</span></a>
-    <a class="nav-item is-active" href="activity.html" aria-current="page" data-feature="agents"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span class="lbl">Activity</span></a>
-    <a class="nav-item" href="chat.html" title="04 Distribute" data-only="viewer" hidden><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="lbl">Ask lojo</span></a>
+    <a class="nav-item" href="dashboard.html" data-navtip="Dashboard"><svg class="i" viewBox="0 0 20 20" fill="none"><path d="M3.75 8.94187C3.75 8.03052 4.16427 7.16858 4.87591 6.59927L8.12591 3.99927C9.22157 3.12274 10.7784 3.12274 11.8741 3.99927L15.1241 6.59927C15.8357 7.16858 16.25 8.03052 16.25 8.94187V13C16.25 14.933 14.683 16.5 12.75 16.5H7.25C5.317 16.5 3.75 14.933 3.75 13V8.94187Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M7 12.75H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><span class="lbl">Dashboard</span></a>
+    <a class="nav-item" href="onboarding.html?loop=1" data-navtip="My loop"><svg class="i" viewBox="0 0 20 20" fill="none"><path d="M8.31768 3.72148C9.69979 3.35115 11.1655 3.44721 12.4874 3.99478C13.8094 4.54235 14.9137 5.51083 15.6292 6.75C16.3446 7.98917 16.6312 9.42979 16.4444 10.8484C16.2576 12.2671 15.608 13.5844 14.5962 14.5962C13.5844 15.608 12.2671 16.2576 10.8484 16.4444C9.42979 16.6312 7.98917 16.3446 6.75 15.6292C5.51083 14.9137 4.54236 13.8094 3.99478 12.4874C3.44721 11.1655 3.35114 9.6998 3.72148 8.31768" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M13 10C13 10.394 12.9224 10.7841 12.7716 11.1481C12.6209 11.512 12.3999 11.8427 12.1213 12.1213C11.8427 12.3999 11.512 12.6209 11.1481 12.7716C10.7841 12.9224 10.394 13 10 13C9.60603 13 9.21593 12.9224 8.85195 12.7716C8.48797 12.6209 8.15726 12.3999 7.87868 12.1213C7.6001 11.8427 7.37913 11.512 7.22836 11.1481C7.0776 10.7841 7 10.394 7 10C7 9.60603 7.0776 9.21593 7.22836 8.85195C7.37913 8.48797 7.6001 8.15726 7.87868 7.87868C8.15726 7.6001 8.48797 7.37913 8.85195 7.22836C9.21593 7.0776 9.60603 7 10 7C10.394 7 10.7841 7.0776 11.1481 7.22836C11.512 7.37913 11.8427 7.6001 12.1213 7.87868C12.3999 8.15726 12.6209 8.48797 12.7716 8.85195C12.9224 9.21593 13 9.60603 13 10L13 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M7.5 7.5L5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><span class="lbl">My loop</span></a>
+    <a class="nav-item" href="sources.html" data-navtip="Sources" data-navsub="01 Source"><svg class="i" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="lbl">Sources</span></a>
+    <a class="nav-item" href="build.html" data-navtip="Inbox · Review" data-navsub="02 Build · Review"><svg class="i" viewBox="0 0 20 20" fill="none"><path d="M12.1843 3.5H7.8157C6.6995 3.5 5.67559 4.1197 5.15789 5.10858L4.44274 6.4746C3.246 8.76054 2.99764 11.4258 3.75141 13.8935C4.1927 15.3382 5.52597 16.325 7.03652 16.325H12.9635C14.4741 16.325 15.8073 15.3382 16.2486 13.8935C17.0024 11.4258 16.754 8.76054 15.5573 6.47461L14.8421 5.10858C14.3244 4.1197 13.3005 3.5 12.1843 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16.48 10H13.4448C12.9962 10 12.6331 10.374 12.463 10.7891C12.1484 11.557 11.3835 12.3512 10.0675 12.3512C8.75152 12.3512 7.98669 11.557 7.67205 10.7891C7.50196 10.374 7.13887 10 6.69028 10H3.65503" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="lbl">Inbox · Review</span><span class="count" id="navReview" hidden></span></a>
+    <a class="nav-item" href="insights.html" data-navtip="Insights" data-navsub="03 Insights"><svg class="i" viewBox="0 0 20 20" fill="none"><path d="M11.1287 3.59875C12.8264 3.8981 14.3357 4.85961 15.3245 6.27175C16.3133 7.68389 16.7006 9.431 16.4013 11.1287C16.1019 12.8264 15.1404 14.3357 13.7282 15.3245C12.3161 16.3133 10.569 16.7006 8.87129 16.4013C7.17357 16.1019 5.66431 15.1404 4.67551 13.7282C3.68672 12.3161 3.2994 10.569 3.59875 8.87129C3.8981 7.17357 4.85961 5.66431 6.27175 4.67551C7.68389 3.68672 9.43099 3.2994 11.1287 3.59875L11.1287 3.59875Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M13 10C13 10.394 12.9224 10.7841 12.7716 11.1481C12.6209 11.512 12.3999 11.8427 12.1213 12.1213C11.8427 12.3999 11.512 12.6209 11.1481 12.7716C10.7841 12.9224 10.394 13 10 13C9.60603 13 9.21593 12.9224 8.85195 12.7716C8.48797 12.6209 8.15726 12.3999 7.87868 12.1213C7.6001 11.8427 7.37913 11.512 7.22836 11.1481C7.0776 10.7841 7 10.394 7 10C7 9.60603 7.0776 9.21593 7.22836 8.85195C7.37913 8.48797 7.6001 8.15726 7.87868 7.87868C8.15726 7.6001 8.48797 7.37913 8.85195 7.22836C9.21593 7.0776 9.60603 7 10 7C10.394 7 10.7841 7.0776 11.1481 7.22836C11.512 7.37913 11.8427 7.6001 12.1213 7.87868C12.3999 8.15726 12.6209 8.48797 12.7716 8.85195C12.9224 9.21593 13 9.60603 13 10L13 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><span class="lbl">Insights</span></a>
+    <a class="nav-item" href="distribute.html" data-navtip="Distribute" data-navsub="04 Distribute"><svg class="i" viewBox="0 0 20 20" fill="none"><path d="M10 3.25C11.2426 3.25 12.25 4.25736 12.25 5.5C12.25 6.74264 11.2426 7.75 10 7.75C8.75736 7.75 7.75 6.74264 7.75 5.5C7.75 4.25736 8.75736 3.25 10 3.25Z" stroke="currentColor" stroke-width="1.5"></path><path d="M5.5 12.25C6.74264 12.25 7.75 13.2574 7.75 14.5C7.75 15.7426 6.74264 16.75 5.5 16.75C4.25736 16.75 3.25 15.7426 3.25 14.5C3.25 13.2574 4.25736 12.25 5.5 12.25Z" stroke="currentColor" stroke-width="1.5"></path><path d="M14.5 12.25C15.7426 12.25 16.75 13.2574 16.75 14.5C16.75 15.7426 15.7426 16.75 14.5 16.75C13.2574 16.75 12.25 15.7426 12.25 14.5C12.25 13.2574 13.2574 12.25 14.5 12.25Z" stroke="currentColor" stroke-width="1.5"></path><path d="M4.75 12.25C4.75 12.6642 5.08579 13 5.5 13C5.91421 13 6.25 12.6642 6.25 12.25H5.5H4.75ZM13.75 12.25C13.75 12.6642 14.0858 13 14.5 13C14.9142 13 15.25 12.6642 15.25 12.25H14.5H13.75ZM10 7.375H9.25V10H10H10.75V7.375H10ZM10 10V9.25H7.75V10V10.75H10V10ZM7.75 10V9.25C6.09316 9.25 4.75 10.5931 4.75 12.25H5.5H6.25C6.25 11.4215 6.92157 10.75 7.75 10.75V10ZM10 10V10.75H12.25V10V9.25H10V10ZM12.25 10V10.75C13.0785 10.75 13.75 11.4215 13.75 12.25H14.5H15.25C15.25 10.5931 13.9069 9.25 12.25 9.25V10Z" fill="currentColor"></path></svg><span class="lbl">Distribute</span></a>
+    <a class="nav-item" href="knowledge.html" data-navtip="Knowledge" data-navsub="Decide"><svg class="i" viewBox="0 0 20 20" fill="none"><path d="M6.5 16.25H13.5C15.433 16.25 17 14.683 17 12.75V7.25C17 5.317 15.433 3.75 13.5 3.75H6.5C4.567 3.75 3 5.317 3 7.25V12.75C3 14.683 4.567 16.25 6.5 16.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M7.25 12.75V11.25M10.03 12.75V9.75M12.81 12.75V7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><span class="lbl">Knowledge</span></a>
+    <a class="nav-item" href="sops.html" data-navtip="SOPs" data-navsub="Decide"><svg class="i" viewBox="-0.9 -0.9 18 18" fill="none"><path d="M12.15 14.175C12.8956 14.175 13.5 13.5706 13.5 12.825C13.5 12.0794 12.8956 11.475 12.15 11.475C11.4044 11.475 10.8 12.0794 10.8 12.825C10.8 13.5706 11.4044 14.175 12.15 14.175Z" stroke="currentColor" stroke-width="1.35"></path><path d="M4.05 4.725C4.79558 4.725 5.4 4.12058 5.4 3.375C5.4 2.62942 4.79558 2.025 4.05 2.025C3.30442 2.025 2.7 2.62942 2.7 3.375C2.7 4.12058 3.30442 4.725 4.05 4.725Z" stroke="currentColor" stroke-width="1.35"></path><path d="M7.02939 7.14874L7.14522 7.03291C7.67239 6.5057 8.52721 6.5057 9.05439 7.03291L9.17021 7.14874C9.69739 7.67591 9.69739 8.53073 9.17021 9.05791L9.05439 9.17374C8.52721 9.70091 7.67239 9.70091 7.14522 9.17374L7.02939 9.05791C6.50218 8.53073 6.50218 7.67591 7.02939 7.14874Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"></path><path d="M5.4 3.375H11.1375C12.4423 3.375 13.5 4.43273 13.5 5.7375C13.5 7.04228 12.4423 8.1 11.1375 8.1H10.125" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"></path><path d="M6.075 8.1H5.0625C3.75772 8.1 2.7 9.15772 2.7 10.4625C2.7 11.7673 3.75772 12.825 5.0625 12.825H10.8" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"></path></svg><span class="lbl">SOPs</span></a>
+    <a class="nav-item is-active" href="activity.html" aria-current="page" data-navtip="Activity" data-feature="agents"><svg class="i" viewBox="0 0 20 20" fill="none"><path d="M8 5.3335V14.6668M4.00293 9.3335L4 14.6668M16 7.3335V14.6668M11.9985 11.3335V14.6668" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="lbl">Activity</span></a>
+    <a class="nav-item" href="chat.html" data-navtip="Ask lojo" data-navsub="04 Distribute" data-only="viewer" hidden><svg class="i" viewBox="0 0 20 20" fill="none"><path d="M16.0938 9C16.6582 9.65781 17 10.5551 17 11.7111C17 12.7548 16.7213 13.5876 16.2518 14.2237C16.0814 14.4545 16.1173 14.9923 16.2534 15.2448C16.5792 15.8489 15.9637 16.511 15.2947 16.3576C14.7939 16.2428 14.2686 16.0875 13.8089 15.8791C13.6406 15.8028 13.4548 15.772 13.2711 15.7928C13.043 15.8186 12.8102 15.8314 12.5745 15.8314C11.4438 15.8314 10.3806 15.5378 9.57982 14.9194M8.02311 12.3534C10.7016 12.3534 13.0462 10.902 13.0462 7.6767C13.0462 4.45139 10.7016 3 8.02311 3C5.34459 3 3 4.45139 3 7.6767C3 8.86136 3.3163 9.80666 3.84927 10.5287C4.04261 10.7906 4.00187 11.401 3.84737 11.6876C3.4776 12.3734 4.17624 13.1248 4.93561 12.9507C5.50403 12.8204 6.10025 12.6441 6.62202 12.4076C6.81305 12.3209 7.02398 12.2861 7.23239 12.3096C7.4913 12.3389 7.75554 12.3534 8.02311 12.3534Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="lbl">Ask lojo</span></a>
   </nav>
   <div class="side__foot">
     <div class="side__rule"></div>
     <div class="me">
-      <button class="side__user side__user--me" id="meBtn" type="button" aria-expanded="false" aria-haspopup="true"><span class="side__ava side__ava--me" id="topAva">EO</span><span class="side__who"><b id="meName">Eric Ouisse</b><span class="side__sub" id="meRole">Admin</span></span><svg class="side__chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+      <button class="side__user side__user--me" id="meBtn" type="button" aria-expanded="false" aria-haspopup="true"><span class="side__ava side__ava--me" id="topAva">E</span><span class="side__who"><b id="meName">Eric Ouisse</b><span class="side__sub" id="meRole">Admin</span></span><svg class="side__chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
       <div class="pop pop--up" id="mePop" hidden>
         <div class="pop__h" id="meEmail">eric@oslo.com</div>
         <a class="pop__row" href="settings.html#profile" id="meProfile">Your profile</a>
@@ -2052,6 +2096,25 @@ function toast(msg) {
   new MutationObserver(deco).observe(document.documentElement, { childList: true, subtree: true });
   deco();
 })();
+// nav links: a tooltip to the right with the page name (the label is hidden when the sidebar is collapsed)
+(function navTips() {
+  let tip = null;
+  const hide = () => { if (tip) tip.hidden = true; };
+  const show = (a) => {
+    if (!document.body.classList.contains('is-collapsed') && !a.dataset.navsub) return hide();
+    if (!tip) { tip = document.createElement('div'); tip.className = 'navtip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
+    const col = document.body.classList.contains('is-collapsed');
+    const sub = a.dataset.navsub && a.dataset.navsub.indexOf(a.dataset.navtip) < 0 ? a.dataset.navsub : '';
+    if (!col && !sub) return hide();
+    tip.innerHTML = (col ? '<b>' + esc(a.dataset.navtip) + '</b>' : '') + (sub ? '<span>' + esc(sub) + '</span>' : '');
+    const r = a.getBoundingClientRect(); tip.hidden = false;
+    tip.style.left = (document.querySelector('.side').getBoundingClientRect().right + 10) + 'px';
+    tip.style.top = (r.top + r.height / 2) + 'px';
+  };
+  document.addEventListener('mouseover', (e) => { const a = e.target.closest && e.target.closest('.side .nav-item[data-navtip]'); if (a) show(a); else if (!e.target.closest || !e.target.closest('.navtip')) hide(); });
+  document.addEventListener('focusin', (e) => { const a = e.target.closest && e.target.closest('.side .nav-item[data-navtip]'); if (a) show(a); else hide(); });
+  document.addEventListener('focusout', hide); window.addEventListener('scroll', hide, true); document.addEventListener('click', hide);
+})();
 // "/" jumps to the page's search on every page; the hint sits in the placeholder
 (function slashSearch() {
   const SEL = 'input[type=search], input[placeholder^="Search"]';
@@ -2141,7 +2204,7 @@ function roleView(role) {
   }, true);
 }
 function restrict(role, f, what) {
-  const NAMES = { 'build.html': 'Build · Review', 'sources.html': 'Sources', 'insights.html': 'Insights', 'distribute.html': 'Distribute', 'people.html': 'Invite and manage people', 'readout.html': 'the Readout', 'dashboard.html': 'the Dashboard', 'activity.html': 'Activity' };
+  const NAMES = { 'build.html': 'Inbox · Review', 'sources.html': 'Sources', 'insights.html': 'Insights', 'distribute.html': 'Distribute', 'people.html': 'Invite and manage people', 'readout.html': 'the Readout', 'dashboard.html': 'the Dashboard', 'activity.html': 'Activity' };
   const admin = ST.people.find(p => p.id === 'p1') || { name: 'an Admin', email: '' };
   const why = role === 'viewer' ? 'Viewers ask lojo and read approved answers. Changing answers needs Editor access.' : 'Only Admins can do this.';
   let d = $('rsDlg'); if (!d) { d = document.createElement('dialog'); d.id = 'rsDlg'; d.className = 'dlg'; document.body.appendChild(d); }
@@ -2152,7 +2215,7 @@ function restrict(role, f, what) {
   d.showModal();
 }
 function noAccess(role, here) {
-  const NAMES = { 'build.html': 'Build · Review', 'sources.html': 'Sources', 'insights.html': 'Insights', 'distribute.html': 'Distribute', 'activity.html': 'Activity', 'people.html': 'People', 'dashboard.html': 'the Dashboard' };
+  const NAMES = { 'build.html': 'Inbox · Review', 'sources.html': 'Sources', 'insights.html': 'Insights', 'distribute.html': 'Distribute', 'activity.html': 'Activity', 'people.html': 'People', 'dashboard.html': 'the Dashboard' };
   const admin = (ST.people.find(p => p.id === 'p1') || { name: 'an Admin', email: '' });
   const viewer = role === 'viewer';
   document.querySelector('main.wrap').innerHTML = '<section class="noacc"><p class="label">Oslo</p><h1>You can’t open ' + esc(NAMES[here] || 'this page') + '</h1>' +
@@ -2178,13 +2241,14 @@ if (document.body.dataset.persona !== 'super') {
   if (document.body.dataset.persona === 'super') user = { name: 'Sadaf Farman', email: 'sadaf@lojo.ai' };
   const full = user.name === 'Eric' ? 'Eric Ouisse' : user.name;
   $('meName').textContent = full;
-  $('topAva').textContent = full.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  $('topAva').textContent = full.split(/\s+/).map(w => w[0]).join('').slice(0, 1).toUpperCase();
   $('topAva').classList.add('av--p', tone(full));
   const ot = $('orgTile'); if (ot) ot.classList.add(tone('Oslo'));
   $('meEmail').textContent = user.email;
   if (document.body.dataset.persona !== 'super') roleView(window.LOJO_ROLE);
 
-  try { if (localStorage.getItem('lojo-side') === 'collapsed') document.body.classList.add('is-collapsed'); } catch (e) {}
+  let sideOpen = false; try { sideOpen = localStorage.getItem('lojo-side') === 'open'; } catch (e) {}
+  if (!sideOpen) document.body.classList.add('is-collapsed');
   const col = $('collapse');
   const syncCol = () => { const c = document.body.classList.contains('is-collapsed'); col.setAttribute('aria-expanded', !c); col.setAttribute('aria-label', c ? 'Expand sidebar' : 'Collapse sidebar'); };
   syncCol();
@@ -2268,7 +2332,7 @@ if (document.body.dataset.persona !== 'super') {
     const shown = q ? sorted.filter(w => norm(w.name).includes(q)) : sorted;
     $('wsCount').textContent = wss.length;
     $('wsFindWrap').hidden = wss.length <= 5;
-    $('wsList').innerHTML = shown.length ? shown.map((w) => '<li class="ws-item"><span class="ws-dot">' + esc(w.name.split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).map(x => x[0]).join('').slice(0, 2).toUpperCase()) + '</span>' +
+    $('wsList').innerHTML = shown.length ? shown.map((w) => '<li class="ws-item"><span class="ws-dot">' + esc(w.name.split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).map(x => x[0]).join('').slice(0, 1).toUpperCase()) + '</span>' +
       '<button type="button" class="ws-n" data-go="' + w.id + '"' + (w.current ? ' aria-current="true"' : '') + ' title="' + (w.current ? 'You’re in this workspace' : 'Switch to ' + esc(w.name)) + '"><b>' + esc(w.name) + '</b><span>' + esc(w.region) + '</span></button>' + (w.current ? '<span class="ws-cur">Current</span>' : '') +
       '<button class="ws-del" type="button" data-del="' + w.id + '" aria-label="Delete ' + esc(w.name) + '" title="Delete workspace">' + TRASH + '</button></li>').join('')
       : '<li class="ws-none">No workspace matches “' + esc($('wsFind').value.trim()) + '”.</li>';

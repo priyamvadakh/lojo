@@ -8,7 +8,7 @@
 <script src="assets/oslo-pack.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Proof-of-concept screen, scoped to the four-week build. Generated from one template so the sidebar stays identical. -->
 <script>
   (function () {
@@ -27,17 +27,17 @@
 <style>
   :root{
     /* lojo colour tokens (Figma: Light.tokens.json). Dark values: theme.py. */
-    --color-bg-canvas:#FEFEFD; --color-bg-surface:#FFFFFF; --color-bg-subtle:#F8F6F5; --color-bg-brand:#C63C54; --color-bg-brand-hover:#A82E45; --color-bg-brand-soft:#FEE9E6; --color-bg-brand-faint:#FFF2EF; --color-bg-peach-soft:#FFD9D1; --color-bg-accent:#1E7A5C; --color-bg-accent-soft:#E4F5EF; --color-bg-accent-faint:#F2FBF7; --color-bg-action:#A82E45; --color-bg-action-hover:#862437; --color-bg-draft:#FAFAFA; --pill-bg:#F1EEEC; --pill-bg-hover:#E9E4E1; --color-bg-inverse:#221D1A;
-    --color-text-primary:#221D1A; --color-text-secondary:#5E5552; --color-text-tertiary:#776C68; --color-text-brand:#C63C54; --color-text-brand-highlight:#E45A72; --color-text-accent:#1E7A5C; --color-text-on-brand:#FFFFFF; --color-text-inverse:#FFFFFF; --color-text-on-accent-soft:#3F4A45;
-    --color-border-default:#EEE5E2; --color-border-strong:#D6CCC8; --color-border-brand:#F7C3CC; --color-border-accent:#D8F1E7; --color-border-focus:#C63C54; --color-border-list:#E9E9E9;
-    --color-status-success:#1E7A5C; --color-status-success-soft:#E4F5EF; --color-status-warning:#D99A2B; --color-status-warning-soft:#FBF1DE; --color-status-error:#C64545; --color-status-error-soft:#FBE9E7; --color-status-info:#3E6FA6; --color-status-info-soft:#E8EFF7;
+    --color-bg-canvas:#F7F7F7; --color-bg-surface:#FFFFFF; --color-bg-subtle:#F2F2F2; --color-bg-brand:#C63C54; --color-bg-brand-hover:#A82E45; --color-bg-brand-soft:#FEE9E6; --color-bg-brand-faint:#FFF2EF; --color-bg-peach-soft:#FFD9D1; --color-bg-accent:#1E7A5C; --color-bg-accent-soft:#E4F5EF; --color-bg-accent-faint:#F2FBF7; --color-bg-action:#A82E45; --color-bg-action-hover:#862437; --color-bg-draft:#FAFAFA; --pill-bg:#F1EEEC; --pill-bg-hover:#E9E4E1; --color-bg-inverse:#1A1C1F;
+    --color-text-primary:#1A1C1F; --color-text-secondary:#6A6B6D; --color-text-tertiary:#858688; --color-text-brand:#C63C54; --color-text-brand-highlight:#E45A72; --color-text-accent:#1E7A5C; --color-text-on-brand:#FFFFFF; --color-text-inverse:#FFFFFF; --color-text-on-accent-soft:#3F4A45;
+    --color-border-default:#E0E0E0; --color-border-strong:#D1D1D1; --color-border-brand:#F7C3CC; --color-border-accent:#D8F1E7; --color-border-focus:#C63C54; --color-border-list:#EBEBEB;
+    --color-status-success:#1E7A5C; --color-status-success-soft:#E4F5EF; --color-status-warning:#D99A2B; --color-status-warning-soft:#FFE9D4; --color-status-error:#C64545; --color-status-error-soft:#FBE9E7; --color-status-info:#3E6FA6; --color-status-info-soft:#E8EFF7;
     /* the prototype's names, now drawn from the tokens */
     --rose:var(--color-bg-brand); --peach:#FFB199; --brand-gradient:linear-gradient(135deg,#C63C54,#FFB199);
     --ink:var(--color-text-primary); --bg:var(--color-bg-canvas); --bg-soft:var(--color-bg-subtle); --panel:var(--color-bg-surface);
     --line:var(--color-border-default); --line-2:var(--color-border-strong); --muted:var(--color-text-secondary); --cream:#F6EEE6;
     --amber:#C9A24A; --amber-soft:var(--color-status-warning-soft);
     --success:var(--color-status-success); --warning:var(--color-status-warning); --error:var(--color-status-error); --info:var(--color-status-info);
-    --display:"Outfit",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif; --side:252px;
+    --display:"Geist",system-ui,sans-serif; --body:"Geist",system-ui,sans-serif; --side:252px;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{font-size:15px}
@@ -76,10 +76,10 @@
   svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
   /* ---------- canvas ---------- */
-  body{background-color:#FFFFFF;background-image:radial-gradient(rgba(36,26,20,.07) 1px,transparent 1.3px);background-size:22px 22px}
+  body{background-color:#F7F7F7;background-image:radial-gradient(rgba(36,26,20,.07) 1px,transparent 1.3px);background-size:22px 22px}
 
   /* ---------- sidebar: floating light panel (identical on every POC screen) ---------- */
-  .side{position:fixed;top:12px;left:12px;bottom:12px;width:var(--side);z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -32px rgba(36,26,20,.35);display:flex;flex-direction:column;padding:16px 14px;overflow:visible;transition:width .3s cubic-bezier(.2,.8,.2,1)}
+  .side{position:fixed;top:12px;left:12px;bottom:12px;width:var(--side);z-index:30;background:#F7F7F7;border:0;border-radius:18px;box-shadow:0 20px 40px -32px rgba(36,26,20,.35);display:flex;flex-direction:column;padding:16px 14px;overflow:visible;transition:width .3s cubic-bezier(.2,.8,.2,1)}
   .side__collapse{width:34px;height:34px;border-radius:9px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;margin:0 0 14px 4px}
   .side__collapse:hover{background:var(--bg-soft);color:var(--ink)}
   .side__top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 14px;padding:0 0 12px;border-bottom:1px solid var(--line)}
@@ -186,6 +186,37 @@
   body.is-collapsed{--side:76px}
   body.is-collapsed .side__who,body.is-collapsed .nav-item .lbl,body.is-collapsed .nav-item .count,body.is-collapsed .nav-item .step,body.is-collapsed .product div{display:none}
   body.is-collapsed .nav-item{justify-content:center;padding:0}
+  .nav-item svg.i{width:20px;height:20px;stroke-width:1.75}
+  /* collapsed rail: nav icons sit in the middle of the rail; logo exactly centred */
+  body.is-collapsed .side__brand{margin-left:0;justify-content:center}
+  /* every page: one thin line under the title bar, like the inbox; no shadow */
+  main.wrap > .head,main.wrap > .kr > .head{border-bottom:1px solid var(--color-border-list)!important;box-shadow:none!important}
+  /* compact rail (collapsed): flush to the window on the page grey, small icons, grey active state */
+  @media (min-width:1001px){
+    body.is-collapsed{--side:60px}
+    body.is-collapsed .side{top:0;left:0;bottom:0;padding:12px 6px;border-radius:0;box-shadow:none;background:#F7F7F7}
+    body.is-collapsed .main{margin-left:var(--side)}
+    body.is-collapsed .side__top{gap:6px;margin:0 0 8px}
+    body.is-collapsed .side__brand{height:36px;padding:0}
+    body.is-collapsed .side__brand img{width:28px;height:28px}
+    body.is-collapsed .side__bell,body.is-collapsed .side__collapse{width:36px;height:36px;border-radius:10px}
+    body.is-collapsed .side__rule{margin:8px 10px}
+    body.is-collapsed .side__user{padding:0;min-height:0;height:40px;justify-content:center;background:none}
+    body.is-collapsed .side__org,body.is-collapsed .side__org--co{width:28px;height:28px;border-radius:8px;font-size:.8rem}
+    body.is-collapsed .side__ava{width:30px;height:30px;border-radius:50%;font-size:.78rem}
+    body.is-collapsed .side nav{gap:6px}
+    body.is-collapsed .nav-item{width:40px;height:40px;margin:0 auto;border-radius:12px;color:#5E5F61}
+    body.is-collapsed .nav-item:hover{background:#EBEBEB}
+    body.is-collapsed .nav-item.is-active,body.is-collapsed .nav-item.is-active:hover{background:#EBEBEB;color:#1A1C1F}
+    body.is-collapsed .nav-item.is-active svg{color:#1A1C1F}
+    body.is-collapsed .nav-item svg.i{width:19px;height:19px}
+  }
+  :root[data-theme="dark"] .side{background:var(--panel)}
+  .navtip{position:fixed;z-index:200;transform:translateY(-50%);display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:9px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:600 .8rem/1.2 var(--body);white-space:nowrap;box-shadow:0 10px 24px -12px rgba(0,0,0,.45);pointer-events:none;animation:navtipIn .12s ease}
+  .navtip[hidden]{display:none}
+  .navtip span{font-weight:500;opacity:.65}
+  .navtip::before{content:"";position:absolute;left:-4px;top:50%;width:8px;height:8px;background:inherit;transform:translateY(-50%) rotate(45deg);border-radius:1px}
+  @keyframes navtipIn{from{opacity:0;margin-left:-4px}to{opacity:1;margin-left:0}}
   body.is-collapsed .side__user{justify-content:center}
   body.is-collapsed .side__collapse svg{transform:scaleX(-1)}
   .main{margin-left:calc(var(--side) + 12px);min-height:100vh;transition:margin .3s cubic-bezier(.2,.8,.2,1)}
@@ -193,11 +224,23 @@
   /* ---------- page ---------- */
   .wrap{max-width:1240px;margin:0 auto;padding:28px 36px 72px}
   .label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin:0}
+  /* every page: one white panel next to the sidebar, using the full width and height */
+  @media (min-width:1001px){
+    .main > main.wrap{max-width:none;min-height:calc(100vh - 24px);margin:12px 12px 12px 0;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -34px rgba(36,26,20,.3)}
+    .main > main.wrap > .head:first-child{border-radius:17px 17px 0 0}
+    body.is-fs .main > main.wrap{margin-left:12px}
+    :root[data-theme="dark"] .main > main.wrap{background:var(--panel)}
+  }
   .head{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-28px -36px 22px;padding:11px 36px 11px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid var(--line);box-shadow:0 12px 14px -16px rgba(36,26,20,.25)}
   .head h1{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.02em;line-height:1.15;margin:3px 0 0}
   .head p{margin:0;color:var(--muted);max-width:64ch}
   .htip{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;vertical-align:middle;border-radius:50%;border:1.5px solid var(--line-2);color:var(--muted);font:700 .7rem/1 var(--body);font-style:normal;letter-spacing:0;cursor:help;transition:border-color .15s ease,color .15s ease}
   .htip:hover,.htip:focus-visible{border-color:#FFB199;color:#8A4B2F;outline:none}
+  /* the page tip is a light bulb, not an "i" */
+  .htip{font-size:0!important;border:0!important;color:var(--muted)}
+  .htip::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6M10 22h4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6M10 22h4'/%3E%3C/svg%3E") center/contain no-repeat}
+  .htip:hover,.htip:focus-visible{color:#C9A24A}
+  .htip::after{font-size:.82rem}
   .htip::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:-8px;width:max-content;max-width:340px;padding:10px 12px;border-radius:12px;background:var(--ink);color:#fff;font:500 .82rem/1.45 var(--body);letter-spacing:0;white-space:normal;box-shadow:0 14px 30px -18px rgba(36,26,20,.6);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:40}
   .htip:hover::after,.htip:focus-visible::after{opacity:1;transform:none}
   .head .spacer{flex:1}
@@ -235,7 +278,7 @@
   .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
   .badge{display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 8px;border-radius:999px;font-size:.64rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
   .badge--rose{background:rgba(198,60,84,.1);color:#A82E45}
-  .badge--amber{background:var(--amber-soft);color:#8A6212}
+  .badge--amber{background:var(--amber-soft);color:#8A3000}
   .badge--ok{background:rgba(63,143,95,.12);color:var(--success)}
   .badge--err{background:rgba(198,69,69,.1);color:var(--error)}
   .badge--info{background:rgba(62,111,166,.1);color:var(--info)}
@@ -1037,6 +1080,7 @@
 </head>
 <body data-persona="super">
 <div class="pgload" id="pgLoad" role="status" aria-live="polite"><span class="lojo-load"><span class="lojo-load__c"><img class="pgload__logo" src="assets/lojo-cloud-mark.svg" alt=""></span><span id="pgLoadT">Loading…</span></span></div>
+<script>(function(){try{if(localStorage.getItem('lojo-side')!=='open')document.body.classList.add('is-collapsed');}catch(e){document.body.classList.add('is-collapsed');}})();</script>
 <script>(function(){try{var n=sessionStorage.getItem('lojo-switching');if(n){document.getElementById('pgLoadT').textContent='Opening '+n+'…';sessionStorage.removeItem('lojo-switching');}}catch(e){}
 var t0=Date.now(),done=function(){var el=document.getElementById('pgLoad');if(!el)return;setTimeout(function(){el.classList.add('is-out');setTimeout(function(){el.remove();},300);},Math.max(0,450-(Date.now()-t0)));};
 if(document.readyState==='complete')done();else addEventListener('load',done);})();</script>
@@ -1044,7 +1088,7 @@ if(document.readyState==='complete')done();else addEventListener('load',done);})
 <aside class="side" aria-label="Main navigation">
   <div class="side__top"><a class="side__brand" href="platform.html" aria-label="lojo home"><img src="assets/lojo-icon.svg" alt="" width="34" height="34"><b>lojo<i style="color:#E45A72;font-style:normal">.</i></b></a>
 
-  <button class="side__collapse" id="collapse" type="button" aria-label="Collapse sidebar" aria-expanded="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/></svg></button>
+  <button class="side__collapse" id="collapse" type="button" aria-label="Collapse sidebar" aria-expanded="true"><svg class="i" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="4" stroke="currentColor" stroke-width="1.5"></rect><path d="M6 12.375C6 12.8582 6.39175 13.25 6.875 13.25C7.35825 13.25 7.75 12.8582 7.75 12.375L7.75 7.625C7.75 7.14175 7.35825 6.75 6.875 6.75C6.39175 6.75 6 7.14175 6 7.625L6 12.375Z" fill="currentColor"></path></svg></button>
   </div>
   <div class="me">
     <button class="side__user" id="orgBtn" type="button" aria-expanded="false" aria-haspopup="true"><span class="side__org side__org--co"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg></span><span class="side__who"><b id="orgName">Platform</b><span class="side__sub" id="orgSub">lojo back office</span></span><svg class="side__chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
@@ -1064,14 +1108,14 @@ if(document.readyState==='complete')done();else addEventListener('load',done);})
   </div>
   <div class="side__rule"></div>
   <nav>
-    <a class="nav-item is-active" href="platform.html" aria-current="page"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span class="lbl">Dashboard</span></a>
-    <a class="nav-item" href="superadmin.html"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg><span class="lbl">Companies</span><span class="count" id="navCompanies" hidden></span></a>
-    <a class="nav-item" href="auditlog.html"><svg class="i" viewBox="0 0 24 24"><path d="M8 4h11a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H8M8 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2M8 4v16M11 9h6M11 13h6M11 17h3"/></svg><span class="lbl">Audit log</span></a>
+    <a class="nav-item is-active" href="platform.html" aria-current="page" data-navtip="Dashboard"><svg class="i" viewBox="0 0 20 20" fill="none"><path d="M3.75 8.94187C3.75 8.03052 4.16427 7.16858 4.87591 6.59927L8.12591 3.99927C9.22157 3.12274 10.7784 3.12274 11.8741 3.99927L15.1241 6.59927C15.8357 7.16858 16.25 8.03052 16.25 8.94187V13C16.25 14.933 14.683 16.5 12.75 16.5H7.25C5.317 16.5 3.75 14.933 3.75 13V8.94187Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M7 12.75H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><span class="lbl">Dashboard</span></a>
+    <a class="nav-item" href="superadmin.html" data-navtip="Companies"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg><span class="lbl">Companies</span><span class="count" id="navCompanies" hidden></span></a>
+    <a class="nav-item" href="auditlog.html" data-navtip="Audit log"><svg class="i" viewBox="0 0 24 24"><path d="M8 4h11a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H8M8 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2M8 4v16M11 9h6M11 13h6M11 17h3"/></svg><span class="lbl">Audit log</span></a>
   </nav>
   <div class="side__foot">
     <div class="side__rule"></div>
     <div class="me">
-      <button class="side__user side__user--me" id="meBtn" type="button" aria-expanded="false" aria-haspopup="true"><span class="side__ava side__ava--me" id="topAva">SF</span><span class="side__who"><b id="meName">Sadaf Farman</b><span class="side__sub" id="meRole">Super admin</span></span><svg class="side__chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+      <button class="side__user side__user--me" id="meBtn" type="button" aria-expanded="false" aria-haspopup="true"><span class="side__ava side__ava--me" id="topAva">S</span><span class="side__who"><b id="meName">Sadaf Farman</b><span class="side__sub" id="meRole">Super admin</span></span><svg class="side__chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
       <div class="pop pop--up" id="mePop" hidden>
         <div class="pop__h" id="meEmail">sadaf@lojo.ai</div>
         <a class="pop__row" href="account.html" id="meProfile">Your profile</a>
@@ -1868,6 +1912,25 @@ function toast(msg) {
   new MutationObserver(deco).observe(document.documentElement, { childList: true, subtree: true });
   deco();
 })();
+// nav links: a tooltip to the right with the page name (the label is hidden when the sidebar is collapsed)
+(function navTips() {
+  let tip = null;
+  const hide = () => { if (tip) tip.hidden = true; };
+  const show = (a) => {
+    if (!document.body.classList.contains('is-collapsed') && !a.dataset.navsub) return hide();
+    if (!tip) { tip = document.createElement('div'); tip.className = 'navtip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
+    const col = document.body.classList.contains('is-collapsed');
+    const sub = a.dataset.navsub && a.dataset.navsub.indexOf(a.dataset.navtip) < 0 ? a.dataset.navsub : '';
+    if (!col && !sub) return hide();
+    tip.innerHTML = (col ? '<b>' + esc(a.dataset.navtip) + '</b>' : '') + (sub ? '<span>' + esc(sub) + '</span>' : '');
+    const r = a.getBoundingClientRect(); tip.hidden = false;
+    tip.style.left = (document.querySelector('.side').getBoundingClientRect().right + 10) + 'px';
+    tip.style.top = (r.top + r.height / 2) + 'px';
+  };
+  document.addEventListener('mouseover', (e) => { const a = e.target.closest && e.target.closest('.side .nav-item[data-navtip]'); if (a) show(a); else if (!e.target.closest || !e.target.closest('.navtip')) hide(); });
+  document.addEventListener('focusin', (e) => { const a = e.target.closest && e.target.closest('.side .nav-item[data-navtip]'); if (a) show(a); else hide(); });
+  document.addEventListener('focusout', hide); window.addEventListener('scroll', hide, true); document.addEventListener('click', hide);
+})();
 // "/" jumps to the page's search on every page; the hint sits in the placeholder
 (function slashSearch() {
   const SEL = 'input[type=search], input[placeholder^="Search"]';
@@ -1957,7 +2020,7 @@ function roleView(role) {
   }, true);
 }
 function restrict(role, f, what) {
-  const NAMES = { 'build.html': 'Build · Review', 'sources.html': 'Sources', 'insights.html': 'Insights', 'distribute.html': 'Distribute', 'people.html': 'Invite and manage people', 'readout.html': 'the Readout', 'dashboard.html': 'the Dashboard', 'activity.html': 'Activity' };
+  const NAMES = { 'build.html': 'Inbox · Review', 'sources.html': 'Sources', 'insights.html': 'Insights', 'distribute.html': 'Distribute', 'people.html': 'Invite and manage people', 'readout.html': 'the Readout', 'dashboard.html': 'the Dashboard', 'activity.html': 'Activity' };
   const admin = ST.people.find(p => p.id === 'p1') || { name: 'an Admin', email: '' };
   const why = role === 'viewer' ? 'Viewers ask lojo and read approved answers. Changing answers needs Editor access.' : 'Only Admins can do this.';
   let d = $('rsDlg'); if (!d) { d = document.createElement('dialog'); d.id = 'rsDlg'; d.className = 'dlg'; document.body.appendChild(d); }
@@ -1968,7 +2031,7 @@ function restrict(role, f, what) {
   d.showModal();
 }
 function noAccess(role, here) {
-  const NAMES = { 'build.html': 'Build · Review', 'sources.html': 'Sources', 'insights.html': 'Insights', 'distribute.html': 'Distribute', 'activity.html': 'Activity', 'people.html': 'People', 'dashboard.html': 'the Dashboard' };
+  const NAMES = { 'build.html': 'Inbox · Review', 'sources.html': 'Sources', 'insights.html': 'Insights', 'distribute.html': 'Distribute', 'activity.html': 'Activity', 'people.html': 'People', 'dashboard.html': 'the Dashboard' };
   const admin = (ST.people.find(p => p.id === 'p1') || { name: 'an Admin', email: '' });
   const viewer = role === 'viewer';
   document.querySelector('main.wrap').innerHTML = '<section class="noacc"><p class="label">Oslo</p><h1>You can’t open ' + esc(NAMES[here] || 'this page') + '</h1>' +
@@ -1994,13 +2057,14 @@ if (document.body.dataset.persona !== 'super') {
   if (document.body.dataset.persona === 'super') user = { name: 'Sadaf Farman', email: 'sadaf@lojo.ai' };
   const full = user.name === 'Eric' ? 'Eric Ouisse' : user.name;
   $('meName').textContent = full;
-  $('topAva').textContent = full.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  $('topAva').textContent = full.split(/\s+/).map(w => w[0]).join('').slice(0, 1).toUpperCase();
   $('topAva').classList.add('av--p', tone(full));
   const ot = $('orgTile'); if (ot) ot.classList.add(tone('Oslo'));
   $('meEmail').textContent = user.email;
   if (document.body.dataset.persona !== 'super') roleView(window.LOJO_ROLE);
 
-  try { if (localStorage.getItem('lojo-side') === 'collapsed') document.body.classList.add('is-collapsed'); } catch (e) {}
+  let sideOpen = false; try { sideOpen = localStorage.getItem('lojo-side') === 'open'; } catch (e) {}
+  if (!sideOpen) document.body.classList.add('is-collapsed');
   const col = $('collapse');
   const syncCol = () => { const c = document.body.classList.contains('is-collapsed'); col.setAttribute('aria-expanded', !c); col.setAttribute('aria-label', c ? 'Expand sidebar' : 'Collapse sidebar'); };
   syncCol();
@@ -2084,7 +2148,7 @@ if (document.body.dataset.persona !== 'super') {
     const shown = q ? sorted.filter(w => norm(w.name).includes(q)) : sorted;
     $('wsCount').textContent = wss.length;
     $('wsFindWrap').hidden = wss.length <= 5;
-    $('wsList').innerHTML = shown.length ? shown.map((w) => '<li class="ws-item"><span class="ws-dot">' + esc(w.name.split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).map(x => x[0]).join('').slice(0, 2).toUpperCase()) + '</span>' +
+    $('wsList').innerHTML = shown.length ? shown.map((w) => '<li class="ws-item"><span class="ws-dot">' + esc(w.name.split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).map(x => x[0]).join('').slice(0, 1).toUpperCase()) + '</span>' +
       '<button type="button" class="ws-n" data-go="' + w.id + '"' + (w.current ? ' aria-current="true"' : '') + ' title="' + (w.current ? 'You’re in this workspace' : 'Switch to ' + esc(w.name)) + '"><b>' + esc(w.name) + '</b><span>' + esc(w.region) + '</span></button>' + (w.current ? '<span class="ws-cur">Current</span>' : '') +
       '<button class="ws-del" type="button" data-del="' + w.id + '" aria-label="Delete ' + esc(w.name) + '" title="Delete workspace">' + TRASH + '</button></li>').join('')
       : '<li class="ws-none">No workspace matches “' + esc($('wsFind').value.trim()) + '”.</li>';
@@ -2364,7 +2428,7 @@ function confirmDlg(title, body, go, danger) {
     d.showModal(); d.querySelector('[data-cf="1"]').focus();
   });
 }
-const ini = (n) => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const ini = (n) => n.split(/\s+/).map(w => w[0]).join('').slice(0, 1).toUpperCase();
 const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const domainOf = (v) => (v.split('@')[1] || '').toLowerCase();
 // a field's error under it; returns false when there is one

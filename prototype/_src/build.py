@@ -14,6 +14,10 @@ OVERVIEW = dict(
   active='overview', title='Dashboard',
   desc='<!-- ASSUMPTION: a light home for the four weeks, not the analytics dashboards the proposal leaves out. Weekly review target (~20 drafts, due Friday) comes from the plan. check with Eric -->',
   css=r"""
+  /* knowledge tiles: square cards in a row, not stretched across the page */
+  #today.tiles{grid-template-columns:repeat(auto-fill,210px)!important;justify-content:start}
+  #today .tile{width:210px;aspect-ratio:1/1;min-height:0!important;justify-content:center!important}
+  #ovDate{color:#A3A3A3!important}
   .wave{display:inline-block;transform-origin:70% 70%;animation:wave 1.8s ease-in-out 1}
   @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
   @media (prefers-reduced-motion:reduce){.wave{animation:none}}
@@ -34,7 +38,7 @@ OVERVIEW = dict(
   .mini svg{width:52px;height:52px;flex:none}
   .mini .m-track{fill:none;stroke:rgba(36,26,20,.08);stroke-width:5}
   .mini .m-arc{fill:none;stroke:var(--rose);stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .4s ease}
-  .mini text{font:800 13px "Outfit",sans-serif;fill:var(--ink)}
+  .mini text{font:800 13px "Geist",sans-serif;fill:var(--ink)}
   .mini small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .mini b{display:block;font-size:.92rem;font-weight:700;line-height:1.3}
   .mini em{display:block;font-style:normal;font-size:.76rem;color:var(--muted)}
@@ -758,8 +762,8 @@ DOCUMENTS = dict(
   .srcq:focus-within{background:var(--panel);box-shadow:0 0 0 1px var(--line-2),0 0 0 4px rgba(36,26,20,.04)}
   .sitem{border:0;border-radius:10px}
   .sitem:hover{background:var(--color-bg-subtle)}
-  .sitem.is-sel{border:0;background:#F4F3F2;box-shadow:none}
-  .sitem.is-sel:hover{border:0;background:#EEEDEC;box-shadow:none}
+  .sitem.is-sel{border:0;background:#FAFAFA;box-shadow:none}
+  .sitem.is-sel:hover{border:0;background:#F5F5F5;box-shadow:none}
   @media (min-width:1101px){
     .srcwrap{gap:0;align-items:stretch}
     .srclist{border-color:var(--color-border-list);border-radius:16px 0 0 16px;border-right:1px solid var(--color-border-list)}
@@ -772,6 +776,39 @@ DOCUMENTS = dict(
     .srchead h2{font-size:1.2rem}
     #uploadBody .scope,.srcdet .scope{margin:16px 22px}
   }
+  /* Sources fills the page panel like Review: header on top, list and details edge to edge */
+  @media (min-width:1101px){
+    main.wrap:has(> .srcwrap){height:calc(100vh - 24px);min-height:0;padding:0;display:flex;flex-direction:column;overflow:hidden}
+    main.wrap:has(> .srcwrap) > .head{position:relative;flex:none;margin:0!important;padding:14px 24px!important;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-bottom:1px solid var(--color-border-list)}
+    main.wrap > .srcwrap{flex:1 1 auto;min-height:0}
+    main.wrap > .srcwrap > .srclist,main.wrap > .srcwrap > .srcdet{position:relative;top:auto;height:100%;margin:0;border:0!important;border-radius:0!important;box-shadow:none}
+    main.wrap > .srcwrap > .srclist{border-right:1px solid var(--color-border-list)!important}
+  }
+  /* Sources, like the inbox: small title + icons, view chips, a clean list */
+  main.wrap:has(> .srcwrap) > .head .label,main.wrap:has(> .srcwrap) > .head h1 + p,main.wrap:has(> .srcwrap) > .head #addSrc{display:none}
+  main.wrap:has(> .srcwrap) > .head h1{font:600 1.1rem/1.3 var(--body);letter-spacing:-.01em;margin:0}
+  main.wrap:has(> .srcwrap) > .head{gap:10px}
+  .stools{display:flex;align-items:center;gap:2px;margin-left:6px}
+  .stools .srcdrop{position:relative}
+  .stools .srcmenu{left:0;right:auto;top:calc(100% + 6px)}
+  .stools__b,.stools .srcbar__f,.stools .srcbar__s{position:relative;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:transparent;color:#6A6B6D;cursor:pointer;box-shadow:none}
+  .stools__b:hover,.stools__b[aria-expanded="true"]{background:#F2F2F2;color:var(--ink)}
+  .stools__b svg{width:20px;height:20px}
+  .stools .srcbar__n{position:absolute;top:3px;right:3px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;background:var(--color-bg-action,#A82E45);color:#fff;font:700 .58rem/14px var(--body);text-align:center}
+  .stools__in{display:none!important;width:260px;margin-left:4px}
+  .stools.is-searching .stools__in{display:flex!important}
+  .stools [data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-3px);z-index:30;white-space:pre;padding:6px 10px;border-radius:8px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:600 .76rem/1.2 var(--body);opacity:0;pointer-events:none;transition:opacity .12s,transform .12s}
+  .stools [data-tip]:hover::after{opacity:1;transform:translate(-50%,0)}
+  .stools [aria-expanded="true"]::after{display:none}
+  .sbar{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;border-bottom:1px solid var(--color-border-list)}
+  .sbar__c{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border:1px dashed #E0E0E0;border-radius:10px;background:#fff;font:500 .86rem/1 var(--body);color:#6A6B6D;cursor:pointer}
+  .sbar__c:hover{background:#F7F7F7;color:var(--ink)}
+  .sbar__c.is-on{border-style:solid;border-color:#E0E0E0;background:#F2F2F2;color:var(--ink)}
+  .sbar__c svg{width:18px;height:18px}
+  .srclist .srclist__h,.srclist .srclist__s,.srclist .srctabs{display:none!important}
+  .srclist .srclist__b{padding:8px 10px 14px}
+  .srclist .sitem{border-radius:16px;padding:14px}
+  :root[data-theme="dark"] .sbar__c{background:var(--panel)}
   .srcwrap > *{min-width:0}
   .sh__top{flex-wrap:wrap}
   .dtable .dname .dn{min-width:140px}
@@ -1455,6 +1492,32 @@ if (pinDoc && docById(pinDoc)) { srcSel = 'upload'; renderSources();
   if (pinLoc) document.querySelectorAll('tr.ddetail .passage').forEach(p => { if (p.querySelector('em').textContent === pinLoc) p.classList.add('is-hit'); });
 }
 if (new URLSearchParams(location.search).get('demo') === 'upload') demoUploadErrors();
+// same pattern as the inbox: "Sources" with sort, filter and search icons beside it, the views as chips, a clean list
+(function srcTop() {
+  const head = document.querySelector('main.wrap > .head'), h1 = head && head.querySelector('h1'), wrap = document.querySelector('.srcwrap');
+  if (!head || !h1 || !wrap) return;
+  const tools = document.createElement('div'); tools.className = 'stools';
+  const sDrop = $('srcSBtn').closest('.srcdrop'), fDrop = $('srcFBtn').closest('.srcdrop'), q = document.querySelector('.srcq');
+  const setIc = (b, svg, tip) => { const o = b.querySelector('svg'); if (o) o.outerHTML = svg; b.dataset.tip = tip; b.removeAttribute('title'); b.classList.add('stools__b'); };
+  setIc($('srcSBtn'), '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4.22266 6H15.7782" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6.44531 10H13.5564" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.11133 14H10.8891" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>', 'Sort'); setIc($('srcFBtn'), '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0625 8.625C13.202 8.625 14.125 7.70203 14.125 6.5625C14.125 5.42297 13.202 4.5 12.0625 4.5C10.923 4.5 10 5.42297 10 6.5625C10 7.70203 10.923 8.625 12.0625 8.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 6.5625H4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15.5 6.5625H14.125" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M8.0625 15.5C9.20203 15.5 10.125 14.577 10.125 13.4375C10.125 12.298 9.20203 11.375 8.0625 11.375C6.92297 11.375 6 12.298 6 13.4375C6 14.577 6.92297 15.5 8.0625 15.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M5.875 13.4375H4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M15.5 13.4375H10.3438" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>', 'Filter');
+  tools.append(sDrop, fDrop);
+  tools.insertAdjacentHTML('beforeend', '<button type="button" class="stools__b stools__q" data-tip="Search  /" aria-label="Search" aria-expanded="false"><svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="4.5" stroke="currentColor" stroke-width="1.5"></circle><path d="M14.9697 16.0303C15.2626 16.3232 15.7374 16.3232 16.0303 16.0303C16.3232 15.7374 16.3232 15.2626 16.0303 14.9697L15.5 15.5L14.9697 16.0303ZM12 12L11.4697 12.5303L14.9697 16.0303L15.5 15.5L16.0303 14.9697L12.5303 11.4697L12 12Z" fill="currentColor"></path></svg></button>');
+  q.classList.add('stools__in'); tools.append(q);
+  h1.parentElement.after(tools);
+  const bar = document.createElement('div'); bar.className = 'sbar';
+  const V = [['all', 'All', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M8 5.3335V14.6668M4.00293 9.3335L4 14.6668M16 7.3335V14.6668M11.9985 11.3335V14.6668" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>'], ['docs', 'Documents', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>'], ['conv', 'Connectors', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 3.25C11.2426 3.25 12.25 4.25736 12.25 5.5C12.25 6.74264 11.2426 7.75 10 7.75C8.75736 7.75 7.75 6.74264 7.75 5.5C7.75 4.25736 8.75736 3.25 10 3.25Z" stroke="currentColor" stroke-width="1.5"></path><path d="M5.5 12.25C6.74264 12.25 7.75 13.2574 7.75 14.5C7.75 15.7426 6.74264 16.75 5.5 16.75C4.25736 16.75 3.25 15.7426 3.25 14.5C3.25 13.2574 4.25736 12.25 5.5 12.25Z" stroke="currentColor" stroke-width="1.5"></path><path d="M14.5 12.25C15.7426 12.25 16.75 13.2574 16.75 14.5C16.75 15.7426 15.7426 16.75 14.5 16.75C13.2574 16.75 12.25 15.7426 12.25 14.5C12.25 13.2574 13.2574 12.25 14.5 12.25Z" stroke="currentColor" stroke-width="1.5"></path><path d="M4.75 12.25C4.75 12.6642 5.08579 13 5.5 13C5.91421 13 6.25 12.6642 6.25 12.25H5.5H4.75ZM13.75 12.25C13.75 12.6642 14.0858 13 14.5 13C14.9142 13 15.25 12.6642 15.25 12.25H14.5H13.75ZM10 7.375H9.25V10H10H10.75V7.375H10ZM10 10V9.25H7.75V10V10.75H10V10ZM7.75 10V9.25C6.09316 9.25 4.75 10.5931 4.75 12.25H5.5H6.25C6.25 11.4215 6.92157 10.75 7.75 10.75V10ZM10 10V10.75H12.25V10V9.25H10V10ZM12.25 10V10.75C13.0785 10.75 13.75 11.4215 13.75 12.25H14.5H15.25C15.25 10.5931 13.9069 9.25 12.25 9.25V10Z" fill="currentColor"></path></svg>']];
+  bar.innerHTML = V.map(([k, l, i]) => '<button type="button" class="sbar__c" data-sv="' + k + '">' + i + '<span>' + l + '</span></button>').join('');
+  wrap.before(bar);
+  const sync = () => { const on = document.querySelector('#srcTabs [aria-selected="true"]'); bar.querySelectorAll('[data-sv]').forEach(b => b.classList.toggle('is-on', !!on && on.dataset.fst === b.dataset.sv)); };
+  bar.addEventListener('click', (e) => { const b = e.target.closest('[data-sv]'); if (!b) return; const t = document.querySelector('#srcTabs [data-fst="' + b.dataset.sv + '"]'); if (t) t.click(); sync(); });
+  new MutationObserver(sync).observe($('srcTabs'), { childList: true, subtree: true, attributes: true });
+  sync();
+  const input = q.querySelector('input'), qb = tools.querySelector('.stools__q');
+  const open = (on) => { tools.classList.toggle('is-searching', on); qb.setAttribute('aria-expanded', String(on)); };
+  qb.addEventListener('click', () => { const on = !tools.classList.contains('is-searching'); open(on); if (on) input.focus(); else if (input.value) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); } });
+  input.addEventListener('focus', () => open(true));
+  input.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== input && !input.value.trim()) open(false); }, 150));
+})();
 """)
 
 
@@ -1477,7 +1540,7 @@ QUESTIONS_PAGE = dict(
 
   /* rows like Build: grey cards, avatar, tags, count pill */
   .tlist{padding-bottom:8px}
-  .titem.is-row{grid-template-columns:32px minmax(0,1fr) auto;column-gap:12px;row-gap:8px;margin:8px 8px 0;width:calc(100% - 16px);padding:14px;border:0;border-radius:12px;background:#F7F6F4;align-items:center}
+  .titem.is-row{grid-template-columns:32px minmax(0,1fr) auto;column-gap:12px;row-gap:8px;margin:8px 8px 0;width:calc(100% - 16px);padding:14px;border:0;border-radius:12px;background:#F7F7F7;align-items:center}
   .titem.is-row:hover{background:#F0EEEB}
   .titem.is-row.is-sel{background:var(--panel);box-shadow:inset 3px 0 0 var(--rose),0 0 0 1px var(--line-2),0 6px 16px -12px rgba(36,26,20,.4)}
   .titem.is-row.is-sel::before{display:none}
@@ -1537,7 +1600,7 @@ QUESTIONS_PAGE = dict(
   .titem.has-ic .tn{grid-column:3}
   .th + .titem,.tgroup .titem:first-of-type{border-top:0}
   .titem:hover{background:var(--bg-soft)}
-  .titem.is-sel{background:#F4F3F2}
+  .titem.is-sel{background:#FAFAFA}
   .titem.is-sel::before{display:none!important}
   .titem.is-sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rose)}
   .titem .tic{grid-row:1/3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
@@ -1732,6 +1795,37 @@ QUESTIONS_PAGE = dict(
   @media (max-width:1100px){.crow{grid-template-columns:minmax(120px,1fr) minmax(100px,.8fr) minmax(200px,1.4fr)}.crow > :nth-child(3),.crow > :nth-child(5){display:none}}
   @media (max-width:1000px){.wrap2,.owrap{grid-template-columns:1fr}.tlist,.ocol{position:static}.dsplit{grid-template-columns:1fr}.dbody{padding:24px 22px}.dfoot{padding:16px 22px}.keys{display:none}}
   @media (max-width:640px){.plot{margin-left:46px;margin-right:16px}.crow{grid-template-columns:1fr 1fr;padding:16px 18px}.crow > :nth-child(4){grid-column:1/-1}.crow.hdr{display:none}.merge{grid-template-columns:1fr}.merge > .ico{display:none}}
+  /* Insights, like the inbox: small title, view chips, list and detail edge to edge, inbox type sizes */
+  main.wrap:has(> .utabs) > .head .label,main.wrap:has(> .utabs) > .head h1 + p{display:none}
+  main.wrap:has(> .utabs) > .head h1{font:600 1.1rem/1.3 var(--body);letter-spacing:-.01em;margin:0}
+  main.wrap:has(> .utabs) > .head .fsbtn{width:40px;height:40px;padding:0;border-radius:50%;border:0;background:#F2F2F2;justify-content:center}
+  main.wrap:has(> .utabs) > .head .fsbtn span{display:none}
+  .utabs{margin:0 -36px 0;padding:14px 20px;gap:8px;border-bottom:0}
+  .utab{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border:1px dashed #E0E0E0;border-radius:10px;background:#fff;font:500 .86rem/1 var(--body);color:#6A6B6D}
+  .utab:hover{background:#F7F7F7;border-color:#E0E0E0;color:var(--ink)}
+  .utab[aria-selected="true"]{border-style:solid;border-color:#E0E0E0;background:#F2F2F2;color:var(--ink)}
+  .utab svg{width:18px;height:18px}
+  .utab svg.gapic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .ihead{margin:12px 0 12px}
+  .wrap2{gap:0;margin:0 -36px;border-top:1px solid var(--color-border-list);align-items:stretch}
+  .wrap2 > .tlist{position:sticky;top:0;border:0;border-right:1px solid var(--color-border-list);border-radius:0;background:transparent;max-height:calc(100vh - 210px);overflow:auto}
+  .wrap2 > .tlist .th{padding:12px 20px;border-bottom:0;font-size:.78rem}
+  .wrap2 > section{min-width:0}
+  .wrap2 .dcard{border:0;border-radius:0;background:transparent}
+  .wrap2 .dbody{padding:22px 28px}
+  .titem.is-row{margin:0 10px 4px;width:calc(100% - 20px);padding:14px 16px;border-radius:16px;background:transparent;grid-template-columns:minmax(0,1fr) auto}
+  .titem.is-row:hover{background:#FCFCFC}
+  .titem.is-row.is-sel{background:#FAFAFA;box-shadow:none}
+  .titem.is-row .rav{display:none}
+  .titem.is-row b{grid-column:1;font-size:13px;font-weight:550;color:#5E5F61;line-height:1.4}
+  .titem.is-row .tmeta{grid-column:1}
+  .titem.is-row .tside{grid-column:2}
+  .titem.is-row .tmeta .badge{height:24px;padding:0 9px;border:0;border-radius:7px;font-size:.74rem;font-weight:500;letter-spacing:0;text-transform:none;background:#F2F2F2;color:#6A6B6D}
+  .wrap2 .dcard h2{font:600 14px/1.4 var(--body);letter-spacing:0;margin:0 0 6px}
+  .wrap2 .dsub{font-size:13px}
+  .wrap2 .dnum b{font-size:1.6rem}
+  .wrap2 .dnum span{font-size:.76rem}
+  .wrap2 .dcard p,.wrap2 .dcard li{font-size:13px}
 """,
   body=r"""
     <div class="head">
@@ -1744,10 +1838,10 @@ QUESTIONS_PAGE = dict(
       <button class="btn btn--secondary btn--sm fsbtn" id="fsBtn" type="button" aria-pressed="false" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Full screen</span></button>
     </div>
     <div class="utabs" role="tablist" aria-label="Insights">
-      <button class="utab" role="tab" data-tab="q" aria-selected="true">Recurring questions</button>
-      <button class="utab" role="tab" data-tab="g" aria-selected="false">Knowledge gaps</button>
-      <button class="utab" role="tab" data-tab="t" aria-selected="false">Trends</button>
-      <button class="utab" role="tab" data-tab="o" aria-selected="false">Opportunities</button>
+      <button class="utab" role="tab" data-tab="q" aria-selected="true"><svg class="rvic" aria-hidden="true"  viewBox="0 0 20 20" fill="none"><path d="M10 16.75C13.728 16.75 16.75 13.728 16.75 10C16.75 6.27208 13.728 3.25 10 3.25C6.27208 3.25 3.25 6.27208 3.25 10C3.25 13.728 6.27208 16.75 10 16.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 13V13.0075" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M10.0005 10.75C10.0005 9.5206 11.5005 9.94893 11.5005 8.5C11.5005 7.67157 10.8289 7 10.0005 7C9.44525 7 8.96052 7.30165 8.70117 7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Recurring questions</button>
+      <button class="utab" role="tab" data-tab="g" aria-selected="false"><svg class="rvic gapic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3a2 2 0 1 0 4 0h2v6h-3a2 2 0 1 0 0 4h3v5h-6v-2a2 2 0 1 0-4 0v2H3v-6h2a2 2 0 1 0 0-4H3V3h6Z"/></svg>Knowledge gaps</button>
+      <button class="utab" role="tab" data-tab="t" aria-selected="false"><svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M8 5.3335V14.6668M4.00293 9.3335L4 14.6668M16 7.3335V14.6668M11.9985 11.3335V14.6668" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Trends</button>
+      <button class="utab" role="tab" data-tab="o" aria-selected="false"><svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M7.5 5L8.53131 7.78706C8.73388 8.3345 9.1655 8.76612 9.71294 8.96869L12.5 10L9.71294 11.0313C9.1655 11.2339 8.73388 11.6655 8.53131 12.2129L7.5 15L6.46869 12.2129C6.26612 11.6655 5.8345 11.2339 5.28706 11.0313L2.5 10L5.28706 8.96869C5.8345 8.76612 6.26612 8.3345 6.46869 7.78706L7.5 5Z" fill="currentColor"></path><path d="M13.5 3L14.0157 4.39353C14.1169 4.66725 14.3327 4.88306 14.6065 4.98435L16 5.5L14.6065 6.01565C14.3327 6.11694 14.1169 6.33275 14.0157 6.60647L13.5 8L12.9843 6.60647C12.8831 6.33275 12.6673 6.11694 12.3935 6.01565L11 5.5L12.3935 4.98435C12.6673 4.88306 12.8831 4.66725 12.9843 4.39353L13.5 3Z" fill="currentColor"></path><path d="M13.5 12L14.0157 13.3935C14.1169 13.6673 14.3327 13.8831 14.6065 13.9843L16 14.5L14.6065 15.0157C14.3327 15.1169 14.1169 15.3327 14.0157 15.6065L13.5 17L12.9843 15.6065C12.8831 15.3327 12.6673 15.1169 12.3935 15.0157L11 14.5L12.3935 13.9843C12.6673 13.8831 12.8831 13.6673 12.9843 13.3935L13.5 12Z" fill="currentColor"></path></svg>Opportunities</button>
     </div>
 
     <section id="tabQ">
@@ -2171,7 +2265,7 @@ show(Object.keys(HASH).find(k => HASH[k] === location.hash) || 'q');
 
 # ============================================================ REVIEW
 REVIEW = dict(
-  active='review', title='Build · Review',
+  active='review', title='Inbox · Review',
   css=r"""
   .fromins{display:flex;align-items:flex-start;gap:14px;margin:0 0 18px;padding:16px 20px;border-radius:14px;border:1px solid rgba(198,60,84,.3);background:rgba(198,60,84,.05)}
   .fromins > div{flex:1;min-width:0}
@@ -2203,7 +2297,7 @@ REVIEW = dict(
   .list .tabs{padding:0 10px;margin:0}
   .list .tab{padding:12px 8px;font-size:.8rem;white-space:nowrap}
   .items{list-style:none;margin:0;padding:8px;overflow:auto;display:grid;gap:6px;align-content:start}
-  .item{padding:14px 14px;border-radius:12px;cursor:pointer;display:grid;row-gap:8px;align-items:start;background:#F7F6F4}
+  .item{padding:14px 14px;border-radius:12px;cursor:pointer;display:grid;row-gap:8px;align-items:start;background:#F7F7F7}
   .item:hover{background:#F0EEEB}
   :root[data-theme="dark"] .item{background:rgba(255,255,255,.04)}
   :root[data-theme="dark"] .item:hover{background:rgba(255,255,255,.07)}
@@ -2618,7 +2712,7 @@ REVIEW = dict(
   .kasg__note{margin:0 10px 8px;font-size:.76rem;line-height:1.45;color:var(--muted)}
   .kasg__o{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:9px;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
   .kasg__o:hover,.kasg__o:focus-visible{background:var(--bg-soft);outline:none}
-  .kasg__o[aria-checked="true"]{background:#F4F3F2}
+  .kasg__o[aria-checked="true"]{background:#F2F2F2}
   .kasg__t{flex:1;min-width:0;display:grid;gap:1px}
   .kasg__t b{font-size:.84rem;font-weight:600}
   .kasg__t small{font-size:.72rem;color:var(--muted)}
@@ -2651,7 +2745,7 @@ REVIEW = dict(
   .lhead__add:hover{background:#3a2e27;border-color:#3a2e27}
   .lhead__add:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .lhead__add svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-  .items.is-adding .item.is-sel{background:#F7F6F4;box-shadow:none}
+  .items.is-adding .item.is-sel{background:#F7F7F7;box-shadow:none}
   :root[data-theme="dark"] .items.is-adding .item.is-sel{background:rgba(255,255,255,.04)}
   .lhead{position:relative}
   .kaddpop{position:absolute;top:calc(100% + 2px);right:10px;z-index:30;width:min(360px,calc(100vw - 32px));padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 24px 50px -22px rgba(36,26,20,.45)}
@@ -2822,8 +2916,8 @@ REVIEW = dict(
     .kjump{bottom:72px}
   }
   /* selected card: a soft tint, no outline or bar */
-  .list .item.is-sel,.kr .list .items .item.is-sel{box-shadow:none;background:#F4F3F2}
-  .list .item.is-sel:hover{background:#EEEDEC}
+  .list .item.is-sel,.kr .list .items .item.is-sel{box-shadow:none;background:#FAFAFA}
+  .list .item.is-sel:hover{background:#F5F5F5}
   :root[data-theme="dark"] .list .item.is-sel{background:rgba(255,255,255,.06)}
   :root[data-theme="dark"] .list .item.is-sel{background:rgba(255,255,255,.06)}
   /* list header in two groups: title on white; search, sort, filter and tabs in a light band */
@@ -3381,7 +3475,7 @@ REVIEW = dict(
   .list .kjump .kjump__b:not([hidden]) + .kjump__b:not([hidden]){position:relative;margin-top:1px}
   .list .kjump .kjump__b:not([hidden]) + .kjump__b:not([hidden])::before{content:"";position:absolute;top:-1px;left:8px;right:8px;height:1px;background:rgba(36,26,20,.1)}
   :root[data-theme="dark"] .list .kjump{background:rgba(30,24,21,.78);border-color:rgba(255,255,255,.08)}
-  :root[data-theme="dark"] .list .kjump .kjump__b{color:#F8F6F5}
+  :root[data-theme="dark"] .list .kjump .kjump__b{color:#F7F7F7}
   .rwho{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 .58rem/1 var(--body);letter-spacing:.02em;box-shadow:0 0 0 2px var(--panel);cursor:default}
   /* assigned: the reviewer's initials and first name, so it reads as a person at a glance */
   .badge.badge--asg{display:inline-flex;align-items:center;gap:5px;padding:0 8px 0 2px;background:#FDECEF;color:var(--color-text-brand,#A82E45);text-transform:none;letter-spacing:0;font-weight:700}
@@ -3404,7 +3498,7 @@ REVIEW = dict(
   .kmm__seg--0{background:#E9E4E1}
   .kmm__o{display:grid;grid-template-columns:18px 1fr auto;grid-template-rows:auto auto;column-gap:12px;row-gap:7px;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
   .kmm__o:hover,.kmm__o:focus-visible{background:var(--bg-soft);outline:none}
-  .kmm__o[aria-checked="true"]{background:#F4F3F2}
+  .kmm__o[aria-checked="true"]{background:#F2F2F2}
   .kmm__o .prio{margin:0;justify-self:center}
   .kmm__o + .kmm__o{margin-top:2px}
   .kmm__all{width:13px;height:13px;border-radius:50%;border:1.8px solid var(--ink);justify-self:center}
@@ -3607,6 +3701,148 @@ REVIEW = dict(
   .krej[hidden]{display:none}
   .krej textarea{min-height:80px;resize:vertical}
   .kdone{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;font-size:.84rem;font-weight:600;color:var(--success)}
+  /* ===== Review, inbox layout: card rows (meta line, title, pills) and a question card ===== */
+  /* ===== Review: the inbox fills the page, one white panel next to the sidebar (header, list, answer) ===== */
+  @media (min-width:1001px){
+    main.wrap:has(> .kr:not([hidden]) > .rv),main.wrap:has(> .rv:not([hidden])){max-width:none;height:calc(100vh - 24px);margin:12px 12px 12px 0;padding:0;display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -34px rgba(36,26,20,.3)}
+    body.is-fs main.wrap:has(> .kr:not([hidden]) > .rv),body.is-fs main.wrap:has(> .rv:not([hidden])){margin-left:12px;padding:0}
+    main.wrap > .kr{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+    main.wrap > .head,main.wrap > .kr > .head,body.is-fs main.wrap > .head,body.is-fs main.wrap > .kr > .head{position:relative;top:auto;flex:none;margin:0!important;padding:14px 24px!important;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-bottom:1px solid var(--list-line)}
+    main.wrap > .rv,main.wrap > .kr > .rv{flex:1 1 auto;min-height:0;height:auto;margin:0;gap:0;align-items:stretch}
+    main.wrap > .rv > .list,main.wrap > .kr > .rv > .list,main.wrap > .rv > .detail,main.wrap > .kr > .rv > .detail,
+    body.is-fs main.wrap > .rv > .detail,body.is-fs main.wrap > .kr > .rv > .detail{position:relative!important;top:auto!important;height:100%!important;min-height:0;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+    main.wrap > .rv > .list,main.wrap > .kr > .rv > .list{border-right:1px solid var(--list-line)!important}
+    main.wrap > .rv > .detail .kfoot,main.wrap > .kr > .rv > .detail .kfoot{border-radius:0}
+  }
+  :root[data-theme="dark"] main.wrap:has(> .kr:not([hidden]) > .rv),:root[data-theme="dark"] main.wrap:has(> .rv:not([hidden])){background:var(--panel)}
+  /* Review: top bar ("Inbox" + sort, filter, search), quick filters, then the grey filter bar */
+  .kr > .head .label,main.wrap:has(> .rv) > .head .label{display:none}
+  .kr > .head > div:first-child,main.wrap:has(> .rv) > .head > div:first-child{flex:none}
+  .kr > .head h1,main.wrap:has(> .rv) > .head h1{display:flex;align-items:center;gap:8px;margin:0;font:600 1.1rem/1.3 var(--body);letter-spacing:-.01em}
+  .kr > .head,main.wrap:has(> .rv) > .head{min-height:0;padding-top:10px!important;padding-bottom:10px!important;gap:10px}
+  .list.has-tb > .lhead,.list.has-tb > .lfind,.list.has-tb > .ktabrow{display:none!important}
+  .rvtools{display:flex;align-items:center;gap:2px;flex:none;margin-left:6px}
+  .rvtools .ksort,.rvtools .lfdrop,.rvtools__add{position:relative}
+  .rvtools .kpill__b,.rvtools__b{position:relative;display:grid;place-items:center;width:34px!important;height:34px!important;padding:0!important;border:0!important;border-radius:10px;background:transparent!important;color:var(--ink);cursor:pointer;box-shadow:none!important}
+  .rvtools .kpill__b,.rvtools__b{color:#6A6B6D!important}
+  .rvtools .kpill__b:hover,.rvtools__b:hover,.rvtools .kpill__b[aria-expanded="true"],.rvtools__b[aria-expanded="true"]{background:#F2F2F2!important}
+  .rvtools .kpill__b > span:not(.lfbtn__n){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .rvtools .kpill__b svg,.rvtools__b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .rvtools .lfbtn__n:not(:empty){position:absolute;top:3px;right:3px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;background:var(--color-bg-action,#A82E45);color:#fff;font:700 .58rem/14px var(--body);text-align:center}
+  .rvtools .lfmenu{left:0;right:auto;top:calc(100% + 6px)}
+  .rvtools .kpill__b.is-on svg{display:block!important;opacity:1!important}
+  .rvtools .kpill__b.is-on{color:var(--ink)!important}
+  .rvtools .lfsearch{display:none;width:280px;margin-left:4px}
+  .rvtools.is-searching .lfsearch{display:flex;animation:rvqIn .15s ease}
+  .rvtools .lfsearch .text{height:34px}
+  @keyframes rvqIn{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+  .rvtools__add .lhead__add{position:relative;width:34px;height:34px;padding:0;border-radius:50%}
+  .rvtools__add .lhead__add > span{display:none}
+  .rvtools__add .kaddpop{right:0;left:auto;top:calc(100% + 8px)}
+  .rvtools [data-tip]::after,.rvtools__add [data-tip]::after,.rvbar [data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-3px);z-index:30;white-space:pre;padding:6px 10px;border-radius:8px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:600 .76rem/1.2 var(--body);opacity:0;pointer-events:none;transition:opacity .12s,transform .12s}
+  .rvtools [data-tip]:hover::after,.rvtools [data-tip]:focus-visible::after,.rvbar [data-tip]:hover::after{opacity:1;transform:translate(-50%,0)}
+  .rvtools [aria-expanded="true"]::after{display:none}
+  .rvbar{flex:none;display:flex;flex-direction:column;gap:10px;padding:14px 20px 12px;border-bottom:1px solid var(--list-line)}
+  .rvq{display:flex;flex-wrap:wrap;gap:8px}
+  .rvq:empty{display:none}
+  .rvq__c{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border:1px dashed #E0E0E0;border-radius:10px;background:#fff;font:500 .86rem/1 var(--body);color:#6A6B6D;cursor:pointer;transition:background-color .12s,border-color .12s,color .12s}
+  .rvq__c:hover{background:#F7F7F7;color:var(--ink)}
+  .rvq__c.is-on{border-style:solid;border-color:#E0E0E0;background:#F2F2F2;color:var(--ink)}
+  .rvq__c svg{width:18px;height:18px}
+  .rvq__c svg:not(.rvic){fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .rvq__c svg.is-fill{color:#1A1C1F}.rvq__c.is-on svg{color:var(--ink)}
+  .rvq__c em{font-style:normal;font-size:.78rem;color:#A3A3A3;margin-left:2px}
+  .rvq__c.is-on em{color:#858688}
+  .rvq__c[hidden],.rvf[hidden],.rvst[hidden]{display:none!important}
+  .rvq__c{border-color:#E0E0E0;color:#6A6B6D}
+  .rvq__c svg.is-fill{color:#858688}
+  .rvf{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:46px;padding:5px 8px;border-radius:14px;background:#F2F2F2}
+  .rvst{position:relative;display:inline-flex;align-items:stretch;height:34px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(36,26,20,.06)}
+  .rvst > :not(.rvst__m){display:inline-flex;align-items:center;gap:7px;padding:0 12px;border:0;background:none;font:500 .86rem/1 var(--body);color:#6A6B6D}
+  .rvst > :not(.rvst__m) + :not(.rvst__m){border-left:1px solid #EBEBEB}
+  .rvst svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .rvst__v{cursor:pointer;color:var(--ink)!important}.rvst__v b{font-weight:600}
+  .rvst__v:hover,.rvst__x:hover{background:#F7F7F7}
+  .rvst__x{cursor:pointer;padding:0 10px!important;border-radius:0 10px 10px 0}
+  .rvst__x[hidden]{display:none}
+  .rvst__m{position:absolute;top:calc(100% + 6px);left:0;z-index:40;display:flex;flex-direction:column;min-width:220px;padding:6px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 18px 40px -20px rgba(36,26,20,.35)}
+  .rvst__m[hidden]{display:none}
+  .rvst__m button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;padding:0 10px;border:0;border-radius:9px;background:none;font:500 .88rem/1 var(--body);color:var(--ink);cursor:pointer;text-align:left}
+  .rvst__m button:hover{background:#F2F2F2}
+  .rvst__m button[aria-checked="true"]{background:#F2F2F2;font-weight:650}
+  .rvst__m em{font-style:normal;font-size:.78rem;color:var(--muted)}
+  .rvf__chips{display:contents}
+  .rvf .lfactive{display:contents}
+  .rvf .lfactive[hidden]{display:none}
+  .rvf .lfchip{display:inline-flex;align-items:center;gap:6px;height:34px;margin:0;padding:0 6px 0 12px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(36,26,20,.06);font:600 .84rem/1 var(--body);color:var(--ink)}
+  .rvf .lfchip button{width:22px;height:22px;border:0;border-radius:6px;background:none;color:#858688;font-size:1rem;cursor:pointer}
+  .rvf .lfchip button:hover{background:#F2F2F2;color:var(--ink)}
+  .rvf .lfreset{display:none}
+  .rvf__more{position:relative;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:10px;background:none;color:#6A6B6D;cursor:pointer}
+  .rvf__more:hover{background:#EBEBEB;color:var(--ink)}
+  .rvf__more svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+  .rvf__sp{flex:1}
+  .rvf__clear{height:34px;padding:0 12px;border:0;border-radius:10px;background:none;font:500 .88rem/1 var(--body);color:#6A6B6D;cursor:pointer}
+  .rvf__clear:hover{background:#EBEBEB;color:var(--ink)}
+  .rvf__clear[hidden]{display:none}
+  :root[data-theme="dark"] .rvq__c,:root[data-theme="dark"] .rvst,:root[data-theme="dark"] .rvf .lfchip,:root[data-theme="dark"] .rvst__m{background:var(--panel);border-color:var(--line)}
+  :root[data-theme="dark"] .rvf{background:rgba(255,255,255,.05)}
+  /* Review list: no dividers, airy rows, the selected one is a rounded light-grey card */
+  .rv > .list.has-tb .items{padding:8px 10px 14px}
+  .rv > .list.has-tb .items .item{margin:0 0 4px;padding:16px 16px!important;border:0!important;border-radius:16px;background:transparent;box-shadow:none!important;row-gap:8px}
+  .rv > .list.has-tb .items .item::before,.rv > .list.has-tb .items .item::after{content:none!important}
+  .rv > .list.has-tb .items .item:hover{background:#FCFCFC}
+  .rv > .list.has-tb .items .item.is-sel:hover{background:#F7F7F7!important}
+  .rv > .list.has-tb .items .item.is-sel,.kr .rv > .list.has-tb .items .item.is-sel,.wrap > .rv > .list.has-tb .items .item.is-sel,
+  .rv > .list.has-tb .items .item.is-sel.is-approved,.wrap > .rv > .list.has-tb .items .item.is-sel.is-approved{background:#FAFAFA!important;box-shadow:none!important}
+  .srcb svg.srcic{width:16px;height:16px;fill:none;stroke:none}
+  /* row avatars hidden for now: title and tags start at the left edge */
+  .rv > .list.has-tb .items .item > .rav{display:none!important}
+  .rv > .list.has-tb .items .item.has-av{grid-template-columns:minmax(0,1fr)!important}
+  .rv > .list.has-tb .items .item.has-av.has-side,.rv > .list.has-tb .items .item.has-av.is-failed{grid-template-columns:minmax(0,1fr) auto!important}
+  .rv > .list.has-tb .items .item.has-av > b,.rv > .list.has-tb .items .item.has-av > .meta,.rv > .list.has-tb .items .item.has-av > .kmeta{grid-column:1!important}
+  /* the row never moves: the select box shows in the top-right corner, source count and assignee sit on the tags line */
+  .rv > .list.has-tb .items .item.has-av > .rside,.rv > .list.has-tb .items .item.has-av > .fstate{grid-column:2!important;grid-row:2!important;align-self:center}
+  .rv > .list.has-tb .items .item.has-av > b{grid-column:1 / -1!important;padding-right:28px}
+  .rv > .list.has-tb .items .item > .rside{display:flex!important;flex-direction:row!important;align-items:center;gap:8px}
+  .rv > .list.has-tb .items .item > .rside .rwho{width:22px;height:22px}
+  .rv > .list.has-tb .items .item > .bk{left:auto;right:14px;top:14px;width:18px;height:18px;border-radius:6px}
+  .rv > .list.has-tb .items .item > b{font-size:13px;font-weight:550;color:#5E5F61}
+  .rv > .list.has-tb .items .item .meta .badge{height:26px;padding:0 10px;border:0;border-radius:8px;font-size:.78rem;font-weight:500;letter-spacing:0;text-transform:none}
+  .rv > .list.has-tb .items .item .meta .badge--tag{background:#F2F2F2;color:#6A6B6D}
+  .rv > .list.has-tb .items .item.is-sel .meta .badge--tag{background:#EBEBEB}
+  :root[data-theme="dark"] .rv > .list.has-tb .items .item.is-sel{background:rgba(255,255,255,.06)!important}
+  .dhd{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1 1 auto;overflow:hidden}
+  .dhd b{min-width:60px;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem;font-weight:600;color:var(--ink)}
+  .dhd span{display:none}
+  .khead > .meta:has(.dhd),.kbody > .meta:has(.dhd){flex:1 1 auto;min-width:0;flex-wrap:nowrap!important}
+  /* detail: the question card */
+  .qcard{margin:4px 0 16px;padding:6px 0 4px;border:0;border-radius:0;background:transparent;box-shadow:none}
+  .detail .kbody .qcard > h2,.wrap > .rv .detail .kbody .qcard > h2{position:static!important;margin:0!important;padding:0!important;background:none!important;font-size:14px;line-height:1.4;box-shadow:none!important;border:0!important}
+  .qcard__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 16px;font-size:.82rem;color:var(--muted)}
+  .qcard__meta .kpwhy,.detail .kpwhy{display:none!important}
+  .qcard__meta:not(:has(> :not(.kpwhy))){display:none}
+  .detail .kbody .qcard > h2,.wrap > .rv .detail .kbody .qcard > h2{margin-bottom:12px!important}
+  .qcard__meta .badge{height:24px;padding:0 9px;border-radius:7px;font-size:.74rem;font-weight:600;text-transform:none;letter-spacing:0}
+  .qcard .kstick{position:static!important;margin:0;padding:6px 18px 14px;border-radius:14px;background:#F7F7F7}
+  .qcard .kstick .qcard__h{position:static!important;display:inline-flex;align-items:center;gap:6px;margin:6px 0 6px!important;padding:0!important;background:none!important;font:600 .86rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--ink-2,#1A1C1F);cursor:pointer;border:0!important;box-shadow:none!important}
+  .qcard__chev{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+  .qcard .kstick .answer,.detail .qcard .kstick .answer{max-width:none;margin:0;padding:4px 0 0!important;border:0!important;background:none!important;box-shadow:none!important}
+  .qcard .kstick.is-shut .answer{display:none}
+  .detail .qcard .kstick .answer,.detail .qcard .kstick .answer p,.detail .qcard .kstick .answer li{font-size:13px;line-height:1.65}
+  /* the "Describe your change" bar stays pinned to the bottom of the answer panel, above the action bar */
+  .detail .kbody > .khw--read{position:sticky;bottom:-24px;z-index:4;margin:auto -26px -24px;padding:12px 26px 16px;background:var(--kbg,#fff);box-shadow:none}
+  .kcompose{position:relative;margin:12px 0 0;border:1px solid var(--line);border-radius:16px;background:#fff;transition:border-color .15s,box-shadow .15s}
+  .kcompose:focus-within{border-color:var(--line-2);box-shadow:0 0 0 3px rgba(36,26,20,.05)}
+  .kcompose textarea{display:block;width:100%;min-height:76px;padding:14px 58px 14px 16px;border:0;border-radius:16px;background:transparent;font:inherit;font-size:.92rem;line-height:1.5;color:var(--ink);resize:none;outline:0}
+  .kcompose textarea::placeholder{color:#A3A3A3}
+  .kcompose button{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}
+  .kcompose button:hover{background:#F2F2F2}
+  .kcompose button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .kevid.qcard2{margin:0 0 16px;padding:16px 18px;border:1px solid var(--line);border-radius:20px;background:#fff}
+  .kevid.qcard2 > .seclbl{margin:0 0 12px;font:600 .9rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+  :root[data-theme="dark"] .qcard,:root[data-theme="dark"] .kevid.qcard2,:root[data-theme="dark"] .kcompose,:root[data-theme="dark"] .kcompose button{background:#1E1917}
+  :root[data-theme="dark"] .qcard .kstick{background:#262019}
 """,
   body=r"""
     <div class="kr" id="kr" hidden></div>
@@ -3712,9 +3948,153 @@ function filterEmpty(prio, asn, searching) {
 document.addEventListener('mouseover', (e) => { const b = e.target.closest && e.target.closest('.list .items .item > b'); if (!b) return;
   if (b.scrollWidth > b.clientWidth + 1) b.title = b.textContent.trim(); else b.removeAttribute('title'); });
 // who a draft is assigned to, on the right of its row: initials in their colour, full name on hover
+// Review: top bar like a mail inbox. "Inbox" with sort, filter and search icons beside it; under it quick filters,
+// then one grey bar with the status (the old tabs), the active filters and Clear.
+const RVQ = []; // Assigned to me lives in the filter menu (Assignee)
+// one chip per view, in tab order: To review, Needs a person, Approved, Gaps
+const RVV = [['To review', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.1436 3.77861C8.45957 1.66169 11.5404 1.66169 12.8564 3.77861L17.9877 12.0334C19.3805 14.2738 17.7694 17.1723 15.1313 17.1723H4.86865C2.23067 17.1723 0.619572 14.2738 2.01225 12.0334L7.1436 3.77861ZM10.0002 7.08232C10.4646 7.08232 10.841 7.45876 10.841 7.92314V10.4456C10.841 10.91 10.4646 11.2864 10.0002 11.2864C9.53583 11.2864 9.15939 10.91 9.15939 10.4456V7.92314C9.15939 7.45876 9.53583 7.08232 10.0002 7.08232ZM8.94918 12.9681C8.94918 12.3876 9.41971 11.9171 10.0002 11.9171C10.5807 11.9171 11.0512 12.3876 11.0512 12.9681C11.0512 13.5486 10.5807 14.0191 10.0002 14.0191C9.41971 14.0191 8.94918 13.5486 8.94918 12.9681Z" fill="currentColor"></path></svg>'],
+  ['Needs a person', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 16.75C13.728 16.75 16.75 13.728 16.75 10C16.75 6.27208 13.728 3.25 10 3.25C6.27208 3.25 3.25 6.27208 3.25 10C3.25 13.728 6.27208 16.75 10 16.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 13V13.0075" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M10.0005 10.75C10.0005 9.5206 11.5005 9.94893 11.5005 8.5C11.5005 7.67157 10.8289 7 10.0005 7C9.44525 7 8.96052 7.30165 8.70117 7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>'],
+  ['Approved', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M7.5 5L8.53131 7.78706C8.73388 8.3345 9.1655 8.76612 9.71294 8.96869L12.5 10L9.71294 11.0313C9.1655 11.2339 8.73388 11.6655 8.53131 12.2129L7.5 15L6.46869 12.2129C6.26612 11.6655 5.8345 11.2339 5.28706 11.0313L2.5 10L5.28706 8.96869C5.8345 8.76612 6.26612 8.3345 6.46869 7.78706L7.5 5Z" fill="currentColor"></path><path d="M13.5 3L14.0157 4.39353C14.1169 4.66725 14.3327 4.88306 14.6065 4.98435L16 5.5L14.6065 6.01565C14.3327 6.11694 14.1169 6.33275 14.0157 6.60647L13.5 8L12.9843 6.60647C12.8831 6.33275 12.6673 6.11694 12.3935 6.01565L11 5.5L12.3935 4.98435C12.6673 4.88306 12.8831 4.66725 12.9843 4.39353L13.5 3Z" fill="currentColor"></path><path d="M13.5 12L14.0157 13.3935C14.1169 13.6673 14.3327 13.8831 14.6065 13.9843L16 14.5L14.6065 15.0157C14.3327 15.1169 14.1169 15.3327 14.0157 15.6065L13.5 17L12.9843 15.6065C12.8831 15.3327 12.6673 15.1169 12.3935 15.0157L11 14.5L12.3935 13.9843C12.6673 13.8831 12.8831 13.6673 12.9843 13.3935L13.5 12Z" fill="currentColor"></path></svg>'],
+  ['Gaps', '<svg viewBox="0 0 24 24"><path d="M9 3h6v3a2 2 0 1 0 4 0h2v6h-3a2 2 0 1 0 0 4h3v5h-6v-2a2 2 0 1 0-4 0v2H3v-6h2a2 2 0 1 0 0-4H3V3h6Z"/></svg>']];
+const rvHook = () => window.DRAPEWELL_ON ? window.__kQuick : window.__oQuick;
+function rvToolbar() {
+  document.querySelectorAll('.rv > .list:not([data-tb])').forEach(list => {
+    const row = list.querySelector(':scope > .ktabrow'), lh = list.querySelector(':scope > .lhead'), lf = list.querySelector(':scope > .lfind');
+    const rv = list.parentElement, head = rv.parentElement.querySelector(':scope > .head');
+    if (!row || !lh || !lf || !head) return;
+    if (rv.hidden || (rv.closest('[hidden]'))) { list.dataset.tb = 'skip'; return; }
+    list.dataset.tb = '1'; list.classList.add('has-tb');
+    const h1 = head.querySelector('h1');
+    const tools = document.createElement('div'); tools.className = 'rvtools';
+    const pill = lf.querySelector('.kpill'), sort = pill && pill.querySelector('.ksort'), filt = pill && pill.querySelector('.lfdrop'), find = lf.querySelector('.lfsearch');
+    const ico = (b, svg) => { const o = b.querySelector('svg'); if (o) o.outerHTML = svg; else b.insertAdjacentHTML('afterbegin', svg); };
+    if (sort) { const b = sort.querySelector('.kpill__b'); b.dataset.tip = 'Sort'; b.removeAttribute('title'); ico(b, '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4.22266 6H15.7782" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6.44531 10H13.5564" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.11133 14H10.8891" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>'); tools.append(sort); }
+    if (filt) { const b = filt.querySelector('.kpill__b'); b.dataset.tip = 'Filter'; b.removeAttribute('title'); ico(b, '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0625 8.625C13.202 8.625 14.125 7.70203 14.125 6.5625C14.125 5.42297 13.202 4.5 12.0625 4.5C10.923 4.5 10 5.42297 10 6.5625C10 7.70203 10.923 8.625 12.0625 8.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 6.5625H4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15.5 6.5625H14.125" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M8.0625 15.5C9.20203 15.5 10.125 14.577 10.125 13.4375C10.125 12.298 9.20203 11.375 8.0625 11.375C6.92297 11.375 6 12.298 6 13.4375C6 14.577 6.92297 15.5 8.0625 15.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M5.875 13.4375H4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M15.5 13.4375H10.3438" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>'); tools.append(filt); }
+    tools.insertAdjacentHTML('beforeend', '<button type="button" class="rvtools__b rvtools__q" data-tip="Search  /" aria-label="Search" aria-expanded="false"><svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="4.5" stroke="currentColor" stroke-width="1.5"></circle><path d="M14.9697 16.0303C15.2626 16.3232 15.7374 16.3232 16.0303 16.0303C16.3232 15.7374 16.3232 15.2626 16.0303 14.9697L15.5 15.5L14.9697 16.0303ZM12 12L11.4697 12.5303L14.9697 16.0303L15.5 15.5L16.0303 14.9697L12.5303 11.4697L12 12Z" fill="currentColor"></path></svg></button>');
+    if (find) tools.append(find);
+    const hb = h1 && h1.parentElement !== head ? h1.parentElement : (h1 || head.firstElementChild); hb.after(tools);
+    // add a question: top right, before the meter
+    const pop = lh.querySelector('.kaddpop'), add = lh.querySelector('.lhead__add'), aw = document.createElement('div'); aw.className = 'rvtools__add';
+    if (pop) aw.append(pop); if (add) aw.append(add);
+    const sp = head.querySelector('.spacer'); if (sp) sp.after(aw); else head.append(aw);
+    // quick filters + the grey filter bar
+    const bar = document.createElement('div'); bar.className = 'rvbar';
+    bar.innerHTML = '<div class="rvq" role="group" aria-label="Views and quick filters">' + RVQ.map(([k, l, ic]) => '<button type="button" class="rvq__c" data-rvq="' + k + '" aria-pressed="false">' + ic + '<span>' + l + '</span></button>').join('') +
+      '</div><div class="rvq rvq--tabs" role="tablist" aria-label="Views">' + RVV.map(([l, ic], n) => '<button type="button" class="rvq__c" role="tab" data-rvv="' + n + '" aria-selected="false" tabindex="-1">' + ic + '<span>' + l + '</span><em></em></button>').join('') + '</div>' +
+      '<div class="rvf"><span class="rvst"><span class="rvst__k"><svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4.22266 6H15.7782" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6.44531 10H13.5564" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.11133 14H10.8891" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Status</span>' +
+      '<button type="button" class="rvst__v" aria-haspopup="true" aria-expanded="false"><b></b></button>' +
+      '<button type="button" class="rvst__x" aria-label="Back to Review" data-tip="Back to Review"><svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M6 6L14 14M14 6L6 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>' +
+      '<div class="rvst__m" role="menu" hidden></div></span>' +
+      '<span class="rvf__chips"></span><button type="button" class="rvf__more" aria-label="Add a filter" data-tip="Add a filter"><svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4.22266 6H15.7782" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6.44531 10H13.5564" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.11133 14H10.8891" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>' +
+      '<span class="rvf__sp"></span><button type="button" class="rvf__clear" hidden>Clear</button></div>';
+    rv.before(bar);
+    const act = lf.querySelector('.lfactive'); if (act) bar.querySelector('.rvf__chips').append(act);
+    rvSync();
+    new MutationObserver(() => { cancelAnimationFrame(rvSync.t); rvSync.t = requestAnimationFrame(rvSync); }).observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected', 'class'] });
+  });
+}
+function rvSync() {
+  document.querySelectorAll('.rvbar').forEach(bar => {
+    const scope = bar.parentElement, h = rvHook();
+    const tabs = [...scope.querySelectorAll('.list.has-tb > .ktabrow .tab')];
+    const cur = tabs.find(t => t.getAttribute('aria-selected') === 'true' || t.classList.contains('is-on')) || tabs[0];
+    const name = (t) => t ? t.childNodes[0].textContent.trim() : '';
+    bar.querySelector('.rvst__v b').textContent = cur ? (RVV[tabs.indexOf(cur)] || [name(cur)])[0] : '';
+    const notFirst = false; // the view is a tab, not a filter
+    bar.querySelector('.rvst').hidden = true;
+    bar.querySelectorAll('[data-rvq]').forEach(b => { const on = !!(h && h.has(b.dataset.rvq)); b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
+    bar.querySelectorAll('[data-rvv]').forEach(b => { const t = tabs[+b.dataset.rvv], on = !!t && t === cur; b.hidden = !t; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+      const n = t && t.querySelector('.n'); b.querySelector('em').textContent = n ? n.textContent.trim() : ''; });
+    const act = bar.querySelector('.lfactive'), any = !!(act && !act.hidden) || notFirst;
+    bar.querySelector('.rvf').hidden = !any;
+    bar.querySelector('.rvf__clear').hidden = !any;
+  });
+}
+document.addEventListener('click', (e) => {
+  const q = e.target.closest('.rvtools__q');
+  if (q) { const t = q.closest('.rvtools'), on = !t.classList.contains('is-searching'), inp = t.querySelector('.lfsearch input');
+    t.classList.toggle('is-searching', on); q.setAttribute('aria-expanded', String(on));
+    if (on && inp) inp.focus(); else if (inp && inp.value) { inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); } return; }
+  const c = e.target.closest('[data-rvq]'); if (c) { const h = rvHook(); if (h) h.toggle(c.dataset.rvq); rvSync(); return; }
+  const bar = e.target.closest('.rvbar'), scope = bar && bar.parentElement;
+  const tabs = scope ? [...scope.querySelectorAll('.list.has-tb > .ktabrow .tab')] : [];
+  const vw = e.target.closest('[data-rvv]'); if (vw) { const t = tabs[+vw.dataset.rvv]; if (t) t.click(); rvSync(); return; }
+  const v = e.target.closest('.rvst__v');
+  if (v) { const m = bar.querySelector('.rvst__m'), open = m.hidden;
+    m.innerHTML = tabs.map((t, i) => '<button type="button" role="menuitemradio" aria-checked="' + (t.getAttribute('aria-selected') === 'true') + '" data-rvtab="' + i + '"><span>' + esc(t.childNodes[0].textContent.trim()) + '</span><em>' + esc((t.querySelector('.n') || {}).textContent || '') + '</em></button>').join('');
+    m.hidden = !open; v.setAttribute('aria-expanded', String(open)); return; }
+  const pick = e.target.closest('[data-rvtab]'); if (pick) { tabs[+pick.dataset.rvtab].click(); bar.querySelector('.rvst__m').hidden = true; bar.querySelector('.rvst__v').setAttribute('aria-expanded', 'false'); rvSync(); return; }
+  if (e.target.closest('.rvst__x')) { if (tabs[0]) tabs[0].click(); rvSync(); return; }
+  if (e.target.closest('.rvf__more')) { e.stopPropagation(); const f = scope.querySelector('.rvtools #kfBtn, .rvtools #lfBtn'); if (f) f.click(); return; }
+  if (e.target.closest('.rvf__clear')) { const h = rvHook(); if (h) h.clear(); rvSync(); return; }
+  document.querySelectorAll('.rvst__m:not([hidden])').forEach(m => { if (!m.parentElement.contains(e.target)) { m.hidden = true; m.parentElement.querySelector('.rvst__v').setAttribute('aria-expanded', 'false'); } });
+}, true);
+document.addEventListener('keydown', (e) => {
+  const t = e.target.closest && e.target.closest('.rvq--tabs [role="tab"]'); if (!t || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  const all = [...t.parentElement.querySelectorAll('[role="tab"]:not([hidden])')], i = all.indexOf(t);
+  const n = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length;
+  e.preventDefault(); e.stopPropagation(); all[n].click(); all[n].focus();
+}, true);
+document.addEventListener('focusin', (e) => { const q = e.target.closest && e.target.closest('.rvtools .lfsearch input'); if (q) { const t = q.closest('.rvtools'); t.classList.add('is-searching'); t.querySelector('.rvtools__q').setAttribute('aria-expanded', 'true'); } });
+document.addEventListener('focusout', (e) => { const q = e.target.closest && e.target.closest('.rvtools .lfsearch input'); if (q && !q.value.trim()) setTimeout(() => { if (document.activeElement !== q && !q.value.trim()) { const t = q.closest('.rvtools'); t.classList.remove('is-searching'); t.querySelector('.rvtools__q').setAttribute('aria-expanded', 'false'); } }, 150); });
+new MutationObserver(() => { if (document.querySelector('.rv > .list:not([data-tb]) > .ktabrow')) rvToolbar(); }).observe(document.documentElement, { childList: true, subtree: true });
+document.addEventListener('DOMContentLoaded', rvToolbar);
+// Review detail, reading mode: the question, its answer and a "tell lojo what to change" box sit in one card
+function rvCard(box) {
+  const body = box.querySelector('.kbody') || box;
+  const h2 = body.querySelector(':scope > h2'), st = body.querySelector(':scope > .kstick');
+  if (!h2 || !st || body.querySelector('.qcard') || body.querySelector('textarea.kedit__ta, #editBox')) return;
+  const card = document.createElement('section'); card.className = 'qcard';
+  h2.before(card); card.append(h2);
+  const meta = body.querySelector(':scope > .khead > .meta, :scope > .meta:first-child');
+  const m = document.createElement('div'); m.className = 'qcard__meta';
+  if (meta) [...meta.querySelectorAll('.badge')].forEach(b => { if (!/^(Question|Draft)$/.test(b.textContent.trim())) m.append(b.cloneNode(true)); b.remove(); });
+  // header, like a thread title: the question on one line and where it came from
+  if (meta) { const sel = { textContent: 'Drafted by lojo' };
+    meta.insertAdjacentHTML('afterbegin', '<span class="dhd"><b>' + esc(h2.firstChild ? h2.firstChild.textContent : '') + '</b>' + (sel ? '<span>' + esc(sel.textContent) + '</span>' : '') + '</span>'); }
+  const why = h2.querySelector('.kpwhy'); if (why) { why.classList.add('qcard__why'); m.prepend(why); }
+  if (m.childNodes.length) card.append(m);
+  card.append(st);
+  const lbl = st.querySelector(':scope > .seclbl');
+  if (lbl && !lbl.querySelector('.qcard__chev')) { lbl.classList.add('qcard__h'); lbl.tabIndex = 0; lbl.setAttribute('role', 'button'); lbl.setAttribute('aria-expanded', 'true');
+    lbl.insertAdjacentHTML('beforeend', '<svg class="qcard__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>'); }
+  const canEdit = box.querySelector('[data-a="write"], [data-a="edit"]');
+  // the same "Describe your change" bar as the editor; using it opens the editor and runs there
+  if (canEdit && !st.querySelector('.kredraft')) body.insertAdjacentHTML('beforeend', helpWrite('rvRead', 'edit').replace('class="khw"', 'class="khw khw--read"'));
+  body.querySelectorAll(':scope > .kevid').forEach(ev => ev.classList.add('qcard2'));
+}
+document.addEventListener('click', (e) => {
+  const h = e.target.closest('.qcard__h'); if (!h) return;
+  const st = h.closest('.kstick'); const shut = st.classList.toggle('is-shut'); h.setAttribute('aria-expanded', String(!shut));
+});
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.qcard__h')) { e.preventDefault(); e.target.click(); return; }
+}, true);
+// the reading-mode bar hands off to the editor: open it, carry the text over, run the same action there
+function rvHandoff(bar, act) {
+  const v = bar.querySelector('.khw__in').value, box = bar.closest('.detail, #kDetail');
+  const ed = box && box.querySelector('[data-a="write"], [data-a="edit"]'); if (!ed) return;
+  ed.click();
+  setTimeout(() => {
+    const live = document.querySelector('.khw:not(.khw--read)[data-kind="edit"]'); if (!live) return;
+    const inp = live.querySelector('.khw__in');
+    if (v.trim()) { inp.value = v; khwGrow(inp); }
+    const b = live.querySelector('[data-hw="' + act + '"]');
+    if (b && (act === 'polish' || v.trim())) b.click(); else inp.focus();
+  }, 40);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('.khw--read [data-hw]'); if (!b) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const k = b.dataset.hw; if (k === 'go' || k === 'polish') rvHandoff(b.closest('.khw'), k);
+}, true);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !e.target.closest || !e.target.closest('.khw--read .khw__in')) return;
+  e.preventDefault(); e.stopImmediatePropagation(); if (e.target.value.trim()) rvHandoff(e.target.closest('.khw'), 'go');
+}, true);
 function rowWho(name) {
   if (!name) return '';
-  const ini = String(name).split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase();
+  const ini = String(name).split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 1).toUpperCase();
   return '<span class="rwho ' + tone(name) + '" title="Assigned to ' + esc(name) + '" aria-label="Assigned to ' + esc(name) + '">' + ini + '</span>';
 }
 // Linear-style glyph: ! square for Urgent, 3 bars filled by level, dashes for none
@@ -4016,7 +4396,7 @@ function prioIc(p, cls) {
       (isN ? '' : [...ktags].map(id => { const n = id === 'none' ? 'No tag' : tagOf(id).name; return '<span class="lfchip">' + esc(n) + '<button type="button" data-untag="' + id + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
         [...ksrc].map(k => { const n = SRC_KINDS.find(x => x[0] === k)[1]; return '<span class="lfchip">' + n + '<button type="button" data-unsrcf="' + k + '" aria-label="Remove ' + n + '">×</button></span>'; }).join('') +
         [...kasn].map(k => { const n = ({ me: 'Mine', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
-        [...kprio].sort((a, b) => b - a).map(lv => '<span class="lfchip">' + PRIO_NAMES[lv] + '<button type="button" data-unpriof=""' + lv + '" aria-label="Remove ' + PRIO_NAMES[lv] + '">×</button></span>').join('')) +
+        [...kprio].sort((a, b) => b - a).map(lv => '<span class="lfchip">' + PRIO_NAMES[lv] + '<button type="button" data-unpriof="' + lv + '" aria-label="Remove ' + PRIO_NAMES[lv] + '">×</button></span>').join('')) +
       (active > 1 ? '<button type="button" class="lfreset" data-kfclear>Reset</button>' : '');
     $('kfBtn').classList.toggle('is-on', active > 0);
     $('kfBtn').lastChild.textContent = active ? active : ''; $('kfBtn').setAttribute('aria-label', active ? 'Filter, ' + active + ' on' : 'Filter');
@@ -4042,11 +4422,11 @@ function prioIc(p, cls) {
   }
   const sel = (id) => id === ksel ? ' is-sel' : '';
   // source count on a row; hover or focus says what the number is
-  const kSrc = (n, what, id) => { const t = plural(n, 'source') + ': ' + what + '. Open them'; return '<span class="srcb ksrcb" tabindex="0" role="button" data-srcof="' + id + '" aria-label="' + esc(t) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg>' + n + '</span>'; };
+  const kSrc = (n, what, id) => { const t = plural(n, 'source') + ': ' + what + '. Open them'; return '<span class="srcb ksrcb" tabindex="0" role="button" data-srcof="' + id + '" aria-label="' + esc(t) + '"><svg class="srcic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>' + n + '</span>'; };
   function rowHtml(i) {
     const side = i.status !== 'human';
     return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + '" data-id="' + i.id + '" tabindex="0">' + rowAv(i.gap ? 'gap' : 'question') +
-      '<b>' + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : '') + esc(i.q) + '</b><span class="meta">' + badges(i) + '</span>' +
+      '<b>' + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + badges(i) + '</span>' +
       (side ? '<span class="rside">' + ((i.fromGap || i.fromYou) && !i.draft ? '<span class="spin" style="width:14px;height:14px"></span>' : kSrc(i.src, 'the documents this draft is based on', i.id)) + rowWho(i.assigned) + '</span>' : '') + '</li>';
   }
   const QST = { 'Draft in review': 'rev', 'Drafting': 'drafting', 'Nothing answers it yet': 'none', 'Failed': 'failed', 'retrying': 'drafting', 'Answered': 'done', 'Left out': 'out' };
@@ -4102,7 +4482,7 @@ function prioIc(p, cls) {
   function needHtml([k, x]) {
     if (k === 'gap') {
       const st = x.state === 'reading' ? '<span class="badge badge--ok">Document sent</span>' : x.state === 'asked' ? '<span class="badge badge--info">Added as a question</span>' : '';
-      return '<li class="item has-av' + sel(x.id) + '" data-id="' + x.id + '" tabindex="0">' + rowAv('gap') + '<b>' + esc(x.topic) + '</b>' +
+      return '<li class="item has-av' + sel(x.id) + '" data-id="' + x.id + '" tabindex="0">' + rowAv('gap') + '<b>' + prioIc(lojoPrio(x.topic + ' ' + (x.why || ''), { gap: true })) + esc(x.topic) + '</b>' +
         '<span class="meta"><span class="badge badge--gap">Gap</span>' + st + '<span class="badge badge--muted">' + plural(x.mentions, 'mention') + '</span></span></li>';
     }
     return '<li class="item has-av is-failed' + sel(x.id) + '" data-id="' + x.id + '" tabindex="0">' + rowAv('failed') + '<b>' + esc(x.text) + '</b>' +
@@ -4111,6 +4491,12 @@ function prioIc(p, cls) {
   }
 
   // bulk select: which rows can be redrafted, and redraft many at once
+  // quick filters above the list (Assigned to me, Unassigned, Urgent, High)
+  window.__kQuick = {
+    has: (k) => k === 'me' || k === 'none' ? kasn.has(k) : kprio.has(k === 'urgent' ? 4 : 3),
+    toggle: (k) => { const set = k === 'me' || k === 'none' ? kasn : kprio, v = k === 'urgent' ? 4 : k === 'high' ? 3 : k; set.has(v) ? set.delete(v) : set.add(v); ksel = null; shown = PAGE; draw(); },
+    clear: () => { const b = document.createElement('button'); b.dataset.kfclear = ''; b.hidden = true; $('kfActive').append(b); b.click(); b.remove(); },
+  };
   window.__kBulk = {
     ok: (id) => !!BY[id] && BY[id].status === 'open' && !!BY[id].draft,
     all: () => (window.__kList || []).filter(x => BY[x.id] && BY[x.id].status === 'open' && BY[x.id].draft).map(x => x.id),
@@ -4355,7 +4741,7 @@ function prioIc(p, cls) {
     return adm ? [{ x: adm, w: [], n: 0, why: 'workspace admin' }] : [];
   }
   // Ask someone to review it: a person button in the top-right corner with a dropdown
-  const initials = (n) => String(n || '').split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase();
+  const initials = (n) => String(n || '').split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 1).toUpperCase();
   const PERSON_ADD = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>';
   function assignPicker(i) {
     const who = i.assigned, ppl = PEOPLE();
@@ -4457,6 +4843,7 @@ function prioIc(p, cls) {
       '<svg class="kfs__in" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>' +
       '<svg class="kfs__out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button>';
     $('kDetail').innerHTML = '<div class="kbody">' + (at < 0 ? html : html.slice(0, at)) + '</div>' + (at < 0 ? '' : html.slice(at));
+    rvCard($('kDetail'));
   }
   function fitEditor() { const t = $('kAns'); if (!t) return; t.style.height = 'auto'; t.style.height = Math.max(160, t.scrollHeight + 2) + 'px'; }
   function gapDetail(g) {
@@ -5084,7 +5471,7 @@ const nsrc = (n) => n === 1 ? '1 source' : n + ' sources';
 const ROW_ICON = { question: ['<svg class="rav__cl" viewBox="0 -8.57 90.71 90.71" aria-hidden="true"><path d="M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68Z" class="rav__fill"/><text x="45.4" y="51" text-anchor="middle">?</text></svg>', 'Question'], gap: ['<svg class="rav__cl" viewBox="-3 -11.57 96.71 96.71" aria-hidden="true"><path d="M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68Z" class="rav__dash"/><path class="rav__eye" d="M65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.440,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z"/></svg>', 'Gap'], failed: ['⚠️', 'Draft failed'] };
 const rowAv = (k) => '<span class="rav rav--' + k + '" title="' + ROW_ICON[k][1] + '" aria-hidden="true">' + ROW_ICON[k][0] + '</span>';
 // compact source count for list rows; hover says "3 sources"
-const srcBadge = (n) => '<span class="srcb" title="' + nsrc(n) + '" aria-label="' + nsrc(n) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg>' + n + '</span>';
+const srcBadge = (n) => '<span class="srcb" title="' + nsrc(n) + '" aria-label="' + nsrc(n) + '"><svg class="srcic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>' + n + '</span>';
 function badges(r, inList) {
   const d = decision(r); let b = '';
   if (r.conflict) b += '<span class="badge badge--amber">Sources disagree</span>';
@@ -5163,7 +5550,7 @@ function renderList() {
   if (osel && !oq.some(q => q.id === osel)) { osel = null; owrite = false; }
   if (tab === 'final' && !list.length && !osel && oq.length) osel = oq[0].id;
   const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + rowAv(isGap(r) ? 'gap' : 'question') + '' +
-    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : '') + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + '' + srcBadge(r.src.length) + (decision(r).status === 'pending' ? rowWho((ST.assigned || {})[r.id]) : '') + '</span></li>');
+    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + '' + srcBadge(r.src.length) + (decision(r).status === 'pending' ? rowWho((ST.assigned || {})[r.id]) : '') + '</span></li>');
   rows.splice(Math.min(3, rows.length), 0, fhtml);
   drafting.slice().reverse().forEach(q => rows.unshift('<li class="item has-av has-side is-drafting" aria-busy="true">' + rowAv('question') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--fromgap">' + (q.gap ? 'From gap' : 'From you') + '</span></span><span class="rside"><span class="spin" style="width:10px;height:10px"></span> Drafting…</span></li>'));
   // questions no source answers: only a person can write these
@@ -5310,7 +5697,7 @@ function renderDetail() {
   if (gs.length && d.status !== 'approved') h += '<div class="gapnote">' + gs.map(g => '<div class="g' + (g.id === HL_GAP ? ' is-hl' : '') + '"><div><b>' + (g.id === HL_GAP ? 'From Insights · ' : 'Relies on a gap · ') + esc(g.term) + '.</b>' + esc(g.why) + ' Check this answer doesn’t rely on it.' +
     '<div class="gacts"><button class="btn btn--ghost" type="button" data-senddoc="' + g.id + '">Upload a document</button><button class="btn btn--ghost" type="button" data-gapq="' + g.id + '">Add as a question</button><button class="btn btn--ghost" type="button" data-gap="' + g.id + '">Dismiss</button></div></div></div>').join('') + '</div>';
   // G10: someone else decided this draft while it was open here
-  if (other && d.status === 'pending') h += '<div class="other"><span class="av av--p ' + tone(other.by) + '">' + esc(other.by.split(' ').map(x => x[0]).join('')) + '</span><div><b>' + esc(other.by) + ' ' + esc(other.action) + ' this ' + esc(other.when) + '.</b>' +
+  if (other && d.status === 'pending') h += '<div class="other"><span class="av av--p ' + tone(other.by) + '">' + esc(other.by.charAt(0).toUpperCase()) + '</span><div><b>' + esc(other.by) + ' ' + esc(other.action) + ' this ' + esc(other.when) + '.</b>' +
     'Your screen was out of date, so nothing you do here will change it. Their decision stands.<div class="btns"><button class="btn btn--primary btn--sm" data-a="ackOther">Got it, next draft</button><button class="btn btn--ghost btn--sm" data-a="seeOther">See their version</button></div></div></div>';
   if (d.status === 'approved') h += '<div class="done-note ok">✓ Approved' + (d.by ? ' by ' + esc(d.by) : '') + (d.at ? ' · ' + esc(d.at) : '') + '. It’s in the store and Ask lojo can use it.</div>';
   if (d.status === 'final') h += '<div class="done-note no">' + (d.own ? 'You’re writing this one yourself. Save to approve it, or leave it out.' : 'Sent to a person (' + esc(d.reason) + '). Write the answer yourself, or leave it out.') + '</div>';
@@ -5782,6 +6169,7 @@ function frameDetail() {
   if (acts.length) { const f = document.createElement('div'); f.className = 'kfoot'; acts.forEach(a => f.appendChild(a)); d.appendChild(f);
     // Link to SOP floats above the action bar instead of opening inside the answer
     const sp = body.querySelector('#sopp'); if (sp) { const pop = document.createElement('div'); pop.className = 'ksoppop ksoppop--oslo'; pop.appendChild(sp); f.appendChild(pop); } }
+  rvCard(d);
   if (keepFocus && ae.isConnected) ae.focus({ preventScroll: true });
 }
 if (!window.DRAPEWELL_ON) {
@@ -5886,7 +6274,7 @@ function oSetPrio(lv) {
 }
 // Ask someone to review it: suggestions from what people do, plus a search by name or role
 const O_PEOPLE = () => (ST.people || []).filter(p => p.status === 'member' && (!p.ws || !Object.keys(p.ws).length || p.ws.w1));
-const O_INI = (n) => String(n || '').split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase();
+const O_INI = (n) => String(n || '').split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 1).toUpperCase();
 function oSuggest(r) {
   const p = oPrio(r), STEM = (w) => w.replace(/ies$/, 'y').replace(/(ing|ed|es|s)$/, ''), WORDS = (t) => (String(t || '').toLowerCase().match(/[a-z]{4,}/g) || []);
   const SKIP = new Set(['handle', 'team', 'keep', 'their', 'with', 'from', 'what', 'does', 'your', 'this', 'that', 'have', 'customer', 'question', 'answer', 'build', 'week', 'review', 'draft']);
@@ -6026,6 +6414,11 @@ const O_TAGS = [
 // claims before billing: a vet bill is a claim
 const oTagsOf = (r) => { const o = (ST.otags || {})[r.id]; if (o) return o; const t = ['ot4', 'ot1', 'ot2', 'ot3'].map(id => O_TAGS.find(x => x.id === id)).find(x => x.re.test(Q(r))); return t ? [t.id] : []; };
 const oTagName = (id) => (O_TAGS.find(t => t.id === id) || {}).name;
+window.__oQuick = {
+  has: (k) => k === 'me' || k === 'none' ? oasn.has(k) : oprio.has(k === 'urgent' ? 4 : 3),
+  toggle: (k) => { const set = k === 'me' || k === 'none' ? oasn : oprio, v = k === 'urgent' ? 4 : k === 'high' ? 3 : k; set.has(v) ? set.delete(v) : set.add(v); refilter(); },
+  clear: () => { oqf = null; oqSel = null; ltags.clear(); osrc.clear(); oprio.clear(); otagf.clear(); oasn.clear(); refilter(); },
+};
 window.__oBulk = {
   snapshot: (ids) => ids.map(id => ({ id, d: ST.decisions[id] ? JSON.parse(JSON.stringify(ST.decisions[id])) : null })),
   restore: (snap) => { snap.forEach(x => { if (x.d) ST.decisions[x.id] = x.d; else delete ST.decisions[x.id]; }); save(); render(); },
@@ -7381,7 +7774,7 @@ const MODS = [['faq', 'FAQ pages', 'One page per answer, with steps and document
   ['videos', 'Short videos', 'Your videos, under the topics and on answer pages. Hidden until you add one'],
   ['agent', 'Voice agent', 'A live voice conversation', true]];
 const LANGS = [['en', 'English'], ['ar', 'Arabic'], ['fr', 'French']];
-const HC_COLS = [['#1F7A7A', 'Teal'], ['#0E7490', 'Ocean'], ['#3E6FA6', 'Blue'], ['#4F46E5', 'Indigo'], ['#7C3AED', 'Violet'], ['#C63C54', 'Rose'], ['#E0603B', 'Coral'], ['#B7791F', 'Amber'], ['#2F855A', 'Green'], ['#241A14', 'Ink']];
+const HC_COLS = [['#1F7A7A', 'Teal'], ['#0E7490', 'Ocean'], ['#3E6FA6', 'Blue'], ['#4F46E5', 'Indigo'], ['#7C3AED', 'Violet'], ['#C63C54', 'Rose'], ['#E0603B', 'Coral'], ['#B7791F', 'Amber'], ['#2F855A', 'Green'], ['#1A1C1F', 'Ink']];
 // the background behind the heading and search: a soft tint of the main colour, or a gradient
 const HC_BGS = [['soft', 'Soft', 'color-mix(in srgb,var(--hc) 12%,#fff)'], ['brand', 'Brand', 'linear-gradient(135deg,color-mix(in srgb,var(--hc) 26%,#fff),color-mix(in srgb,var(--hc) 5%,#fff))'],
   ['mint', 'Mint', 'linear-gradient(135deg,#DDF5EE,#D6E8FB)'], ['peach', 'Peach', 'linear-gradient(135deg,#FFE7D9,#FBE1EC)'], ['lilac', 'Lilac', 'linear-gradient(135deg,#ECE5FF,#DCEEFF)'], ['sunrise', 'Sunrise', 'linear-gradient(135deg,#FFF2D2,#FFDEDE)'], ['white', 'White', '#fff']];
@@ -8924,7 +9317,7 @@ READOUT = dict(
   .kitem{padding:14px;border-radius:12px;cursor:pointer;display:grid;gap:6px}
   .kitem + .kitem{margin-top:2px}
   .kitem:hover{background:var(--bg-soft)}
-  .kitem.is-sel{background:#F4F3F2;box-shadow:none}
+  .kitem.is-sel{background:#FAFAFA;box-shadow:none}
   .kitem b{font-size:.9rem;font-weight:700;line-height:1.35}
   .kitem .ex{font-size:.8rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .kitem .ft{font-size:.74rem;color:var(--muted)}
@@ -9509,7 +9902,7 @@ function confirmDlg(title, body, go, danger) {
     d.showModal(); d.querySelector('[data-cf="1"]').focus();
   });
 }
-const ini = (n) => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const ini = (n) => n.split(/\s+/).map(w => w[0]).join('').slice(0, 1).toUpperCase();
 const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const domainOf = (v) => (v.split('@')[1] || '').toLowerCase();
 // a field's error under it; returns false when there is one
@@ -9900,6 +10293,26 @@ SETTINGS = dict(
   .kterr[hidden]{display:none}
   .ktact{display:flex;gap:8px;align-items:center}
   .ktback{display:inline-flex;margin-top:16px;font-size:.84rem;font-weight:600}
+  /* settings like an account page: small title, centred tabs with an underline, the pane in one rounded card */
+  main.wrap:has(> .sgrid) > .head{border-bottom:0!important;box-shadow:none;padding-top:14px!important;padding-bottom:6px!important}
+  main.wrap:has(> .sgrid) > .head .label,main.wrap:has(> .sgrid) > .head h1 + p{display:none}
+  main.wrap:has(> .sgrid) > .head h1{font:600 1.1rem/1.3 var(--body);letter-spacing:-.01em;margin:0}
+  .sgrid{display:block}
+  .snav,.snav.card{position:relative;top:auto;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 30px;margin:-22px -36px 36px;padding:0 36px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+  .snav h4{display:none}
+  .snav a{position:relative;height:50px;padding:0;border-radius:0;background:none!important;color:#7A7370;font-weight:500;font-size:.95rem}
+  .snav a:hover{color:var(--ink)}
+  .snav a[aria-current="true"]{background:none;color:var(--ink);font-weight:550}
+  .snav a[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
+  .snav a em{margin-left:6px}
+  .spane,.spane.sec{max-width:900px;margin:0 auto 40px;padding:0 0 26px!important;gap:18px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:none;overflow:visible}
+  .spane > h2{margin:0;padding:18px 26px;font:600 1.02rem/1.3 var(--body);letter-spacing:0;border-bottom:1px solid var(--line)}
+  .spane > :not(h2){margin-left:26px;margin-right:26px}
+  .spane > h2 + p{margin-top:4px}
+  .spane label,.spane .lbl{font-weight:550}
+  .spane input.text,.spane select.text,.spane textarea.text{border-radius:12px}
+  :root[data-theme="dark"] .spane{background:var(--panel)}
+  @media (max-width:900px){ .snav,.snav.card{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap} }
 """,
   body=r"""
     <div class="head">
@@ -10331,14 +10744,14 @@ EMAILS_PAGE = dict(
   .why{display:flex;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--bg-soft);font-size:.8rem;color:var(--muted)}
   .why b{color:var(--ink);font-weight:600}
   .inbox{padding:28px 18px;background:#F4F1EE}
-  .mail2{max-width:560px;margin:0 auto;background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden;color:#241A14}
+  .mail2{max-width:560px;margin:0 auto;background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden;color:#1A1C1F}
   .mail2__top{display:flex;align-items:center;gap:10px;padding:20px 28px 0}
   .mail2__top img{width:32px;height:32px;object-fit:contain}
   .mail2__top b{font-family:var(--display);font-size:1.05rem}
   .mail2__body{padding:18px 28px 26px}
   .mail2 h2{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.25;margin:0 0 12px}
   .mail2 p{margin:0 0 12px;font-size:.92rem;line-height:1.6;color:#4A3B32}
-  .mail2 .cta{display:inline-block;margin:6px 0 14px;padding:11px 20px;border-radius:999px;background:#241A14;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+  .mail2 .cta{display:inline-block;margin:6px 0 14px;padding:11px 20px;border-radius:999px;background:#1A1C1F;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
   .mail2 .box{padding:12px 14px;border-radius:12px;background:#F7F4F1;margin:0 0 14px;font-size:.88rem}
   .mail2 .box b{display:block}
   .mail2 ul{margin:0 0 14px;padding-left:20px;font-size:.9rem;line-height:1.7;color:#4A3B32}
@@ -10729,7 +11142,7 @@ const P = new URLSearchParams(location.search);
 const ROLE = window.LOJO_ROLE || 'admin', ME = ROLE_PERSON[ROLE] || 'p1';
 const VIEWER = ROLE === 'viewer';
 const person = (id) => ST.people.find(p => p.id === id) || { name: 'Someone' };
-const inits = (n) => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const inits = (n) => n.split(/\s+/).map(w => w[0]).join('').slice(0, 1).toUpperCase();
 const avatar = (id) => { const n = person(id).name; return '<span class="avs ' + tone(n) + '">' + inits(n) + '</span>'; };
 const statusBadge = (s) => '<span class="badge badge--' + SOP_STATUS[s.status][1] + '">' + SOP_STATUS[s.status][0] + '</span>';
 const IC = {
