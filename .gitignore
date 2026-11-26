@@ -6,3 +6,6 @@ node_modules/
 storybook-static/
 *storybook.log
 _site/
+
+# raw client exports: kept locally, never published (the prototype uses the trimmed assets/drapewell-*.js)
+prototype/_src/data/

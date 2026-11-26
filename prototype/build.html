@@ -118,7 +118,7 @@
   .me{position:relative}
   .side__user{display:flex;align-items:center;gap:12px;width:100%;padding:6px;border:0;background:none;border-radius:12px;cursor:pointer;text-align:left}
   .side__user:hover{background:var(--bg-soft)}
-  .side__ava{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--brand-gradient);color:#fff;font-family:var(--display);font-weight:800;font-size:.95rem;text-shadow:0 1px 2px rgba(134,36,55,.25)}
+  .side__ava{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:#FCE4E9;color:#A82E45;font-family:var(--display);font-weight:800;font-size:.95rem}
   .side__who b{display:block;font-size:.92rem;line-height:1.25}
   .side__who{flex:1;min-width:0}
   .side__who b,.side__sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -126,10 +126,10 @@
   .side__org{width:40px;height:40px;border-radius:11px;flex:none}
   .side__org--co{display:grid;place-items:center;background:var(--ink);color:#fff;font-family:var(--display);font-weight:800;font-size:1.05rem}
   /* avatars everywhere: people are circles, companies and workspaces are rounded squares; colour comes from the name */
-  .avt1{background:linear-gradient(135deg,#C63C54,#FFB199)!important}
-  .avt2{background:linear-gradient(135deg,#7B5CF0,#C4AEFF)!important}
-  .avt3{background:linear-gradient(135deg,#E39A12,#FFD978)!important}
-  .avt4{background:linear-gradient(135deg,#3F8F5F,#9ED8B0)!important}
+  .avt1{background:#FCE4E9!important;color:#A82E45!important;text-shadow:none!important}
+  .avt2{background:#ECE7FE!important;color:#5B3FCB!important;text-shadow:none!important}
+  .avt3{background:#FCEFD6!important;color:#8A5A00!important;text-shadow:none!important}
+  .avt4{background:#DFF2E7!important;color:#2F6E48!important;text-shadow:none!important}
   .av--p{border-radius:50%!important}
   .av--org{border-radius:11px!important}
   .side__org--co svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -258,8 +258,17 @@
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   .empty{text-align:center;padding:36px 20px;color:var(--muted)}
   .empty b{display:block;font-family:var(--display);font-size:1.05rem;color:var(--ink);margin-bottom:4px}
-  .spin{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite;display:inline-block;flex:none}
+  /* loader: the lojo cloud bouncing (replaces the ring spinner everywhere) */
+  .spin{display:inline-block;flex:none;width:14px;height:14px;border:0!important;border-radius:0;background:var(--color-bg-brand,#C63C54);vertical-align:-2px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;transform-origin:50% 100%;animation:lojoBounce .9s cubic-bezier(.4,0,.6,1) infinite}
+  @keyframes lojoBounce{0%,100%{transform:translateY(0) scale(1.08,.9)}12%{transform:translateY(0) scale(1)}50%{transform:translateY(-38%) scale(.96,1.04)}88%{transform:translateY(0) scale(1)}}
   @keyframes spin{to{transform:rotate(360deg)}}
+  /* a bigger one for longer waits, with a shadow that breathes under it */
+  .lojo-load{display:inline-grid;justify-items:center;gap:10px;color:var(--muted);font-size:.82rem;font-weight:600}
+  .lojo-load__c{position:relative;width:44px;height:44px}
+  .lojo-load__c .spin{width:44px;height:44px;vertical-align:0}
+  .lojo-load__c::after{content:"";position:absolute;left:50%;bottom:-6px;width:30px;height:5px;margin-left:-15px;border-radius:50%;background:rgba(36,26,20,.14);animation:lojoShadow .9s cubic-bezier(.4,0,.6,1) infinite}
+  @keyframes lojoShadow{0%,12%,88%,100%{transform:scale(1);opacity:1}50%{transform:scale(.55);opacity:.45}}
+  @media (prefers-reduced-motion:reduce){.spin,.lojo-load__c::after{animation:none}}
   .toast{position:fixed;left:calc(50% + var(--side) / 2 + 6px);bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:.88rem;font-weight:600;transition:opacity .25s ease,transform .25s ease;box-shadow:0 16px 40px -20px rgba(36,26,20,.7);z-index:60}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -312,7 +321,7 @@
   /* agent avatars */
   .ava3d{position:relative;width:44px;height:44px;display:block;border-radius:24%;box-shadow:0 8px 14px -8px rgba(36,26,20,.45),inset 0 -3px 6px rgba(0,0,0,.12)}
   .ava3d > svg{width:44px;height:44px;display:block;border-radius:24%}
-  .ava3d::after{content:"";position:absolute;inset:0;border-radius:24%;background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,0) 45%);pointer-events:none}
+  .ava3d::after{content:none}
   .ava3d__job{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:var(--panel);display:grid;place-items:center;box-shadow:0 2px 6px rgba(36,26,20,.22);z-index:1}
   .ava3d__job svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .ava3d.is-run{animation:breathe 2.4s ease-in-out infinite}
@@ -780,8 +789,7 @@
   .ws-none{padding:10px;font-size:.8rem;color:var(--muted)}
   .ws-item{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 10px;border-radius:9px;font-size:.86rem}
   .ws-item:hover{background:var(--bg-soft)}
-  .ws-item .ws-dot{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:.66rem;font-weight:800;color:#fff;background:var(--brand-gradient)}
-  .ws-item .ws-dot.alt{background:linear-gradient(135deg,#7A8BA6,#B3C2D6)}
+  .ws-item .ws-dot{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:.66rem;font-weight:800;color:#A82E45;background:#FCE4E9}
   .ws-item .ws-n{flex:1;min-width:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
   .ws-item .ws-n[aria-current]{cursor:default}
   .ws-item .ws-n:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
@@ -1013,7 +1021,7 @@
   .quote .full mark{background:rgba(255,177,153,.55);color:var(--ink);padding:1px 2px;border-radius:3px}
   :root[data-theme="dark"] .quote .full mark{background:rgba(198,60,84,.35)}
   .other{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:12px;background:rgba(62,111,166,.08);border:1px solid rgba(62,111,166,.25);margin-bottom:18px;font-size:.88rem}
-  .other .av{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#7A8BA6,#B3C2D6);color:#fff;font-weight:800;font-size:.76rem;display:grid;place-items:center}
+  .other .av{width:36px;height:36px;border-radius:10px;background:#E6EBF2;color:#4A5D7A;font-weight:800;font-size:.76rem;display:grid;place-items:center}
   .other b{display:block}
   .other .btns{display:flex;gap:8px;margin-top:10px}
   .hist{margin:0 0 22px;border:1px solid var(--line);border-radius:12px;padding:0 14px}
@@ -1279,7 +1287,7 @@
   .kasgbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .kasgbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
   .kasgbtn.is-on{padding-left:4px}
-  .kasg__av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:none;background:var(--brand-gradient);color:#fff;font-size:.62rem;font-weight:800}
+  .kasg__av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:none;background:#FCE4E9;color:#A82E45;font-size:.62rem;font-weight:800}
   .kasgmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:300px;max-width:calc(100vw - 32px);padding:12px 8px 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 22px 44px -22px rgba(36,26,20,.45)}
   .kasgmenu[hidden]{display:none}
   .kasgmenu .ktm__h{margin:0 10px 10px}
@@ -1288,6 +1296,9 @@
   .kasgmenu .ktm__sep{margin:8px 10px}
   .kasgmenu .kasg__o{padding:9px 10px}
   .kasgmenu .kasg__o + .kasg__o{margin-top:2px}
+  .kasgbtn.is-on{padding-left:12px!important}
+  .kasg__lbl{font-size:.72rem;font-weight:600;opacity:.8;margin-right:2px}
+  .kasgbtn.is-on .kasg__av{background:#fff;color:var(--color-bg-action,#A82E45);box-shadow:none}
   .kasg__q{display:flex;align-items:center;gap:8px;height:36px;margin:0 2px 4px;padding:0 12px;border-radius:9px;background:var(--color-bg-subtle)}
   .kasg__q svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
   .kasg__q input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:.82rem;color:var(--ink)}
@@ -1298,7 +1309,7 @@
   .kasg__note{margin:0 10px 8px;font-size:.76rem;line-height:1.45;color:var(--muted)}
   .kasg__o{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:9px;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
   .kasg__o:hover,.kasg__o:focus-visible{background:var(--bg-soft);outline:none}
-  .kasg__o[aria-checked="true"]{background:rgba(198,60,84,.06)}
+  .kasg__o[aria-checked="true"]{background:#F4F3F2}
   .kasg__t{flex:1;min-width:0;display:grid;gap:1px}
   .kasg__t b{font-size:.84rem;font-weight:600}
   .kasg__t small{font-size:.72rem;color:var(--muted)}
@@ -1314,6 +1325,9 @@
   .kcorner{position:absolute;top:15.5px;right:26px;z-index:6;display:flex;align-items:center;gap:8px}
   .kcorner .ksrcbtn--corner{position:static}
   .kcorner__src{display:none}
+  .kcorner--row{position:static;margin-left:auto;flex:none}
+  .wrap > .rv .detail > .kbody > .meta:first-child:has(.kcorner--row){padding-right:26px!important;flex-wrap:nowrap!important;gap:6px}
+  .wrap > .rv .detail > .kbody > .meta:first-child:has(.kcorner--row) > .badge{flex:none}
   .wrap > .rv .detail > .kbody > .meta:first-child{padding-right:110px}
   .kfoot{position:relative}
   .ksoppop{position:absolute;left:14px;right:14px;bottom:calc(100% + 8px);z-index:8;max-height:min(62vh,560px);overflow:auto;padding:16px 18px;border:1px solid var(--line-2);border-radius:16px;background:var(--panel);box-shadow:0 24px 50px -20px rgba(36,26,20,.45)}
@@ -1499,9 +1513,10 @@
     .kjump{bottom:72px}
   }
   /* selected card: a soft tint, no outline or bar */
-  .list .item.is-sel,.kr .list .items .item.is-sel{box-shadow:none;background:var(--color-bg-brand-faint)}
-  .list .item.is-sel:hover{background:var(--color-bg-brand-soft)}
-  :root[data-theme="dark"] .list .item.is-sel{background:rgba(198,60,84,.16)}
+  .list .item.is-sel,.kr .list .items .item.is-sel{box-shadow:none;background:#F4F3F2}
+  .list .item.is-sel:hover{background:#EEEDEC}
+  :root[data-theme="dark"] .list .item.is-sel{background:rgba(255,255,255,.06)}
+  :root[data-theme="dark"] .list .item.is-sel{background:rgba(255,255,255,.06)}
   /* list header in two groups: title on white; search, sort, filter and tabs in a light band */
   .list .lhead{padding-bottom:14px;border-bottom:1px solid var(--line)}
   .list .lfind,.list .ktabrow,.list > .tabs,.list .kqbar,.list .oqbar{background:var(--color-bg-subtle)}
@@ -1877,6 +1892,7 @@
   .ksk__row{display:flex;gap:12px;padding:16px 18px;border-bottom:1px solid var(--color-border-list)}
   .ksk__row .skel--pill{margin-top:10px}
   .ksk__det{background:var(--color-bg-draft)}
+  .ksk__load{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(250,250,250,.4),rgba(250,250,250,.85))}
   .ksk__det .ksk__lh{background:var(--panel)}
   .ksk__more{display:block!important;padding:0!important}
   @media (max-width:1000px){.ksk__grid{grid-template-columns:1fr}.ksk__det{display:none}}
@@ -1893,7 +1909,8 @@
   /* Draft again: a common action on every draft, both workspaces */
   .kredo{display:inline-flex;align-items:center;gap:6px}
   .kredo svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .answer.kredraft{display:flex;align-items:center;gap:10px;min-height:120px;color:var(--muted);font-weight:600}
+  .detail .kstick .answer.kredraft{flex:0 0 auto!important}
+  .answer.kredraft{display:flex;align-items:center;justify-content:center;gap:10px;min-height:220px;color:var(--muted);font-weight:600;max-width:none!important}
   /* + buttons carry their label: "Add question" pill */
   .lhead__add.lhead__add--label{width:32px;height:32px;padding:0;display:inline-grid;place-items:center;border-radius:50%;color:#fff;flex:none}
   .lhead__add--label > span,.srcadd--label > span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -2005,10 +2022,61 @@
   .kpm__reset:hover{color:var(--ink)}
   .lfitem .prio{margin-right:-2px}
   .ktagsel{position:relative;flex:none;margin:0}
+  /* the draft answer is the main thing: document-like type, a measured line length, clear lists */
+  .detail .kstick .answer{max-width:70ch;font-size:.95rem;line-height:1.72;color:var(--ink);letter-spacing:.002em}
+  .detail .kstick .answer > :first-child{margin-top:0}
+  .detail .kstick .answer > :last-child{margin-bottom:0}
+  .detail .kstick .answer p{margin:0 0 .85em}
+  .detail .kstick .answer h1,.detail .kstick .answer h2,.detail .kstick .answer h3,.detail .kstick .answer h4{position:static;margin:1.3em 0 .45em;padding:0;background:none;font:700 .98rem/1.4 var(--body);color:var(--ink)}
+  .detail .kstick .answer ul,.detail .kstick .answer ol{margin:.2em 0 1em;padding-left:1.25em}
+  .detail .kstick .answer li{margin:.45em 0;padding-left:.2em}
+  .detail .kstick .answer li::marker{color:var(--muted)}
+  .detail .kstick .answer li > p{margin:0}
+  .detail .kstick .answer ol li::marker{font-weight:700;font-size:.86em}
+  .detail .kstick .answer strong,.detail .kstick .answer b{font-weight:650;color:var(--ink)}
+  .detail .kstick .answer a{color:var(--color-text-brand);text-underline-offset:2px}
+  .detail .kstick .answer blockquote{margin:.6em 0 1em;padding:.2em 0 .2em 14px;border-left:3px solid var(--line-2);color:var(--color-text-secondary)}
+  /* where it came from: after a clear break, one quiet row per source; open one to see the lines used */
+  .kevid{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .kevid .seclbl{display:flex;align-items:center;gap:8px}
+  .kevid__n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--color-bg-subtle);font-size:.66rem;letter-spacing:0;color:var(--muted)}
+  .kevid .quotes{gap:8px}
+  .kevid .quote.callq{padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+  .qtop--btn{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:10px 12px;border:0;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+  .qtop--btn:hover,.qtop--btn:focus-visible{background:var(--bg-soft);outline:none}
+  .qtop__t{flex:1;min-width:0;display:grid;gap:1px}
+  .qtop__t b{font-size:.84rem;font-weight:650}
+  .qtop__t small{font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qtop__chev{width:15px;height:15px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
+  .callq.is-ex .qtop__chev{transform:rotate(180deg)}
+  .callq.is-ex .qtop--btn{border-bottom:1px solid var(--line)}
+  .kevid .callq .cl-log{padding:8px 8px 0}
+  .kevid .callq .more{margin:6px 12px 10px}
+  .kevid .cl-row{font-size:.78rem}
+  .kevid .cl-log{gap:4px}
+  .kevid .cl-row.is-used{margin:3px 0;padding:9px 12px;border-radius:9px;line-height:1.55}
+  .kevid .cl-row.is-used + .cl-row.is-used{margin-top:6px}
   .badge--more{cursor:default;padding-left:7px;padding-right:7px}
-  .kr .head > .kmeter{cursor:pointer;transition:background-color .15s ease}
-  .kr .head > .kmeter:hover,.kr .head > .kmeter[aria-expanded="true"]{background:var(--pill-bg-hover)}
-  .kr .head > .kmeter:focus-visible{outline:2px solid var(--color-border-brand);outline-offset:2px}
+  /* list rows: the question on one line; a longer one ends in … and shows in full on hover */
+  .list .items .item > b{display:block!important;-webkit-line-clamp:unset;line-clamp:unset;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .rside:has(.rwho){display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  /* jump to top / bottom: one frosted pill, neutral, both arrows inside it */
+  .list .kjump{right:16px;bottom:16px;gap:0;padding:3px;border:1px solid rgba(36,26,20,.08);border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 8px 24px -14px rgba(36,26,20,.45),0 1px 2px rgba(36,26,20,.06)}
+  .list .kjump:not(:has(.kjump__b:not([hidden]))){display:none}
+  .list .kjump .kjump__b,.list .kjump .kjump__b[data-jump="top"],.list .kjump .kjump__b[data-jump="bottom"]{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--ink);box-shadow:none;transition:background-color .15s ease}
+  .list .kjump .kjump__b:hover,.list .kjump .kjump__b[data-jump="top"]:hover,.list .kjump .kjump__b[data-jump="bottom"]:hover{background:rgba(36,26,20,.07);color:var(--ink);border:0}
+  .list .kjump .kjump__b svg{width:16px;height:16px;stroke-width:2.2}
+  .list .kjump .kjump__b:not([hidden]) + .kjump__b:not([hidden]){position:relative;margin-top:1px}
+  .list .kjump .kjump__b:not([hidden]) + .kjump__b:not([hidden])::before{content:"";position:absolute;top:-1px;left:8px;right:8px;height:1px;background:rgba(36,26,20,.1)}
+  :root[data-theme="dark"] .list .kjump{background:rgba(30,24,21,.78);border-color:rgba(255,255,255,.08)}
+  :root[data-theme="dark"] .list .kjump .kjump__b{color:#F8F6F5}
+  .rwho{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 .58rem/1 var(--body);letter-spacing:.02em;box-shadow:0 0 0 2px var(--panel);cursor:default}
+  /* assigned: the reviewer's initials and first name, so it reads as a person at a glance */
+  .badge.badge--asg{display:inline-flex;align-items:center;gap:5px;padding:0 8px 0 2px;background:#FDECEF;color:var(--color-text-brand,#A82E45);text-transform:none;letter-spacing:0;font-weight:700}
+  .badge--asg i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--color-bg-action,#A82E45);color:#fff;font:800 .5rem/1 var(--body);font-style:normal;letter-spacing:.02em}
+  .head > .kmeter{cursor:pointer;transition:background-color .15s ease}
+  .head > .kmeter:hover,.head > .kmeter[aria-expanded="true"]{background:var(--pill-bg-hover)}
+  .head > .kmeter:focus-visible{outline:2px solid var(--color-border-brand);outline-offset:2px}
   .kmeter__lv{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 7px;margin-right:2px;border-radius:999px;background:var(--panel);font-style:normal;font-size:.78rem;font-weight:700;color:var(--ink)}
   .kmeter__lv[hidden]{display:none}
   .kmeter__lv .prio{margin:0}
@@ -2024,7 +2092,7 @@
   .kmm__seg--0{background:#E9E4E1}
   .kmm__o{display:grid;grid-template-columns:18px 1fr auto;grid-template-rows:auto auto;column-gap:12px;row-gap:7px;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
   .kmm__o:hover,.kmm__o:focus-visible{background:var(--bg-soft);outline:none}
-  .kmm__o[aria-checked="true"]{background:rgba(198,60,84,.06)}
+  .kmm__o[aria-checked="true"]{background:#F4F3F2}
   .kmm__o .prio{margin:0;justify-self:center}
   .kmm__o + .kmm__o{margin-top:2px}
   .kmm__all{width:13px;height:13px;border-radius:50%;border:1.8px solid var(--ink);justify-self:center}
@@ -2068,6 +2136,25 @@
   .ktm__manage svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .ktdlg{width:min(560px,calc(100vw - 32px))}
   .ktlist{list-style:none;margin:0 0 18px;padding:0;border:1px solid var(--line);border-radius:12px}
+  .pr-h{display:flex;align-items:baseline;gap:10px;margin:26px 0 10px;font-size:.95rem}
+  .pr-h span{font-size:.76rem;font-weight:500;color:var(--muted)}
+  .pr-list{display:grid;gap:6px;margin-bottom:12px}
+  .pr-row{display:grid;grid-template-columns:170px 120px minmax(0,1fr) auto;gap:8px;align-items:center}
+  .pr-row .text,.pr-lv{height:36px;font-size:.84rem}
+  .pr-words{color:var(--color-text-secondary)}
+  .pr-mv{display:flex;gap:2px}
+  .pr-mv button{width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--muted);font:inherit;font-size:.95rem;cursor:pointer}
+  .pr-mv button:hover:not(:disabled){background:var(--bg-soft);color:var(--ink)}
+  .pr-mv button:disabled{opacity:.3;cursor:default}
+  .pr-sig{cursor:pointer}
+  .pr-sig input{width:18px;height:18px;accent-color:var(--color-bg-action)}
+  .pr-try{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .pr-try .text{flex:1;min-width:240px}
+  .pr-out{font-size:.86rem}
+  .srow > .pr-lv{width:150px;flex:none}
+  #spane .btn.pr-add,.spane .btn.pr-add{width:auto!important;display:inline-flex}
+  .pr-out em{font-style:normal;color:var(--muted);font-size:.78rem}
+  @media (max-width:700px){.pr-row{grid-template-columns:1fr 110px auto}.pr-words{grid-column:1 / -1;grid-row:2}}
   .ktrow{display:flex;gap:14px;align-items:flex-start;padding:12px 14px}
   .ktrow + .ktrow{border-top:1px solid var(--line)}
   .ktrow > div:first-child{flex:1;min-width:0}
@@ -2336,7 +2423,8 @@
       </div>
       <span class="spacer"></span>
       <button type="button" class="kfs kfs--head" data-ofs data-tip="Full screen" data-key="F" aria-label="Full screen"><svg class="kfs__in" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><svg class="kfs__out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button>
-      <div class="meter"><b id="mCount">0 of 0</b><span>reviewed</span><div class="bar"><i id="mBar"></i></div></div>
+      <div class="meter kmeter" id="oMeter" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" title="Progress by priority"><em class="kmeter__lv" id="oMLv" hidden></em><b id="mCount">0 of 0</b><span>reviewed</span><div class="bar"><i id="mBar"></i></div></div>
+      <div class="kmm" id="oMM" role="menu" aria-label="Progress by priority" hidden></div>
       <button class="btn btn--secondary btn--sm fsbtn" id="fsBtn" type="button" aria-pressed="false" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Full screen</span></button>
     </div>
     <div class="fromins" id="fromIns" hidden></div>
@@ -2529,7 +2617,7 @@ function score(query, text) {
 
 const SEED = () => ({
   v: 2,
-  workspaces: [{ id: 'w8', name: 'Drapewell', slug: 'drapewell', region: 'Europe · Frankfurt' }, { id: 'w1', name: 'Oslo', slug: 'oslo', region: 'Europe · Frankfurt', current: true }],
+  workspaces: [{ id: 'w8', name: 'Drapewell', slug: 'drapewell', region: 'Europe · Frankfurt', current: true }, { id: 'w1', name: 'Oslo', slug: 'oslo', region: 'Europe · Frankfurt' }],
   chat: { asked: 48, answered: 37, declined: 8, smalltalk: 3 },
   decisions: {
     r2: { status: 'approved', at: 'Mon 28 Sep' }, r3: { status: 'approved', at: 'Mon 28 Sep' }, r5: { status: 'approved', at: 'Mon 28 Sep' },
@@ -2675,7 +2763,7 @@ if (ST.workspaces) {
   if (!ST.workspaces.some(w => w.slug === 'drapewell')) ST.workspaces.push({ id: 'w8', name: 'Drapewell', slug: 'drapewell', region: 'Europe · Frankfurt' });
   if (!ST.workspaces.some(w => w.slug === 'oslo')) ST.workspaces.push({ id: 'w1', name: 'Oslo', slug: 'oslo', region: 'Europe · Frankfurt' });
   ST.workspaces = ST.workspaces.filter(w => w.slug === 'oslo' || w.slug === 'drapewell');
-  if (!ST.workspaces.some(w => w.current)) ST.workspaces.find(w => w.slug === 'oslo').current = true;
+  if (!ST.workspaces.some(w => w.current)) ST.workspaces.find(w => w.slug === 'drapewell').current = true;
   // people added to the seed later (Drapewell' team) join sessions from before
   if (ST.people) PEOPLE_SEED().filter(x => /^p([6-9]|10)$/.test(x.id) && !ST.people.some(p => p.id === x.id)).forEach(x => ST.people.push(x));
   // roles in removed workspaces go too; the old second workspace's roles move to Drapewell
@@ -2697,6 +2785,30 @@ ST.sopLinks = ST.sopLinks || { r2: { sop: 'SOP-BIL-001', step: 1 }, r18: { sop: 
 // the position and description someone gave when they joined (auth.html?s=profile)
 try { const pf = JSON.parse(sessionStorage.getItem('lojo-profile')); const me = pf && ST.people.find(p => p.email === pf.email); if (me) { me.title = pf.title; me.about = pf.about; } } catch (e) {}
 function save() { try { sessionStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} refreshNav(); }
+// ---------- Priority rules: one structure for every workspace ----------
+// Each workspace has its own copy (ST.prioRules[workspace id]); a new workspace starts from these defaults.
+// An area's keywords put a question in it and set where its priority starts; signals move it one level.
+const PRIO_NAMES = ['No priority', 'Low', 'Medium', 'High', 'Urgent'];
+const PRIO_DEFAULT = () => ({
+  areas: [
+    { id: 'a1', name: 'Safety', level: 4, words: 'injur, hurt, fell on, fell down, fell off, fallen, caught fire, burned, burnt, electric shock, electrical shock, accident, unsafe, danger, choke, choking' },
+    { id: 'a2', name: 'Legal & complaints', level: 4, words: 'complain, lawyer, legal action, court, lawsuit, consumer protection, scam, fraud' },
+    { id: 'a3', name: 'Refunds & payments', level: 3, words: 'refund, rembours, money back, chargeback, charged twice, cancel, deposit, invoice, instalment, installment, payment, pay by, pay with, pay in, tabby, tamara' },
+    { id: 'a4', name: 'Security & data', level: 3, words: 'sso, saml, okta, security, gdpr, stored, export their data, export my data, export our data, password, 2fa, breach, encrypt' },
+    { id: 'a5', name: 'Warranty & repairs', level: 3, words: 'warrant, guarantee, repair, broken, damag, defect, not working, stopped working, faulty, replace, fix' },
+    { id: 'a6', name: 'Pricing & quotes', level: 2, words: 'price, pricing, cost, plan, subscription, tier, rate limit, quote, estimate, discount, special offer, promo, how much, expensive, cheap, fee' },
+    { id: 'a7', name: 'Delivery & installation', level: 2, words: 'deliver, install, fitting, schedul, resched, appointment, visit, measur, how long, timeline, lead time, when will' },
+    { id: 'a8', name: 'Product info', level: 1, words: 'fabric, blackout, sheer, curtain, blind, shade, colour, color, material, clean, wash, care, motoris, motoriz, remote, track, rod, thermal, energy, light, privacy, smart, style' },
+  ],
+  fallback: 2,   // a question that fits no area
+  signals: { hot: true, conflict: true, gap: true, rare: true },
+});
+const curWsId = () => ((ST.workspaces || []).find(w => w.current) || {}).id || 'w1';
+function prioRules(ws) { ST.prioRules = ST.prioRules || {}; const id = ws || curWsId(); if (!ST.prioRules[id]) ST.prioRules[id] = PRIO_DEFAULT(); return ST.prioRules[id]; }
+function savePrioRules(r, ws) { ST.prioRules = ST.prioRules || {}; ST.prioRules[ws || curWsId()] = r; save(); }
+// keywords match the start of a word: "refund" finds refunds and refunded
+const prioRe = (words) => { const w = String(words || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
+  return w.length ? new RegExp('\\b(' + w.join('|') + ')', 'i') : null; };
 
 function decision(r) { return ST.decisions[r.id] || { status: 'pending' }; }
 function answerOf(r) { const d = decision(r); return d.answer || (d.pick && d.pick === r.conflict && r.alt) || (d.redrafted ? r.redraft : r.draft); }
@@ -3308,7 +3420,7 @@ if (document.body.dataset.persona !== 'super') {
     const shown = q ? sorted.filter(w => norm(w.name).includes(q)) : sorted;
     $('wsCount').textContent = wss.length;
     $('wsFindWrap').hidden = wss.length <= 5;
-    $('wsList').innerHTML = shown.length ? shown.map((w) => '<li class="ws-item"><span class="ws-dot' + (wss.indexOf(w) % 2 ? ' alt' : '') + '">' + esc(w.name.split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).map(x => x[0]).join('').slice(0, 2).toUpperCase()) + '</span>' +
+    $('wsList').innerHTML = shown.length ? shown.map((w) => '<li class="ws-item"><span class="ws-dot">' + esc(w.name.split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).map(x => x[0]).join('').slice(0, 2).toUpperCase()) + '</span>' +
       '<button type="button" class="ws-n" data-go="' + w.id + '"' + (w.current ? ' aria-current="true"' : '') + ' title="' + (w.current ? 'You’re in this workspace' : 'Switch to ' + esc(w.name)) + '"><b>' + esc(w.name) + '</b><span>' + esc(w.region) + '</span></button>' + (w.current ? '<span class="ws-cur">Current</span>' : '') +
       '<button class="ws-del" type="button" data-del="' + w.id + '" aria-label="Delete ' + esc(w.name) + '" title="Delete workspace">' + TRASH + '</button></li>').join('')
       : '<li class="ws-none">No workspace matches “' + esc($('wsFind').value.trim()) + '”.</li>';
@@ -3560,35 +3672,37 @@ if (document.body.dataset.persona !== 'super') {
 // ---------- Priority, Linear-style: Urgent · High · Medium · Low · No priority ----------
 // lojo scores each question: its area sets where it starts, real signals move it one level.
 // Only the override rules (safety, legal, complaints) make it Urgent; a question never drops below its area's floor.
-const PRIO_NAMES = ['No priority', 'Low', 'Medium', 'High', 'Urgent'];
-const PRIO_AREAS = [
-  ['Safety', 4, /\b(injur|hurt|fell (on|down|off)|fallen|caught fire|burn(ed|t)|electric(al)? shock|accident|unsafe|danger(ous)?|chok(e|ed|ing))/],
-  ['Legal & complaints', 4, /\b(complain|lawyer|legal action|court|lawsuit|consumer protection|scam|fraud|sue)\b/],
-  ['Refunds & payments', 3, /\b(refund|rembours|money back|chargeback|charged twice|cancel|deposit|invoice|instal?lment|payment|pay (by|with|in)|tabby|tamara)/],
-  ['Security & data', 3, /\b(sso|saml|okta|security|gdpr|stored|export (their|my|our) data|password|2fa|breach|encrypt)/],
-  ['Warranty & repairs', 3, /\b(warrant|guarantee|repair|broken|damag|defect|not working|stopped working|faulty|replace(ment)?|fix)/],
-  ['Pricing & quotes', 2, /\b(price|pricing|cost|plan|subscription|tier|rate limit|quote|estimate|discount|special offer|promo|aed|how much|expensive|cheap|fee)/],
-  ['Delivery & installation', 2, /\b(deliver|install|fitting|schedul|resched|appointment|visit|measur|how long|timeline|lead time|when will)/],
-  ['Product info', 1, /\b(fabric|blackout|sheer|curtain|blind|shade|colou?r|material|clean|wash|care|motori[sz]|remote|track|rod|thermal|energy|light|privacy|smart|style)/],
-];
 const PRIO_FLOOR = { 4: 4, 3: 2, 2: 1, 1: 1 };
+// the workspace's rules (Settings → Priority); areas are read once per page
+let PRIO_AREAS = null;
+const prioAreas = () => PRIO_AREAS || (PRIO_AREAS = prioRules().areas.map(a => [a.name, +a.level, prioRe(a.words)]).filter(a => a[2]));
 function lojoPrio(text, o) {
   o = o || {};
   if (o.drafting) return { lv: 0, area: '', why: ['lojo is still drafting it'], by: 'lojo' };
-  const t = String(text || '').toLowerCase();
-  const hit = PRIO_AREAS.find(a => a[2].test(t)), area = hit ? hit[0] : 'No clear area', base = hit ? hit[1] : 2;
+  const R = prioRules(), S = R.signals || {}, t = String(text || '').toLowerCase();
+  const hit = prioAreas().find(a => a[2].test(t)), area = hit ? hit[0] : 'No clear area', base = hit ? hit[1] : (+R.fallback || 2);
   const why = [];
   if (base === 4) return { lv: 4, area, why: [area + ' is always urgent'], by: 'lojo' };
+  if (base === 0) return { lv: 0, area, why: [], by: 'lojo' };
   let lv = base;
   // signals move it up one level at most, so High stays meaningful
-  if (o.hot) why.push('asked ' + o.asked + '×');
-  if (o.conflict) why.push('sources disagree');
-  if (o.gap) why.push('relies on a gap');
+  if (o.hot && S.hot !== false) why.push('asked ' + o.asked + '×');
+  if (o.conflict && S.conflict !== false) why.push('sources disagree');
+  if (o.gap && S.gap !== false) why.push('relies on a gap');
   if (why.length) lv++;
-  if (!why.length && (o.asked || 1) <= 1 && (o.src || 0) >= 3) { lv--; why.push('rarely asked, well sourced'); }
+  if (!why.length && S.rare !== false && (o.asked || 1) <= 1 && (o.src || 0) >= 3) { lv--; why.push('rarely asked, well sourced'); }
   if (!hit) why.unshift('no clear area: check it');
   lv = Math.max(PRIO_FLOOR[base] || 1, Math.min(3, lv));
   return { lv, area, why, by: 'lojo' };
+}
+// a question cut short by its row shows in full on hover
+document.addEventListener('mouseover', (e) => { const b = e.target.closest && e.target.closest('.list .items .item > b'); if (!b) return;
+  if (b.scrollWidth > b.clientWidth + 1) b.title = b.textContent.trim(); else b.removeAttribute('title'); });
+// who a draft is assigned to, on the right of its row: initials in their colour, full name on hover
+function rowWho(name) {
+  if (!name) return '';
+  const ini = String(name).split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase();
+  return '<span class="rwho ' + tone(name) + '" title="Assigned to ' + esc(name) + '" aria-label="Assigned to ' + esc(name) + '">' + ini + '</span>';
 }
 // Linear-style glyph: ! square for Urgent, 3 bars filled by level, dashes for none
 function prioIc(p, cls) {
@@ -3621,11 +3735,12 @@ function prioIc(p, cls) {
     '<div class="ksk__band">' + sk('skel--pill', 'height:36px') + '<div style="display:flex;gap:6px;margin-top:12px">' + sk('skel--pill', 'width:88px;margin:0') + sk('skel--pill', 'width:72px;margin:0') + sk('skel--pill', 'width:86px;margin:0') + '</div></div>' +
     '<ul>' + [92, 80, 88, 74, 90, 78].map(skRow).join('') + '</ul></section>' +
     '<section class="ksk__det"><div class="ksk__lh">' + sk('skel--pill', 'width:80px;height:22px;margin:0') + sk('skel--pill', 'width:110px;margin:0') + '</div>' +
-    '<div style="padding:24px 26px">' + sk('skel--title', 'width:70%;height:22px') + '<div style="height:18px"></div>' + [96, 90, 94, 72, 88, 60].map(w => sk('skel--line', 'width:' + w + '%')).join('') + '</div></section></div></div>';
+    '<div style="position:relative;padding:24px 26px">' + sk('skel--title', 'width:70%;height:22px') + '<div style="height:18px"></div>' + [96, 90, 94, 72, 88, 60].map(w => sk('skel--line', 'width:' + w + '%')).join('') +
+    '<div class="ksk__load"><span class="lojo-load"><span class="lojo-load__c"><span class="spin"></span></span>Loading your inbox…</span></div></div></section></div></div>';
   let left = 2;
   ['drapewell-review.js', 'drapewell-questions.js'].forEach(f => {
     const s = document.createElement('script');
-    s.src = 'assets/' + f;
+    s.src = 'assets/' + f + '?v=2f6b676a';   // a new build of the data gets a new URL, so no stale copy is used
     s.onload = () => { if (!--left) start(window.DRAPEWELL_REVIEW, window.DRAPEWELL_QUESTIONS); };
     s.onerror = () => { root.innerHTML = '<p class="kempty">Couldn’t load the Drapewell data. Reload to try again.</p>'; };
     document.head.appendChild(s);
@@ -3691,7 +3806,11 @@ function prioIc(p, cls) {
   const count = (tab, f) => ITEMS.reduce((a, i) => a + (i.status === tab && match(i, f) ? 1 : 0), 0);
   const tagTotal = (id) => ITEMS.reduce((a, i) => a + (tagsOf(i).includes(id) ? 1 : 0), 0);
   const needCount = () => GS.filter(g => g.state === 'open').length + FAILED.filter(q => q.state === 'Failed').length;
-  const tabCount = (k) => k === 'needs' ? needCount() : count(k, ktag);
+  // Review is questions only: a draft that relies on a gap, or whose sources disagree, is in Gaps instead
+  const isGapItem = (i) => !!(i.gap || i.conflict);
+  const inReview = (i) => ktab !== 'open' || gapTab || !isGapItem(i);
+  const reviewCount = (f) => ITEMS.reduce((a, i) => a + (i.status === 'open' && !isGapItem(i) && match(i, f) ? 1 : 0), 0);
+  const tabCount = (k) => k === 'needs' ? needCount() : k === 'open' ? reviewCount(ktag) : count(k, ktag);
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   const inl = (v) => esc(v).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   const ORIGIN = { website: 'Website', upload: 'Uploaded', notion: 'Notion', gmail: 'Gmail', slack: 'Slack', ziwo: 'ZIWO' };
@@ -3784,7 +3903,7 @@ function prioIc(p, cls) {
     most: (a, b) => b.src - a.src || a.ord - b.ord, fewest: (a, b) => a.src - b.src || a.ord - b.ord,
     approved: (a, b) => String(b.at || '').localeCompare(String(a.at || '')) || a.ord - b.ord,
   };
-  const listNow = () => ITEMS.filter(i => i.status === ktab && match(i, ktag) && pass(i)).sort(BYSORT[sortNow()]);
+  const listNow = () => ITEMS.filter(i => i.status === ktab && inReview(i) && match(i, ktag) && pass(i)).sort(BYSORT[sortNow()]);
   // Needs you rows: [kind, item]; gaps first, then failed drafts
   function needRows(useKinds) {
     const on = (k) => !useKinds || !kf.size || kf.has(k);
@@ -3832,7 +3951,7 @@ function prioIc(p, cls) {
       const rows = needRows(false);
       html = KINDS_N.map(([k, l]) => { const n = rows.filter(r => r[0] === k).length; return (n || kf.has(k)) ? box('data-kind="' + k + '"', l, n, kf.has(k)) : ''; }).join('');
     } else {
-      const inTab = ITEMS.filter(i => i.status === ktab && (!kq || words(i).includes(kq)));
+      const inTab = ITEMS.filter(i => i.status === ktab && inReview(i) && (!kq || words(i).includes(kq)));
       const qBase = QS.filter(q => qTagOk(q, ktag) && qSearch(q) && qSrcOk(q));
       const gapN = ktag === 'all' || ktags.has('none') ? GS.filter(g => g.state !== 'dismissed' && g.state !== 'asked' && (!kq || keyQ(g.topic + ' ' + g.why).includes(kq))).length : 0;
       const gk = ['gaps', 'gap', 'conflict'].filter(k => kf.has(k));
@@ -3891,7 +4010,7 @@ function prioIc(p, cls) {
     if (i.status === 'human') b += '<span class="badge badge--muted">No source</span>' + (i.asked > 1 ? '<span class="badge badge--muted">Asked ' + i.asked + ' times</span>' : '');
     if (i.edited) b += '<span class="badge badge--muted">Edited</span>';
     if (i.sop) b += '<span class="badge badge--sop" title="Linked to ' + esc(i.sop) + '">SOP</span>';
-    if (i.assigned) b += '<span class="badge badge--info" title="Asked ' + esc(i.assigned) + ' to review it">With ' + esc(i.assigned.split(' ')[0]) + '</span>';
+    if (false) b += '<span class="badge badge--asg" title="Asked ' + esc(i.assigned) + ' to review it"><i aria-hidden="true">' + ((n) => String(n).split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase())(i.assigned) + '</i>' + esc(i.assigned.split(' ')[0]) + '</span>';
     if (i.rejects) b += '<span class="badge badge--muted">Rewritten ' + (i.rejects === 1 ? 'once' : i.rejects + ' times') + '</span>';
     // more than two tags: the first one and "+N", the rest on hover, so the row stays one line
     if (ts.length > 2) b += '<span class="badge badge--tag">' + esc(ts[0].name) + '</span><span class="badge badge--tag badge--more" title="' + esc(ts.slice(1).map(t => t.name).join(', ')) + '">+' + (ts.length - 1) + '</span>';
@@ -3905,7 +4024,7 @@ function prioIc(p, cls) {
     const side = i.status !== 'human';
     return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + '" data-id="' + i.id + '" tabindex="0">' + rowAv(i.gap ? 'gap' : 'question') +
       '<b>' + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : '') + esc(i.q) + '</b><span class="meta">' + badges(i) + '</span>' +
-      (side ? '<span class="rside">' + ((i.fromGap || i.fromYou) && !i.draft ? '<span class="spin" style="width:14px;height:14px"></span>' : kSrc(i.src, 'the documents this draft is based on', i.id)) + '</span>' : '') + '</li>';
+      (side ? '<span class="rside">' + ((i.fromGap || i.fromYou) && !i.draft ? '<span class="spin" style="width:14px;height:14px"></span>' : kSrc(i.src, 'the documents this draft is based on', i.id)) + rowWho(i.assigned) + '</span>' : '') + '</li>';
   }
   const QST = { 'Draft in review': 'rev', 'Drafting': 'drafting', 'Nothing answers it yet': 'none', 'Failed': 'failed', 'retrying': 'drafting', 'Answered': 'done', 'Left out': 'out' };
   const qStateLabel = (q) => q.state === 'retrying' ? 'Drafting again' : q.state;
@@ -3997,11 +4116,12 @@ function prioIc(p, cls) {
     $('kBar').style.width = (all ? done / all * 100 : 0).toFixed(2) + '%';
     // the list title follows the tab
     { const T = { open: ['Answer to review', 'Answers to review'], human: ['Waiting for a person', 'Waiting for a person'], approved: ['Approved answer', 'Approved answers'], needs: ['Needs you', 'Needs you'] }[ktab] || ['Answers', 'Answers'];
-      const n = ktab === 'needs' ? needCount() : count(ktab, 'all');
+      const n = ktab === 'needs' ? needCount() : gapTab ? GS.filter(g => g.state !== 'dismissed' && g.state !== 'asked').length + ITEMS.filter(i => i.status === 'open' && isGapItem(i)).length : ktab === 'open' ? reviewCount('all') : count(ktab, 'all');
+      if (gapTab) T[0] = T[1] = 'Gaps';
       $('kInboxT').innerHTML = '<span class="lhead__n" title="' + fmt(n) + '">' + short(n) + '</span> ' + esc(T[n === 1 ? 0 : 1]); }
     TABS.forEach(([k, l]) => { const n = tabCount(k), el = $('kN-' + k); el.textContent = short(n); el.title = fmt(n); el.closest('.tab').setAttribute('aria-label', l + ', ' + fmt(n)); });
     // the sidebar badge counts Drapewell' queue, not Oslo's
-    const nb = $('navReview'); if (nb) { const n = count('open', 'all'); nb.textContent = short(n); nb.title = fmt(n) + ' to review'; nb.hidden = false; }
+    const nb = $('navReview'); if (nb) { const n = reviewCount('all'); nb.textContent = short(n); nb.title = fmt(n) + ' to review'; nb.hidden = false; }
     { const gn = GS.filter(g => g.state !== 'dismissed' && g.state !== 'asked').length + ITEMS.filter(i => i.status === 'open' && (i.gap || i.conflict)).length; const ge = $('kN-gaps'); if (ge) { ge.textContent = short(gn); ge.title = fmt(gn); } }
     $('kTabs').querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.hasAttribute('data-kgaps') ? gapTab : (!gapTab && b.dataset.k === ktab)));
     $('kq').placeholder = ktab === 'needs' ? 'Search' : 'Search drafts';
@@ -4009,7 +4129,7 @@ function prioIc(p, cls) {
     // sort bar: hidden on Needs you (grouped)
     $('kSortBar').hidden = ktab === 'needs';
     if (ktab !== 'needs') {
-      const n = ITEMS.filter(i => i.status === ktab && match(i, ktag) && pass(i)).length + (gapsHere().length);
+      const n = ITEMS.filter(i => i.status === ktab && inReview(i) && match(i, ktag) && pass(i)).length + (gapsHere().length);
       $('kListN').textContent = fmt(n) + ' ' + (ktab === 'open' ? (n === 1 ? 'item' : 'items') : ktab === 'approved' ? 'approved' : (n === 1 ? 'question' : 'questions'));
       $('ksLabel').textContent = SORTS.find(x => x[0] === sortNow())[1]; $('ksBtn').title = 'Sort: ' + $('ksLabel').textContent;
       $('ksBtn').classList.toggle('is-on', sortNow() !== defSort(ktab));
@@ -4212,7 +4332,7 @@ function prioIc(p, cls) {
   function assignPicker(i) {
     const who = i.assigned, ppl = PEOPLE();
     return '<div class="kasg"><button type="button" class="kasgbtn' + (who ? ' is-on' : '') + '" id="kAsgBtn" aria-haspopup="true" aria-expanded="false" title="' + (who ? 'Asked ' + esc(who) + ' to review it' : 'Ask someone to review it') + '" aria-label="' + (who ? 'Assigned to ' + esc(who) + '. Change' : 'Ask someone to review it') + '">' +
-      (who ? '<span class="kasg__av">' + initials(who) + '</span><span class="kasg__n">' + esc(who.split(' ')[0]) + '</span>' : PERSON_ADD + '<span class="kasg__n">Assign</span>') + '</button>' +
+      (who ? '<span class="kasg__lbl">Assigned</span><span class="kasg__av">' + initials(who) + '</span><span class="kasg__n">' + esc(who.split(' ')[0]) + '</span>' : PERSON_ADD + '<span class="kasg__n">Assign</span>') + '</button>' +
       '<div class="kasgmenu" id="kAsgMenu" role="menu" hidden><p class="ktm__h">Ask someone to review it</p>' +
       '<label class="kasg__q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="kAsgQ" type="text" placeholder="Search by name or role" autocomplete="off" aria-label="Search people"></label>' +
       '<p class="kasg__none" hidden>No one matches.</p>' +
@@ -4279,7 +4399,7 @@ function prioIc(p, cls) {
         (isEditing() ? editor(i, '', 'Write the answer customers will get') : '<div class="kpend"><span class="spin"></span> lojo is drafting it from your documents. It goes to a person only if nothing answers it.</div>') +
         foot(isEditing() ? editFoot('Save &amp; approve', true) : '<div class="kact"><button class="btn btn--secondary btn--sm" data-a="write" type="button">Write the answer <kbd>E</kbd></button></div>');
     } else {
-      h += (isEditing() ? '<p class="seclbl">Editing the answer</p>' + editor(i, i.draft, 'Write the answer customers will get') : (i.redrafting ? '<div class="kstick"><p class="seclbl">Draft answer</p><div class="answer kredraft" role="status"><span class="spin"></span>lojo is drafting it again from your documents…</div></div>' : stuck(i.redrafted ? 'Redrafted answer' : 'Draft answer', answerHtml(i, i.draft)))) +
+      h += (isEditing() ? '<p class="seclbl">Editing the answer</p>' + editor(i, i.draft, 'Write the answer customers will get') : (i.redrafting ? '<div class="kstick"><p class="seclbl">Draft answer</p><div class="answer kredraft" role="status"><span class="lojo-load"><span class="lojo-load__c"><span class="spin"></span></span>lojo is drafting it again from your documents…</span></div></div>' : stuck(i.redrafted ? 'Redrafted answer' : 'Draft answer', answerHtml(i, i.draft)))) +
         sopLine(i) + sourcesHtml(i, i.draft) +
         foot(isEditing() ? editFoot('Save &amp; approve', true) : mode === 'leave' ? leaveForm() :
           // one line: compact buttons, room on the right for the chat button
@@ -4754,7 +4874,7 @@ const AIC = {
   ai: '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
 };
 const REASONS = ['Wrong answer', 'Outdated source', 'Missing detail', 'Not a question we answer'];
-const openFull = new Set();
+const openFull = new Set(), openCall = new Set(), shutCall = new Set();   // the first call under an answer starts open   // openCall: source rows expanded under the answer
 const CONTEXT = {
   'd1|p. 4': ['Plans and features. Every plan includes the help centre, the chat and email support. ', ' Starter workspaces sign in with email or with Google. An Admin turns single sign-on on under Settings → Security.'],
   'd5|Brightline call, 12 Aug': ['Brightline asked about access for their 40-person support team. ', ' They want to roll it out before their October audit. Follow-up: send the SSO setup guide.'],
@@ -4822,9 +4942,10 @@ function needItems() {
 const ownQs = () => tasks().noSource.filter(q => !lq || q.q.toLowerCase().includes(lq));
 // Questions (Oslo), like Drapewell: Filter → Questions › All · Needs you · From you · Left out
 let oqf = null, oqSel = null, oview = 'main';
+let ogapTab = false;   // the Gaps tab: drafts that rely on a gap or whose sources disagree
 const osrc = new Set();   // Filter → Sources: documents a draft cites
 // priority (Linear-style), scored by lojo; the list is ordered by it
-const oprio = new Set();
+const oprio = new Set(), otagf = new Set();   // Filter → Priority, Filter → Tags
 const oPrio = (r) => { if (!r._p) r._p = lojoPrio(Q(r), { conflict: !!r.conflict, gap: isGap(r), src: r.src.length }); return r._p; };
 const OQF = [['all', 'All'], ['needs', 'Needs you'], ['you', 'From you'], ['out', 'Left out']];
 function oqState(q) {
@@ -4871,6 +4992,8 @@ function renderTagsQ() {
       (oqf ? '<button type="button" class="lfmanage" data-unoq>Show answers instead</button>' : '');
   } else if (oview === 'gaps') {
     html = back('Gaps') + TAGS.filter(t => t[0] === 'gap' || t[0] === 'conflict').map(([k, l, f]) => box('data-tag="' + k + '"', l, base.filter(f).length, ltags.has(k))).join('');
+  } else if (oview === 'otags') {
+    html = back('Tags') + O_TAGS.map(t => box('data-otagf="' + t.id + '"', t.name, base.filter(r => oTagsOf(r).includes(t.id)).length, otagf.has(t.id))).join('');
   } else if (oview === 'prio') {
     html = back('Priority') + [4, 3, 2, 1, 0].map(lv => { const n = base.filter(r => oPrioNow(r).lv === lv).length;
       return '<label class="lfitem' + (n ? '' : ' is-zero') + '"><input type="checkbox" data-oprio="' + lv + '"' + (oprio.has(lv) ? ' checked' : '') + '>' + prioIc({ lv }) + '<span>' + PRIO_NAMES[lv] + '</span><em>' + n + '</em></label>'; }).join('');
@@ -4880,15 +5003,16 @@ function renderTagsQ() {
     oview = 'main';
     html = (tab === 'pending' ? next('questions', 'Questions', oqf ? OQF.find(x => x[0] === oqf)[1] : all.length) : '') +
       next('sources', 'Sources', osrc.size === 1 ? docShort([...osrc][0]) : sel(osrc.size)) +
-      (oqf ? '' : next('prio', 'Priority', oprio.size === 1 ? PRIO_NAMES[[...oprio][0]] : sel(oprio.size)));
+      (oqf ? '' : next('otags', 'Tags', otagf.size === 1 ? oTagName([...otagf][0]) : sel(otagf.size)) + next('prio', 'Priority', oprio.size === 1 ? PRIO_NAMES[[...oprio][0]] : sel(oprio.size)));
   }
   const tabTags = typeof ogapTab !== 'undefined' && ogapTab ? [...ltags].filter(k => k === 'gap' || k === 'conflict') : [];
-  const active = ltags.size - tabTags.length + (oqf ? 1 : 0) + osrc.size + oprio.size;
+  const active = ltags.size - tabTags.length + (oqf ? 1 : 0) + osrc.size + oprio.size + otagf.size;
   $('ltags').innerHTML = html + (active && oview === 'main' ? '<button type="button" class="lfclear" data-reset>Clear all</button>' : '');
   $('lfActive').hidden = !active;
   $('lfActive').innerHTML = (oqf ? '<span class="lfchip">Questions: ' + OQF.find(x => x[0] === oqf)[1] + '<button type="button" data-unoq aria-label="Remove the questions filter">×</button></span>' : '') +
     [...ltags].filter(k => !tabTags.includes(k)).map(k => '<span class="lfchip">' + TAGS.find(t => t[0] === k)[1] + '<button type="button" data-untag="' + k + '" aria-label="Remove ' + TAGS.find(t => t[0] === k)[1] + '">×</button></span>').join('') +
     [...osrc].map(d => '<span class="lfchip">' + esc(docShort(d)) + '<button type="button" data-unosrc="' + d + '" aria-label="Remove ' + esc(docShort(d)) + '">×</button></span>').join('') +
+    [...otagf].map(t => '<span class="lfchip">' + esc(oTagName(t)) + '<button type="button" data-unotagf="' + t + '" aria-label="Remove ' + esc(oTagName(t)) + '">×</button></span>').join('') +
     [...oprio].sort((a, b) => b - a).map(lv => '<span class="lfchip">' + PRIO_NAMES[lv] + '<button type="button" data-unoprio="' + lv + '" aria-label="Remove ' + PRIO_NAMES[lv] + '">×</button></span>').join('') +
     (active > 1 ? '<button type="button" class="lfreset" data-reset>Reset</button>' : '');
   $('lfBtn').classList.toggle('is-on', active > 0);
@@ -4929,19 +5053,27 @@ function badges(r, inList) {
   if (d.by) b += '<span class="badge badge--muted">By ' + esc(d.by.split(' ')[0]) + '</span>';
   if (d.edited) b += '<span class="badge badge--muted">Edited</span>';
   if (ST.sopLinks[r.id]) b += '<span class="badge badge--sop" title="Linked to ' + ST.sopLinks[r.id].sop + '">SOP</span>';
-  const asg = (ST.assigned || {})[r.id]; if (asg && d.status === 'pending') b += '<span class="badge badge--info" title="Asked ' + esc(asg) + ' to review it">With ' + esc(asg.split(' ')[0]) + '</span>';
+  // tags: up to two, then "+N"
+  const tg = inList ? oTagsOf(r).map(oTagName).filter(Boolean) : [];   // the header has its own tag picker
+  if (tg.length > 2) b += '<span class="badge badge--tag">' + esc(tg[0]) + '</span><span class="badge badge--tag badge--more" title="' + esc(tg.slice(1).join(', ')) + '">+' + (tg.length - 1) + '</span>';
+  else tg.forEach(t => { b += '<span class="badge badge--tag">' + esc(t) + '</span>'; });
+  const asg = (ST.assigned || {})[r.id]; if (false) b += '<span class="badge badge--asg" title="Asked ' + esc(asg) + ' to review it"><i aria-hidden="true">' + ((n) => String(n).split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase())(asg) + '</i>' + esc(asg.split(' ')[0]) + '</span>';
   return b;
 }
 function renderList() {
   const c = counts(), T = tasks();
-  $('nP').textContent = c.pending; $('nA').textContent = c.approved; $('nF').textContent = T.human;
+  const gapDraft = (r) => isGap(r) || !!r.conflict, nRev = DRAFTS.filter(r => decision(r).status === 'pending' && !gapDraft(r)).length;
+  $('nP').textContent = nRev; $('nA').textContent = c.approved; $('nF').textContent = T.human;
   if ($('nGp')) $('nGp').textContent = DRAFTS.filter(r => decision(r).status === 'pending' && (isGap(r) || r.conflict)).length;
   // the list title follows the tab
-  { const n = tab === 'final' ? T.human : tab === 'approved' ? c.approved : tab === 'needs' ? T.needs : c.pending;
-    const L = { final: ['Waiting for a person', 'Waiting for a person'], approved: ['Approved answer', 'Approved answers'], needs: ['Needs you', 'Needs you'] }[tab] || ['Answer to review', 'Answers to review'];
+  { const n = tab === 'final' ? T.human : tab === 'approved' ? c.approved : tab === 'needs' ? T.needs : ogapTab ? DRAFTS.filter(r => decision(r).status === 'pending' && gapDraft(r)).length : nRev;
+    const L = { final: ['Waiting for a person', 'Waiting for a person'], approved: ['Approved answer', 'Approved answers'], needs: ['Needs you', 'Needs you'] }[tab] || (ogapTab ? ['Gaps', 'Gaps'] : ['Answer to review', 'Answers to review']);
     $('oInboxT').innerHTML = '<span class="lhead__n" title="' + n + '">' + (n >= 1000 ? (Math.round(n / 100) / 10).toString().replace(/\.0$/, '') + 'K' : n) + '</span> ' + L[n === 1 ? 0 : 1]; }
-  const done = c.approved + c.final;
-  $('mCount').textContent = done + ' of ' + c.drafts; $('mBar').style.width = (done / c.drafts * 100) + '%';
+  // x of y reviewed; when one priority is picked, only that priority
+  const one = oprio.size === 1 ? [...oprio][0] : null, isDone = (r) => ['approved', 'final'].includes(decision(r).status);
+  const inLv = DRAFTS.filter(r => one == null || oPrioNow(r).lv === one), done = inLv.filter(isDone).length, tot = inLv.length;
+  $('mCount').textContent = done + ' of ' + tot; $('mBar').style.width = (tot ? done / tot * 100 : 0) + '%';
+  $('oMLv').hidden = one == null; $('oMLv').innerHTML = one == null ? '' : prioIc({ lv: one }) + PRIO_NAMES[one];
   renderTags();
   if (tab === 'needs') {
     const its = needItems(), key = (i) => i[0] + ':' + i[1];
@@ -4979,7 +5111,7 @@ function renderList() {
   }
   const fl = showFailed() ? failedQs() : [];
   const drafting = tab === 'pending' ? ST.extra.filter(q => q.drafting) : [];
-  const list = (ltags.size === 1 && ltags.has('failed')) ? [] : DRAFTS.filter(inTab).filter(r => tagOk(r) && (!osrc.size || r.src.some(x => osrc.has(x[0]))) && (!oprio.size || oprio.has(oPrioNow(r).lv)) && (!lq || (Q(r) + ' ' + answerOf(r)).toLowerCase().includes(lq)));
+  const list = (ltags.size === 1 && ltags.has('failed')) ? [] : DRAFTS.filter(inTab).filter(r => (tab !== 'pending' || ogapTab || !(isGap(r) || r.conflict)) && tagOk(r) && (!osrc.size || r.src.some(x => osrc.has(x[0]))) && (!oprio.size || oprio.has(oPrioNow(r).lv)) && (!otagf.size || oTagsOf(r).some(t => otagf.has(t))) && (!lq || (Q(r) + ' ' + answerOf(r)).toLowerCase().includes(lq)));
   if (tab !== 'approved') list.sort((a, b) => oPrioNow(b).lv - oPrioNow(a).lv);
   if (fsel && !fl.some(q => q.id === fsel)) fsel = null;
   if (!list.length && !fsel && fl.length) fsel = fl[0].id;
@@ -4991,7 +5123,7 @@ function renderList() {
   if (osel && !oq.some(q => q.id === osel)) { osel = null; owrite = false; }
   if (tab === 'final' && !list.length && !osel && oq.length) osel = oq[0].id;
   const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + rowAv(isGap(r) ? 'gap' : 'question') + '' +
-    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : '') + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + '' + srcBadge(r.src.length) + '</span></li>');
+    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : '') + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + '' + srcBadge(r.src.length) + (decision(r).status === 'pending' ? rowWho((ST.assigned || {})[r.id]) : '') + '</span></li>');
   rows.splice(Math.min(3, rows.length), 0, fhtml);
   drafting.slice().reverse().forEach(q => rows.unshift('<li class="item has-av has-side is-drafting" aria-busy="true">' + rowAv('question') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--fromgap">' + (q.gap ? 'From gap' : 'From you') + '</span></span><span class="rside"><span class="spin" style="width:10px;height:10px"></span> Drafting…</span></li>'));
   // questions no source answers: only a person can write these
@@ -5092,7 +5224,7 @@ const CALLS = {
     ['01:16', 'c', 'Okay. That covers it, thanks.'],
   ] },
 };
-function callLog(k) {
+function callLog(k, first) {
   const c = CALLS[k], open = openFull.has(k), L = c.lines;
   // marked lines plus one line either side; gaps between excerpts show as a divider
   const keep = new Set(); L.forEach((l, i) => { if (l[3]) [i - 1, i, i + 1].forEach(j => { if (j >= 0 && j < L.length) keep.add(j); }); });
@@ -5104,9 +5236,12 @@ function callLog(k) {
   const out = c.dir === 'out';
   const ic = '<span class="cl-dir cl-dir--' + (out ? 'out' : 'in') + '" title="' + (out ? 'Outbound call' : 'Inbound call') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>' +
     (out ? '<path d="M15 3h6v6M21 3l-7 7"/>' : '<path d="M21 3l-7 7M14 4v6h6"/>') + '</svg></span>';
-  return '<div class="quote callq"><div class="qtop">' + ic + '<b>' + esc(c.title) + '</b><span class="badge ' + (out ? 'badge--out' : 'badge--in') + '">' + (out ? 'Outbound' : 'Inbound') + '</span><span class="cl-used">' + used + ' line' + (used === 1 ? '' : 's') + ' used</span></div>' +
-    '<p class="cl-meta">' + esc(c.meta) + '</p><div class="cl-log' + (open ? ' is-open' : '') + '">' + body + '</div>' +
-    '<button class="more" type="button" data-full="' + esc(k) + '" aria-expanded="' + open + '">' + (open ? 'Show only what was used' : 'Show full call (' + L.length + ' turns)') + '</button></div>';
+  const ex = openCall.has(k) || (first && !shutCall.has(k));
+  return '<div class="quote callq' + (ex ? ' is-ex' : '') + '"><button type="button" class="qtop qtop--btn" data-callx="' + esc(k) + '" aria-expanded="' + ex + '">' + ic +
+    '<span class="qtop__t"><b>' + esc(c.title) + '</b><small>' + esc(c.meta) + '</small></span><span class="badge ' + (out ? 'badge--out' : 'badge--in') + '">' + (out ? 'Outbound' : 'Inbound') + '</span>' +
+    '<span class="cl-used">' + used + ' line' + (used === 1 ? '' : 's') + ' used</span><svg class="qtop__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
+    (ex ? '<div class="cl-log' + (open ? ' is-open' : '') + '">' + body + '</div>' +
+    '<button class="more" type="button" data-full="' + esc(k) + '" aria-expanded="' + open + '">' + (open ? 'Show only what was used' : 'Show full call (' + L.length + ' turns)') + '</button>' : '') + '</div>';
 }
 // Inbox + : a question you add; lojo drafts it (about 2 seconds here), then it's in Review or Human
 let oAdd = false;
@@ -5152,7 +5287,7 @@ function renderDetail() {
       (refs.length ? '<div class="arefs">' + refs.map((x, i) => '<span class="aref">' + (x.kind === 'link' ? AIC.link : AIC.doc) + esc(x.name) + '<button type="button" data-rm="' + i + '" aria-label="Remove">×</button></span>').join('') + '</div>' : '') +
       '<div style="height:22px"></div>';
   } else {
-    if (d.redrafting) h += '<div class="kstick"><p class="seclbl">Draft answer</p><div class="answer kredraft" role="status"><span class="spin"></span>lojo is drafting it again from your documents…</div></div>';
+    if (d.redrafting) h += '<div class="kstick"><p class="seclbl">Draft answer</p><div class="answer kredraft" role="status"><span class="lojo-load"><span class="lojo-load__c"><span class="spin"></span></span>lojo is drafting it again from your documents…</span></div></div>';
     else h += '<div class="kstick"><p class="seclbl">' + (d.status === 'approved' ? 'Approved answer' : d.redrafted ? 'Rewritten draft' : 'Draft answer') + '</p><div class="answer">' + md(ans) + '</div></div>';
     const ln = ST.sopLinks[r.id], ls = ln && sopById(ln.sop);
     if (ls) h += '<div class="soplink">' + SOPIC + '<span>Step ' + (ln.step + 1) + ' of <a href="sops.html?id=' + ls.id + '&amp;step=' + ln.step + '">' + esc(ls.title) + '</a></span><span class="sid">' + ls.id + '</span></div>';
@@ -5166,7 +5301,7 @@ function renderDetail() {
   // compact list, like Drapewell: the quote, its badges and the full passage open in the source sidebar
   const oSrc = r.src.filter(([doc, loc]) => !CALLS[doc + '|' + loc]);
   // call logs stay inline; the documents are one link that opens the side panel
-  h += (Object.keys(calls).length ? '<p class="seclbl">Where it came from</p><div class="quotes">' + Object.keys(calls).map(k => callLog(k)).join('') + '</div>' : '') +
+  h += (Object.keys(calls).length ? '<div class="kevid"><p class="seclbl">Where it came from <span class="kevid__n">' + Object.keys(calls).length + '</span></p><div class="quotes">' + Object.keys(calls).map((k, n) => callLog(k, n === 0)).join('') + '</div></div>' : '') +
     (oSrc.length ? '<span hidden data-osrcn="' + oSrc.length + '"></span>' : '');
   if (mode === 'reject') {
     h += '<div class="reject"><label class="seclbl" for="why" style="margin:0">Reason</label><select class="text" id="why">' + REASONS.map(x => '<option>' + x + '</option>').join('') + '</select>' +
@@ -5460,7 +5595,7 @@ new MutationObserver((muts) => muts.forEach(m => {
     return '<div class="bktags" role="menu" aria-label="Tags for ' + n + ' drafts"><p class="bktags__h">Tags for ' + fmtN(n) + '</p>' +
       a.tags().map(t => { const c = a.tagCount(l, t.id), st = c === 0 ? 'none' : c === l.length ? 'all' : 'some';
         return '<button type="button" class="bktags__o" role="menuitemcheckbox" aria-checked="' + (st === 'all' ? 'true' : st === 'some' ? 'mixed' : 'false') + '" data-bulk-tagset="' + t.id + '"><span class="bktags__box bktags__box--' + st + '"></span><span class="bktags__n">' + esc(t.name) + '</span>' + (st === 'some' ? '<em>' + fmtN(c) + '</em>' : '') + '</button>'; }).join('') +
-      '<a class="bktags__m" href="settings.html#tags">Manage tags</a></div>';
+      (a.noManage ? '' : '<a class="bktags__m" href="settings.html#tags">Manage tags</a>') + '</div>';
   }
   const IC_RE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>';
   function bar() {
@@ -5575,8 +5710,9 @@ function frameDetail() {
   const acts = [...body.children].filter(c => c.classList.contains('acts'));
   const sl = body.querySelector('[data-osrcn]'), n = sl && +sl.dataset.osrcn;
   const cr = DRAFTS.find(x => x.id === sel), live = cr && !fsel && !osel && tab !== 'needs' && decision(cr).status === 'pending' && body.querySelector('[data-osrcn], .acts');
-  if (live) d.insertAdjacentHTML('beforeend', '<div class="kcorner">' + oPrioPicker(cr) + '<span class="kcorner__src"></span>' + oAssignPicker(cr) + '</div>');
-  if (sl) (live ? d.querySelector('.kcorner__src') : d).insertAdjacentHTML(live ? 'afterend' : 'beforeend', '<button type="button" class="ksrcbtn ksrcbtn--corner" data-osrcs title="Sources: open the list" aria-label="' + n + ' source' + (n === 1 ? '' : 's') + '. Open the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg><span>' + n + '</span></button>');
+  const mrow = body.querySelector(':scope > .meta');
+  if (live) (mrow || d).insertAdjacentHTML('beforeend', '<div class="kcorner' + (mrow ? ' kcorner--row' : '') + '">' + oPrioPicker(cr) + '<span class="kcorner__src"></span>' + oTagPicker(cr) + oAssignPicker(cr) + '</div>');
+  if (sl) (live ? (mrow || d).querySelector('.kcorner__src') : d).insertAdjacentHTML(live ? 'afterend' : 'beforeend', '<button type="button" class="ksrcbtn ksrcbtn--corner" data-osrcs title="Sources: open the list" aria-label="' + n + ' source' + (n === 1 ? '' : 's') + '. Open the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg><span>' + n + '</span></button>');
   d.appendChild(body);
   if (acts.length) { const f = document.createElement('div'); f.className = 'kfoot'; acts.forEach(a => f.appendChild(a)); d.appendChild(f);
     // Link to SOP floats above the action bar instead of opening inside the answer
@@ -5705,7 +5841,7 @@ function oAssignPicker(r) {
   const opt = (x, sub, cls) => '<button type="button" class="kasg__o' + (cls || '') + '" role="menuitemradio" aria-checked="' + (x.name === who) + '" data-oassign="' + esc(x.name) + '" data-find="' + esc((x.name + ' ' + (x.title || '')).toLowerCase()) + '"><span class="kasg__av">' + O_INI(x.name) + '</span>' +
     '<span class="kasg__t"><b>' + esc(x.name) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (x.name === who ? '<svg class="ktm__ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>' : '') + '</button>';
   return '<div class="kasg"><button type="button" class="kasgbtn' + (who ? ' is-on' : '') + '" id="oAsgBtn" aria-haspopup="true" aria-expanded="false" title="' + (who ? 'Asked ' + esc(who) + ' to review it' : 'Ask someone to review it') + '">' +
-    (who ? '<span class="kasg__av">' + O_INI(who) + '</span><span class="kasg__n">' + esc(who.split(' ')[0]) + '</span>' : PADD + '<span class="kasg__n">Assign</span>') + '</button>' +
+    (who ? '<span class="kasg__lbl">Assigned</span><span class="kasg__av">' + O_INI(who) + '</span><span class="kasg__n">' + esc(who.split(' ')[0]) + '</span>' : PADD + '<span class="kasg__n">Assign</span>') + '</button>' +
     '<div class="kasgmenu" id="oAsgMenu" role="menu" hidden><p class="ktm__h">Ask someone to review it</p>' +
     '<label class="kasg__q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="oAsgQ" type="text" placeholder="Search by name or role" autocomplete="off" aria-label="Search people"></label>' +
     '<p class="kasg__none" hidden>No one matches.</p>' +
@@ -5713,6 +5849,34 @@ function oAssignPicker(r) {
     ppl.map(x => opt(x, x.title)).join('') +
     (who ? '<div class="ktm__sep"></div><button type="button" class="kasg__o kasg__rm" data-oassign="">Remove ' + esc(who.split(' ')[0]) + '</button>' : '') + '</div></div>';
 }
+// tags in the answer header: checkboxes, several per draft
+const O_TAG_DESC = { ot1: 'Invoices, refunds, chargebacks and payments.', ot2: 'Plans, tiers, SSO, onboarding and limits.', ot3: 'Where data lives, exports and security.', ot4: 'Vet bills and claims.' };
+function oTagPicker(r) {
+  const ts = oTagsOf(r), auto = !(ST.otags || {})[r.id], names = ts.map(oTagName).filter(Boolean);
+  const label = names.length ? names[0] + (names.length > 1 ? ' +' + (names.length - 1) : '') : 'No tag';
+  return '<div class="ktagsel"><button type="button" class="ktagbtn" id="oTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(names.join(', ') || 'No tag') + '"><span class="ktagbtn__dot" aria-hidden="true"></span><span>' + esc(label) + '</span>' + (auto && names.length ? '<em class="ktm__auto">auto</em>' : '') +
+    '<svg class="ktagbtn__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
+    '<div class="ktagmenu" id="oTagMenu" role="listbox" aria-label="Tags" aria-multiselectable="true" hidden><p class="ktm__h">Tags <span>Pick one or more</span></p>' +
+    O_TAGS.map(t => { const on = ts.includes(t.id); return '<button type="button" class="ktm__o" role="option" aria-selected="' + on + '" data-osettag="' + t.id + '"><span class="bktags__box bktags__box--' + (on ? 'all' : 'none') + '" aria-hidden="true"></span>' +
+      '<span class="ktm__t"><b>' + esc(t.name) + (on && auto ? '<em class="ktm__auto">auto</em>' : '') + '<i class="htip ktm__info" role="note" aria-label="' + esc(O_TAG_DESC[t.id]) + '" data-tip="' + esc(O_TAG_DESC[t.id]) + '">i</i></b></span></button>'; }).join('') +
+    (ts.length ? '<button type="button" class="ktm__o ktm__clear" role="option" aria-selected="false" data-osettag=""><span class="ktm__t"><b>Remove all tags</b></span></button>' : '') + '</div></div>';
+}
+function oTagMenu(open) { const m = $('oTagMenu'), b = $('oTagBtn'); if (!m) return; m.hidden = !open; b.setAttribute('aria-expanded', open); if (open) (m.querySelector('.ktm__o') || m).focus(); }
+// the reviewed pill splits by priority: pick one to see its progress and only its drafts
+function oMeterMenu() {
+  const one = oprio.size === 1 ? [...oprio][0] : null, by = {}, isDone = (r) => ['approved', 'final'].includes(decision(r).status);
+  [4, 3, 2, 1, 0].forEach(lv => by[lv] = { d: 0, a: 0 }); let D = 0, A = 0;
+  DRAFTS.forEach(r => { const lv = oPrioNow(r).lv, ok = isDone(r); by[lv].a++; A++; if (ok) { by[lv].d++; D++; } });
+  const pct = (d, a) => a ? Math.round(d / a * 100) : 0;
+  const row = (lv, d, a, on) => '<button type="button" class="kmm__o" role="menuitemradio" aria-checked="' + on + '" data-omlv="' + lv + '">' + (lv === 'all' ? '<span class="kmm__all"></span>' : prioIc({ lv })) +
+    '<span class="kmm__n">' + (lv === 'all' ? 'All priorities' : PRIO_NAMES[lv]) + '</span><span class="kmm__c"><b>' + d + '</b> of ' + a + '</span><span class="kmm__bar"><i style="width:' + Math.max(pct(d, a), d ? 3 : 0) + '%"></i></span></button>';
+  const stack = [4, 3, 2, 1, 0].filter(lv => by[lv].a).map(lv => '<i class="kmm__seg kmm__seg--' + lv + '" style="flex:' + by[lv].a + '" title="' + PRIO_NAMES[lv] + ': ' + by[lv].a + '"></i>').join('');
+  return '<p class="kmm__h">Reviewed by priority</p><div class="kmm__stack">' + stack + '</div>' + row('all', D, A, one == null) + '<div class="kmm__sep"></div>' +
+    [4, 3, 2, 1, 0].filter(lv => by[lv].a || lv !== 0).map(lv => row(lv, by[lv].d, by[lv].a, one === lv)).join('') + '<p class="kmm__foot">Picking one shows only its drafts.</p>';
+}
+function oMeterOpen(open) { const m = $('oMM'), b = $('oMeter'); if (!m) return;
+  if (open) { m.innerHTML = oMeterMenu(); const r = b.getBoundingClientRect(), h = b.closest('.head').getBoundingClientRect(); m.style.top = (r.bottom - h.top + 8) + 'px'; m.style.right = (h.right - r.right) + 'px'; }
+  m.hidden = !open; b.setAttribute('aria-expanded', open); if (open) (m.querySelector('[aria-checked="true"]') || m.querySelector('.kmm__o')).focus(); }
 function oAsgMenu(open) { const m = $('oAsgMenu'), b = $('oAsgBtn'); if (!m) return; m.hidden = !open; b.setAttribute('aria-expanded', open);
   if (open) { const q = $('oAsgQ'); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); q.focus(); } }
 document.addEventListener('input', (e) => {
@@ -5726,6 +5890,17 @@ document.addEventListener('click', (e) => {
   const path = e.composedPath();
   if (!path.some(n => n.classList && (n.classList.contains('kprio') || (n.dataset && n.dataset.orp)))) oPrioMenu(false);
   if (!path.some(n => n.classList && n.classList.contains('kasg'))) oAsgMenu(false);
+  if (!path.some(n => n.classList && n.classList.contains('ktagsel'))) oTagMenu(false);
+  if (!path.some(n => n.id === 'oMeter' || n.id === 'oMM')) oMeterOpen(false);
+  if (e.target.closest('#oMeter')) { oMeterOpen($('oMM').hidden); return; }
+  const ml = e.target.closest('[data-omlv]');
+  if (ml) { oprio.clear(); if (ml.dataset.omlv !== 'all') oprio.add(+ml.dataset.omlv); oMeterOpen(false); refilter(); $('items').scrollTop = 0; toast(ml.dataset.omlv === 'all' ? 'Showing all priorities' : 'Showing ' + PRIO_NAMES[+ml.dataset.omlv] + ' only'); return; }
+  if (e.target.closest('#oTagBtn')) { oTagMenu($('oTagMenu').hidden); return; }
+  const tg = e.target.closest('[data-osettag]');
+  if (tg) { const r = DRAFTS.find(x => x.id === sel); if (!r) return; const id = tg.dataset.osettag, cur = oTagsOf(r), on = id && cur.includes(id);
+    ST.otags = ST.otags || {}; ST.otags[r.id] = !id ? [] : on ? cur.filter(x => x !== id) : cur.concat(id); save();
+    toast(!id ? 'Tags cleared' : (on ? 'Removed from ' : 'Added to ') + oTagName(id)); render(); frameDetail(); oTagMenu(true);
+    const o = $('oTagMenu') && $('oTagMenu').querySelector('[data-osettag="' + id + '"]'); if (o) o.focus(); return; }
   if (e.target.closest('#oPrioBtn')) { oPrioMenu($('oPrioMenu').hidden); return; }
   if (e.target.closest('.kpm__q')) return;
   const sp = e.target.closest('[data-osetprio]'); if (sp) { oSetPrio(+sp.dataset.osetprio); return; }
@@ -5753,6 +5928,15 @@ document.addEventListener('keydown', (e) => {
     else if (e.key === 'Tab') oPrioMenu(false);
     return;
   }
+  if (e.target.id === 'oMeter' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); oMeterOpen($('oMM').hidden); return; }
+  const mm = $('oMM');
+  if (mm && !mm.hidden) { e.stopImmediatePropagation(); const its = [...mm.querySelectorAll('.kmm__o')], n = its.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); its[(n + (e.key === 'ArrowDown' ? 1 : -1) + its.length) % its.length].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); oMeterOpen(false); $('oMeter').focus(); } return; }
+  const tm = $('oTagMenu');
+  if (tm && !tm.hidden) { e.stopImmediatePropagation(); const its = [...tm.querySelectorAll('.ktm__o')], n = its.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); its[(n + (e.key === 'ArrowDown' ? 1 : -1) + its.length) % its.length].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); oTagMenu(false); $('oTagBtn').focus(); } return; }
   const am = $('oAsgMenu');
   if (am && !am.hidden) {
     e.stopImmediatePropagation();
@@ -5765,7 +5949,22 @@ document.addEventListener('keydown', (e) => {
   if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key.toLowerCase() === 'p' && $('oPrioBtn') && mode === 'view') { e.preventDefault(); e.stopImmediatePropagation(); oPrioMenu(true); }
 }, true);
+// Oslo tags: lojo picks one by topic; people add or remove them (ST.otags[id] = [tag ids] once changed)
+const O_TAGS = [
+  { id: 'ot1', name: 'Billing', re: /invoice|refund|rembours|chargeback|pay(ment)?\b|billing/i },
+  { id: 'ot2', name: 'Plans & access', re: /\bplan|sso|saml|okta|onboard|rate limit|enterprise|growth|scale|starter/i },
+  { id: 'ot3', name: 'Data & security', re: /\bdata\b|security|export|stored|gdpr/i },
+  { id: 'ot4', name: 'Claims', re: /vet|clinic|claim|bill\b/i },
+];
+// claims before billing: a vet bill is a claim
+const oTagsOf = (r) => { const o = (ST.otags || {})[r.id]; if (o) return o; const t = ['ot4', 'ot1', 'ot2', 'ot3'].map(id => O_TAGS.find(x => x.id === id)).find(x => x.re.test(Q(r))); return t ? [t.id] : []; };
+const oTagName = (id) => (O_TAGS.find(t => t.id === id) || {}).name;
 window.__oBulk = {
+  noManage: true,   // Oslo has no Settings → Tags page
+  tags: () => O_TAGS.map(t => ({ id: t.id, name: t.name })),
+  tagCount: (ids, tid) => ids.filter(id => { const r = DRAFTS.find(x => x.id === id); return r && oTagsOf(r).includes(tid); }).length,
+  setTag: (ids, tid, add) => { ST.otags = ST.otags || {}; ids.forEach(id => { const r = DRAFTS.find(x => x.id === id); if (!r) return; const cur = oTagsOf(r);
+    if (add === cur.includes(tid)) return; ST.otags[id] = add ? cur.concat(tid) : cur.filter(x => x !== tid); }); save(); render(); },
   prioCount: (ids, lv) => ids.filter(id => { const r = DRAFTS.find(x => x.id === id); return r && oPrioNow(r).lv === lv; }).length,
   setPrio: (ids, lv) => { ST.prio = ST.prio || {}; ids.forEach(id => { ST.prio[id] = lv; }); save(); render(); },
   ok: (id) => { const r = DRAFTS.find(x => x.id === id); return !!r && decision(r).status === 'pending'; },
@@ -5926,6 +6125,7 @@ function act(a) {
 }
 $('detail').addEventListener('click', (e) => {
   const rm = e.target.closest('[data-rm]'); if (rm) { keepText(); refs.splice(+rm.dataset.rm, 1); renderDetail(); return; }
+  const cx = e.target.closest('[data-callx]'); if (cx) { const k = cx.dataset.callx; if (cx.getAttribute('aria-expanded') === 'true') { openCall.delete(k); shutCall.add(k); } else { openCall.add(k); shutCall.delete(k); } renderDetail(); return; }
   const f = e.target.closest('[data-full]'); if (f) { const k = f.dataset.full; openFull.has(k) ? openFull.delete(k) : openFull.add(k); renderDetail(); return; }
   const fa = e.target.closest('[data-fa]');
   if (fa) {
@@ -5996,13 +6196,14 @@ $('lfBtn').addEventListener('click', (e) => { e.stopPropagation(); const m = $('
 $('ltags').addEventListener('change', (e) => {
   const qr = e.target.closest('[data-oqf]'); if (qr) { oqf = qr.dataset.oqf; oqSel = null; refilter(); return; }
   if (e.target.closest('[data-osrcall]')) { osrc.clear(); refilter(); return; }
+  const ot = e.target.closest('[data-otagf]'); if (ot) { ot.checked ? otagf.add(ot.dataset.otagf) : otagf.delete(ot.dataset.otagf); refilter(); return; }
   const op = e.target.closest('[data-oprio]'); if (op) { op.checked ? oprio.add(+op.dataset.oprio) : oprio.delete(+op.dataset.oprio); refilter(); return; }
   const os = e.target.closest('[data-osrc-f]'); if (os) { os.checked ? osrc.add(os.dataset.osrcF) : osrc.delete(os.dataset.osrcF); refilter(); return; }
   const c = e.target.closest('[data-tag]'); if (!c) return; c.checked ? ltags.add(c.dataset.tag) : ltags.delete(c.dataset.tag); refilter(); });
 // drill-in: Questions › and Back keep the menu open
 $('ltags').addEventListener('click', (e) => { const v = e.target.closest('[data-ofv]'); if (!v) return; e.stopPropagation(); const from = oview; oview = v.dataset.ofv; renderTags();
   const f = oview === 'main' ? $('ltags').querySelector('[data-ofv="' + from + '"]') : $('ltags').querySelector('.lfbackbtn'); if (f) f.focus(); });
-$('lfActive').addEventListener('click', (e) => { if (e.target.closest('[data-unoq]')) { oqf = null; oqSel = null; refilter(); } const u = e.target.closest('[data-unosrc]'); if (u) { osrc.delete(u.dataset.unosrc); refilter(); } const up = e.target.closest('[data-unoprio]'); if (up) { oprio.delete(+up.dataset.unoprio); refilter(); } });
+$('lfActive').addEventListener('click', (e) => { if (e.target.closest('[data-unoq]')) { oqf = null; oqSel = null; refilter(); } const u = e.target.closest('[data-unosrc]'); if (u) { osrc.delete(u.dataset.unosrc); refilter(); } const up = e.target.closest('[data-unoprio]'); if (up) { oprio.delete(+up.dataset.unoprio); refilter(); } const ut = e.target.closest('[data-unotagf]'); if (ut) { otagf.delete(ut.dataset.unotagf); refilter(); } });
 $('ltags').addEventListener('click', (e) => { if (e.target.closest('[data-unoq]')) { e.stopPropagation(); oqf = null; oqSel = null; refilter(); } });
 // go to top / bottom of the list
 { const L = $('items'), list = L.closest('.list');
@@ -6019,10 +6220,9 @@ $('detail').addEventListener('click', (e) => { const a = e.target.closest('[data
   if (a.dataset.oqa === 'back') { ST.matters[q.id] = true; save(); toast('Brought back'); render(); }
   else if (a.dataset.oqa === 'needs') go('needs');
   else if (a.dataset.oqa === 'human') go('final'); });
-$('ltags').addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('[data-reset]')) { ltags.clear(); if (ogapTab) { ltags.add('gap'); ltags.add('conflict'); } osrc.clear(); oprio.clear(); oqf = null; oqSel = null; refilter(); } });
+$('ltags').addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('[data-reset]')) { ltags.clear(); if (ogapTab) { ltags.add('gap'); ltags.add('conflict'); } osrc.clear(); oprio.clear(); otagf.clear(); oqf = null; oqSel = null; refilter(); } });
 $('lfActive').addEventListener('click', (e) => { const u = e.target.closest('[data-untag]'); if (u) { ltags.delete(u.dataset.untag); refilter(); } if (e.target.closest('[data-reset]')) { oqf = null; oqSel = null; ltags.clear(); if (ogapTab) { ltags.add('gap'); ltags.add('conflict'); } refilter(); } });
 document.addEventListener('click', (e) => { if (!e.target.closest('.lfdrop')) { $('ltags').hidden = true; $('lfBtn').setAttribute('aria-expanded', 'false'); } });
-let ogapTab = false;
 document.querySelectorAll('#rtabs .tab[data-f]').forEach(t => t.addEventListener('click', () => {
   ogapTab = false; tab = t.dataset.f; document.querySelectorAll('#rtabs .tab').forEach(x => x.setAttribute('aria-selected', x === t)); sel = null; fsel = null; nsel = null; osel = null; owrite = false; asking = null; mode = 'view'; ltags.clear(); osrc.clear(); oqf = null; oqSel = null; oview = 'main'; render();
 }));

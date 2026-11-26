@@ -95,7 +95,7 @@ CSS = r"""
   .me{position:relative}
   .side__user{display:flex;align-items:center;gap:12px;width:100%;padding:6px;border:0;background:none;border-radius:12px;cursor:pointer;text-align:left}
   .side__user:hover{background:var(--bg-soft)}
-  .side__ava{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--brand-gradient);color:#fff;font-family:var(--display);font-weight:800;font-size:.95rem;text-shadow:0 1px 2px rgba(134,36,55,.25)}
+  .side__ava{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:#FCE4E9;color:#A82E45;font-family:var(--display);font-weight:800;font-size:.95rem}
   .side__who b{display:block;font-size:.92rem;line-height:1.25}
   .side__who{flex:1;min-width:0}
   .side__who b,.side__sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -103,10 +103,10 @@ CSS = r"""
   .side__org{width:40px;height:40px;border-radius:11px;flex:none}
   .side__org--co{display:grid;place-items:center;background:var(--ink);color:#fff;font-family:var(--display);font-weight:800;font-size:1.05rem}
   /* avatars everywhere: people are circles, companies and workspaces are rounded squares; colour comes from the name */
-  .avt1{background:linear-gradient(135deg,#C63C54,#FFB199)!important}
-  .avt2{background:linear-gradient(135deg,#7B5CF0,#C4AEFF)!important}
-  .avt3{background:linear-gradient(135deg,#E39A12,#FFD978)!important}
-  .avt4{background:linear-gradient(135deg,#3F8F5F,#9ED8B0)!important}
+  .avt1{background:#FCE4E9!important;color:#A82E45!important;text-shadow:none!important}
+  .avt2{background:#ECE7FE!important;color:#5B3FCB!important;text-shadow:none!important}
+  .avt3{background:#FCEFD6!important;color:#8A5A00!important;text-shadow:none!important}
+  .avt4{background:#DFF2E7!important;color:#2F6E48!important;text-shadow:none!important}
   .av--p{border-radius:50%!important}
   .av--org{border-radius:11px!important}
   .side__org--co svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -235,8 +235,17 @@ CSS = r"""
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   .empty{text-align:center;padding:36px 20px;color:var(--muted)}
   .empty b{display:block;font-family:var(--display);font-size:1.05rem;color:var(--ink);margin-bottom:4px}
-  .spin{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite;display:inline-block;flex:none}
+  /* loader: the lojo cloud bouncing (replaces the ring spinner everywhere) */
+  .spin{display:inline-block;flex:none;width:14px;height:14px;border:0!important;border-radius:0;background:var(--color-bg-brand,#C63C54);vertical-align:-2px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;transform-origin:50% 100%;animation:lojoBounce .9s cubic-bezier(.4,0,.6,1) infinite}
+  @keyframes lojoBounce{0%,100%{transform:translateY(0) scale(1.08,.9)}12%{transform:translateY(0) scale(1)}50%{transform:translateY(-38%) scale(.96,1.04)}88%{transform:translateY(0) scale(1)}}
   @keyframes spin{to{transform:rotate(360deg)}}
+  /* a bigger one for longer waits, with a shadow that breathes under it */
+  .lojo-load{display:inline-grid;justify-items:center;gap:10px;color:var(--muted);font-size:.82rem;font-weight:600}
+  .lojo-load__c{position:relative;width:44px;height:44px}
+  .lojo-load__c .spin{width:44px;height:44px;vertical-align:0}
+  .lojo-load__c::after{content:"";position:absolute;left:50%;bottom:-6px;width:30px;height:5px;margin-left:-15px;border-radius:50%;background:rgba(36,26,20,.14);animation:lojoShadow .9s cubic-bezier(.4,0,.6,1) infinite}
+  @keyframes lojoShadow{0%,12%,88%,100%{transform:scale(1);opacity:1}50%{transform:scale(.55);opacity:.45}}
+  @media (prefers-reduced-motion:reduce){.spin,.lojo-load__c::after{animation:none}}
   .toast{position:fixed;left:calc(50% + var(--side) / 2 + 6px);bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:.88rem;font-weight:600;transition:opacity .25s ease,transform .25s ease;box-shadow:0 16px 40px -20px rgba(36,26,20,.7);z-index:60}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -289,7 +298,7 @@ CSS = r"""
   /* agent avatars */
   .ava3d{position:relative;width:44px;height:44px;display:block;border-radius:24%;box-shadow:0 8px 14px -8px rgba(36,26,20,.45),inset 0 -3px 6px rgba(0,0,0,.12)}
   .ava3d > svg{width:44px;height:44px;display:block;border-radius:24%}
-  .ava3d::after{content:"";position:absolute;inset:0;border-radius:24%;background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,0) 45%);pointer-events:none}
+  .ava3d::after{content:none}
   .ava3d__job{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:var(--panel);display:grid;place-items:center;box-shadow:0 2px 6px rgba(36,26,20,.22);z-index:1}
   .ava3d__job svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .ava3d.is-run{animation:breathe 2.4s ease-in-out infinite}
@@ -757,8 +766,7 @@ CSS = r"""
   .ws-none{padding:10px;font-size:.8rem;color:var(--muted)}
   .ws-item{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 10px;border-radius:9px;font-size:.86rem}
   .ws-item:hover{background:var(--bg-soft)}
-  .ws-item .ws-dot{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:.66rem;font-weight:800;color:#fff;background:var(--brand-gradient)}
-  .ws-item .ws-dot.alt{background:linear-gradient(135deg,#7A8BA6,#B3C2D6)}
+  .ws-item .ws-dot{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:.66rem;font-weight:800;color:#A82E45;background:#FCE4E9}
   .ws-item .ws-n{flex:1;min-width:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
   .ws-item .ws-n[aria-current]{cursor:default}
   .ws-item .ws-n:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
@@ -1091,7 +1099,7 @@ function score(query, text) {
 
 const SEED = () => ({
   v: 2,
-  workspaces: [{ id: 'w8', name: 'Drapewell', slug: 'drapewell', region: 'Europe · Frankfurt' }, { id: 'w1', name: 'Oslo', slug: 'oslo', region: 'Europe · Frankfurt', current: true }],
+  workspaces: [{ id: 'w8', name: 'Drapewell', slug: 'drapewell', region: 'Europe · Frankfurt', current: true }, { id: 'w1', name: 'Oslo', slug: 'oslo', region: 'Europe · Frankfurt' }],
   chat: { asked: 48, answered: 37, declined: 8, smalltalk: 3 },
   decisions: {
     r2: { status: 'approved', at: 'Mon 28 Sep' }, r3: { status: 'approved', at: 'Mon 28 Sep' }, r5: { status: 'approved', at: 'Mon 28 Sep' },
@@ -1237,7 +1245,7 @@ if (ST.workspaces) {
   if (!ST.workspaces.some(w => w.slug === 'drapewell')) ST.workspaces.push({ id: 'w8', name: 'Drapewell', slug: 'drapewell', region: 'Europe · Frankfurt' });
   if (!ST.workspaces.some(w => w.slug === 'oslo')) ST.workspaces.push({ id: 'w1', name: 'Oslo', slug: 'oslo', region: 'Europe · Frankfurt' });
   ST.workspaces = ST.workspaces.filter(w => w.slug === 'oslo' || w.slug === 'drapewell');
-  if (!ST.workspaces.some(w => w.current)) ST.workspaces.find(w => w.slug === 'oslo').current = true;
+  if (!ST.workspaces.some(w => w.current)) ST.workspaces.find(w => w.slug === 'drapewell').current = true;
   // people added to the seed later (Drapewell' team) join sessions from before
   if (ST.people) PEOPLE_SEED().filter(x => /^p([6-9]|10)$/.test(x.id) && !ST.people.some(p => p.id === x.id)).forEach(x => ST.people.push(x));
   // roles in removed workspaces go too; the old second workspace's roles move to Drapewell
@@ -1259,6 +1267,30 @@ ST.sopLinks = ST.sopLinks || { r2: { sop: 'SOP-BIL-001', step: 1 }, r18: { sop: 
 // the position and description someone gave when they joined (auth.html?s=profile)
 try { const pf = JSON.parse(sessionStorage.getItem('lojo-profile')); const me = pf && ST.people.find(p => p.email === pf.email); if (me) { me.title = pf.title; me.about = pf.about; } } catch (e) {}
 function save() { try { sessionStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} refreshNav(); }
+// ---------- Priority rules: one structure for every workspace ----------
+// Each workspace has its own copy (ST.prioRules[workspace id]); a new workspace starts from these defaults.
+// An area's keywords put a question in it and set where its priority starts; signals move it one level.
+const PRIO_NAMES = ['No priority', 'Low', 'Medium', 'High', 'Urgent'];
+const PRIO_DEFAULT = () => ({
+  areas: [
+    { id: 'a1', name: 'Safety', level: 4, words: 'injur, hurt, fell on, fell down, fell off, fallen, caught fire, burned, burnt, electric shock, electrical shock, accident, unsafe, danger, choke, choking' },
+    { id: 'a2', name: 'Legal & complaints', level: 4, words: 'complain, lawyer, legal action, court, lawsuit, consumer protection, scam, fraud' },
+    { id: 'a3', name: 'Refunds & payments', level: 3, words: 'refund, rembours, money back, chargeback, charged twice, cancel, deposit, invoice, instalment, installment, payment, pay by, pay with, pay in, tabby, tamara' },
+    { id: 'a4', name: 'Security & data', level: 3, words: 'sso, saml, okta, security, gdpr, stored, export their data, export my data, export our data, password, 2fa, breach, encrypt' },
+    { id: 'a5', name: 'Warranty & repairs', level: 3, words: 'warrant, guarantee, repair, broken, damag, defect, not working, stopped working, faulty, replace, fix' },
+    { id: 'a6', name: 'Pricing & quotes', level: 2, words: 'price, pricing, cost, plan, subscription, tier, rate limit, quote, estimate, discount, special offer, promo, how much, expensive, cheap, fee' },
+    { id: 'a7', name: 'Delivery & installation', level: 2, words: 'deliver, install, fitting, schedul, resched, appointment, visit, measur, how long, timeline, lead time, when will' },
+    { id: 'a8', name: 'Product info', level: 1, words: 'fabric, blackout, sheer, curtain, blind, shade, colour, color, material, clean, wash, care, motoris, motoriz, remote, track, rod, thermal, energy, light, privacy, smart, style' },
+  ],
+  fallback: 2,   // a question that fits no area
+  signals: { hot: true, conflict: true, gap: true, rare: true },
+});
+const curWsId = () => ((ST.workspaces || []).find(w => w.current) || {}).id || 'w1';
+function prioRules(ws) { ST.prioRules = ST.prioRules || {}; const id = ws || curWsId(); if (!ST.prioRules[id]) ST.prioRules[id] = PRIO_DEFAULT(); return ST.prioRules[id]; }
+function savePrioRules(r, ws) { ST.prioRules = ST.prioRules || {}; ST.prioRules[ws || curWsId()] = r; save(); }
+// keywords match the start of a word: "refund" finds refunds and refunded
+const prioRe = (words) => { const w = String(words || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
+  return w.length ? new RegExp('\\b(' + w.join('|') + ')', 'i') : null; };
 
 function decision(r) { return ST.decisions[r.id] || { status: 'pending' }; }
 function answerOf(r) { const d = decision(r); return d.answer || (d.pick && d.pick === r.conflict && r.alt) || (d.redrafted ? r.redraft : r.draft); }
@@ -1929,7 +1961,7 @@ if (document.body.dataset.persona !== 'super') {
     const shown = q ? sorted.filter(w => norm(w.name).includes(q)) : sorted;
     $('wsCount').textContent = wss.length;
     $('wsFindWrap').hidden = wss.length <= 5;
-    $('wsList').innerHTML = shown.length ? shown.map((w) => '<li class="ws-item"><span class="ws-dot' + (wss.indexOf(w) % 2 ? ' alt' : '') + '">' + esc(w.name.split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).map(x => x[0]).join('').slice(0, 2).toUpperCase()) + '</span>' +
+    $('wsList').innerHTML = shown.length ? shown.map((w) => '<li class="ws-item"><span class="ws-dot">' + esc(w.name.split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).map(x => x[0]).join('').slice(0, 2).toUpperCase()) + '</span>' +
       '<button type="button" class="ws-n" data-go="' + w.id + '"' + (w.current ? ' aria-current="true"' : '') + ' title="' + (w.current ? 'You’re in this workspace' : 'Switch to ' + esc(w.name)) + '"><b>' + esc(w.name) + '</b><span>' + esc(w.region) + '</span></button>' + (w.current ? '<span class="ws-cur">Current</span>' : '') +
       '<button class="ws-del" type="button" data-del="' + w.id + '" aria-label="Delete ' + esc(w.name) + '" title="Delete workspace">' + TRASH + '</button></li>').join('')
       : '<li class="ws-none">No workspace matches “' + esc($('wsFind').value.trim()) + '”.</li>';
