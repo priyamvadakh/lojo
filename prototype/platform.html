@@ -187,10 +187,47 @@
   body.is-collapsed .side__who,body.is-collapsed .nav-item .lbl,body.is-collapsed .nav-item .count,body.is-collapsed .nav-item .step,body.is-collapsed .product div{display:none}
   body.is-collapsed .nav-item{justify-content:center;padding:0}
   .nav-item svg.i{width:20px;height:20px;stroke-width:1.75}
+  .nav-item:hover{background:#EBEBEB}
+  /* full-height pages (Inbox, Sources, Knowledge, Insights): the window never scrolls, only the list and detail do */
+  @media (min-width:1001px){
+    html:has(main.wrap > .kr > .rv),html:has(main.wrap > .rv:not([hidden])),html:has(main.wrap > .srcwrap),html:has(main.wrap > .klib),html:has(main.wrap > .utabs){overflow:hidden;height:100%}
+    body:has(main.wrap > .kr > .rv),body:has(main.wrap > .rv:not([hidden])),body:has(main.wrap > .srcwrap),body:has(main.wrap > .klib),body:has(main.wrap > .utabs){overflow:hidden;height:100%}
+    body:has(main.wrap > .kr > .rv) .main,body:has(main.wrap > .rv:not([hidden])) .main,body:has(main.wrap > .srcwrap) .main,body:has(main.wrap > .klib) .main,body:has(main.wrap > .utabs) .main{min-height:0;height:100vh;overflow:hidden}
+  }
+  /* Activity agent filters: same dashed chips as the inbox views */
+  .agf.chips{gap:8px}
+  .agf .chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border:1px dashed #E0E0E0!important;border-radius:10px!important;background:#fff!important;font:500 .86rem/1 var(--body);color:#6A6B6D!important;box-shadow:none!important}
+  .agf .chip:hover{background:#F7F7F7!important;color:var(--ink)!important}
+  .agf .chip[aria-pressed="true"]{border-style:solid!important;background:#F2F2F2!important;color:var(--ink)!important}
+  .agf .chip em{font-style:normal;font-size:.78rem;font-weight:500;color:#A3A3A3!important;background:none!important}
+  /* KPI cards everywhere: squares in a row, content centred (like Home's knowledge tiles) */
+  .kpis{grid-template-columns:repeat(auto-fill,180px)!important;justify-content:start}
+  .kpis > .kpi{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:0;background:#FAFAFA;box-shadow:none}
+  .kstats{grid-template-columns:repeat(auto-fill,180px)!important;justify-content:start}
+  .kstats > .kt{aspect-ratio:1/1;justify-content:center}
   /* collapsed rail: nav icons sit in the middle of the rail; logo exactly centred */
   body.is-collapsed .side__brand{margin-left:0;justify-content:center}
   /* every page: one thin line under the title bar, like the inbox; no shadow */
   main.wrap > .head,main.wrap > .kr > .head{border-bottom:1px solid var(--color-border-list)!important;box-shadow:none!important}
+  /* compact sidebar (open): flush to the window on the page grey, rows close together, grey active state */
+  @media (min-width:1001px){
+    body:not(.is-collapsed){--side:240px}
+    body:not(.is-collapsed) .side{top:0;left:0;bottom:0;padding:12px 10px;border-radius:0;box-shadow:none;background:#F7F7F7}
+    body:not(.is-collapsed) .main{margin-left:var(--side)}
+    body:not(.is-collapsed) .side__top{margin:0 0 6px}
+    body:not(.is-collapsed) .side__brand{height:36px;padding:0 4px}
+    body:not(.is-collapsed) .side__brand img{width:26px;height:26px}
+    body:not(.is-collapsed) .side__bell,body:not(.is-collapsed) .side__collapse{width:32px;height:32px;border-radius:9px}
+    body:not(.is-collapsed) .side__rule{margin:8px 4px}
+    body:not(.is-collapsed) .side__user{padding:4px 6px;min-height:0;border-radius:10px}
+    body:not(.is-collapsed) .side__org,body:not(.is-collapsed) .side__org--co{width:24px;height:24px;border-radius:7px;font-size:.72rem}
+    body:not(.is-collapsed) .side__ava{width:28px;height:28px;border-radius:50%;font-size:.74rem}
+    body:not(.is-collapsed) .side nav{gap:2px}
+    body:not(.is-collapsed) .nav-item{height:36px;padding:0 10px;gap:10px;border-radius:10px;font-size:13px;font-weight:500;color:#5E5F61}
+    body:not(.is-collapsed) .nav-item svg.i{width:19px;height:19px}
+    body:not(.is-collapsed) .nav-item.is-active,body:not(.is-collapsed) .nav-item.is-active:hover{background:#EBEBEB;color:#1A1C1F;font-weight:500}
+    body:not(.is-collapsed) .nav-item.is-active svg{color:#1A1C1F}
+  }
   /* compact rail (collapsed): flush to the window on the page grey, small icons, grey active state */
   @media (min-width:1001px){
     body.is-collapsed{--side:60px}
@@ -1912,6 +1949,8 @@ function toast(msg) {
   new MutationObserver(deco).observe(document.documentElement, { childList: true, subtree: true });
   deco();
 })();
+// a list title cut short with … shows the full text on hover (Knowledge, Insights)
+document.addEventListener('mouseover', (e) => { const b = e.target.closest && e.target.closest('.kitem b, .titem b'); if (b && !b.title && b.scrollWidth > b.clientWidth) b.title = b.textContent.trim(); });
 // nav links: a tooltip to the right with the page name (the label is hidden when the sidebar is collapsed)
 (function navTips() {
   let tip = null;

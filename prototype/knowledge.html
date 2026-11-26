@@ -187,10 +187,47 @@
   body.is-collapsed .side__who,body.is-collapsed .nav-item .lbl,body.is-collapsed .nav-item .count,body.is-collapsed .nav-item .step,body.is-collapsed .product div{display:none}
   body.is-collapsed .nav-item{justify-content:center;padding:0}
   .nav-item svg.i{width:20px;height:20px;stroke-width:1.75}
+  .nav-item:hover{background:#EBEBEB}
+  /* full-height pages (Inbox, Sources, Knowledge, Insights): the window never scrolls, only the list and detail do */
+  @media (min-width:1001px){
+    html:has(main.wrap > .kr > .rv),html:has(main.wrap > .rv:not([hidden])),html:has(main.wrap > .srcwrap),html:has(main.wrap > .klib),html:has(main.wrap > .utabs){overflow:hidden;height:100%}
+    body:has(main.wrap > .kr > .rv),body:has(main.wrap > .rv:not([hidden])),body:has(main.wrap > .srcwrap),body:has(main.wrap > .klib),body:has(main.wrap > .utabs){overflow:hidden;height:100%}
+    body:has(main.wrap > .kr > .rv) .main,body:has(main.wrap > .rv:not([hidden])) .main,body:has(main.wrap > .srcwrap) .main,body:has(main.wrap > .klib) .main,body:has(main.wrap > .utabs) .main{min-height:0;height:100vh;overflow:hidden}
+  }
+  /* Activity agent filters: same dashed chips as the inbox views */
+  .agf.chips{gap:8px}
+  .agf .chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border:1px dashed #E0E0E0!important;border-radius:10px!important;background:#fff!important;font:500 .86rem/1 var(--body);color:#6A6B6D!important;box-shadow:none!important}
+  .agf .chip:hover{background:#F7F7F7!important;color:var(--ink)!important}
+  .agf .chip[aria-pressed="true"]{border-style:solid!important;background:#F2F2F2!important;color:var(--ink)!important}
+  .agf .chip em{font-style:normal;font-size:.78rem;font-weight:500;color:#A3A3A3!important;background:none!important}
+  /* KPI cards everywhere: squares in a row, content centred (like Home's knowledge tiles) */
+  .kpis{grid-template-columns:repeat(auto-fill,180px)!important;justify-content:start}
+  .kpis > .kpi{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:0;background:#FAFAFA;box-shadow:none}
+  .kstats{grid-template-columns:repeat(auto-fill,180px)!important;justify-content:start}
+  .kstats > .kt{aspect-ratio:1/1;justify-content:center}
   /* collapsed rail: nav icons sit in the middle of the rail; logo exactly centred */
   body.is-collapsed .side__brand{margin-left:0;justify-content:center}
   /* every page: one thin line under the title bar, like the inbox; no shadow */
   main.wrap > .head,main.wrap > .kr > .head{border-bottom:1px solid var(--color-border-list)!important;box-shadow:none!important}
+  /* compact sidebar (open): flush to the window on the page grey, rows close together, grey active state */
+  @media (min-width:1001px){
+    body:not(.is-collapsed){--side:240px}
+    body:not(.is-collapsed) .side{top:0;left:0;bottom:0;padding:12px 10px;border-radius:0;box-shadow:none;background:#F7F7F7}
+    body:not(.is-collapsed) .main{margin-left:var(--side)}
+    body:not(.is-collapsed) .side__top{margin:0 0 6px}
+    body:not(.is-collapsed) .side__brand{height:36px;padding:0 4px}
+    body:not(.is-collapsed) .side__brand img{width:26px;height:26px}
+    body:not(.is-collapsed) .side__bell,body:not(.is-collapsed) .side__collapse{width:32px;height:32px;border-radius:9px}
+    body:not(.is-collapsed) .side__rule{margin:8px 4px}
+    body:not(.is-collapsed) .side__user{padding:4px 6px;min-height:0;border-radius:10px}
+    body:not(.is-collapsed) .side__org,body:not(.is-collapsed) .side__org--co{width:24px;height:24px;border-radius:7px;font-size:.72rem}
+    body:not(.is-collapsed) .side__ava{width:28px;height:28px;border-radius:50%;font-size:.74rem}
+    body:not(.is-collapsed) .side nav{gap:2px}
+    body:not(.is-collapsed) .nav-item{height:36px;padding:0 10px;gap:10px;border-radius:10px;font-size:13px;font-weight:500;color:#5E5F61}
+    body:not(.is-collapsed) .nav-item svg.i{width:19px;height:19px}
+    body:not(.is-collapsed) .nav-item.is-active,body:not(.is-collapsed) .nav-item.is-active:hover{background:#EBEBEB;color:#1A1C1F;font-weight:500}
+    body:not(.is-collapsed) .nav-item.is-active svg{color:#1A1C1F}
+  }
   /* compact rail (collapsed): flush to the window on the page grey, small icons, grey active state */
   @media (min-width:1001px){
     body.is-collapsed{--side:60px}
@@ -1003,6 +1040,55 @@
   .kdet .ask:hover{border-color:rgba(198,60,84,.4)}
   .kdet .ask svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9}
   .kdet__body{font-size:.98rem;line-height:1.7;margin-bottom:20px}
+  /* Knowledge, like the inbox: small title, dashed tabs, flat list and detail, inbox type sizes */
+  main.wrap:has(> .klib) > .head .label,main.wrap:has(> .klib) > .head h1 + p{display:none}
+  main.wrap:has(> .klib) > .head h1{font:600 1.1rem/1.3 var(--body);letter-spacing:-.01em;margin:0}
+  main.wrap:has(> .klib) > .head .fsbtn{width:40px;height:40px;padding:0;border-radius:50%;border:0;background:#F2F2F2;justify-content:center}
+  main.wrap:has(> .klib) > .head .fsbtn span{display:none}
+  .klib__h h2{display:none}
+  .ktabs{gap:8px;padding:0;border:0;background:none}
+  .ktab{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border:1px dashed #E0E0E0;border-radius:10px;background:#fff;font:500 .86rem/1 var(--body);color:#6A6B6D}
+  .ktab:hover{background:#F7F7F7;color:var(--ink)}
+  .ktab[aria-selected="true"]{border-style:solid;border-color:#E0E0E0;background:#F2F2F2;color:var(--ink);box-shadow:none}
+  .ktab span{background:none!important;padding:0;font-size:.78rem;font-weight:500;color:#A3A3A3}
+  .kb{gap:0;border-top:1px solid var(--color-border-list);margin:0 -36px}
+  .kb > .klist{border:0;border-right:1px solid var(--color-border-list);border-radius:0;box-shadow:none;background:transparent}
+  .kb > .kdet{border:0;border-radius:0;box-shadow:none;background:transparent;padding:22px 28px}
+  .klist__h{border-bottom:0;font-size:.78rem;padding:12px 20px}
+  .klist ul{padding:4px 10px 14px}
+  .kitem{padding:14px 16px;border-radius:16px}
+  .kitem:hover{background:#FCFCFC}
+  .kitem b{font-size:13px;font-weight:550;color:#5E5F61;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .kitem{min-width:0}
+  .kitem .ex{font-size:12.5px}
+  .kitem .chipsrow > *{text-transform:none;letter-spacing:0;font-weight:500}
+  .kb .kdet h2,main.wrap .kdet h2{font:600 14px/1.4 var(--body)!important;letter-spacing:0!important;margin:12px 0!important}
+  /* Knowledge fills the window like the inbox: list and answer scroll on their own, the answer stays put */
+  @media (min-width:1001px){
+    main.wrap:has(> .klib){height:calc(100vh - 24px);min-height:0;padding-top:0;padding-bottom:0;display:flex;flex-direction:column;overflow:hidden}
+    main.wrap:has(> .klib) > .head{position:relative;top:auto;flex:none;margin:0 -36px 22px!important}
+    main.wrap:has(> .klib) > .klib{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+    main.wrap:has(> .klib) > .klib > .kb{flex:1 1 auto;min-height:0;align-items:stretch}
+    main.wrap:has(> .klib) .kb > .klist{position:relative;top:auto;max-height:none;height:100%;min-height:0}
+    main.wrap:has(> .klib) .kb > .kdet{height:100%;min-height:0;overflow:auto}
+  }
+  .kdet__body,.kdet__body p,.kdet__body li{font-size:13px;line-height:1.65}
+  .klib .ktabs .ktab{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border:1px dashed #E0E0E0;border-radius:10px;background:#fff;font:500 .86rem/1 var(--body);color:#6A6B6D;box-shadow:none}
+  .klib .ktabs .ktab:hover{background:#F7F7F7;color:var(--ink)}
+  .klib .ktabs .ktab[aria-selected="true"]{border-style:solid;background:#F2F2F2;color:var(--ink);box-shadow:none}
+  .klib .ktabs{display:flex;gap:8px;padding:0!important;border:0!important;background:none!important}
+  .ktools{display:flex;align-items:center;gap:2px;margin-left:6px}
+  .ktools .stools__b{position:relative;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:transparent;color:#6A6B6D;cursor:pointer}
+  .ktools .stools__b:hover,.ktools .stools__b[aria-expanded="true"]{background:#F2F2F2;color:var(--ink)}
+  .ktools .stools__b svg{width:20px;height:20px}
+  .ktools .stools__in{display:none!important;width:280px;margin-left:4px}
+  .ktools.is-searching .stools__in{display:flex!important}
+  .ktools .stools__in input{height:34px}
+  .ktopic{position:relative;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 4px 0 10px;border-radius:10px;color:#6A6B6D;cursor:pointer}
+  .ktopic:hover{background:#F2F2F2;color:var(--ink)}
+  .ktopic svg{width:20px;height:20px;flex:none}
+  .ktopic select{height:30px;padding:0 24px 0 2px;border:0;background-color:transparent;font:500 .86rem var(--body);color:inherit;cursor:pointer;box-shadow:none}
+  .kfil{display:none!important}
   .kpanel{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
   .kpanel h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.84rem;font-weight:700}
   .kpanel h4 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9}
@@ -1138,6 +1224,10 @@
   /* structure: summary · library (tabs, filters, list + detail) · overview */
   .klib{margin-top:6px}
   .klib__h{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 12px}
+  main.wrap .klib__h{margin:0 -36px;padding:14px 20px}
+  main.wrap .klib{margin-top:0}
+  main.wrap:has(> .klib) > .rocard{margin:0 0 14px}
+  .klib .ktabs .ktab span{font-size:.78rem;font-weight:500;color:#A3A3A3}
   .klib__h h2,.kover__h{margin:0;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#862437}
   .ktabs{display:flex;gap:4px;flex-wrap:wrap;padding:3px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--line)}
   .ktab{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:0;border-radius:9px;background:none;font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
@@ -2126,6 +2216,8 @@ function toast(msg) {
   new MutationObserver(deco).observe(document.documentElement, { childList: true, subtree: true });
   deco();
 })();
+// a list title cut short with … shows the full text on hover (Knowledge, Insights)
+document.addEventListener('mouseover', (e) => { const b = e.target.closest && e.target.closest('.kitem b, .titem b'); if (b && !b.title && b.scrollWidth > b.clientWidth) b.title = b.textContent.trim(); });
 // nav links: a tooltip to the right with the page name (the label is hidden when the sidebar is collapsed)
 (function navTips() {
   let tip = null;
@@ -2753,6 +2845,21 @@ $('kdet').addEventListener('click', (ev) => {
 ['kq', 'fSpace', 'fType', 'fTopic'].forEach(id => $(id).addEventListener('input', render));
 $('ktabs').addEventListener('click', (ev) => { const b = ev.target.closest('[data-tab]'); if (!b) return; ktab = b.dataset.tab; sel = null; render(); });
 render();
+// same as the inbox: search and the topic filter sit next to the title
+(function kTop() {
+  const head = document.querySelector('main.wrap > .head'), h1 = head && head.querySelector('h1'), q = document.querySelector('.kfil .kq'), topic = $('fTopic');
+  if (!head || !h1 || !q) return;
+  const tools = document.createElement('div'); tools.className = 'stools ktools';
+  tools.innerHTML = '<button type="button" class="stools__b stools__q" data-tip="Search  /" aria-label="Search" aria-expanded="false"><svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="4.5" stroke="currentColor" stroke-width="1.5"></circle><path d="M14.9697 16.0303C15.2626 16.3232 15.7374 16.3232 16.0303 16.0303C16.3232 15.7374 16.3232 15.2626 16.0303 14.9697L15.5 15.5L14.9697 16.0303ZM12 12L11.4697 12.5303L14.9697 16.0303L15.5 15.5L16.0303 14.9697L12.5303 11.4697L12 12Z" fill="currentColor"></path></svg></button>';
+  q.classList.add('stools__in'); tools.append(q);
+  if (topic) { const w = document.createElement('label'); w.className = 'ktopic'; w.innerHTML = '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0625 8.625C13.202 8.625 14.125 7.70203 14.125 6.5625C14.125 5.42297 13.202 4.5 12.0625 4.5C10.923 4.5 10 5.42297 10 6.5625C10 7.70203 10.923 8.625 12.0625 8.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 6.5625H4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15.5 6.5625H14.125" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M8.0625 15.5C9.20203 15.5 10.125 14.577 10.125 13.4375C10.125 12.298 9.20203 11.375 8.0625 11.375C6.92297 11.375 6 12.298 6 13.4375C6 14.577 6.92297 15.5 8.0625 15.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M5.875 13.4375H4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M15.5 13.4375H10.3438" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>'; w.append(topic); tools.append(w); }
+  h1.parentElement.after(tools);
+  const input = q.querySelector('input'), qb = tools.querySelector('.stools__q');
+  const open = (on) => { tools.classList.toggle('is-searching', on); qb.setAttribute('aria-expanded', String(on)); };
+  qb.addEventListener('click', () => { const on = !tools.classList.contains('is-searching'); open(on); if (on) input.focus(); else if (input.value) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); } });
+  input.addEventListener('focus', () => open(true));
+  input.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== input && !input.value.trim()) open(false); }, 150));
+})();
 
 </script>
 <script>

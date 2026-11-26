@@ -14,6 +14,16 @@ OVERVIEW = dict(
   active='overview', title='Dashboard',
   desc='<!-- ASSUMPTION: a light home for the four weeks, not the analytics dashboards the proposal leaves out. Weekly review target (~20 drafts, due Friday) comes from the plan. check with Eric -->',
   css=r"""
+  /* Home: flat. Section boxes are #FAFAFA with no border or shadow; the content inside sits on white */
+  main.wrap .sec,main.wrap .card,main.wrap .sec.next{background:#FAFAFA!important;border:0!important;box-shadow:none!important}
+  main.wrap .sec .card,main.wrap .tile,main.wrap .tiles > a.tile:not(.tile--soft),main.wrap .tile--soft,main.wrap .tile--warn,main.wrap .scope{background:#FFFFFF!important;border:0!important;box-shadow:none!important}
+  main.wrap .tile__tag,main.wrap .count{box-shadow:none!important}
+  main.wrap .checks{border-top:0!important;box-shadow:none!important}
+  main.wrap #feed{background:#FFFFFF;border-radius:14px;padding:6px 18px;margin:0}
+  /* Up next: a grey box holding two white cards, text on white */
+  main.wrap .sec.next{padding:8px!important;gap:8px!important}
+  main.wrap .sec.next > .next__main,main.wrap .sec.next > .next__side{background:#FFFFFF!important;border:0!important;border-radius:14px;box-shadow:none!important}
+  main.wrap .sec.next > .next__side{padding:16px 20px!important}
   /* knowledge tiles: square cards in a row, not stretched across the page */
   #today.tiles{grid-template-columns:repeat(auto-fill,210px)!important;justify-content:start}
   #today .tile{width:210px;aspect-ratio:1/1;min-height:0!important;justify-content:center!important}
@@ -1817,7 +1827,7 @@ QUESTIONS_PAGE = dict(
   .titem.is-row:hover{background:#FCFCFC}
   .titem.is-row.is-sel{background:#FAFAFA;box-shadow:none}
   .titem.is-row .rav{display:none}
-  .titem.is-row b{grid-column:1;font-size:13px;font-weight:550;color:#5E5F61;line-height:1.4}
+  .titem.is-row b{grid-column:1;font-size:13px;font-weight:550;color:#5E5F61;line-height:1.4;display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .titem.is-row .tmeta{grid-column:1}
   .titem.is-row .tside{grid-column:2}
   .titem.is-row .tmeta .badge{height:24px;padding:0 9px;border:0;border-radius:7px;font-size:.74rem;font-weight:500;letter-spacing:0;text-transform:none;background:#F2F2F2;color:#6A6B6D}
@@ -1826,6 +1836,24 @@ QUESTIONS_PAGE = dict(
   .wrap2 .dnum b{font-size:1.6rem}
   .wrap2 .dnum span{font-size:.76rem}
   .wrap2 .dcard p,.wrap2 .dcard li{font-size:13px}
+  main.wrap > .utabs{margin-top:-22px}
+  .utabs{align-items:center}
+  .utabs__r{margin-left:auto;display:flex;align-items:center}
+  .utabs__r > .ihead{margin:0!important;width:auto}
+  .utabs__r > .ihead[hidden]{display:none!important}
+  /* Insights fills the window: list and detail scroll on their own */
+  @media (min-width:1001px){
+    main.wrap:has(> .utabs){height:calc(100vh - 24px);min-height:0;padding-top:0;padding-bottom:0;display:flex;flex-direction:column;overflow:hidden}
+    main.wrap:has(> .utabs) > .head{position:relative;top:auto;flex:none;margin:0 -36px 0!important}
+    main.wrap:has(> .utabs) > .utabs{margin-top:0!important;flex:none}
+    main.wrap:has(> .utabs) > section:not([hidden]){flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+    main.wrap:has(> .utabs) > section > .wrap2{flex:1 1 auto;min-height:0}
+    main.wrap:has(> .utabs) .wrap2 > .tlist{position:relative;top:auto;max-height:none;height:100%;overflow:auto}
+    main.wrap:has(> .utabs) .wrap2 > section{height:100%;min-height:0;overflow:auto}
+    main.wrap:has(> .utabs) > section > .tgrid,main.wrap:has(> .utabs) > section > .owrap{overflow:auto;min-height:0}
+  }
+  main.wrap:has(> .utabs) .segp{padding:2px;border-radius:12px}
+  main.wrap:has(> .utabs) .segp button{height:30px;padding:0 12px;border-radius:9px;font-size:.84rem}
 """,
   body=r"""
     <div class="head">
@@ -1888,6 +1916,16 @@ function setFs(on) {
   try { sessionStorage.setItem('lojo-ins-fs', on ? '1' : ''); } catch (err) {}
 }
 $('fsBtn').addEventListener('click', () => setFs(!document.body.classList.contains('is-fs')));
+// the period / filter switch of each tab sits at the right end of the tab row, centred with the tabs
+(function utabsRight() {
+  const row = document.querySelector('.utabs'); if (!row) return;
+  const box = document.createElement('div'); box.className = 'utabs__r'; row.append(box);
+  const secs = ['tabQ', 'tabG', 'tabT', 'tabO'].map(id => $(id)).filter(Boolean);
+  secs.forEach(sec => { const h = sec.querySelector(':scope > .ihead'); if (h) { h.dataset.for = sec.id; box.append(h); } });
+  const sync = () => box.querySelectorAll('.ihead').forEach(h => { h.hidden = $(h.dataset.for).hidden; });
+  secs.forEach(sec => new MutationObserver(sync).observe(sec, { attributes: true, attributeFilter: ['hidden'] }));
+  sync();
+})();
 try { if (sessionStorage.getItem('lojo-ins-fs')) setFs(true); } catch (err) {}
 document.addEventListener('keydown', (e) => {
   if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || document.querySelector('dialog[open]')) return;
@@ -3804,6 +3842,9 @@ REVIEW = dict(
   /* the row never moves: the select box shows in the top-right corner, source count and assignee sit on the tags line */
   .rv > .list.has-tb .items .item.has-av > .rside,.rv > .list.has-tb .items .item.has-av > .fstate{grid-column:2!important;grid-row:2!important;align-self:center}
   .rv > .list.has-tb .items .item.has-av > b{grid-column:1 / -1!important;padding-right:28px}
+  .rvp{display:inline-flex;align-items:center;flex:none;height:26px;padding:0 10px;border-radius:8px;font-size:.78rem;font-weight:600;white-space:nowrap}
+  .rvp--rev{background:#FBE3E6;color:#A82E45}
+  .rvp--hum{background:#FFE9D4;color:#8A3000}
   .rv > .list.has-tb .items .item > .rside{display:flex!important;flex-direction:row!important;align-items:center;gap:8px}
   .rv > .list.has-tb .items .item > .rside .rwho{width:22px;height:22px}
   .rv > .list.has-tb .items .item > .bk{left:auto;right:14px;top:14px;width:18px;height:18px;border-radius:6px}
@@ -3815,6 +3856,7 @@ REVIEW = dict(
   .dhd{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1 1 auto;overflow:hidden}
   .dhd b{min-width:60px;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem;font-weight:600;color:var(--ink)}
   .dhd span{display:none}
+  .dhd b{font-size:13px;font-weight:600;color:#1A1C1F}
   .khead > .meta:has(.dhd),.kbody > .meta:has(.dhd){flex:1 1 auto;min-width:0;flex-wrap:nowrap!important}
   /* detail: the question card */
   .qcard{margin:4px 0 16px;padding:6px 0 4px;border:0;border-radius:0;background:transparent;box-shadow:none}
@@ -3823,7 +3865,7 @@ REVIEW = dict(
   .qcard__meta .kpwhy,.detail .kpwhy{display:none!important}
   .qcard__meta:not(:has(> :not(.kpwhy))){display:none}
   .detail .kbody .qcard > h2,.wrap > .rv .detail .kbody .qcard > h2{margin-bottom:12px!important}
-  .qcard__meta .badge{height:24px;padding:0 9px;border-radius:7px;font-size:.74rem;font-weight:600;text-transform:none;letter-spacing:0}
+  .qcard__meta .badge{text-transform:none!important;letter-spacing:0!important;font-weight:500!important;background:#F2F2F2;color:#6A6B6D;height:24px;padding:0 9px;border-radius:7px;font-size:.74rem;font-weight:600;text-transform:none;letter-spacing:0}
   .qcard .kstick{position:static!important;margin:0;padding:6px 18px 14px;border-radius:14px;background:#F7F7F7}
   .qcard .kstick .qcard__h{position:static!important;display:inline-flex;align-items:center;gap:6px;margin:6px 0 6px!important;padding:0!important;background:none!important;font:600 .86rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--ink-2,#1A1C1F);cursor:pointer;border:0!important;box-shadow:none!important}
   .qcard__chev{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
@@ -4039,11 +4081,16 @@ document.addEventListener('focusin', (e) => { const q = e.target.closest && e.ta
 document.addEventListener('focusout', (e) => { const q = e.target.closest && e.target.closest('.rvtools .lfsearch input'); if (q && !q.value.trim()) setTimeout(() => { if (document.activeElement !== q && !q.value.trim()) { const t = q.closest('.rvtools'); t.classList.remove('is-searching'); t.querySelector('.rvtools__q').setAttribute('aria-expanded', 'false'); } }, 150); });
 new MutationObserver(() => { if (document.querySelector('.rv > .list:not([data-tb]) > .ktabrow')) rvToolbar(); }).observe(document.documentElement, { childList: true, subtree: true });
 document.addEventListener('DOMContentLoaded', rvToolbar);
+// list rows: a status tag that names the tab the row belongs to
+function rvPill(st) {
+  const P = { open: ['To review', 'rvp--rev'], human: ['Needs a person', 'rvp--hum'] }[st];
+  return P ? '<span class="rvp ' + P[1] + '">' + P[0] + '</span>' : '';
+}
 // Review detail, reading mode: the question, its answer and a "tell lojo what to change" box sit in one card
 function rvCard(box) {
   const body = box.querySelector('.kbody') || box;
   const h2 = body.querySelector(':scope > h2'), st = body.querySelector(':scope > .kstick');
-  if (!h2 || !st || body.querySelector('.qcard') || body.querySelector('textarea.kedit__ta, #editBox')) return;
+  if (!h2 || body.querySelector('.qcard') || body.querySelector('textarea.kedit__ta, #editBox')) return;
   const card = document.createElement('section'); card.className = 'qcard';
   h2.before(card); card.append(h2);
   const meta = body.querySelector(':scope > .khead > .meta, :scope > .meta:first-child');
@@ -4051,9 +4098,12 @@ function rvCard(box) {
   if (meta) [...meta.querySelectorAll('.badge')].forEach(b => { if (!/^(Question|Draft)$/.test(b.textContent.trim())) m.append(b.cloneNode(true)); b.remove(); });
   // header, like a thread title: the question on one line and where it came from
   if (meta) { const sel = { textContent: 'Drafted by lojo' };
-    meta.insertAdjacentHTML('afterbegin', '<span class="dhd"><b>' + esc(h2.firstChild ? h2.firstChild.textContent : '') + '</b>' + (sel ? '<span>' + esc(sel.textContent) + '</span>' : '') + '</span>'); }
+    const rvEl = box.closest('.rv'), tabs = rvEl ? [...rvEl.querySelectorAll('.list > .ktabrow .tab')] : [];
+    const ti = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true' || t.classList.contains('is-on'));
+    meta.insertAdjacentHTML('afterbegin', '<span class="dhd dhd--lbl"><b>' + esc((RVV[ti] || RVV[0])[0]) + '</b></span>'); }
   const why = h2.querySelector('.kpwhy'); if (why) { why.classList.add('qcard__why'); m.prepend(why); }
   if (m.childNodes.length) card.append(m);
+  if (!st) { const hb = body.querySelector(':scope > .kpend'); if (hb) card.append(hb); return; }
   card.append(st);
   const lbl = st.querySelector(':scope > .seclbl');
   if (lbl && !lbl.querySelector('.qcard__chev')) { lbl.classList.add('qcard__h'); lbl.tabIndex = 0; lbl.setAttribute('role', 'button'); lbl.setAttribute('aria-expanded', 'true');
@@ -4426,7 +4476,7 @@ function prioIc(p, cls) {
   function rowHtml(i) {
     const side = i.status !== 'human';
     return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + '" data-id="' + i.id + '" tabindex="0">' + rowAv(i.gap ? 'gap' : 'question') +
-      '<b>' + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + badges(i) + '</span>' +
+      '<b>' + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + rvPill(i.status) + badges(i) + '</span>' +
       (side ? '<span class="rside">' + ((i.fromGap || i.fromYou) && !i.draft ? '<span class="spin" style="width:14px;height:14px"></span>' : kSrc(i.src, 'the documents this draft is based on', i.id)) + rowWho(i.assigned) + '</span>' : '') + '</li>';
   }
   const QST = { 'Draft in review': 'rev', 'Drafting': 'drafting', 'Nothing answers it yet': 'none', 'Failed': 'failed', 'retrying': 'drafting', 'Answered': 'done', 'Left out': 'out' };
@@ -5550,7 +5600,7 @@ function renderList() {
   if (osel && !oq.some(q => q.id === osel)) { osel = null; owrite = false; }
   if (tab === 'final' && !list.length && !osel && oq.length) osel = oq[0].id;
   const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + rowAv(isGap(r) ? 'gap' : 'question') + '' +
-    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + '' + srcBadge(r.src.length) + (decision(r).status === 'pending' ? rowWho((ST.assigned || {})[r.id]) : '') + '</span></li>');
+    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + rvPill(({ pending: 'open', final: 'human' })[decision(r).status]) + badges(r, true) + '</span><span class="rside">' + '' + srcBadge(r.src.length) + (decision(r).status === 'pending' ? rowWho((ST.assigned || {})[r.id]) : '') + '</span></li>');
   rows.splice(Math.min(3, rows.length), 0, fhtml);
   drafting.slice().reverse().forEach(q => rows.unshift('<li class="item has-av has-side is-drafting" aria-busy="true">' + rowAv('question') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--fromgap">' + (q.gap ? 'From gap' : 'From you') + '</span></span><span class="rside"><span class="spin" style="width:10px;height:10px"></span> Drafting…</span></li>'));
   // questions no source answers: only a person can write these
@@ -7553,6 +7603,22 @@ APPROVED = dict(
   @media (max-width:640px){.ve__pvb,.ve__st,.ve__chk span,.pv__n1{display:none}.ve__stage{padding:12px 12px 112px}}
   @media (prefers-reduced-motion:reduce){.ve__page,.vi,.ve__pop,.ve__drp,.ve__drbg,.blk::after,.blk__tag{transition:none;animation:none}}
 
+  /* Distribute, like the inbox: small title, flat boxes, airy rows without dividers, inbox type sizes */
+  #vHub > .head .label,#vHub > .head h1 + p{display:none}
+  #vHub > .head h1{font:600 1.1rem/1.3 var(--body);letter-spacing:-.01em;margin:0}
+  #vSub > .head h1{font:600 1.1rem/1.3 var(--body);letter-spacing:-.01em;margin:2px 0 0}
+  #vSub > .head h1 + p{display:none}
+  .store,.store.card{background:#FAFAFA;border:0;box-shadow:none;border-radius:16px}
+  .store b,.store h2{font-size:14px}
+  .sech{font-size:.7rem;color:#858688;letter-spacing:.1em;margin:0 0 6px}
+  .chl{border:0;border-radius:0;background:transparent;margin:0 -10px}
+  .chl li + li{border-top:0}
+  .chrow{padding:14px 16px;border-radius:16px;margin:0 0 4px}
+  .chrow:hover{background:#FAFAFA}
+  .chrow__ic{width:36px;height:36px;border-radius:10px;background:#F2F2F2}
+  .chrow__t b{font-size:13px;font-weight:550;color:#5E5F61}
+  .chrow__t span,.chrow__m > span:last-child{font-size:12.5px}
+  .chrow__m .badge{text-transform:none;letter-spacing:0;font-weight:500;height:22px;border-radius:7px}
 """,
   body=r"""
     <div id="vHub">
@@ -9336,6 +9402,55 @@ READOUT = dict(
   .kdet .ask:hover{border-color:rgba(198,60,84,.4)}
   .kdet .ask svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9}
   .kdet__body{font-size:.98rem;line-height:1.7;margin-bottom:20px}
+  /* Knowledge, like the inbox: small title, dashed tabs, flat list and detail, inbox type sizes */
+  main.wrap:has(> .klib) > .head .label,main.wrap:has(> .klib) > .head h1 + p{display:none}
+  main.wrap:has(> .klib) > .head h1{font:600 1.1rem/1.3 var(--body);letter-spacing:-.01em;margin:0}
+  main.wrap:has(> .klib) > .head .fsbtn{width:40px;height:40px;padding:0;border-radius:50%;border:0;background:#F2F2F2;justify-content:center}
+  main.wrap:has(> .klib) > .head .fsbtn span{display:none}
+  .klib__h h2{display:none}
+  .ktabs{gap:8px;padding:0;border:0;background:none}
+  .ktab{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border:1px dashed #E0E0E0;border-radius:10px;background:#fff;font:500 .86rem/1 var(--body);color:#6A6B6D}
+  .ktab:hover{background:#F7F7F7;color:var(--ink)}
+  .ktab[aria-selected="true"]{border-style:solid;border-color:#E0E0E0;background:#F2F2F2;color:var(--ink);box-shadow:none}
+  .ktab span{background:none!important;padding:0;font-size:.78rem;font-weight:500;color:#A3A3A3}
+  .kb{gap:0;border-top:1px solid var(--color-border-list);margin:0 -36px}
+  .kb > .klist{border:0;border-right:1px solid var(--color-border-list);border-radius:0;box-shadow:none;background:transparent}
+  .kb > .kdet{border:0;border-radius:0;box-shadow:none;background:transparent;padding:22px 28px}
+  .klist__h{border-bottom:0;font-size:.78rem;padding:12px 20px}
+  .klist ul{padding:4px 10px 14px}
+  .kitem{padding:14px 16px;border-radius:16px}
+  .kitem:hover{background:#FCFCFC}
+  .kitem b{font-size:13px;font-weight:550;color:#5E5F61;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .kitem{min-width:0}
+  .kitem .ex{font-size:12.5px}
+  .kitem .chipsrow > *{text-transform:none;letter-spacing:0;font-weight:500}
+  .kb .kdet h2,main.wrap .kdet h2{font:600 14px/1.4 var(--body)!important;letter-spacing:0!important;margin:12px 0!important}
+  /* Knowledge fills the window like the inbox: list and answer scroll on their own, the answer stays put */
+  @media (min-width:1001px){
+    main.wrap:has(> .klib){height:calc(100vh - 24px);min-height:0;padding-top:0;padding-bottom:0;display:flex;flex-direction:column;overflow:hidden}
+    main.wrap:has(> .klib) > .head{position:relative;top:auto;flex:none;margin:0 -36px 22px!important}
+    main.wrap:has(> .klib) > .klib{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+    main.wrap:has(> .klib) > .klib > .kb{flex:1 1 auto;min-height:0;align-items:stretch}
+    main.wrap:has(> .klib) .kb > .klist{position:relative;top:auto;max-height:none;height:100%;min-height:0}
+    main.wrap:has(> .klib) .kb > .kdet{height:100%;min-height:0;overflow:auto}
+  }
+  .kdet__body,.kdet__body p,.kdet__body li{font-size:13px;line-height:1.65}
+  .klib .ktabs .ktab{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border:1px dashed #E0E0E0;border-radius:10px;background:#fff;font:500 .86rem/1 var(--body);color:#6A6B6D;box-shadow:none}
+  .klib .ktabs .ktab:hover{background:#F7F7F7;color:var(--ink)}
+  .klib .ktabs .ktab[aria-selected="true"]{border-style:solid;background:#F2F2F2;color:var(--ink);box-shadow:none}
+  .klib .ktabs{display:flex;gap:8px;padding:0!important;border:0!important;background:none!important}
+  .ktools{display:flex;align-items:center;gap:2px;margin-left:6px}
+  .ktools .stools__b{position:relative;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:transparent;color:#6A6B6D;cursor:pointer}
+  .ktools .stools__b:hover,.ktools .stools__b[aria-expanded="true"]{background:#F2F2F2;color:var(--ink)}
+  .ktools .stools__b svg{width:20px;height:20px}
+  .ktools .stools__in{display:none!important;width:280px;margin-left:4px}
+  .ktools.is-searching .stools__in{display:flex!important}
+  .ktools .stools__in input{height:34px}
+  .ktopic{position:relative;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 4px 0 10px;border-radius:10px;color:#6A6B6D;cursor:pointer}
+  .ktopic:hover{background:#F2F2F2;color:var(--ink)}
+  .ktopic svg{width:20px;height:20px;flex:none}
+  .ktopic select{height:30px;padding:0 24px 0 2px;border:0;background-color:transparent;font:500 .86rem var(--body);color:inherit;cursor:pointer;box-shadow:none}
+  .kfil{display:none!important}
   .kpanel{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
   .kpanel h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.84rem;font-weight:700}
   .kpanel h4 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9}
@@ -9471,6 +9586,10 @@ READOUT = dict(
   /* structure: summary · library (tabs, filters, list + detail) · overview */
   .klib{margin-top:6px}
   .klib__h{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 12px}
+  main.wrap .klib__h{margin:0 -36px;padding:14px 20px}
+  main.wrap .klib{margin-top:0}
+  main.wrap:has(> .klib) > .rocard{margin:0 0 14px}
+  .klib .ktabs .ktab span{font-size:.78rem;font-weight:500;color:#A3A3A3}
   .klib__h h2,.kover__h{margin:0;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#862437}
   .ktabs{display:flex;gap:4px;flex-wrap:wrap;padding:3px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--line)}
   .ktab{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:0;border-radius:9px;background:none;font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
@@ -9697,6 +9816,21 @@ $('kdet').addEventListener('click', (ev) => {
 ['kq', 'fSpace', 'fType', 'fTopic'].forEach(id => $(id).addEventListener('input', render));
 $('ktabs').addEventListener('click', (ev) => { const b = ev.target.closest('[data-tab]'); if (!b) return; ktab = b.dataset.tab; sel = null; render(); });
 render();
+// same as the inbox: search and the topic filter sit next to the title
+(function kTop() {
+  const head = document.querySelector('main.wrap > .head'), h1 = head && head.querySelector('h1'), q = document.querySelector('.kfil .kq'), topic = $('fTopic');
+  if (!head || !h1 || !q) return;
+  const tools = document.createElement('div'); tools.className = 'stools ktools';
+  tools.innerHTML = '<button type="button" class="stools__b stools__q" data-tip="Search  /" aria-label="Search" aria-expanded="false"><svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="4.5" stroke="currentColor" stroke-width="1.5"></circle><path d="M14.9697 16.0303C15.2626 16.3232 15.7374 16.3232 16.0303 16.0303C16.3232 15.7374 16.3232 15.2626 16.0303 14.9697L15.5 15.5L14.9697 16.0303ZM12 12L11.4697 12.5303L14.9697 16.0303L15.5 15.5L16.0303 14.9697L12.5303 11.4697L12 12Z" fill="currentColor"></path></svg></button>';
+  q.classList.add('stools__in'); tools.append(q);
+  if (topic) { const w = document.createElement('label'); w.className = 'ktopic'; w.innerHTML = '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0625 8.625C13.202 8.625 14.125 7.70203 14.125 6.5625C14.125 5.42297 13.202 4.5 12.0625 4.5C10.923 4.5 10 5.42297 10 6.5625C10 7.70203 10.923 8.625 12.0625 8.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 6.5625H4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15.5 6.5625H14.125" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M8.0625 15.5C9.20203 15.5 10.125 14.577 10.125 13.4375C10.125 12.298 9.20203 11.375 8.0625 11.375C6.92297 11.375 6 12.298 6 13.4375C6 14.577 6.92297 15.5 8.0625 15.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M5.875 13.4375H4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M15.5 13.4375H10.3438" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>'; w.append(topic); tools.append(w); }
+  h1.parentElement.after(tools);
+  const input = q.querySelector('input'), qb = tools.querySelector('.stools__q');
+  const open = (on) => { tools.classList.toggle('is-searching', on); qb.setAttribute('aria-expanded', String(on)); };
+  qb.addEventListener('click', () => { const on = !tools.classList.contains('is-searching'); open(on); if (on) input.focus(); else if (input.value) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); } });
+  input.addEventListener('focus', () => open(true));
+  input.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== input && !input.value.trim()) open(false); }, 150));
+})();
 """)
 
 
@@ -11102,6 +11236,20 @@ SOPS = dict(
   .sempty h2{margin:0;font-size:1.3rem}
   .sempty p{margin:0;max-width:420px;color:var(--muted)}
   .sempty__a{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+  /* SOPs, like the inbox: small title, dashed stage chips, a flat full-width table */
+  #sopHead .label,#sopHead h1 + p{display:none}
+  #sopHead h1{font:600 1.1rem/1.3 var(--body);letter-spacing:-.01em;margin:0}
+  #sopList > .flow{margin:-22px -36px 0;padding:14px 20px;border-bottom:1px solid var(--color-border-list);gap:8px}
+  #sopList > .flow button{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border:1px dashed #E0E0E0;border-radius:10px;background:#fff;font:500 .86rem/1 var(--body);color:#6A6B6D}
+  #sopList > .flow button:hover{background:#F7F7F7;color:var(--ink)}
+  #sopList > .flow button[aria-pressed="true"],#sopList > .flow button[aria-pressed="true"]:hover{border-style:solid;border-color:#E0E0E0;background:#F2F2F2;color:var(--ink)}
+  #sopList > .flow button em{min-width:0;height:auto;padding:0;background:none!important;font-size:.78rem;font-weight:500;color:#A3A3A3!important}
+  #sopTable{margin:0 -36px;border:0;border-radius:0;box-shadow:none;background:transparent}
+  #sopTable .stbl th{padding:12px 20px;font-size:.66rem;color:#858688;border-bottom:1px solid var(--color-border-list)}
+  #sopTable .stbl td{padding:14px 20px;font-size:13px;border-bottom:1px solid #F2F2F2}
+  #sopTable .stbl tbody tr:hover td{background:#FCFCFC}
+  #sopTable .stbl .t b{font-size:13px;font-weight:550;color:#5E5F61}
+  #sopTable .stbl .badge{height:24px;padding:0 9px;border-radius:7px;font-size:.74rem;font-weight:500;letter-spacing:0;text-transform:none}
 """,
   body=r"""
     <div class="head" id="sopHead">
