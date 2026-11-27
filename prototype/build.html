@@ -2278,6 +2278,18 @@
   .bkbar__all:hover{opacity:1}
   .bkbar__sep{width:1px;height:18px;background:rgba(255,255,255,.22);margin:0 4px}
   .bkbar__tw{position:relative;display:inline-flex}
+  .bkbar > .bktags{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%)}
+  .bkbar__b.is-on{background:rgba(255,255,255,.24)}
+  .bkbar .bktags__o svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--color-text-secondary);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .bkpop{width:290px;padding:8px}
+  .bkpop__in{display:block;width:100%;box-sizing:border-box;margin:2px 0 6px;padding:8px 10px;border:1px solid var(--line-2);border-radius:9px;background:var(--panel);font:inherit;font-size:.84rem;color:var(--ink);resize:vertical;outline:none}
+  .bkpop__in:focus{border-color:var(--ink)}
+  .bkpop__row{display:flex;gap:6px;margin-top:6px}
+  .bkpop__row .bkpop__in{margin:0;height:34px}
+  .bkpop__n{margin:2px 4px 8px;font-size:.74rem;line-height:1.4;color:var(--muted)}
+  .bkpop__go{flex:none;height:34px;padding:0 14px;border:0;border-radius:999px;background:var(--color-bg-action,#A82E45);color:#fff;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+  .bkpop > .bkpop__go{width:100%}
+  .bkpop__go:hover{background:var(--color-bg-action-hover,#862437)}
   .bkbar__i{position:relative;display:inline-grid;place-items:center;width:32px;height:32px;flex:none;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:inherit;cursor:pointer}
   .bkbar__i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .bkbar__i:hover,.bkbar__i.is-on{background:rgba(255,255,255,.22)}
@@ -2532,7 +2544,18 @@
   .kacts--one{flex-wrap:nowrap;gap:8px;padding-right:64px}
   .kacts--one .btn{padding:0 12px;flex:none}
   .kacts--one .ktextbtn{flex:none;white-space:nowrap}
-  @media (max-width:1180px){.kacts--one{flex-wrap:wrap}}
+  /* one line always: what doesn't fit goes under ⋯ (see fitActs) */
+  .kacts--one{overflow:visible}
+  .kmore{position:relative;flex:none}
+  .kmore__b{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
+  .kmore__b:hover,.kmore__b[aria-expanded="true"]{background:var(--color-bg-subtle)}
+  .kmore__b svg{width:16px;height:16px;fill:currentColor}
+  .kmore__m{position:absolute;right:0;bottom:calc(100% + 8px);z-index:30;min-width:180px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 18px 40px -18px rgba(36,26,20,.45)}
+  .kmore__m[hidden]{display:none}
+  .kmore__m > *{display:flex!important;align-items:center;justify-content:flex-start;gap:8px;width:100%;height:34px!important;padding:0 10px!important;margin:0!important;border:0!important;border-radius:8px!important;background:none!important;box-shadow:none!important;color:var(--ink)!important;font-size:.84rem!important;font-weight:500!important;text-align:left;white-space:nowrap}
+  .kmore__m > *:hover,.kmore__m > *:focus-visible{background:var(--color-bg-subtle)!important;outline:none}
+  .kmore__m kbd{margin-left:auto}
+  .kmore__m svg{width:15px;height:15px}
   .kedit{display:grid;gap:6px;margin:0 0 22px}
   .kedit__ta{min-height:160px;padding:16px 18px;border-radius:12px;font-size:.88rem;line-height:1.6;resize:vertical;background:var(--panel);border-color:var(--ink);box-shadow:0 0 0 3px rgba(36,26,20,.08)}
   .kedit__hint{margin:0;font-size:.76rem;color:var(--muted)}
@@ -4883,6 +4906,14 @@ function prioIc(p, cls) {
     prioRestore: (snap) => { snap.forEach(([id, v]) => { if (BY[id]) change(BY[id], { prio: v == null ? null : v }); }); draw(); },
     tagCount: (ids, tid) => ids.filter(id => BY[id] && tagsOf(BY[id]).includes(tid)).length,
     setTag: (ids, tid, add) => { ids.forEach(id => { const i = BY[id], cur = tagsOf(i); if (add === cur.includes(tid)) return; const t2 = add ? cur.concat(tid) : cur.filter(x => x !== tid); change(i, { tag_ids: t2, tag_id: t2[0] || null, tag_set_by: 'reviewer' }); }); draw(); },
+    // reject: each goes back to be written again with the reason; the third time it goes to a person
+    reject: (ids, why) => { let human = 0; ids.forEach(id => { const i = BY[id], n = (i.rejects || 0) + 1, whys = (i.whys || []).concat(why);
+        if (n > 2) { change(i, { rejects: n, status: 'human', whys }); human++; } else change(i, { rejects: n, whys }); }); ksel = null; draw(); return human; },
+    rejSnap: (ids) => ids.map(id => ({ id, rejects: BY[id].rejects, status: BY[id].status, whys: BY[id].whys })),
+    rejRestore: (snap) => { snap.forEach(x => change(BY[x.id], { rejects: x.rejects, status: x.status, whys: x.whys })); draw(); },
+    sops: () => S.sops.slice(),
+    linkSop: (ids, name) => { if (!S.sops.includes(name)) S.sops.push(name); let step = ITEMS.filter(x => x.sop === name).length;
+      ids.forEach(id => { const i = BY[id]; if (i.sop !== name) change(i, { sop: name, sopStep: ++step }); }); draw(); },
     redraft: (ids) => { ids.forEach(id => change(BY[id], { redrafting: true })); draw();
       setTimeout(() => { ids.forEach(id => change(BY[id], { redrafting: false, redrafted: true })); draw(); toast(fmt(ids.length) + ' new draft' + (ids.length === 1 ? '' : 's') + ' ready. Check them before you approve.'); }, 2200); },
   };
@@ -5420,7 +5451,26 @@ function prioIc(p, cls) {
       '<svg class="kfs__out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button>';
     $('kDetail').innerHTML = '<div class="kbody">' + (at < 0 ? html : html.slice(0, at)) + '</div>' + (at < 0 ? '' : html.slice(at));
     rvCard($('kDetail'));
+    fitActs();
   }
+  // the action row stays on one line: buttons that don't fit move, last first, into a ⋯ menu (Approve always stays)
+  function fitActs() {
+    const row = $('kDetail') && $('kDetail').querySelector('.kfoot .kacts--one'); if (!row) return;
+    let w = row.querySelector(':scope > .kmore');
+    if (w) { [...w.querySelector('.kmore__m').children].forEach(x => row.insertBefore(x, w)); w.remove(); }
+    if (row.scrollWidth <= row.clientWidth + 1) return;
+    w = document.createElement('span'); w.className = 'kmore';
+    w.innerHTML = '<button type="button" class="kmore__b" aria-haspopup="menu" aria-expanded="false" aria-label="More actions" title="More actions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button><div class="kmore__m" role="menu" hidden></div>';
+    row.appendChild(w); const m = w.querySelector('.kmore__m');
+    const movable = () => [...row.children].filter(x => x !== w && x.dataset.a !== 'approve');
+    while (row.scrollWidth > row.clientWidth + 1 && movable().length) { const x = movable().pop(); x.setAttribute('role', 'menuitem'); m.prepend(x); }
+  }
+  window.addEventListener('resize', () => { clearTimeout(fitActs._t); fitActs._t = setTimeout(fitActs, 80); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.kmore__b');
+    document.querySelectorAll('.kmore__m:not([hidden])').forEach(m => { if (!b || m !== b.nextElementSibling) { m.hidden = true; m.previousElementSibling.setAttribute('aria-expanded', 'false'); } });
+    if (b) { e.stopPropagation(); const m = b.nextElementSibling; m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); if (!m.hidden) m.firstElementChild.focus(); }
+  }, true);
   function fitEditor() { const t = $('kAns'); if (!t) return; t.style.height = 'auto'; t.style.height = Math.max(160, t.scrollHeight + 2) + 'px'; }
   function gapDetail(g) {
     let h = '<div class="meta" style="display:flex;gap:6px"><span class="badge badge--gap">Gap</span><span class="badge badge--muted">' + plural(g.mentions, 'mention') + '</span></div>' +
@@ -6643,23 +6693,56 @@ new MutationObserver((muts) => muts.forEach(m => {
       (a.noManage ? '' : '<a class="bktags__m" href="settings.html#tags">Manage tags</a>') + '</div>';
   }
   const IC_RE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>';
+  const IC_REJ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  const IC_SOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>';
+  const IC_MORE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></svg>';
+  // the order things fold into ⋯ when the bar runs out of room (Approve and clear always stay)
+  const FOLD = ['redraft', 'prio', 'tag', 'sop', 'reject'];
+  function rejMenu(n) {
+    return '<div class="bktags bkpop" role="dialog" aria-label="Reject ' + n + ' drafts"><p class="bktags__h">Reject ' + fmtN(n) + '</p>' +
+      '<textarea class="bkpop__in" id="bkWhy" rows="3" placeholder="Why are they wrong? For example: the price is out of date"></textarea>' +
+      '<p class="bkpop__n">lojo writes each one again using your reason. A draft rejected for the third time goes to a person.</p>' +
+      '<button type="button" class="bkpop__go" data-bulk-rejgo>Send ' + fmtN(n) + ' for rewrite</button></div>';
+  }
+  function sopMenu(n) {
+    const l = api().sops();
+    return '<div class="bktags bkpop" role="dialog" aria-label="Link ' + n + ' drafts to an SOP"><p class="bktags__h">Link ' + fmtN(n) + ' to SOP</p>' +
+      l.map(x => '<button type="button" class="bktags__o" data-bulk-sopto="' + esc(x) + '">' + IC_SOP + '<span class="bktags__n">' + esc(x) + '</span></button>').join('') +
+      '<div class="bkpop__row"><input class="bkpop__in" id="bkSopNew" placeholder="' + (l.length ? 'Or a new SOP' : 'New SOP, such as Rescheduling') + '" autocomplete="off"><button type="button" class="bkpop__go" data-bulk-sopnew>Link</button></div>' +
+      '<p class="bkpop__n">Each answer becomes the next step, in the order you see them.</p></div>';
+  }
+  function moreMenu(folded) {
+    const L = { reject: [IC_REJ, 'Reject…'], sop: [IC_SOP, 'Link to SOP…'], tag: [IC_TAG, 'Tags…'], prio: [IC_PRIO, 'Priority…'], redraft: [IC_RE, 'Redraft'] };
+    return '<div class="bktags" role="menu" aria-label="More actions">' + folded.slice().reverse().map(k => '<button type="button" class="bktags__o" role="menuitem" data-bulk-' + k + '>' + L[k][0] + '<span class="bktags__n">' + L[k][1] + '</span></button>').join('') + '</div>';
+  }
+  function build(k) {
+    const a = api(), n = ids().length, total = a.all().length;
+    const has = { reject: !!a.reject, sop: !!a.linkSop, tag: !!(a.tags && a.tags().length), prio: !!a.setPrio, redraft: !!a.redraft };
+    const folded = FOLD.slice(0, k).filter(x => has[x]), show = (x) => has[x] && !folded.includes(x);
+    const lbl = (key, cls, ic, text, tip) => '<button type="button" class="bkbar__b' + cls + (menu === key ? ' is-on' : '') + '" data-bulk-' + key + (tip ? ' title="' + tip + '"' : '') + (key === 'reject' || key === 'sop' ? ' aria-haspopup="true" aria-expanded="' + (menu === key) + '"' : '') + '>' + ic + text + '</button>';
+    const icn = (key, ic, tip) => '<button type="button" class="bkbar__i' + (menu === key ? ' is-on' : '') + '" data-bulk-' + key + ' data-tip="' + tip + '" aria-label="' + tip + '"' + (key !== 'redraft' ? ' aria-haspopup="true" aria-expanded="' + (menu === key) + '"' : '') + '>' + ic + '</button>';
+    const pop = menu === 'tag' ? tagMenu(n) : menu === 'prio' ? prioMenu(n) : menu === 'reject' ? rejMenu(n) : menu === 'sop' ? sopMenu(n) : menu === 'more' ? moreMenu(folded) : '';
+    return '<span class="bkbar__n">' + fmtN(n) + ' selected</span>' + (!all && total > n ? '<button type="button" class="bkbar__all bkbar__i--txt" data-bulk-all data-tip="Select all ' + total.toLocaleString() + '">All ' + fmtN(total) + '</button>' : '') +
+      '<span class="bkbar__sep" aria-hidden="true"></span>' +
+      lbl('approve', ' bkbar__b--go', IC_OK, 'Approve', 'Approve (A)') +
+      (show('reject') ? lbl('reject', '', IC_REJ, 'Reject') : '') +
+      (show('sop') ? lbl('sop', '', IC_SOP, 'Link to SOP') : '') +
+      (show('tag') ? icn('tag', IC_TAG, 'Tags') : '') + (show('prio') ? icn('prio', IC_PRIO, 'Priority') : '') + (show('redraft') ? icn('redraft', IC_RE, 'Redraft') : '') +
+      (folded.length ? icn('more', IC_MORE, 'More actions') : '') +
+      '<button type="button" class="bkbar__i bkbar__i--x" data-bulk-clear data-tip="Clear  Esc" aria-label="Clear selection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' + pop;
+  }
   function bar() {
     const L = list(); if (!L) return; let b = L.querySelector('.bkbar');
     if (!on()) { if (b) b.remove(); document.body.classList.remove('bulk-on'); return; }
     document.body.classList.add('bulk-on');
     if (!b) { b = document.createElement('div'); b.className = 'bkbar'; b.setAttribute('role', 'toolbar'); b.setAttribute('aria-label', 'Selected drafts'); L.appendChild(b); }
-    const n = ids().length, total = api().all().length;
-    const html = confirmApprove
-      ? '<span class="bkbar__q">Approve ' + fmtN(n) + ' drafts? They go live in Ask lojo.</span><button type="button" class="bkbar__b bkbar__b--go" data-bulk-yes>' + IC_OK + 'Approve ' + fmtN(n) + '</button><button type="button" class="bkbar__x" data-bulk-no aria-label="Back">Back</button>'
-      : '<span class="bkbar__n">' + fmtN(n) + ' selected</span>' + (!all && total > n ? '<button type="button" class="bkbar__all bkbar__i--txt" data-bulk-all data-tip="Select all ' + total.toLocaleString() + '">All ' + fmtN(total) + '</button>' : '') +
-        '<span class="bkbar__sep" aria-hidden="true"></span>' +
-        (api().tags && api().tags().length ? '<span class="bkbar__tw"><button type="button" class="bkbar__i' + (menu === 'tag' ? ' is-on' : '') + '" data-bulk-tag data-tip="Tags" aria-label="Tags" aria-haspopup="true" aria-expanded="' + (menu === 'tag') + '">' + IC_TAG + '</button>' + (menu === 'tag' ? tagMenu(n) : '') + '</span>' : '') +
-        (api().setPrio ? '<span class="bkbar__tw"><button type="button" class="bkbar__i' + (menu === 'prio' ? ' is-on' : '') + '" data-bulk-prio data-tip="Priority" aria-label="Priority" aria-haspopup="true" aria-expanded="' + (menu === 'prio') + '">' + IC_PRIO + '</button>' + (menu === 'prio' ? prioMenu(n) : '') + '</span>' : '') +
-        '<button type="button" class="bkbar__i" data-bulk-redraft data-tip="Redraft" aria-label="Redraft">' + IC_RE + '</button>' +
-        '<button type="button" class="bkbar__i bkbar__i--go" data-bulk-approve data-tip="Approve" aria-label="Approve">' + IC_OK + '</button>' +
-        '<button type="button" class="bkbar__i bkbar__i--x" data-bulk-clear data-tip="Clear  Esc" aria-label="Clear selection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
-    if (b._html !== html) { b._html = html; b.innerHTML = html; }
     place();
+    const set = (html) => { if (b._html !== html) { b._html = html; b.innerHTML = html; } };
+    if (confirmApprove) { const n = ids().length; set('<span class="bkbar__q">Approve ' + fmtN(n) + ' drafts? They go live in Ask lojo.</span><button type="button" class="bkbar__b bkbar__b--go" data-bulk-yes>' + IC_OK + 'Approve ' + fmtN(n) + '</button><button type="button" class="bkbar__x" data-bulk-no aria-label="Back">Back</button>'); return; }
+    // while a menu is open keep the layout it opened from; otherwise fold until everything fits
+    let k = menu ? (b._k || 0) : 0;
+    for (;;) { set(build(k)); if (menu || k >= FOLD.length) break; const over = b.scrollWidth > b.clientWidth + 1; if (!over) break; k++; }
+    b._k = k;
   }
   function place() {
     const L = list(), b = L && L.querySelector('.bkbar'); if (!b) return;
@@ -6688,6 +6771,15 @@ new MutationObserver((muts) => muts.forEach(m => {
     const c = e.target.closest('.list .items .bk'); if (c) { e.preventDefault(); e.stopPropagation(); toggle(c.closest('.item').dataset.id); return; }
     if (!e.target.closest('.bkbar')) { if (menu && !e.target.closest('.list .items')) { menu = null; bar(); } return; }
     e.stopPropagation();
+    if (e.target.closest('[data-bulk-more]')) { menu = menu === 'more' ? null : 'more'; confirmApprove = false; bar(); return; }
+    if (e.target.closest('[data-bulk-reject]')) { menu = menu === 'reject' ? null : 'reject'; confirmApprove = false; bar(); const t = document.getElementById('bkWhy'); if (t) t.focus(); return; }
+    if (e.target.closest('[data-bulk-sop]')) { menu = menu === 'sop' ? null : 'sop'; confirmApprove = false; bar(); const t = document.querySelector('.bkpop [data-bulk-sopto]') || document.getElementById('bkSopNew'); if (t) t.focus(); return; }
+    if (e.target.closest('[data-bulk-rejgo]')) { const t = document.getElementById('bkWhy'), why = t.value.trim(); if (!why) { t.focus(); return; }
+      const a = api(), l = ids(), snap = a.rejSnap(l); menu = null; clear(); const h = a.reject(l, why);
+      toastUndo(fmtN(l.length) + ' sent back to be written again' + (h ? ' · ' + h + ' went to a person after their third rejection' : ''), () => { a.rejRestore(snap); toast('Undone'); }); return; }
+    const so = e.target.closest('[data-bulk-sopto]') || (e.target.closest('[data-bulk-sopnew]') && document.getElementById('bkSopNew'));
+    if (so) { const name = (so.dataset && so.dataset.bulkSopto) || so.value.trim(); if (!name) { so.focus(); return; }
+      const a = api(), l = ids(); menu = null; clear(); a.linkSop(l, name); toast(fmtN(l.length) + ' answer' + (l.length === 1 ? '' : 's') + ' linked to ' + name); return; }
     if (e.target.closest('[data-bulk-tag]')) { menu = menu === 'tag' ? null : 'tag'; confirmApprove = false; bar(); return; }
     if (e.target.closest('[data-bulk-prio]')) { menu = menu === 'prio' ? null : 'prio'; confirmApprove = false; bar(); return; }
     const ps = e.target.closest('[data-bulk-prioset]');
@@ -6704,6 +6796,13 @@ new MutationObserver((muts) => muts.forEach(m => {
     if (e.target.closest('[data-bulk-yes]')) { approve(); return; }
     if (e.target.closest('[data-bulk-no]')) { confirmApprove = false; bar(); return; }
     if (e.target.closest('[data-bulk-redraft]')) { const a = api(), l = ids(); if (!l.length) return; clear(); toast(fmtN(l.length) + ' draft' + (l.length === 1 ? '' : 's') + ' queued for redrafting'); a.redraft(l); return; }
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (!e.target.closest || !e.target.closest('.bkpop')) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); menu = null; bar(); return; }
+    if (e.key !== 'Enter') return;
+    if (e.target.id === 'bkSopNew') { e.preventDefault(); e.stopPropagation(); document.querySelector('[data-bulk-sopnew]').click(); }
+    else if (e.target.id === 'bkWhy' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); e.stopPropagation(); document.querySelector('[data-bulk-rejgo]').click(); }
   }, true);
   // Shift+J / Shift+K: tick the open draft, move, and tick the next one too (runs before the inbox's own J/K)
   document.addEventListener('keydown', (e) => {
