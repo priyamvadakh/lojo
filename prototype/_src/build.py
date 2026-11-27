@@ -24,6 +24,22 @@ OVERVIEW = dict(
   main.wrap .sec.next{padding:8px!important;gap:8px!important}
   main.wrap .sec.next > .next__main,main.wrap .sec.next > .next__side{background:#FFFFFF!important;border:0!important;border-radius:14px;box-shadow:none!important}
   main.wrap .sec.next > .next__side{padding:16px 20px!important}
+  /* one spacing scale on Home: 8px grey gutter around and between white cards, 24px inside every card,
+     section titles and footers lined up with the card content */
+  main.wrap .sec{padding:8px!important;margin-bottom:16px}
+  main.wrap .sec.next > .next__main,main.wrap .sec.next > .next__side{padding:24px!important}
+  main.wrap .sec.next > .next__main .btn{margin-top:20px}
+  main.wrap .sec > .sec__head{margin:0;padding:16px 24px 12px}
+  main.wrap .sec .tiles{gap:8px!important}
+  main.wrap .sec .tile{padding:24px!important;border-radius:14px}
+  main.wrap .sec .checks{margin:0!important;padding:14px 24px 12px!important}
+  main.wrap #feed{padding:8px 24px}
+  main.wrap .sec > .agl,main.wrap .sec > .agf{margin-left:0;margin-right:0}
+  main.wrap .sec > .agf{padding:0 24px 12px}
+  main.wrap .sec.next > .next__main{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
+  main.wrap .sec.next > .next__main > *{margin-top:0}
+  main.wrap .sec.next > .next__main h2{margin-top:8px}
+  main.wrap .sec.next > .next__main .btn{margin-top:20px}
   /* knowledge tiles: square cards in a row, not stretched across the page */
   #today.tiles{grid-template-columns:repeat(auto-fill,210px)!important;justify-content:start}
   #today .tile{width:210px;aspect-ratio:1/1;min-height:0!important;justify-content:center!important}
@@ -5605,7 +5621,7 @@ function renderList() {
   if (osel && !oq.some(q => q.id === osel)) { osel = null; owrite = false; }
   if (tab === 'final' && !list.length && !osel && oq.length) osel = oq[0].id;
   const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + rowAv(isGap(r) ? 'gap' : 'question') + '' +
-    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + '' + srcBadge(r.src.length) + (decision(r).status === 'pending' ? rowWho((ST.assigned || {})[r.id]) : '') + '</span></li>');
+    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + srcBadge(r.src.length) + (decision(r).status === 'pending' ? rowWho((ST.assigned || {})[r.id]) : '') + '</span></li>');
   rows.splice(Math.min(3, rows.length), 0, fhtml);
   drafting.slice().reverse().forEach(q => rows.unshift('<li class="item has-av has-side is-drafting" aria-busy="true">' + rowAv('question') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--fromgap">' + (q.gap ? 'From gap' : 'From you') + '</span></span><span class="rside"><span class="spin" style="width:10px;height:10px"></span> Drafting…</span></li>'));
   // questions no source answers: only a person can write these
@@ -10056,6 +10072,130 @@ function tabs(el, items, cur, onPick) {
 }
 """
 
+# super admin pages, like the admin's inbox: small title with sort, filter and search icons beside it,
+# chip tabs under it, then a flat list edge to edge in the page panel
+BO_CSS = r"""
+  @media (min-width:1001px){
+    main.wrap:has(> .head--bo){height:calc(100vh - 24px);min-height:0;padding:0;display:flex;flex-direction:column;overflow:hidden}
+    main.wrap:has(> .head--bo) > .bobody{flex:1 1 auto;min-height:0;overflow:auto}
+  }
+  main.wrap > .head--bo{position:relative;top:auto;flex:none;min-height:61px;margin:0!important;padding:10px 24px!important;gap:10px;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-bottom:1px solid var(--color-border-list,var(--line))}
+  .head--bo .label{display:none}
+  .head--bo > div:first-child{flex:none;display:flex;align-items:center;gap:10px;min-width:0}
+  .head--bo h1{display:flex;align-items:center;gap:8px;margin:0;font:600 1.1rem/1.3 var(--body);letter-spacing:-.01em}
+  .head--bo .btn{height:34px;padding:0 14px;font-size:.84rem}
+  .bocrumb{color:var(--muted);text-decoration:none;font-weight:500}
+  .bocrumb:hover{color:var(--ink)}
+  .bosep{color:var(--muted);opacity:.6;font-weight:400}
+  .bometa{display:flex;align-items:center;gap:6px;font-size:.84rem;color:var(--muted)}
+  .stools{display:flex;align-items:center;gap:2px;margin-left:2px}
+  .stools .srcdrop{position:relative}
+  .stools__b{position:relative;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:transparent;color:#6A6B6D;cursor:pointer}
+  .stools__b:hover,.stools__b[aria-expanded="true"]{background:#F2F2F2;color:var(--ink)}
+  .stools__b svg{width:20px;height:20px}
+  .stools__b .srcbar__n{position:absolute;top:3px;right:3px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;background:var(--color-bg-action,#A82E45);color:#fff;font:700 .58rem/14px var(--body);text-align:center}
+  .stools__b .srcbar__n[hidden]{display:none}
+  .stools__in{display:none;width:260px;margin-left:4px}
+  .stools__in .text{height:34px;font-size:.86rem}
+  .stools.is-searching .stools__in{display:flex;animation:boqIn .15s ease}
+  @keyframes boqIn{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+  .stools [data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-3px);z-index:30;white-space:pre;padding:6px 10px;border-radius:8px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:600 .76rem/1.2 var(--body);opacity:0;pointer-events:none;transition:opacity .12s,transform .12s}
+  .stools [data-tip]:hover::after{opacity:1;transform:translate(-50%,0)}
+  .stools [aria-expanded="true"]::after{display:none}
+  .srcmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:220px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 18px 40px -20px rgba(36,26,20,.45)}
+  .srcmenu[hidden]{display:none}
+  .srcmenu__h{margin:6px 8px 4px;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .srcmenu button{display:flex;align-items:center;width:100%;height:34px;padding:0 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:.84rem;color:var(--ink);cursor:pointer;text-align:left}
+  .srcmenu button:hover,.srcmenu button:focus-visible{background:var(--color-bg-subtle,#F2F2F2);outline:none}
+  .srcmenu button[aria-checked="true"]{font-weight:700}
+  .srcmenu__c{margin-left:auto;min-width:20px;height:18px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;background:var(--color-bg-subtle,#F2F2F2);font-style:normal;font-size:.68rem;font-weight:700;color:var(--muted)}
+  .head--bo + .utabs{flex:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:14px 20px;border-bottom:1px solid var(--color-border-list,var(--line))}
+  .utab{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border:1px dashed #E0E0E0;border-radius:10px;background:#fff;font:500 .86rem/1 var(--body);color:#6A6B6D;cursor:pointer;white-space:nowrap}
+  .utab:hover{background:#F7F7F7;color:var(--ink)}
+  .utab[aria-selected="true"]{border-style:solid;background:#F2F2F2;color:var(--ink)}
+  .utab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .utab em{font-style:normal;font-size:.78rem;color:#A3A3A3;margin-left:2px}
+  .utab[aria-selected="true"] em{color:#858688}
+  :root[data-theme="dark"] .utab{background:var(--panel);border-color:var(--line)}
+  :root[data-theme="dark"] .utab[aria-selected="true"]{background:#2A2B30;border-color:#34363C;color:#F7F8F8}
+  /* flat list: column labels, then rows that tint on hover */
+  .bobody > .sec{margin:0;padding:6px 10px 14px;border:0;border-radius:0;background:none;box-shadow:none}
+  .bobody .rhead{position:sticky;top:0;z-index:2;padding:12px 14px 8px;margin:0;background:var(--panel);font-size:.74rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+  .bobody .roster{gap:2px}
+  .bobody .rrow2{padding:10px 14px;border:0;border-radius:12px;background:transparent;box-shadow:none}
+  .bobody .rrow2.is-click:hover,.bobody .rrow2:hover{border-color:transparent;background:#FAFAFA;box-shadow:none}
+  .bobody .who{gap:10px}
+  .bobody .who .av{width:28px;height:28px;border-radius:50%;font-size:.7rem}
+  .bobody .who b,.bobody .cell b{font-size:13px;font-weight:550;color:var(--ink)}
+  .bobody .who span,.bobody .cell span,.bobody .rrow2 > span{font-size:12.5px;color:var(--muted)}
+  .bobody .num{font:500 13px/1.3 var(--body);color:var(--ink)}
+  .bobody .num.is-none{color:var(--muted)}
+  .bobody .badge{height:20px;min-height:0;padding:0 7px;border-radius:6px;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;line-height:20px}
+  .bobody .rstat .btn{height:28px;padding:0 11px;font-size:.78rem}
+  .bobody .empty2{margin:24px 14px;border-radius:12px}
+  .bonone{padding:40px 16px;text-align:center;color:var(--muted);font-size:.86rem}
+  :root[data-theme="dark"] .bobody > .sec{background:none;box-shadow:none;border:0}
+  :root[data-theme="dark"] .bobody .rrow2:hover{background:#1C1D1F}
+  :root[data-theme="dark"] .bobody .rhead{background:var(--panel)}
+  .bonone b{display:block;color:var(--ink);margin-bottom:4px}
+"""
+BO_JS = r"""
+const BO_IC = {
+  sort: '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4.22266 6H15.7782" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.44531 10H13.5564" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.11133 14H10.8891" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  filter: '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="12.06" cy="6.56" r="2.06" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.56H4.5M15.5 6.56h-1.38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8.06" cy="13.44" r="2.06" stroke="currentColor" stroke-width="1.5"/><path d="M5.88 13.44H4.5M15.5 13.44h-5.16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  q: '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+};
+// chip tabs: items are [key, label, count, svg path]
+function boTabs(el, items, cur, onPick) {
+  el.innerHTML = items.map(([k, label, n, ic]) => '<button class="utab" type="button" role="tab" data-k="' + k + '" aria-selected="' + (k === cur) + '">' + (ic ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ic + '</svg>' : '') + label + ' <em>' + n + '</em></button>').join('');
+  el.onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) onPick(b.dataset.k); };
+}
+// sort and filter menus and a search box beside the page title; o.onChange runs after every change
+function boTools(o) {
+  o.q = ''; o.filter = o.filter || 'all';
+  const head = document.querySelector('.head--bo'), t = document.createElement('div'); t.className = 'stools';
+  const menu = (k, tip) => '<div class="srcdrop"><button type="button" class="stools__b" data-bo="' + k + '" aria-haspopup="menu" aria-expanded="false" aria-label="' + tip + '" data-tip="' + tip + '">' + BO_IC[k] + '<span class="srcbar__n" hidden></span></button><div class="srcmenu" role="menu" hidden></div></div>';
+  t.innerHTML = (o.sorts ? menu('sort', 'Sort') : '') + (o.filters ? menu('filter', 'Filter') : '') +
+    '<button type="button" class="stools__b" data-bo="q" aria-label="Search" aria-expanded="false" data-tip="Search  /">' + BO_IC.q + '</button>' +
+    '<label class="stools__in"><input class="text" type="search" placeholder="' + o.placeholder + '" aria-label="' + o.placeholder + '"></label>';
+  head.firstElementChild.after(t);
+  const inp = t.querySelector('input');
+  const shut = (keep) => t.querySelectorAll('.srcdrop > .stools__b').forEach(b => { if (b !== keep) { b.nextElementSibling.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
+  const mark = () => { const n = t.querySelector('[data-bo="filter"] .srcbar__n'); if (n) { n.hidden = o.filter === 'all'; n.textContent = o.filter === 'all' ? '' : '1'; } };
+  const search = (on) => { t.classList.toggle('is-searching', on); t.querySelector('[data-bo="q"]').setAttribute('aria-expanded', String(on)); if (on) inp.focus(); };
+  const fill = (b) => {
+    const k = b.dataset.bo, list = k === 'sort' ? o.sorts : o.filters(), cur = k === 'sort' ? o.sort : o.filter;
+    b.nextElementSibling.innerHTML = '<p class="srcmenu__h">' + (k === 'sort' ? 'Sort by' : o.filterTitle || 'Filter') + '</p>' +
+      list.map(([v, l, n]) => '<button type="button" role="menuitemradio" aria-checked="' + (v === cur) + '" data-v="' + v + '">' + esc(l) + (n != null ? '<em class="srcmenu__c">' + n + '</em>' : '') + '</button>').join('');
+  };
+  t.addEventListener('click', (e) => {
+    const it = e.target.closest('.srcmenu [data-v]');
+    if (it) { const k = it.closest('.srcdrop').firstElementChild.dataset.bo; o[k] = it.dataset.v; shut(); mark(); o.onChange(); return; }
+    const b = e.target.closest('[data-bo]'); if (!b) return;
+    e.stopPropagation();
+    if (b.dataset.bo === 'q') return search(!(t.classList.contains('is-searching') && !inp.value.trim()));
+    const m = b.nextElementSibling, open = m.hidden; shut(b); if (open) fill(b); m.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.stools')) shut(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { shut(); if (document.activeElement === inp) { inp.value = ''; o.q = ''; inp.blur(); search(false); o.onChange(); } }
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.querySelector('dialog[open]')) { e.preventDefault(); search(true); }
+  });
+  inp.addEventListener('input', () => { o.q = inp.value.trim().toLowerCase(); o.onChange(); });
+  inp.addEventListener('blur', () => setTimeout(() => { if (!inp.value.trim() && document.activeElement !== inp) search(false); }, 150));
+  mark();
+  return o;
+}
+const boHit = (q, ...xs) => !q || xs.some(x => String(x || '').toLowerCase().includes(q));
+const BO_TI = {
+  all: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  ok: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  x: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
+  login: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',
+};
+"""
+
 PEOPLE = dict(
   active='people', title='Invite and manage people',
   css=ADMIN_CSS + r"""
@@ -10222,23 +10362,23 @@ render();
 
 SUPER = dict(
   active='companies', title='Companies', persona='super',
-  css=ADMIN_CSS + r"""
+  css=ADMIN_CSS + BO_CSS + r"""
   .crow{grid-template-columns:minmax(150px,1.2fr) minmax(0,1.4fr) 96px 64px 270px;gap:6px 14px}
   .crow .num{text-align:left}
   .lin{position:relative}
   .lin .pop{left:auto;right:0;width:250px}
 """,
   body=r"""
-    <div class="head">
-      <div><p class="label">lojo back office</p><h1>Companies</h1><p>Every company on lojo, who owns it, and invitations still waiting. Log in to a workspace to help its team. Every login goes in the audit log.</p></div>
+    <div class="head head--bo">
+      <div><h1>Companies</h1><p>Every company on lojo, who owns it, and invitations still waiting. Log in to a workspace to help its team. Every login goes in the audit log.</p></div>
       <span class="spacer"></span>
       <button class="btn btn--primary" id="inviteBtn" type="button">+ Invite company admin</button>
     </div>
-    <section class="sec">
-      <div class="ptabs" id="cTabs" role="tablist" aria-label="Companies"></div>
+    <div class="utabs" id="cTabs" role="tablist" aria-label="Companies"></div>
+    <div class="bobody"><section class="sec">
       <div class="rhead crow" id="cHead"><span>Company</span><span>Admin</span><span>Workspaces</span><span>Users</span><span style="text-align:right">Status</span></div>
       <div class="roster" id="cList"></div>
-    </section>
+    </section></div>
 
     <dialog class="dlg dlg--wide" id="invDlg" aria-labelledby="invTitle">
       <form id="invForm" novalidate>
@@ -10257,13 +10397,16 @@ SUPER = dict(
     </dialog>
 
 """,
-  js=ADMIN_JS + r"""
+  js=ADMIN_JS + BO_JS + r"""
 let cTab = 'all';
 const cls = (i) => ' c' + (i % 4 + 1);
+const BT = boTools({ placeholder: 'Search companies, admins…', sort: 'az', onChange: () => render(),
+  sorts: [['az', 'Name A–Z'], ['za', 'Name Z–A'], ['users', 'Most users'], ['ws', 'Most workspaces']] });
 function render() {
   const all = ST.companies, act = all.filter(c => c.status === 'active'), inv = all.filter(c => c.status === 'invited');
-  tabs($('cTabs'), [['all', 'All', all.length], ['active', 'Active', act.length], ['invited', 'Invited', inv.length]], cTab, (k) => { cTab = k; render(); });
-  const list = cTab === 'all' ? all : cTab === 'active' ? act : inv;
+  boTabs($('cTabs'), [['all', 'All', all.length, BO_TI.all], ['active', 'Active', act.length, BO_TI.ok], ['invited', 'Invited', inv.length, BO_TI.mail]], cTab, (k) => { cTab = k; render(); });
+  const list = (cTab === 'all' ? all : cTab === 'active' ? act : inv).filter(c => boHit(BT.q, c.name, c.domain, c.admin, c.email))
+    .sort((a, b) => BT.sort === 'users' ? b.users - a.users : BT.sort === 'ws' ? b.ws.length - a.ws.length : BT.sort === 'za' ? b.name.localeCompare(a.name) : a.name.localeCompare(b.name));
   $('cHead').hidden = !list.length;
   $('cList').innerHTML = list.length ? list.map(c => {
     const i = all.indexOf(c), pending = c.status === 'invited';
@@ -10273,7 +10416,7 @@ function render() {
       '<span class="num' + (pending ? ' is-none' : '') + '">' + (pending ? '—' : c.ws.length) + '</span>' +
       '<span class="num' + (pending ? ' is-none' : '') + '">' + (pending ? '—' : c.users) + '</span>' +
       '<div class="rstat">' + (pending ? '<span class="badge badge--amber">Invited ' + esc(c.sent) + '</span><button class="btn btn--secondary" type="button" data-resend="' + c.id + '">Resend</button><button class="btn btn--ghost" type="button" data-revoke="' + c.id + '">Revoke</button>' : '<span class="badge badge--ok">Active</span>' + loginBtn(c)) + '</div></div>';
-  }).join('') : '<div class="empty2"><b>Nothing here.</b>' + (cTab === 'invited' ? 'Every invited admin has accepted.' : 'Invite a company admin to get started.') + '</div>';
+  }).join('') : BT.q ? '<div class="bonone"><b>No companies match “' + esc(BT.q) + '”.</b>Try a name, domain or admin email.</div>' : '<div class="empty2"><b>Nothing here.</b>' + (cTab === 'invited' ? 'Every invited admin has accepted.' : 'Invite a company admin to get started.') + '</div>';
 }
 // support access: the super admin opens a workspace as its admin; every login is logged
 function loginBtn(c) {
@@ -10716,7 +10859,22 @@ render();
 
 COMPANY = dict(
   active='companies', title='Company', persona='super',
-  css=ADMIN_CSS + r"""
+  css=ADMIN_CSS + BO_CSS + r"""
+  .bobody--pad{padding:22px 24px 40px}
+  .bobody--pad .sec{margin:0 0 14px;padding:16px 18px;border:1px solid var(--color-border-list,var(--line));border-radius:14px;background:var(--panel);box-shadow:none}
+  .bobody--pad .sec h2{font:600 14px/1.4 var(--body);letter-spacing:0;margin:0 0 10px}
+  .bobody--pad .kpi{padding:14px 16px;border:1px solid var(--color-border-list,var(--line));border-radius:14px;background:var(--panel);text-align:left}
+  .bobody--pad .kpi b{font:600 1.35rem/1.2 var(--body);letter-spacing:-.01em}
+  .bobody--pad .kpi span{font-size:12.5px}
+  .bobody--pad .srow b,.bobody--pad .alog b{font-size:13px;font-weight:550}
+  .bobody--pad .srow span,.bobody--pad .alog span{font-size:12.5px}
+  .bobody--pad .who b{font-size:13px}
+  .bobody--pad .badge{height:20px;min-height:0;padding:0 7px;border-radius:6px;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;line-height:20px}
+  .bobody--pad .alog li{background:transparent;border:1px solid var(--color-border-list,var(--line))}
+  .bobody--pad .kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .bobody--pad .kpis > .kpi{aspect-ratio:auto;display:block;text-align:left;background:var(--panel);border:1px solid var(--color-border-list,var(--line))}
+  .bometa .badge{height:20px;min-height:0;padding:0 7px;border-radius:6px;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;line-height:20px}
+
   .crumb{font-size:.82rem;color:var(--muted);margin:0 0 6px}
   .crumb a{color:var(--muted)}
   .cgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
@@ -10738,12 +10896,12 @@ COMPANY = dict(
   @media (max-width:980px){ .cgrid{grid-template-columns:1fr} .kpis{grid-template-columns:repeat(2,1fr)} }
 """,
   body=r"""
-    <div class="head">
-      <div><p class="crumb"><a href="superadmin.html">Companies</a> ›</p><h1 id="cName">Company</h1><p id="cSub"></p></div>
+    <div class="head head--bo">
+      <div><h1><a class="bocrumb" href="superadmin.html">Companies</a><span class="bosep" aria-hidden="true">›</span><span id="cName">Company</span></h1><span class="bometa" id="cSub"></span></div>
       <span class="spacer"></span>
       <div id="cActs" style="display:flex;gap:8px"></div>
     </div>
-    <div id="cBody"></div>
+    <div class="bobody bobody--pad" id="cBody"></div>
 """,
   js=ADMIN_JS + r"""
 const c = ST.companies.find(x => x.id === new URLSearchParams(location.search).get('id')) || ST.companies[0];
@@ -10789,37 +10947,59 @@ render();
 
 AUDIT = dict(
   active='auditlog', title='Audit log', persona='super',
-  css=ADMIN_CSS + r"""
+  css=ADMIN_CSS + BO_CSS + r"""
   .lrow{grid-template-columns:minmax(0,1fr) 180px 150px}
   .lrow .k{justify-self:start}
   @media (max-width:860px){ .lrow{grid-template-columns:1fr} }
 """,
   body=r"""
-    <div class="head">
-      <div><p class="label">lojo back office</p><h1>Audit log</h1><p>Everything done in this admin area: who did it and when. Entries can’t be edited or deleted.</p></div>
+    <div class="head head--bo">
+      <div><h1>Audit log</h1><p>Everything done in this admin area: who did it and when. Entries can’t be edited or deleted.</p></div>
     </div>
-    <section class="sec">
-      <div class="ptabs" id="lTabs" role="tablist" aria-label="Filter"></div>
-      <div class="rhead lrow"><span>What happened</span><span>Who</span><span>When</span></div>
+    <div class="utabs" id="lTabs" role="tablist" aria-label="Filter"></div>
+    <div class="bobody"><section class="sec">
+      <div class="rhead lrow" id="lHead"><span>What happened</span><span>Who</span><span>When</span></div>
       <div class="roster" id="lList"></div>
-    </section>
+    </section></div>
 """,
-  js=ADMIN_JS + r"""
+  js=ADMIN_JS + BO_JS + r"""
 const KINDS = { all: 'All', invite: 'Invitations', accept: 'Accepted', revoke: 'Revoked', login: 'Workspace logins' };
+const KIC = { all: BO_TI.all, invite: BO_TI.mail, accept: BO_TI.ok, revoke: BO_TI.x, login: BO_TI.login };
 let f = 'all';
+const BT = boTools({ placeholder: 'Search the log…', sort: 'new', onChange: () => render(), filterTitle: 'Who',
+  sorts: [['new', 'Newest first'], ['old', 'Oldest first']],
+  filters: () => [['all', 'Everyone', ST.platformLog.length]].concat([...new Set(ST.platformLog.map(x => x.by))].map(w => [w, w, ST.platformLog.filter(x => x.by === w).length])) });
 function render() {
   const L = ST.platformLog;
-  tabs($('lTabs'), Object.keys(KINDS).map(k => [k, KINDS[k], k === 'all' ? L.length : L.filter(x => x.kind === k).length]), f, (k) => { f = k; render(); });
-  const list = f === 'all' ? L : L.filter(x => x.kind === f);
+  boTabs($('lTabs'), Object.keys(KINDS).map(k => [k, KINDS[k], k === 'all' ? L.length : L.filter(x => x.kind === k).length, KIC[k]]), f, (k) => { f = k; render(); });
+  let list = (f === 'all' ? L : L.filter(x => x.kind === f)).filter(x => (BT.filter === 'all' || x.by === BT.filter) && boHit(BT.q, x.msg, x.by));
+  if (BT.sort === 'old') list = list.slice().reverse();
+  $('lHead').hidden = !list.length;
   $('lList').innerHTML = list.length ? list.map(x => '<div class="rrow2 lrow"><div class="cell"><b>' + esc(x.msg) + '</b><span>' + esc(KINDS[x.kind] || 'Change') + '</span></div><span>' + esc(x.by) + '</span><span class="rhelp">' + esc(x.at) + '</span></div>').join('')
-    : '<div class="empty2"><b>Nothing here yet.</b>Actions in Companies show up here.</div>';
+    : BT.q || BT.filter !== 'all' ? '<div class="bonone"><b>Nothing matches.</b>Try other words or clear the filter.</div>' : '<div class="empty2"><b>Nothing here yet.</b>Actions in Companies show up here.</div>';
 }
 render();
 """)
 
 ACCOUNT = dict(
   active='', title='Profile', persona='super',
-  css=ADMIN_CSS + r"""
+  css=ADMIN_CSS + BO_CSS + r"""
+  .bobody--pad{padding:22px 24px 40px}
+  .bobody--pad .sec{margin:0 0 14px;padding:16px 18px;border:1px solid var(--color-border-list,var(--line));border-radius:14px;background:var(--panel);box-shadow:none}
+  .bobody--pad .sec h2{font:600 14px/1.4 var(--body);letter-spacing:0;margin:0 0 10px}
+  .bobody--pad .kpi{padding:14px 16px;border:1px solid var(--color-border-list,var(--line));border-radius:14px;background:var(--panel);text-align:left}
+  .bobody--pad .kpi b{font:600 1.35rem/1.2 var(--body);letter-spacing:-.01em}
+  .bobody--pad .kpi span{font-size:12.5px}
+  .bobody--pad .srow b,.bobody--pad .alog b{font-size:13px;font-weight:550}
+  .bobody--pad .srow span,.bobody--pad .alog span{font-size:12.5px}
+  .bobody--pad .who b{font-size:13px}
+  .bobody--pad .badge{height:20px;min-height:0;padding:0 7px;border-radius:6px;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;line-height:20px}
+  .bobody--pad .alog li{background:transparent;border:1px solid var(--color-border-list,var(--line))}
+  .bobody--pad .kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .bobody--pad .kpis > .kpi{aspect-ratio:auto;display:block;text-align:left;background:var(--panel);border:1px solid var(--color-border-list,var(--line))}
+  .bometa .badge{height:20px;min-height:0;padding:0 7px;border-radius:6px;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;line-height:20px}
+  .bobody--pad > .sec{max-width:720px}
+
   .srow{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
   .srow:first-of-type{border-top:0}
   .srow > div{flex:1;min-width:0}
@@ -10836,10 +11016,10 @@ ACCOUNT = dict(
   .sec > p{margin:0 0 14px;color:var(--muted)}
 """,
   body=r"""
-    <div class="head">
-      <div><p class="label">lojo back office</p><h1>Profile</h1><p>Your lojo staff account.</p></div>
+    <div class="head head--bo">
+      <div><h1>Profile</h1><p>Your lojo staff account.</p></div>
     </div>
-    <section class="sec" id="aProfile"></section>
+    <div class="bobody bobody--pad"><section class="sec" id="aProfile"></section></div>
 """,
   js=ADMIN_JS + r"""
 const me = ST.staff.find(s => s.id === 's1');

@@ -5798,7 +5798,7 @@ function renderList() {
   if (osel && !oq.some(q => q.id === osel)) { osel = null; owrite = false; }
   if (tab === 'final' && !list.length && !osel && oq.length) osel = oq[0].id;
   const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + rowAv(isGap(r) ? 'gap' : 'question') + '' +
-    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + '' + srcBadge(r.src.length) + (decision(r).status === 'pending' ? rowWho((ST.assigned || {})[r.id]) : '') + '</span></li>');
+    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + srcBadge(r.src.length) + (decision(r).status === 'pending' ? rowWho((ST.assigned || {})[r.id]) : '') + '</span></li>');
   rows.splice(Math.min(3, rows.length), 0, fhtml);
   drafting.slice().reverse().forEach(q => rows.unshift('<li class="item has-av has-side is-drafting" aria-busy="true">' + rowAv('question') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--fromgap">' + (q.gap ? 'From gap' : 'From you') + '</span></span><span class="rside"><span class="spin" style="width:10px;height:10px"></span> Drafting…</span></li>'));
   // questions no source answers: only a person can write these

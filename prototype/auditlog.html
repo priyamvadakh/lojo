@@ -63,6 +63,16 @@
 :root[data-theme="dark"] .toast.is-err{background:#1C1D1F}
 :root[data-theme="dark"] .who .av{color:#EE8FA0}
 :root[data-theme="dark"] .wso.is-on{background:#1C1D1F}
+:root[data-theme="dark"] .stools__b{color:#B4BCD0}
+:root[data-theme="dark"] .stools__b:hover,:root[data-theme="dark"] .stools__b[aria-expanded="true"]{background:#1C1D1F}
+:root[data-theme="dark"] .srcmenu button:hover,:root[data-theme="dark"] .srcmenu button:focus-visible{background:var(--color-bg-subtle,#1C1D1F)}
+:root[data-theme="dark"] .srcmenu__c{background:var(--color-bg-subtle,#1C1D1F)}
+:root[data-theme="dark"] .utab{border:1px dashed #23252A;background:#0F1011;color:#B4BCD0}
+:root[data-theme="dark"] .utab:hover{background:#08090A}
+:root[data-theme="dark"] .utab[aria-selected="true"]{background:#1C1D1F}
+:root[data-theme="dark"] .utab em{color:#62666D}
+:root[data-theme="dark"] .utab[aria-selected="true"] em{color:#8A8F98}
+:root[data-theme="dark"] .bobody .rrow2.is-click:hover,:root[data-theme="dark"] .bobody .rrow2:hover{background:#161718}
 
   :root{
     /* lojo colour tokens (Figma: Light.tokens.json). Dark values: theme.py. */
@@ -1080,6 +1090,70 @@
   :root[data-theme="dark"] .fnote{background:rgba(201,162,74,.14);color:#E9CF8E}
   @media (max-width:860px){ .rhead{display:none} .rrow2{grid-template-columns:1fr!important} .rstat{justify-content:flex-start} .fgrid{grid-template-columns:1fr} }
 
+  @media (min-width:1001px){
+    main.wrap:has(> .head--bo){height:calc(100vh - 24px);min-height:0;padding:0;display:flex;flex-direction:column;overflow:hidden}
+    main.wrap:has(> .head--bo) > .bobody{flex:1 1 auto;min-height:0;overflow:auto}
+  }
+  main.wrap > .head--bo{position:relative;top:auto;flex:none;min-height:61px;margin:0!important;padding:10px 24px!important;gap:10px;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-bottom:1px solid var(--color-border-list,var(--line))}
+  .head--bo .label{display:none}
+  .head--bo > div:first-child{flex:none;display:flex;align-items:center;gap:10px;min-width:0}
+  .head--bo h1{display:flex;align-items:center;gap:8px;margin:0;font:600 1.1rem/1.3 var(--body);letter-spacing:-.01em}
+  .head--bo .btn{height:34px;padding:0 14px;font-size:.84rem}
+  .bocrumb{color:var(--muted);text-decoration:none;font-weight:500}
+  .bocrumb:hover{color:var(--ink)}
+  .bosep{color:var(--muted);opacity:.6;font-weight:400}
+  .bometa{display:flex;align-items:center;gap:6px;font-size:.84rem;color:var(--muted)}
+  .stools{display:flex;align-items:center;gap:2px;margin-left:2px}
+  .stools .srcdrop{position:relative}
+  .stools__b{position:relative;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:transparent;color:#6A6B6D;cursor:pointer}
+  .stools__b:hover,.stools__b[aria-expanded="true"]{background:#F2F2F2;color:var(--ink)}
+  .stools__b svg{width:20px;height:20px}
+  .stools__b .srcbar__n{position:absolute;top:3px;right:3px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;background:var(--color-bg-action,#A82E45);color:#fff;font:700 .58rem/14px var(--body);text-align:center}
+  .stools__b .srcbar__n[hidden]{display:none}
+  .stools__in{display:none;width:260px;margin-left:4px}
+  .stools__in .text{height:34px;font-size:.86rem}
+  .stools.is-searching .stools__in{display:flex;animation:boqIn .15s ease}
+  @keyframes boqIn{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+  .stools [data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-3px);z-index:30;white-space:pre;padding:6px 10px;border-radius:8px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:600 .76rem/1.2 var(--body);opacity:0;pointer-events:none;transition:opacity .12s,transform .12s}
+  .stools [data-tip]:hover::after{opacity:1;transform:translate(-50%,0)}
+  .stools [aria-expanded="true"]::after{display:none}
+  .srcmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:220px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 18px 40px -20px rgba(36,26,20,.45)}
+  .srcmenu[hidden]{display:none}
+  .srcmenu__h{margin:6px 8px 4px;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .srcmenu button{display:flex;align-items:center;width:100%;height:34px;padding:0 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:.84rem;color:var(--ink);cursor:pointer;text-align:left}
+  .srcmenu button:hover,.srcmenu button:focus-visible{background:var(--color-bg-subtle,#F2F2F2);outline:none}
+  .srcmenu button[aria-checked="true"]{font-weight:700}
+  .srcmenu__c{margin-left:auto;min-width:20px;height:18px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;background:var(--color-bg-subtle,#F2F2F2);font-style:normal;font-size:.68rem;font-weight:700;color:var(--muted)}
+  .head--bo + .utabs{flex:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:14px 20px;border-bottom:1px solid var(--color-border-list,var(--line))}
+  .utab{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border:1px dashed #E0E0E0;border-radius:10px;background:#fff;font:500 .86rem/1 var(--body);color:#6A6B6D;cursor:pointer;white-space:nowrap}
+  .utab:hover{background:#F7F7F7;color:var(--ink)}
+  .utab[aria-selected="true"]{border-style:solid;background:#F2F2F2;color:var(--ink)}
+  .utab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .utab em{font-style:normal;font-size:.78rem;color:#A3A3A3;margin-left:2px}
+  .utab[aria-selected="true"] em{color:#858688}
+  :root[data-theme="dark"] .utab{background:var(--panel);border-color:var(--line)}
+  :root[data-theme="dark"] .utab[aria-selected="true"]{background:#2A2B30;border-color:#34363C;color:#F7F8F8}
+  /* flat list: column labels, then rows that tint on hover */
+  .bobody > .sec{margin:0;padding:6px 10px 14px;border:0;border-radius:0;background:none;box-shadow:none}
+  .bobody .rhead{position:sticky;top:0;z-index:2;padding:12px 14px 8px;margin:0;background:var(--panel);font-size:.74rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+  .bobody .roster{gap:2px}
+  .bobody .rrow2{padding:10px 14px;border:0;border-radius:12px;background:transparent;box-shadow:none}
+  .bobody .rrow2.is-click:hover,.bobody .rrow2:hover{border-color:transparent;background:#FAFAFA;box-shadow:none}
+  .bobody .who{gap:10px}
+  .bobody .who .av{width:28px;height:28px;border-radius:50%;font-size:.7rem}
+  .bobody .who b,.bobody .cell b{font-size:13px;font-weight:550;color:var(--ink)}
+  .bobody .who span,.bobody .cell span,.bobody .rrow2 > span{font-size:12.5px;color:var(--muted)}
+  .bobody .num{font:500 13px/1.3 var(--body);color:var(--ink)}
+  .bobody .num.is-none{color:var(--muted)}
+  .bobody .badge{height:20px;min-height:0;padding:0 7px;border-radius:6px;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;line-height:20px}
+  .bobody .rstat .btn{height:28px;padding:0 11px;font-size:.78rem}
+  .bobody .empty2{margin:24px 14px;border-radius:12px}
+  .bonone{padding:40px 16px;text-align:center;color:var(--muted);font-size:.86rem}
+  :root[data-theme="dark"] .bobody > .sec{background:none;box-shadow:none;border:0}
+  :root[data-theme="dark"] .bobody .rrow2:hover{background:#1C1D1F}
+  :root[data-theme="dark"] .bobody .rhead{background:var(--panel)}
+  .bonone b{display:block;color:var(--ink);margin-bottom:4px}
+
   .lrow{grid-template-columns:minmax(0,1fr) 180px 150px}
   .lrow .k{justify-self:start}
   @media (max-width:860px){ .lrow{grid-template-columns:1fr} }
@@ -1222,14 +1296,14 @@ if(document.readyState==='complete')done();else addEventListener('load',done);})
   
   <main class="wrap">
 
-    <div class="head">
-      <div><p class="label">lojo back office</p><h1>Audit log <i class="htip" tabindex="0" role="note" aria-label="Everything done in this admin area: who did it and when. Entries can’t be edited or deleted." data-tip="Everything done in this admin area: who did it and when. Entries can’t be edited or deleted.">i</i></h1></div>
+    <div class="head head--bo">
+      <div><h1>Audit log <i class="htip" tabindex="0" role="note" aria-label="Everything done in this admin area: who did it and when. Entries can’t be edited or deleted." data-tip="Everything done in this admin area: who did it and when. Entries can’t be edited or deleted.">i</i></h1></div>
     </div>
-    <section class="sec">
-      <div class="ptabs" id="lTabs" role="tablist" aria-label="Filter"></div>
-      <div class="rhead lrow"><span>What happened</span><span>Who</span><span>When</span></div>
+    <div class="utabs" id="lTabs" role="tablist" aria-label="Filter"></div>
+    <div class="bobody"><section class="sec">
+      <div class="rhead lrow" id="lHead"><span>What happened</span><span>Who</span><span>When</span></div>
       <div class="roster" id="lList"></div>
-    </section>
+    </section></div>
 
   </main>
 </div>
@@ -2529,14 +2603,75 @@ function tabs(el, items, cur, onPick) {
   el.onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) onPick(b.dataset.k); };
 }
 
+const BO_IC = {
+  sort: '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4.22266 6H15.7782" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.44531 10H13.5564" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.11133 14H10.8891" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  filter: '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="12.06" cy="6.56" r="2.06" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.56H4.5M15.5 6.56h-1.38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8.06" cy="13.44" r="2.06" stroke="currentColor" stroke-width="1.5"/><path d="M5.88 13.44H4.5M15.5 13.44h-5.16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  q: '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+};
+// chip tabs: items are [key, label, count, svg path]
+function boTabs(el, items, cur, onPick) {
+  el.innerHTML = items.map(([k, label, n, ic]) => '<button class="utab" type="button" role="tab" data-k="' + k + '" aria-selected="' + (k === cur) + '">' + (ic ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ic + '</svg>' : '') + label + ' <em>' + n + '</em></button>').join('');
+  el.onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) onPick(b.dataset.k); };
+}
+// sort and filter menus and a search box beside the page title; o.onChange runs after every change
+function boTools(o) {
+  o.q = ''; o.filter = o.filter || 'all';
+  const head = document.querySelector('.head--bo'), t = document.createElement('div'); t.className = 'stools';
+  const menu = (k, tip) => '<div class="srcdrop"><button type="button" class="stools__b" data-bo="' + k + '" aria-haspopup="menu" aria-expanded="false" aria-label="' + tip + '" data-tip="' + tip + '">' + BO_IC[k] + '<span class="srcbar__n" hidden></span></button><div class="srcmenu" role="menu" hidden></div></div>';
+  t.innerHTML = (o.sorts ? menu('sort', 'Sort') : '') + (o.filters ? menu('filter', 'Filter') : '') +
+    '<button type="button" class="stools__b" data-bo="q" aria-label="Search" aria-expanded="false" data-tip="Search  /">' + BO_IC.q + '</button>' +
+    '<label class="stools__in"><input class="text" type="search" placeholder="' + o.placeholder + '" aria-label="' + o.placeholder + '"></label>';
+  head.firstElementChild.after(t);
+  const inp = t.querySelector('input');
+  const shut = (keep) => t.querySelectorAll('.srcdrop > .stools__b').forEach(b => { if (b !== keep) { b.nextElementSibling.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
+  const mark = () => { const n = t.querySelector('[data-bo="filter"] .srcbar__n'); if (n) { n.hidden = o.filter === 'all'; n.textContent = o.filter === 'all' ? '' : '1'; } };
+  const search = (on) => { t.classList.toggle('is-searching', on); t.querySelector('[data-bo="q"]').setAttribute('aria-expanded', String(on)); if (on) inp.focus(); };
+  const fill = (b) => {
+    const k = b.dataset.bo, list = k === 'sort' ? o.sorts : o.filters(), cur = k === 'sort' ? o.sort : o.filter;
+    b.nextElementSibling.innerHTML = '<p class="srcmenu__h">' + (k === 'sort' ? 'Sort by' : o.filterTitle || 'Filter') + '</p>' +
+      list.map(([v, l, n]) => '<button type="button" role="menuitemradio" aria-checked="' + (v === cur) + '" data-v="' + v + '">' + esc(l) + (n != null ? '<em class="srcmenu__c">' + n + '</em>' : '') + '</button>').join('');
+  };
+  t.addEventListener('click', (e) => {
+    const it = e.target.closest('.srcmenu [data-v]');
+    if (it) { const k = it.closest('.srcdrop').firstElementChild.dataset.bo; o[k] = it.dataset.v; shut(); mark(); o.onChange(); return; }
+    const b = e.target.closest('[data-bo]'); if (!b) return;
+    e.stopPropagation();
+    if (b.dataset.bo === 'q') return search(!(t.classList.contains('is-searching') && !inp.value.trim()));
+    const m = b.nextElementSibling, open = m.hidden; shut(b); if (open) fill(b); m.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.stools')) shut(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { shut(); if (document.activeElement === inp) { inp.value = ''; o.q = ''; inp.blur(); search(false); o.onChange(); } }
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.querySelector('dialog[open]')) { e.preventDefault(); search(true); }
+  });
+  inp.addEventListener('input', () => { o.q = inp.value.trim().toLowerCase(); o.onChange(); });
+  inp.addEventListener('blur', () => setTimeout(() => { if (!inp.value.trim() && document.activeElement !== inp) search(false); }, 150));
+  mark();
+  return o;
+}
+const boHit = (q, ...xs) => !q || xs.some(x => String(x || '').toLowerCase().includes(q));
+const BO_TI = {
+  all: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  ok: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  x: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
+  login: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',
+};
+
 const KINDS = { all: 'All', invite: 'Invitations', accept: 'Accepted', revoke: 'Revoked', login: 'Workspace logins' };
+const KIC = { all: BO_TI.all, invite: BO_TI.mail, accept: BO_TI.ok, revoke: BO_TI.x, login: BO_TI.login };
 let f = 'all';
+const BT = boTools({ placeholder: 'Search the log…', sort: 'new', onChange: () => render(), filterTitle: 'Who',
+  sorts: [['new', 'Newest first'], ['old', 'Oldest first']],
+  filters: () => [['all', 'Everyone', ST.platformLog.length]].concat([...new Set(ST.platformLog.map(x => x.by))].map(w => [w, w, ST.platformLog.filter(x => x.by === w).length])) });
 function render() {
   const L = ST.platformLog;
-  tabs($('lTabs'), Object.keys(KINDS).map(k => [k, KINDS[k], k === 'all' ? L.length : L.filter(x => x.kind === k).length]), f, (k) => { f = k; render(); });
-  const list = f === 'all' ? L : L.filter(x => x.kind === f);
+  boTabs($('lTabs'), Object.keys(KINDS).map(k => [k, KINDS[k], k === 'all' ? L.length : L.filter(x => x.kind === k).length, KIC[k]]), f, (k) => { f = k; render(); });
+  let list = (f === 'all' ? L : L.filter(x => x.kind === f)).filter(x => (BT.filter === 'all' || x.by === BT.filter) && boHit(BT.q, x.msg, x.by));
+  if (BT.sort === 'old') list = list.slice().reverse();
+  $('lHead').hidden = !list.length;
   $('lList').innerHTML = list.length ? list.map(x => '<div class="rrow2 lrow"><div class="cell"><b>' + esc(x.msg) + '</b><span>' + esc(KINDS[x.kind] || 'Change') + '</span></div><span>' + esc(x.by) + '</span><span class="rhelp">' + esc(x.at) + '</span></div>').join('')
-    : '<div class="empty2"><b>Nothing here yet.</b>Actions in Companies show up here.</div>';
+    : BT.q || BT.filter !== 'all' ? '<div class="bonone"><b>Nothing matches.</b>Try other words or clear the filter.</div>' : '<div class="empty2"><b>Nothing here yet.</b>Actions in Companies show up here.</div>';
 }
 render();
 
