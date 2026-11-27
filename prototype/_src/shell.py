@@ -1,5 +1,5 @@
 import re
-from theme import HEAD_JS, SEG_CSS, SEG_HTML, SEG_JS, DARK_BASE, DARK_APP
+from theme import HEAD_JS, SEG_CSS, SEG_HTML, SEG_JS, DARK_BASE, DARK_APP, DARK_SOFT, auto_dark
 
 CSS = r"""
   :root{
@@ -128,6 +128,7 @@ CSS = r"""
   .noacc__b{display:flex;gap:10px;flex-wrap:wrap}
   .pop .pop__theme{display:flex;align-items:center;justify-content:space-between;padding-top:5px;padding-bottom:5px;cursor:default}
   .pop .pop__theme:hover{background:none}
+  .side__foot .pop .pop__theme .theme-toggle{margin:0 0 0 auto}
   .side .pop .theme-toggle{flex-direction:row;width:58px;height:30px;padding:0 7px}
   :root[data-theme="dark"] .side .pop .theme-toggle::before{transform:translateX(28px)}
   body[data-persona="super"] #orgBtn{pointer-events:none}
@@ -225,7 +226,7 @@ CSS = r"""
     body.is-collapsed .nav-item.is-active svg{color:#1A1C1F}
     body.is-collapsed .nav-item svg.i{width:19px;height:19px}
   }
-  :root[data-theme="dark"] .side{background:var(--panel)}
+  :root[data-theme="dark"] .side{background:#08090A}
   .navtip{position:fixed;z-index:200;transform:translateY(-50%);display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:9px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:600 .8rem/1.2 var(--body);white-space:nowrap;box-shadow:0 10px 24px -12px rgba(0,0,0,.45);pointer-events:none;animation:navtipIn .12s ease}
   .navtip[hidden]{display:none}
   .navtip span{font-weight:500;opacity:.65}
@@ -325,7 +326,7 @@ CSS = r"""
   @keyframes spin{to{transform:rotate(360deg)}}
   /* page loader: on every load (refresh) and while switching workspace */
   .pgload{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .3s ease}
-  :root[data-theme="dark"] .pgload{background:rgba(16,13,12,.55)}
+  :root[data-theme="dark"] .pgload{background:rgba(8,9,10,.6)}
   .pgload.is-out{opacity:0;pointer-events:none}
   .pgload .lojo-load{font-size:.86rem}
   .pgload .lojo-load__c{width:88px;height:82px}
@@ -588,8 +589,8 @@ CSS = r"""
   .send svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .send:hover:not([disabled]){transform:translateY(-1px)}
   .send[disabled]{background:#B9B3AF;cursor:default}
-  :root[data-theme="dark"] .send{background:#F4EEEA;color:#15100D}
-  :root[data-theme="dark"] .send[disabled]{background:#5A514C;color:#2A2420}
+  :root[data-theme="dark"] .send{background:#F7F8F8;color:#08090A}
+  :root[data-theme="dark"] .send[disabled]{background:#3A3C42;color:#1C1D1F}
   .cdoc__f img{width:28px;height:28px;border-radius:6px;object-fit:cover;flex:none}
   .clip{flex:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--line-2);background:var(--panel);display:grid;place-items:center;cursor:pointer;color:var(--muted)}
   .clip:hover{color:var(--ink);border-color:rgba(36,26,20,.3);background:var(--bg-soft)}
@@ -609,7 +610,7 @@ CSS = r"""
   @keyframes dropPulse{50%{border-color:rgba(198,60,84,.35)}}
   .is-drop::before{background:rgba(255,241,236,.9)}
   .is-drop .askp__foot::after{content:"Images, PDF, DOCX, Markdown or TXT";position:absolute;left:0;right:0;top:calc(50% + 12px);z-index:8;text-align:center;font-size:.8rem;font-weight:500;color:var(--muted);pointer-events:none}
-  :root[data-theme="dark"] .is-drop::before{background:rgba(30,22,18,.85)}
+  :root[data-theme="dark"] .is-drop::before{background:rgba(15,16,17,.85)}
   /* attachment card above the box */
   .cdoc--img{align-items:center;gap:12px;padding:8px 12px 8px 8px}
   .cdoc__shot{position:relative;flex:none;width:64px;height:64px;border-radius:10px;overflow:visible;background:var(--bg-soft);border:1px solid var(--line)}
@@ -880,6 +881,17 @@ CSS = r"""
   .ws-new input:focus{outline:none;border-color:var(--rose)}
   .ws-new .btn{height:32px;padding:0 12px;font-size:.78rem}
   .pop__sep{height:1px;background:var(--line);margin:6px 4px}
+  /* profile menu: compact, 13px rows */
+  #mePop{width:216px;padding:4px;border-radius:12px}
+  #mePop .pop__h{padding:7px 10px 5px;font-size:12px;line-height:1.3;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #mePop .pop__row{display:flex;align-items:center;height:30px;padding:0 10px;border-radius:7px;font-size:13px;font-weight:400;line-height:1}
+  #mePop .pop__sep{margin:4px 6px}
+  #mePop .ws-h{padding:7px 10px 3px;font-size:10.5px;letter-spacing:.08em}
+  #mePop .pop__theme{padding-top:0;padding-bottom:0}
+  .side #mePop .pop__theme .theme-toggle{width:44px;height:22px;padding:0 5px;margin:0 0 0 auto}
+  .side #mePop .theme-toggle::before{top:2px;left:2px;width:16px;height:16px}
+  .side #mePop .theme-toggle svg{width:11px;height:11px}
+  :root[data-theme="dark"] .side #mePop .theme-toggle::before{transform:translateX(22px)}
   .dlg{border:0;padding:0;border-radius:18px;width:min(460px,calc(100vw - 32px));box-shadow:0 40px 90px -30px rgba(36,26,20,.5);background:var(--panel);color:var(--ink)}
   .dlg::backdrop{background:rgba(36,26,20,.35)}
   .dlg__b{padding:24px}
@@ -1036,6 +1048,7 @@ def sidebar(active, persona='admin'):
             '        <div class="pop__h" id="meEmail">' + me['email'] + '</div>',
             '        <a class="pop__row" href="' + ('account.html' if persona == 'super' else 'settings.html#profile') + '" id="meProfile">Your profile</a>',
             ('' if persona == 'super' else '        <a class="pop__row" href="settings.html" id="meSettings">Settings</a>'),
+            '        <div class="pop__row pop__theme"><span>Dark mode</span>' + SEG_HTML + '</div>',
             '        <a class="pop__row" href="login.html" id="signOut">Sign out</a>',
             '        <div class="pop__sep"></div>',
             '        <div class="ws-h">Prototype only</div>',
@@ -2385,7 +2398,7 @@ def page(active, title, css, body, js, desc='', persona='admin'):
 <!-- Proof-of-concept screen, scoped to the four-week build. Generated from one template so the sidebar stays identical. -->
 {HEAD_JS}
 {desc}
-<style>{CSS}{SEG_CSS}{css}{DARK_BASE}{DARK_APP}</style>
+<style>{auto_dark(CSS + css)}{CSS}{SEG_CSS}{css}{DARK_BASE}{DARK_APP}{DARK_SOFT}</style>
 </head>
 <body data-persona="{persona}">
 <div class="pgload" id="pgLoad" role="status" aria-live="polite"><span class="lojo-load"><span class="lojo-load__c"><img class="pgload__logo" src="assets/lojo-cloud-mark.svg" alt=""></span><span id="pgLoadT">Loading…</span></span></div>

@@ -303,7 +303,7 @@ OVERVIEW = dict(
   .mini > span:not(.k):not(.sep) > small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .mini svg{width:44px;height:44px}
   /* the loop card matches the Review progress pill: soft grey, no border, fully rounded */
-  .mini,:root[data-theme="dark"] .mini{border:0;border-radius:999px;background:var(--pill-bg,#F1EEEC);box-shadow:none;padding:6px 22px 6px 6px}
+  .mini,:root[data-theme="dark"] .mini{border:0;border-radius:999px;background:var(--pill-bg,#F7F8F8);box-shadow:none;padding:6px 22px 6px 6px}
   .mini:hover{background:var(--pill-bg-hover,#E9E4E1);border-color:transparent;box-shadow:none}
   .mini .sep{background:var(--color-border-strong)}
   :root[data-theme="dark"] button.mini{background:var(--pill-bg);border:0}
@@ -1567,6 +1567,7 @@ QUESTIONS_PAGE = dict(
   .rav--failed{background:rgba(198,69,69,.14)}
   .rav--down{background:rgba(62,111,166,.12)}
   .srcb{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;background:#FFF0E8;border:1px solid rgba(198,60,84,.22);color:var(--color-text-brand);font-size:.72rem;font-weight:700}
+  :root[data-theme="dark"] .srcb{background:rgba(198,60,84,.14);border-color:rgba(198,60,84,.3);color:#F3A5B4}
   .srcb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
   .badge--q{background:rgba(36,26,20,.06);color:var(--ink)}
   .badge--gap{background:rgba(47,116,232,.1);color:#2F74E8}
@@ -3512,7 +3513,7 @@ REVIEW = dict(
   .list .kjump .kjump__b svg{width:16px;height:16px;stroke-width:2.2}
   .list .kjump .kjump__b:not([hidden]) + .kjump__b:not([hidden]){position:relative;margin-top:1px}
   .list .kjump .kjump__b:not([hidden]) + .kjump__b:not([hidden])::before{content:"";position:absolute;top:-1px;left:8px;right:8px;height:1px;background:rgba(36,26,20,.1)}
-  :root[data-theme="dark"] .list .kjump{background:rgba(30,24,21,.78);border-color:rgba(255,255,255,.08)}
+  :root[data-theme="dark"] .list .kjump{background:rgba(15,16,17,.8);border-color:rgba(255,255,255,.08)}
   :root[data-theme="dark"] .list .kjump .kjump__b{color:#F7F7F7}
   .rwho{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 .58rem/1 var(--body);letter-spacing:.02em;box-shadow:0 0 0 2px var(--panel);cursor:default}
   /* assigned: the reviewer's initials and first name, so it reads as a person at a glance */
@@ -3834,14 +3835,17 @@ REVIEW = dict(
   .rv > .list.has-tb .items .item.is-sel,.kr .rv > .list.has-tb .items .item.is-sel,.wrap > .rv > .list.has-tb .items .item.is-sel,
   .rv > .list.has-tb .items .item.is-sel.is-approved,.wrap > .rv > .list.has-tb .items .item.is-sel.is-approved{background:#FAFAFA!important;box-shadow:none!important}
   .srcb svg.srcic{width:16px;height:16px;fill:none;stroke:none}
-  /* row avatars hidden for now: title and tags start at the left edge */
-  .rv > .list.has-tb .items .item > .rav{display:none!important}
-  .rv > .list.has-tb .items .item.has-av{grid-template-columns:minmax(0,1fr)!important}
-  .rv > .list.has-tb .items .item.has-av.has-side,.rv > .list.has-tb .items .item.has-av.is-failed{grid-template-columns:minmax(0,1fr) auto!important}
-  .rv > .list.has-tb .items .item.has-av > b,.rv > .list.has-tb .items .item.has-av > .meta,.rv > .list.has-tb .items .item.has-av > .kmeta{grid-column:1!important}
-  /* the row never moves: the select box shows in the top-right corner, source count and assignee sit on the tags line */
-  .rv > .list.has-tb .items .item.has-av > .rside,.rv > .list.has-tb .items .item.has-av > .fstate{grid-column:2!important;grid-row:2!important;align-self:center}
-  .rv > .list.has-tb .items .item.has-av > b{grid-column:1 / -1!important;padding-right:28px}
+  .rv > .list.has-tb .items .item.has-av > b{grid-column:2 / -1!important;padding-right:28px}
+  .rv > .list.has-tb .items .item.has-av{grid-template-columns:32px minmax(0,1fr) auto!important;column-gap:12px}
+  .rv > .list.has-tb .items .item.has-av > .rav{grid-column:1!important;grid-row:1 / span 2!important;align-self:start}
+  .rv > .list.has-tb .items .item > .rav,.bulk-on .rv > .list.has-tb .items .item > .rav{visibility:visible!important}
+  .rv > .list.has-tb .items .item.has-av > b{grid-row:1!important;align-self:center;min-height:0;display:flex;align-items:center;line-height:1.35}
+  .rv > .list.has-tb .items .item{row-gap:6px!important;padding:12px 14px!important}
+  .rv > .list.has-tb .items .item .meta{gap:4px;margin:0;min-height:0}
+  .rv > .list.has-tb .items .item .meta .badge,.rv > .list.has-tb .items .item .meta .tag{height:20px!important;min-height:0!important;padding:0 7px!important;font-size:11px!important;line-height:20px!important;border-radius:6px!important;font-weight:500!important}
+  .rv > .list.has-tb .items .item.has-av > .rav{align-self:center}
+  .rv > .list.has-tb .items .item.has-av > .meta,.rv > .list.has-tb .items .item.has-av > .kmeta{grid-column:2!important;grid-row:2!important}
+  .rv > .list.has-tb .items .item.has-av > .rside,.rv > .list.has-tb .items .item.has-av > .fstate{grid-column:3!important;grid-row:2!important;align-self:center}
   .rvp{display:inline-flex;align-items:center;flex:none;height:26px;padding:0 10px;border-radius:8px;font-size:.78rem;font-weight:600;white-space:nowrap}
   .rvp--rev{background:#FBE3E6;color:#A82E45}
   .rvp--hum{background:#FFE9D4;color:#8A3000}
@@ -3883,8 +3887,9 @@ REVIEW = dict(
   .kcompose button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .kevid.qcard2{margin:0 0 16px;padding:16px 18px;border:1px solid var(--line);border-radius:20px;background:#fff}
   .kevid.qcard2 > .seclbl{margin:0 0 12px;font:600 .9rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
-  :root[data-theme="dark"] .qcard,:root[data-theme="dark"] .kevid.qcard2,:root[data-theme="dark"] .kcompose,:root[data-theme="dark"] .kcompose button{background:#1E1917}
-  :root[data-theme="dark"] .qcard .kstick{background:#262019}
+  :root[data-theme="dark"] .kevid.qcard2,:root[data-theme="dark"] .kcompose,:root[data-theme="dark"] .kcompose button{background:#161718}
+  :root[data-theme="dark"] .qcard{background:transparent}
+  :root[data-theme="dark"] .detail .qcard .kstick,:root[data-theme="dark"] .detail .kstick{background:#161718!important}
 """,
   body=r"""
     <div class="kr" id="kr" hidden></div>
@@ -4476,7 +4481,7 @@ function prioIc(p, cls) {
   function rowHtml(i) {
     const side = i.status !== 'human';
     return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + '" data-id="' + i.id + '" tabindex="0">' + rowAv(i.gap ? 'gap' : 'question') +
-      '<b>' + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + rvPill(i.status) + badges(i) + '</span>' +
+      '<b>' + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + badges(i) + '</span>' +
       (side ? '<span class="rside">' + ((i.fromGap || i.fromYou) && !i.draft ? '<span class="spin" style="width:14px;height:14px"></span>' : kSrc(i.src, 'the documents this draft is based on', i.id)) + rowWho(i.assigned) + '</span>' : '') + '</li>';
   }
   const QST = { 'Draft in review': 'rev', 'Drafting': 'drafting', 'Nothing answers it yet': 'none', 'Failed': 'failed', 'retrying': 'drafting', 'Answered': 'done', 'Left out': 'out' };
@@ -5600,7 +5605,7 @@ function renderList() {
   if (osel && !oq.some(q => q.id === osel)) { osel = null; owrite = false; }
   if (tab === 'final' && !list.length && !osel && oq.length) osel = oq[0].id;
   const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + rowAv(isGap(r) ? 'gap' : 'question') + '' +
-    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + rvPill(({ pending: 'open', final: 'human' })[decision(r).status]) + badges(r, true) + '</span><span class="rside">' + '' + srcBadge(r.src.length) + (decision(r).status === 'pending' ? rowWho((ST.assigned || {})[r.id]) : '') + '</span></li>');
+    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + '' + srcBadge(r.src.length) + (decision(r).status === 'pending' ? rowWho((ST.assigned || {})[r.id]) : '') + '</span></li>');
   rows.splice(Math.min(3, rows.length), 0, fhtml);
   drafting.slice().reverse().forEach(q => rows.unshift('<li class="item has-av has-side is-drafting" aria-busy="true">' + rowAv('question') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--fromgap">' + (q.gap ? 'From gap' : 'From you') + '</span></span><span class="rside"><span class="spin" style="width:10px;height:10px"></span> Drafting…</span></li>'));
   // questions no source answers: only a person can write these
@@ -10894,7 +10899,7 @@ EMAILS_PAGE = dict(
   .mail2 .chip2 em{font-style:normal;color:#6E5A4E;font-weight:500;margin-left:4px}
   .mail2 .small{font-size:.78rem;color:#6E5A4E}
   .mail2__foot{padding:16px 28px;border-top:1px solid rgba(36,26,20,.08);font-size:.74rem;color:#6E5A4E;line-height:1.5}
-  :root[data-theme="dark"] .inbox{background:#1E1714}
+  :root[data-theme="dark"] .inbox{background:#161718}
   /* on a persona's journey the invitation shows on its own, like opening it in a mail app */
   body.mailonly .side,body.mailonly .mnav,body.mailonly .mscrim,body.mailonly .fab,body.mailonly .head,body.mailonly #elist,body.mailonly .why{display:none}
   body.mailonly .main{margin-left:0}

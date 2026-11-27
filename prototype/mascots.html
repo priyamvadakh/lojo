@@ -82,6 +82,21 @@
   pre{background:var(--ink);color:#F3EEEC;border-radius:16px;padding:18px 20px;overflow:auto;font-size:.82rem;line-height:1.6}
   @media (max-width:820px){.stage{grid-template-columns:1fr}.stage__view{min-height:320px}.stage__view lojo-mascot{--size:220px}}
 </style>
+<style id="dark-linear">
+  :root[data-theme="dark"]{
+    /* lojo colour tokens, dark (Figma: Dark.tokens.json); --ink, --panel, --line… follow them */
+    --color-bg-canvas:#08090A; --color-bg-surface:#0F1011; --color-bg-subtle:#161718; --color-bg-brand:#C63C54; --color-bg-brand-hover:#D6556B; --color-bg-brand-soft:#3A1018; --color-bg-brand-faint:#3A1018; --color-bg-peach-soft:#2A2420; --color-bg-accent:#7FC7A9; --color-bg-accent-soft:#0A2A21; --color-bg-accent-faint:#0A2A21; --color-bg-action:#C63C54; --color-bg-action-hover:#D6556B; --color-bg-draft:#161718; --pill-bg:#1C1D1F; --pill-bg-hover:#232427; --color-bg-inverse:#F7F8F8;
+    --color-text-primary:#F7F8F8; --color-text-secondary:#D0D6E0; --color-text-tertiary:#8A8F98; --color-text-brand:#EE8FA0; --color-text-brand-highlight:#E45A72; --color-text-accent:#7FC7A9; --color-text-on-brand:#FFFFFF; --color-text-inverse:#161718; --color-text-on-accent-soft:#D8F1E7;
+    --color-border-default:#23252A; --color-border-strong:#2E3035; --color-border-brand:#862437; --color-border-accent:#135241; --color-border-focus:#E45A72; --color-border-list:#1F2023;
+    --color-status-success:#7FC7A9; --color-status-success-soft:#0A2A21; --color-status-warning:#D99A2B; --color-status-warning-soft:#3A2620; --color-status-error:#EE8FA0; --color-status-error-soft:#3A1018; --color-status-info:#3E6FA6; --color-status-info-soft:#161718;
+    color-scheme:dark;
+  }
+  :root[data-theme="dark"] body{background-color:#08090A;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1.3px)}
+  :root[data-theme="dark"] .btn--primary,:root[data-theme="dark"] .msg--me{color:#fff}
+  :root[data-theme="dark"] .btn--primary kbd{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff}
+  :root[data-theme="dark"] .lc-btn{background:var(--color-bg-action);color:#fff}
+  :root[data-theme="dark"] .chip[aria-pressed="true"],:root[data-theme="dark"] .toast{background:#2A2B30;border-color:#34363C;color:#F7F8F8}
+</style>
 </head>
 <body>
 <div class="wrap">

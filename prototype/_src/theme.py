@@ -19,9 +19,9 @@ SEG_CSS = r"""
   .theme-toggle svg{position:relative;z-index:1;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:color .2s ease}
   .theme-toggle::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
   .theme-toggle .t-sun{color:#C98A2E}
-  :root[data-theme="dark"] .theme-toggle::before{transform:translateX(28px);background:#4A3A31}
+  :root[data-theme="dark"] .theme-toggle::before{transform:translateX(28px);background:#2E3035}
   :root[data-theme="dark"] .theme-toggle .t-sun{color:var(--muted)}
-  :root[data-theme="dark"] .theme-toggle .t-moon{color:#F2EBE5}
+  :root[data-theme="dark"] .theme-toggle .t-moon{color:#F7F8F8}
 
   .side .theme-toggle{flex-direction:column;width:30px;height:58px;padding:7px 0}
   :root[data-theme="dark"] .side .theme-toggle::before{transform:translateY(28px)}
@@ -43,7 +43,7 @@ SEG_JS = r"""
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('lojo-theme', next); } catch (err) {}
     sync();
-  });
+  }, true);
 })();
 """
 
@@ -51,31 +51,33 @@ SEG_JS = r"""
 DARK_BASE = r"""
   :root[data-theme="dark"]{
     /* lojo colour tokens, dark (Figma: Dark.tokens.json); --ink, --panel, --line… follow them */
-    --color-bg-canvas:#100D0C; --color-bg-surface:#181412; --color-bg-subtle:#221D1A; --color-bg-brand:#E45A72; --color-bg-brand-hover:#EE8FA0; --color-bg-brand-soft:#3A1018; --color-bg-brand-faint:#3A1018; --color-bg-peach-soft:#3A2620; --color-bg-accent:#7FC7A9; --color-bg-accent-soft:#0A2A21; --color-bg-accent-faint:#0A2A21; --color-bg-action:#E45A72; --color-bg-action-hover:#EE8FA0; --color-bg-draft:#221D1A; --pill-bg:rgba(255,255,255,.07); --pill-bg-hover:rgba(255,255,255,.12); --color-bg-inverse:#F8F6F5;
-    --color-text-primary:#F8F6F5; --color-text-secondary:#D6CCC8; --color-text-tertiary:#B3A7A3; --color-text-brand:#EE8FA0; --color-text-brand-highlight:#E45A72; --color-text-accent:#7FC7A9; --color-text-on-brand:#100D0C; --color-text-inverse:#221D1A; --color-text-on-accent-soft:#D8F1E7;
-    --color-border-default:#332D2A; --color-border-strong:#463F3C; --color-border-brand:#862437; --color-border-accent:#135241; --color-border-focus:#E45A72; --color-border-list:#332D2A;
-    --color-status-success:#7FC7A9; --color-status-success-soft:#0A2A21; --color-status-warning:#D99A2B; --color-status-warning-soft:#3A2620; --color-status-error:#EE8FA0; --color-status-error-soft:#3A1018; --color-status-info:#3E6FA6; --color-status-info-soft:#221D1A;
+    --color-bg-canvas:#08090A; --color-bg-surface:#0F1011; --color-bg-subtle:#161718; --color-bg-brand:#C63C54; --color-bg-brand-hover:#D6556B; --color-bg-brand-soft:#3A1018; --color-bg-brand-faint:#3A1018; --color-bg-peach-soft:#2A2420; --color-bg-accent:#7FC7A9; --color-bg-accent-soft:#0A2A21; --color-bg-accent-faint:#0A2A21; --color-bg-action:#C63C54; --color-bg-action-hover:#D6556B; --color-bg-draft:#161718; --pill-bg:#1C1D1F; --pill-bg-hover:#232427; --color-bg-inverse:#F7F8F8;
+    --color-text-primary:#F7F8F8; --color-text-secondary:#D0D6E0; --color-text-tertiary:#8A8F98; --color-text-brand:#EE8FA0; --color-text-brand-highlight:#E45A72; --color-text-accent:#7FC7A9; --color-text-on-brand:#FFFFFF; --color-text-inverse:#161718; --color-text-on-accent-soft:#D8F1E7;
+    --color-border-default:#23252A; --color-border-strong:#2E3035; --color-border-brand:#862437; --color-border-accent:#135241; --color-border-focus:#E45A72; --color-border-list:#1F2023;
+    --color-status-success:#7FC7A9; --color-status-success-soft:#0A2A21; --color-status-warning:#D99A2B; --color-status-warning-soft:#3A2620; --color-status-error:#EE8FA0; --color-status-error-soft:#3A1018; --color-status-info:#3E6FA6; --color-status-info-soft:#161718;
     color-scheme:dark;
   }
-  :root[data-theme="dark"] body{background-color:#120E0B;background-image:radial-gradient(rgba(255,236,222,.06) 1px,transparent 1.3px)}
-  :root[data-theme="dark"] a:where(:not(.nav-item):not(.btn):not(.also):not(.tile):not(.pop__row):not(.logo):not(.stat)){color:#EE8FA0}
+  :root[data-theme="dark"] body{background-color:#08090A;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1.3px)}
+  :root[data-theme="dark"] a:where(:not(.nav-item):not(.btn):not(.also):not(.tile):not(.pop__row):not(.logo):not(.stat):not(.btn--go):not([class*=btn])){color:#EE8FA0}
+  :root[data-theme="dark"] .btn--go{color:#fff}
   :root[data-theme="dark"] .btn--grad{color:#fff}
-  :root[data-theme="dark"] .btn--primary kbd{background:rgba(21,16,13,.1);border-color:rgba(21,16,13,.3);color:#15100D}
-  :root[data-theme="dark"] .btn--primary,:root[data-theme="dark"] .chip[aria-pressed="true"],:root[data-theme="dark"] .ptab[aria-selected="true"],:root[data-theme="dark"] .ptab[aria-selected="true"] .n,:root[data-theme="dark"] .toast{color:#15100D}
+  :root[data-theme="dark"] .btn--primary kbd{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff}
+  :root[data-theme="dark"] .btn--primary{color:#fff}
+  :root[data-theme="dark"] .chip[aria-pressed="true"],:root[data-theme="dark"] .ptab[aria-selected="true"],:root[data-theme="dark"] .ptab[aria-selected="true"] .n,:root[data-theme="dark"] .toast{color:#08090A}
   :root[data-theme="dark"] .btn--secondary:hover{background:var(--bg-soft)}
   :root[data-theme="dark"] .btn--danger{background:transparent}
   :root[data-theme="dark"] .text{background:var(--bg-soft);color:var(--ink)}
-  :root[data-theme="dark"] .text::placeholder{color:#7F7068}
+  :root[data-theme="dark"] .text::placeholder{color:#62666D}
   :root[data-theme="dark"] .badge--rose{background:rgba(198,60,84,.18);color:#EE8FA0}
   :root[data-theme="dark"] .badge--amber{color:#E3C27A}
-  :root[data-theme="dark"] .badge--muted{background:rgba(255,236,222,.08)}
+  :root[data-theme="dark"] .badge--muted{background:rgba(255,255,255,.08)}
 """
 
 DARK_APP = r"""
   :root[data-theme="dark"] .side{box-shadow:0 20px 40px -24px rgba(0,0,0,.7)}
-  :root[data-theme="dark"] .nav-item.is-active{background:rgba(255,177,153,.14);color:#FFC7B2}
-  :root[data-theme="dark"] .nav-item.is-active svg{color:#FFC7B2}
-  :root[data-theme="dark"] .head{background:rgba(18,14,11,.88)}
+  :root[data-theme="dark"] .nav-item.is-active{background:#1C1D1F;color:#F7F8F8}
+  :root[data-theme="dark"] .nav-item.is-active svg{color:#F7F8F8}
+  :root[data-theme="dark"] .head{background:var(--panel)}
   :root[data-theme="dark"] .sec__head h2,:root[data-theme="dark"] .hello h1{color:#EE8FA0}
   :root[data-theme="dark"] .sec,:root[data-theme="dark"] .card{box-shadow:0 16px 30px -28px rgba(0,0,0,.7)}
   :root[data-theme="dark"] .tile--soft{background:rgba(30,122,92,.12);border-color:rgba(30,122,92,.3)}
@@ -84,26 +86,162 @@ DARK_APP = r"""
   :root[data-theme="dark"] .tile--warn{background:rgba(198,60,84,.14);border-color:rgba(198,60,84,.32)}
   :root[data-theme="dark"] .tile--warn .tile__val{color:#EE8FA0}
   :root[data-theme="dark"] .tile--bad{background:#2B1618;border-color:#4C2429}
-  :root[data-theme="dark"] .tip{background:#EE8FA0;color:#15100D}
-  :root[data-theme="dark"] .tip::after,:root[data-theme="dark"] .htip::after{background:#F2EBE5;color:#15100D}
+  :root[data-theme="dark"] .tip{background:#EE8FA0;color:#08090A}
+  :root[data-theme="dark"] .tip::after,:root[data-theme="dark"] .htip::after{background:#F7F8F8;color:#08090A}
   :root[data-theme="dark"] .next__main{background:var(--panel)}
   :root[data-theme="dark"] .todo li.is-hot{background:#2A2012;border-color:#4A3A1E}
   :root[data-theme="dark"] .vs blockquote{background:var(--bg-soft)}
   :root[data-theme="dark"] .vs blockquote.warn{background:#2A2012}
   :root[data-theme="dark"] .scope{background:#15241A;border-color:#24402E}
-  :root[data-theme="dark"] .strip{background:rgba(28,22,18,.7)}
+  :root[data-theme="dark"] .strip{background:rgba(15,16,17,.7)}
   :root[data-theme="dark"] .bulk.is-on{background:#2A1B1C}
   :root[data-theme="dark"] .item.is-picked{background:rgba(198,60,84,.1)}
   :root[data-theme="dark"] .quote.is-warn,:root[data-theme="dark"] .src--warn{background:#2A2012}
   :root[data-theme="dark"] .done-note.ok{background:rgba(107,192,143,.1)}
   :root[data-theme="dark"] .qrow:hover{background:var(--bg-soft)}
-  :root[data-theme="dark"] .msg--me,:root[data-theme="dark"] .am--me{color:#15100D}
+  :root[data-theme="dark"] .msg--me,:root[data-theme="dark"] .am--me{color:#08090A}
   :root[data-theme="dark"] .am--miss,:root[data-theme="dark"] .msg--bot.miss{background:#2A2012}
   :root[data-theme="dark"] .fab{box-shadow:0 18px 36px -14px rgba(198,60,84,.5)}
-  :root[data-theme="dark"] .gauge .g-bg{stroke:rgba(255,236,222,.1)}
-  :root[data-theme="dark"] .mini .m-track{stroke:rgba(255,236,222,.1)}
+  :root[data-theme="dark"] .gauge .g-bg{stroke:rgba(255,255,255,.1)}
+  :root[data-theme="dark"] .mini .m-track{stroke:rgba(255,255,255,.1)}
   :root[data-theme="dark"] .mini text{fill:var(--ink)}
   :root[data-theme="dark"] .loopdlg{background:var(--panel)}
   :root[data-theme="dark"] .lp__n{background:var(--panel)}
   :root[data-theme="dark"] .lp svg circle[fill="#FFF2EF"]{fill:#2A1B1C}
+"""
+
+
+# Newer screens use fixed light neutrals (#fff, #FAFAFA, #F7F7F7…). Instead of hand-writing a dark rule for each,
+# auto_dark() scans the page CSS and emits a dark twin of every rule that uses one of them.
+import re as _re
+
+_DARK_BG = {'#fff': '#0F1011', '#ffffff': '#0F1011', '#fafafa': '#161718', '#f7f7f7': '#08090A', '#f5f5f5': '#161718',
+            '#f2f2f2': '#1C1D1F', '#ebebeb': '#232427', '#e0e0e0': '#2E3035', '#fbe3e6': 'rgba(228,90,114,.16)',
+            '#ffe9d4': 'rgba(217,154,43,.16)', '#fffaf4': '#161718', '#fdfbf9': '#161718'}
+_DARK_LINE = {'#fff': '#23252A', '#ffffff': '#23252A', '#ebebeb': '#1F2023', '#e0e0e0': '#23252A', '#d1d1d1': '#2E3035',
+              '#f2f2f2': '#1F2023', '#fafafa': '#1F2023', '#f7f7f7': '#1F2023'}
+_DARK_TEXT = {'#1a1c1f': '#F7F8F8', '#5e5f61': '#D0D6E0', '#6a6b6d': '#B4BCD0', '#858688': '#8A8F98', '#a3a3a3': '#62666D',
+              '#a82e45': '#EE8FA0', '#8a3000': '#E3C27A', '#862437': '#F3A5B4'}
+_HEX = _re.compile(r'#[0-9a-fA-F]{3,6}\b')
+
+
+def _rgb(h):
+    h = h.lstrip('#')
+    if len(h) == 3:
+        h = ''.join(c * 2 for c in h)
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) if len(h) == 6 else None
+
+
+def _fallback(h, kind):
+    # any near-white neutral not in the table: map by lightness so hovers and fills stay soft in dark mode
+    c = _rgb(h)
+    if not c or max(c) - min(c) > 14:
+        return None
+    lo = min(c)
+    if kind == 'bg' and lo >= 0xE6:
+        return '#141516' if lo >= 0xFA else '#1C1D1F' if lo >= 0xF0 else '#232427'
+    if kind == 'line' and lo >= 0xC8:
+        return '#23252A'
+    if kind == 'text' and max(c) <= 0x70:
+        return '#D0D6E0'
+    return None
+
+
+_WHITE_A = _re.compile(r'rgba\(\s*255\s*,\s*255\s*,\s*255\s*,\s*(0?\.\d+|1)\s*\)')
+
+
+def _swap(val, table):
+    kind = 'bg' if table is _DARK_BG else 'line' if table is _DARK_LINE else 'text'
+    out = _HEX.sub(lambda m: table.get(m.group(0).lower()) or _fallback(m.group(0), kind) or m.group(0), val)
+    if kind == 'bg':
+        out = _re.sub(r'(?<![\w-])white\b', '#0F1011', out)
+        out = _WHITE_A.sub(lambda m: 'rgba(255,255,255,.04)' if float(m.group(1)) >= .4 else m.group(0), out)
+    return out if out != val else None
+
+
+def _decls(body):
+    res = []
+    for d in body.split(';'):
+        if ':' not in d:
+            continue
+        prop, val = d.split(':', 1)
+        prop = prop.strip().lower()
+        if prop in ('background', 'background-color'):
+            nv = None if 'gradient' in val else _swap(val, _DARK_BG)
+        elif prop.startswith('border') or prop in ('outline', 'box-shadow'):
+            nv = _swap(val, _DARK_LINE) if prop != 'box-shadow' else None
+        elif prop in ('color', 'fill', 'stroke'):
+            nv = _swap(val, _DARK_TEXT)
+        else:
+            nv = None
+        if nv:
+            res.append(prop + ':' + nv.strip())
+    return res
+
+
+def _rules(css, wrap=''):
+    out = []
+    i = 0
+    css = _re.sub(r'/\*.*?\*/', '', css, flags=_re.S)
+    while i < len(css):
+        j = css.find('{', i)
+        if j < 0:
+            break
+        sel = css[i:j].strip()
+        if sel.startswith('@'):
+            depth, k = 1, j + 1
+            while k < len(css) and depth:
+                depth += {'{': 1, '}': -1}.get(css[k], 0)
+                k += 1
+            if sel.startswith('@media'):
+                inner = _rules(css[j + 1:k - 1])
+                if inner:
+                    out.append(sel + '{' + inner + '}')
+            i = k
+            continue
+        k = css.find('}', j)
+        if k < 0:
+            break
+        body = css[j + 1:k]
+        i = k + 1
+        if 'data-theme' in sel or not sel:
+            continue
+        ds = _decls(body)
+        if ds:
+            sels = [s.strip() for s in sel.split(',') if s.strip()]
+            pre = []
+            for s in sels:
+                if s.startswith(':root'):
+                    pre.append(':root[data-theme="dark"]' + s[5:])
+                elif s.startswith('html'):
+                    pre.append('html[data-theme="dark"]' + s[4:])
+                else:
+                    pre.append(':root[data-theme="dark"] ' + s)
+            out.append(','.join(pre) + '{' + ';'.join(ds) + '}')
+    return '\n'.join(out)
+
+
+def auto_dark(css):
+    return '\n' + _rules(css) + '\n'
+
+# Linear-style softening: selected controls and inverted fills read as a raised grey, not a white block;
+# coloured avatars become tinted dark chips; tooltips are dark cards with a hairline.
+DARK_SOFT = r"""
+  :root[data-theme="dark"] .chip[aria-pressed="true"],:root[data-theme="dark"] .ptab[aria-selected="true"],:root[data-theme="dark"] .ptab[aria-selected="true"] .n,
+  :root[data-theme="dark"] .segp button[aria-pressed="true"],:root[data-theme="dark"] .mprev button[aria-pressed="true"],:root[data-theme="dark"] .seg button[aria-pressed="true"],:root[data-theme="dark"] .dv__chip[aria-pressed="true"],
+  :root[data-theme="dark"] .kchip[aria-pressed="true"],:root[data-theme="dark"] .kqchip[aria-pressed="true"],:root[data-theme="dark"] .lfbtn.is-on,:root[data-theme="dark"] .list .lfbtn.is-on,
+  :root[data-theme="dark"] .srcbar__f.is-on,:root[data-theme="dark"] .srcbar__s.is-on,:root[data-theme="dark"] body.is-fs .fsbtn,:root[data-theme="dark"] .lfchip,
+  :root[data-theme="dark"] .btn--ink,:root[data-theme="dark"] .btn--ink:hover,:root[data-theme="dark"] .fact__go,:root[data-theme="dark"] .lhead__add{background:#2A2B30!important;border-color:#34363C!important;color:#F7F8F8!important}
+  :root[data-theme="dark"] .toast,:root[data-theme="dark"] .am--me{background:#232427;color:#F7F8F8;border:1px solid #2E3035}
+  :root[data-theme="dark"] .tip::after,:root[data-theme="dark"] .htip::after,:root[data-theme="dark"] .fab::after,:root[data-theme="dark"] .srcadd::after{background:#1C1D1F!important;color:#D0D6E0!important;box-shadow:0 0 0 1px #2E3035,0 8px 24px rgba(0,0,0,.5)}
+  :root[data-theme="dark"] .navtip{background:#1C1D1F;color:#F7F8F8;box-shadow:0 0 0 1px #2E3035,0 8px 24px rgba(0,0,0,.5)}
+  :root[data-theme="dark"] .side__org--co{background:#232427;color:#F7F8F8}
+  :root[data-theme="dark"] .side__org--co svg{stroke:#F7F8F8}
+  :root[data-theme="dark"] .avt1{background:rgba(228,90,114,.16)!important;color:#F3A5B4!important}
+  :root[data-theme="dark"] .avt2{background:rgba(124,99,230,.18)!important;color:#B9A8F5!important}
+  :root[data-theme="dark"] .avt3{background:rgba(217,154,43,.16)!important;color:#E8C27A!important}
+  :root[data-theme="dark"] .avt4{background:rgba(63,160,110,.16)!important;color:#8FD1A8!important}
+  :root[data-theme="dark"] .agrp.run{color:#F3A5B4}
+  :root[data-theme="dark"] .meav{background:rgba(228,90,114,.16);color:#F3A5B4}
+  :root[data-theme="dark"] .send{background:#F7F8F8;color:#08090A}
 """
