@@ -3292,6 +3292,129 @@ REVIEW = dict(
   .khw__menu button:hover,.khw__menu button:focus-visible{background:var(--color-bg-subtle);outline:none}
   .khw__menu svg{width:20px;height:20px;fill:none;stroke:var(--color-text-secondary);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .khw[data-kind="edit"] .khw__bar:has(.khw__in:placeholder-shown) .khw__go{display:none}
+  /* + in the composer: attach a link, document or short video, or apply a standard */
+  .khw__addw{position:relative;flex:none;align-self:flex-end;margin-left:-10px}
+  .khw__add{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+  .khw__add:hover,.khw__add[aria-expanded="true"]{background:var(--color-border-default)}
+  .khw__add svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .15s}
+  .khw__add[aria-expanded="true"] svg{transform:rotate(45deg)}
+  .khw__attm{position:absolute;left:-6px;bottom:calc(100% + 12px);z-index:40;width:310px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 18px 40px -18px rgba(36,26,20,.45)}
+  .khw__attm[hidden]{display:none}
+  .khw__attm .kam__h{margin:8px 10px 4px;font-size:.7rem;font-weight:600;color:var(--muted)}
+  .khw__attm .kam__h:first-child{margin-top:4px}
+  .khw__attm button[role="menuitem"]{display:flex;align-items:flex-start;gap:12px;width:100%;padding:8px 10px;border:0;border-radius:9px;background:none;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+  .khw__attm button[role="menuitem"]:hover,.khw__attm button[role="menuitem"]:focus-visible{background:var(--color-bg-subtle);outline:none}
+  .khw__attm button[role="menuitem"] svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:var(--color-text-secondary);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .khw__attm b{display:block;font-size:.86rem;font-weight:600}
+  .khw__attm small{display:block;font-size:.76rem;color:var(--muted);line-height:1.35}
+  .khw__attm [aria-current="true"] b::after{content:" · in use";font-weight:500;color:var(--muted)}
+  .kam__sep{height:1px;margin:6px 4px;background:var(--line)}
+  .kam__url{display:flex;gap:6px;padding:2px 6px 8px 40px}
+  .kam__url[hidden]{display:none}
+  .kam__in{flex:1;min-width:0;height:32px;padding:0 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);font:inherit;font-size:.84rem;color:var(--ink);outline:none}
+  .kam__in:focus{border-color:var(--ink)}
+  .kam__url button{height:32px;padding:0 12px;border:0;border-radius:8px;background:var(--ink);color:var(--panel);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+  /* what is attached to an answer */
+  .katt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .katt[hidden]{display:none}
+  /* while editing, the attachments sit in the pinned bar above "Describe your change", outside the scrolling answer */
+  .khw > .katt{flex-basis:100%;margin:0 0 10px;max-height:132px;overflow-y:auto}
+  .katt__h{flex-basis:100%;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin:0 0 2px;font-size:.78rem;color:var(--muted)}
+  .katt__h b{font-size:.8rem;font-weight:600;color:var(--ink)}
+  .katt__h a{color:inherit;text-decoration:underline}
+  .katt__h .ktextbtn{margin-left:auto;font-size:.78rem}
+  .kam__note{margin:-2px 10px 4px;font-size:.74rem;line-height:1.35;color:var(--muted)}
+  .kprev{width:32px;padding:0;justify-content:center}
+  .kprev svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .kart{width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:0;border-radius:16px;overflow:auto;background:var(--panel);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+  .kart::backdrop{background:rgba(20,16,14,.45)}
+  .kart__bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 20px;border-bottom:1px solid var(--line);background:var(--color-bg-subtle);font-size:.78rem;font-weight:600;color:var(--muted)}
+  .kart__x{width:30px;height:30px;border:0;border-radius:8px;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer}
+  .kart__x:hover{background:var(--panel);color:var(--ink)}
+  .kart__page{padding:32px 48px 36px}
+  .kart__crumb{margin:0 0 10px;font-size:.8rem;color:var(--muted)}
+  .kart__page h1{margin:0 0 18px;font:600 1.6rem/1.3 var(--body);letter-spacing:-.01em}
+  .kart__draft{display:inline-block;margin:0 0 16px;padding:4px 10px;border-radius:8px;background:var(--color-bg-subtle);font-size:.78rem;color:var(--muted)}
+  .kart__body{font-size:.95rem;line-height:1.65}
+  .kart__res{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+  .kart__res h2{margin:0 0 12px;font-size:1rem;font-weight:600}
+  .kart__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+  .kres{display:flex;align-items:center;gap:12px;min-width:0;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font:inherit;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
+  .kres:hover{background:var(--color-bg-subtle)}
+  .kart a.kres,.kart a.kres b{color:var(--ink)!important}
+  .kres__th,.kres__ic{flex:none;display:grid;place-items:center;width:76px;height:46px;border-radius:8px;background:#17181A center/cover no-repeat}
+  .kres__th--lojo{background:linear-gradient(135deg,#26282C,#5A3D48)}
+  .kres__ic{width:46px;background:var(--color-bg-subtle)}
+  .kres__ic svg{width:20px;height:20px;fill:none;stroke:var(--color-text-secondary);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .kres__th svg{width:24px;height:24px;padding:6px 5px 6px 7px;border-radius:50%;background:rgba(0,0,0,.55);fill:#fff}
+  .kres__t{display:flex;flex-direction:column;min-width:0}
+  .kres__t b{font-size:.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kres__t small{font-size:.76rem;color:var(--muted)}
+  .kart__help{display:flex;align-items:center;gap:8px;margin:30px 0 0;font-size:.84rem;color:var(--muted)}
+  .kart__help button{height:28px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:none;font:inherit;color:var(--ink);cursor:pointer}
+  @media (max-width:640px){.kart__page{padding:24px 20px}}
+  .katt__q{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .katt__qb{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px dashed var(--line-2);border-radius:999px;background:none;font:inherit;font-size:.8rem;font-weight:600;color:var(--color-text-secondary);cursor:pointer}
+  .katt__qb:hover{border-style:solid;color:var(--ink);background:var(--color-bg-subtle)}
+  .katt__qb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .katt__qb[data-attq="video"] svg{fill:none}
+  .katt__q.is-short{align-self:center}
+  .katt__q.is-short .katt__qb{width:34px;padding:0;justify-content:center}
+  .katt__q.is-short .katt__qb span{display:none}
+  .katt__c{position:relative;display:flex;align-items:center;gap:10px;max-width:100%;min-width:0;height:54px;padding:0 36px 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .katt--read .katt__c,.katt--read .katt__std{padding-right:14px}
+  .katt__a{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none}
+  .katt a.katt__a,.katt a.katt__a b{color:var(--ink)!important}
+  .katt a.katt__a small{color:var(--muted)!important}
+  a.katt__a:hover b{text-decoration:underline}
+  .katt__ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--color-bg-subtle)}
+  .katt__ic svg{width:18px;height:18px;fill:none;stroke:var(--color-text-secondary);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .katt__th,.katt__vid{flex:none;display:grid;place-items:center;width:68px;height:40px;border:0;border-radius:8px;background:#17181A center/cover no-repeat}
+  .katt__th svg,.katt__vid svg{width:22px;height:22px;padding:5px 4px 5px 6px;border-radius:50%;background:rgba(0,0,0,.55);fill:#fff;stroke:none}
+  .katt__vid{background:linear-gradient(135deg,#26282C,#5A3D48);cursor:pointer}
+  .katt__vid:disabled{cursor:default;background:var(--color-bg-subtle)}
+  .katt__vid .spin{width:16px;height:16px}
+  .katt__t{display:flex;flex-direction:column;min-width:0}
+  .katt__t b{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+  .katt__t small{font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+  .katt__x{position:absolute;top:50%;right:8px;width:22px;height:22px;transform:translateY(-50%);display:grid;place-items:center;border:0;border-radius:6px;background:none;color:var(--muted);font-size:16px;line-height:1;cursor:pointer}
+  .katt__x:hover{background:var(--color-bg-subtle);color:var(--ink)}
+  .katt__std{position:relative;display:flex;align-items:center;gap:8px;height:54px;padding:0 36px 0 14px;border:1px dashed var(--line-2);border-radius:12px;font-size:.82rem;color:var(--color-text-secondary)}
+  .katt__std svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .katt__std b{color:var(--ink);font-weight:600}
+  /* the short video lojo made: a preview of its scenes */
+  .kvid{width:min(640px,calc(100vw - 32px));padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--panel);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+  .kvid::backdrop{background:rgba(20,16,14,.45)}
+  .kvid__stage{position:relative;aspect-ratio:16/9;display:grid;place-items:center;padding:40px;background:linear-gradient(135deg,#1E1F22,#4A2F3A);color:#fff;text-align:center}
+  .kvid__stage .kvid__cap{margin:0;max-width:32ch;color:#fff!important;opacity:1;font:600 1.25rem/1.45 var(--body);animation:kvidIn .5s ease}
+  @keyframes kvidIn{from{opacity:0;transform:translateY(8px)}}
+  .kvid__brand{position:absolute;left:16px;top:14px;font-size:.72rem;font-weight:600;opacity:.7}
+  .kvid__n{position:absolute;right:16px;top:14px;font-size:.72rem;opacity:.7}
+  .kvid__bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2)}
+  .kvid__bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s linear}
+  .kvid__foot{display:flex;align-items:center;gap:8px;padding:12px 16px}
+  .kvid__foot p{flex:1;margin:0;font-size:.8rem;line-height:1.4;color:var(--muted)}
+  /* answer language */
+  .klang .kpriobtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .klangmenu{width:290px}
+  .klang__h{margin:0;padding:12px 14px 2px;font-size:.72rem;font-weight:600;color:var(--muted)}
+  .klangmenu .kpm__o.klang__o{height:auto;padding:7px 10px}
+  .kpm__o.klang__o > span.klang__c{flex:none;display:grid;place-items:center;width:30px;height:22px;border-radius:6px;background:var(--color-bg-subtle);font-size:.66rem;font-weight:700;color:var(--color-text-secondary)}
+  .klang__o small{display:block;font-size:.74rem;color:var(--muted)}
+  .klang__more{margin:6px 6px 0;border-top:1px solid var(--line)}
+  .klang__more summary{padding:10px 8px 6px;font-size:.84rem;font-weight:600;cursor:pointer;list-style:none}
+  .klang__more summary::-webkit-details-marker{display:none}
+  .klang__more summary::before{content:"+";display:inline-block;width:16px;color:var(--muted)}
+  .klang__add{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px 8px}
+  .klang__add button{height:28px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:none;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer}
+  .klang__add button:hover{background:var(--color-bg-subtle)}
+  .klang__note{margin:6px 14px 8px;font-size:.74rem;line-height:1.4;color:var(--muted)}
+  .ktrbar{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;margin:10px 0 0;font-size:.8rem;color:var(--muted)}
+  .ktrbar > span{display:inline-flex;align-items:center;gap:6px;margin-right:auto}
+  .ktrbar svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ktr__fail{margin:0;color:var(--muted)}
+  .ktr__src{margin-top:16px;font-size:.86rem}
+  .ktr__src summary{cursor:pointer;color:var(--muted);font-weight:600;margin-bottom:8px}
   .khw[data-kind="edit"] .khw__bar:not(:has(.khw__in:placeholder-shown)) :is(.khw__polish,.khw__morew){display:none}
   .wrap > .head > .kfs.kfs--head,.kr .head > .kfs.kfs--head{margin-left:0!important}
   .wrap > .head > .meter b + span,.kr .head > .meter b + span{margin-left:-4px}
@@ -4844,13 +4967,207 @@ function prioIc(p, cls) {
     '<div class="kact"><button class="btn btn--primary btn--sm" type="submit">' + label + '</button><button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel</button></div></form>';
   const emptyDetail = () => '<p class="kempty">' + (kq || kf.size ? 'Nothing matches.' : ktab === 'needs' ? 'Nothing needs you.' : ktag === 'all' ? 'Nothing here.' : 'No answers under this tag.') + '</p>';
   // Edit in place: the answer itself becomes the editor; the footer holds Save / Cancel
-  const editor = (i, text, ph) => '<form class="kedit" id="kWrite">' + (text ? editRefine('kAns') : '') + '<div class="kedit__box"><textarea class="text kedit__ta" id="kAns" aria-label="Answer" placeholder="' + ph + '"' + (i.sources && i.sources.length ? ' aria-describedby="kAnsHint"' : '') + '>' + esc(text || '') + '</textarea>' +
-    (i.sources && i.sources.length ? '<p class="kedit__hint" id="kAnsHint">Keep the [1]-style markers to point at a source.</p>' : '') + '</div>' + helpWrite('kAns', text ? 'edit' : '') + '</form>';
+  const editor = (i, text, ph) => ((eFor !== i.id || !eAtt) && (eAtt = (i.att || []).map(a => Object.assign({}, a)), eStd = i.std || null, eFor = i.id), '') + '<form class="kedit" id="kWrite">' + (text ? editRefine('kAns') : '') + '<div class="kedit__box"><textarea class="text kedit__ta" id="kAns" aria-label="Answer" placeholder="' + ph + '"' + (i.sources && i.sources.length ? ' aria-describedby="kAnsHint"' : '') + '>' + esc(text || '') + '</textarea>' +
+    (i.sources && i.sources.length ? '<p class="kedit__hint" id="kAnsHint">Keep the [1]-style markers to point at a source.</p>' : '') + '</div>' + helpWrite('kAns', text ? 'edit' : '').replace('<div class="khw__bar">', attStrip(eAtt, eStd, true) + '<div class="khw__bar">') + '</form>';
   // withSave: drafts can be saved and stay in Review, to finish later or to have someone check them first
   const editFoot = (label, withSave) => '<div class="kact kacts"><button class="btn btn--primary btn--sm" type="submit" form="kWrite">' + label + ' <kbd>⌘↵</kbd></button>' +
     (withSave ? '<button class="btn btn--secondary btn--sm" type="button" data-a="savedraft" title="Save and keep it in Review (⌘S)">Save <kbd>⌘S</kbd></button>' : '') +
     '<button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel <kbd>Esc</kbd></button></div>';
   const isEditing = () => mode === 'write';
+  // ---- attachments, standards and languages on an answer ----
+  S.stds = S.stds || [];
+  S.langs = S.langs || ['fr', 'de'];
+  let eAtt = null, eStd = null, eFor = null, klang = 'en';
+  const LANGS = { en: 'English', fr: 'Français', de: 'Deutsch', nl: 'Nederlands', es: 'Español', it: 'Italiano', pt: 'Português', pl: 'Polski', ar: 'العربية', hi: 'हिन्दी', zh: '中文', ja: '日本語' };
+  const AT_IC = {
+    link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+    video: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',
+    clip: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg>',
+    std: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19v-5"/><path d="M8 7h7M8 11h5"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
+  };
+  const ytId = (u) => { const m = String(u).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/); return m ? m[1] : null; };
+  const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
+  const kbOf = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  function attChip(a, n, edit) {
+    const x = edit ? '<button type="button" class="katt__x" data-attx="' + n + '" aria-label="Remove ' + esc(a.name) + '" title="Remove">×</button>' : '';
+    if (a.t === 'video') {
+      const busy = a.state === 'making';
+      return '<div class="katt__c"><button type="button" class="katt__vid" data-vid="' + n + '"' + (busy ? ' disabled aria-label="lojo is making the video"' : ' aria-label="Play the short video" title="Play"') + '>' + (busy ? '<span class="spin"></span>' : AT_IC.video) + '</button>' +
+        '<span class="katt__t"><b>' + esc(a.name) + '</b><small>' + (busy ? 'lojo is making it from the answer…' : 'Made by lojo · ' + a.dur) + '</small></span>' + x + '</div>';
+    }
+    const yt = a.t === 'link' && ytId(a.url);
+    const thumb = yt ? '<span class="katt__th" style="background-image:url(https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg)">' + AT_IC.video + '</span>' : '<span class="katt__ic">' + AT_IC[a.t] + '</span>';
+    const body = thumb + '<span class="katt__t"><b>' + esc(a.name) + '</b><small>' + esc(a.t === 'doc' ? 'Document · ' + a.size : yt ? 'YouTube · ' + hostOf(a.url) : hostOf(a.url)) + '</small></span>';
+    return '<div class="katt__c">' + (a.url ? '<a class="katt__a" href="' + esc(a.url) + '" target="_blank" rel="noopener">' + body + '</a>' : '<span class="katt__a">' + body + '</span>') + x + '</div>';
+  }
+  const attStrip = (list, std, edit) => (list && list.length) || std
+    ? '<div class="katt' + (edit ? '' : ' katt--read') + '"' + (edit ? ' id="kAtt"' : '') + ' aria-label="Resources">' + resHead(edit) +
+      (std ? '<div class="katt__std">' + AT_IC.std + '<span>Follows <b>' + esc(std) + '</b></span>' + (edit ? '<button type="button" class="katt__x" data-stdx aria-label="Stop following ' + esc(std) + '" title="Remove">×</button>' : '') + '</div>' : '') +
+      (list || []).map((a, n) => attChip(a, n, edit)).join('') + (edit ? attQuick(true) : '') + '</div>'
+    : edit ? '<div class="katt" id="kAtt" aria-label="Resources">' + resHead(true) + attQuick(false) + '</div>' : '';
+  // always visible while editing: one-click ways to attach, so nobody has to find the + first
+  const resHead = (edit) => '<p class="katt__h"><b>Resources</b><span>' + (edit ? 'Customers get these with the answer. lojo doesn’t learn from them: to teach lojo, add it to <a href="sources.html">Sources</a>.' : 'Shown to customers with the answer') + '</span>' +
+    (edit ? '' : '<button type="button" class="ktextbtn" data-a="preview">Preview as customer</button>') + '</p>';
+  const attQuick = (short) => '<div class="katt__q' + (short ? ' is-short' : '') + '">' +
+    [['link', AT_IC.link, 'Link'], ['doc', AT_IC.doc, 'Document'], ['video', AT_IC.clip, 'Short video']]
+      .map(([k, ic, l]) => '<button type="button" class="katt__qb" data-attq="' + k + '" title="' + (k === 'std' ? 'Apply a standard' : 'Add a ' + l.toLowerCase() + ' for customers') + '" aria-label="' + (k === 'std' ? 'Apply a standard' : 'Add a ' + l.toLowerCase() + ' resource') + '">' + ic + '<span>' + l + '</span></button>').join('') + '</div>';
+  const attRedraw = () => { const el = $('kAtt'); if (el) el.outerHTML = attStrip(eAtt, eStd, true); };
+  function attMenu() {
+    return '<p class="kam__h">Add a resource</p><p class="kam__note">Customers get it with the answer. lojo doesn’t learn from it.</p>' +
+      '<button type="button" role="menuitem" data-hw="att:link">' + AT_IC.link + '<span><b>Link</b><small>A YouTube video or any web page</small></span></button>' +
+      '<div class="kam__url" hidden><input type="url" class="kam__in" placeholder="Paste a link" aria-label="Link to add" autocomplete="off"><button type="button" data-hw="att:linkgo">Add</button></div>' +
+      '<button type="button" role="menuitem" data-hw="att:doc">' + AT_IC.doc + '<span><b>Document</b><small>PDF, Word, slides or images</small></span></button>' +
+      '<button type="button" role="menuitem" data-hw="att:video">' + AT_IC.clip + '<span><b>Short video</b><small>lojo turns this answer into a 30-second clip</small></span></button>' +
+      '<div class="kam__sep"></div><p class="kam__h">Apply a standard</p><p class="kam__note">Rewrites the answer to follow your style guide or template.</p>' +
+      S.stds.map((x, n) => '<button type="button" role="menuitem" data-hw="std:' + n + '"' + (x === eStd ? ' aria-current="true"' : '') + '>' + AT_IC.std + '<span><b>' + esc(x) + '</b><small>Rewrite the answer to follow it</small></span></button>').join('') +
+      '<button type="button" role="menuitem" data-hw="att:std">' + KPLUS + '<span><b>Upload a standard</b><small>A style guide or template your answers should follow</small></span></button>' +
+      '<input type="file" data-attfile="doc" multiple hidden><input type="file" data-attfile="std" accept=".pdf,.doc,.docx,.txt,.md" hidden>';
+  }
+  const attClose = (box) => { const m = box && box.querySelector('.khw__attm'); if (!m) return; m.hidden = true; box.querySelector('.khw__add').setAttribute('aria-expanded', 'false'); };
+  function addLink(v) {
+    const url = /^[a-z]+:\/\//i.test(v) ? v : 'https://' + v;
+    let name = ytId(url) ? 'YouTube video' : hostOf(url);
+    try { const u = new URL(url); if (!ytId(url) && u.pathname.length > 1) name = hostOf(url) + decodeURIComponent(u.pathname).replace(/\/$/, ''); } catch (e) {}
+    eAtt.push({ t: 'link', url, name }); attRedraw(); toast(ytId(url) ? 'Video added to the resources' : 'Link added to the resources');
+  }
+  function makeVideo() {
+    const it = BY[ksel], ta = $('kAns'); if (!it || !ta) return;
+    if (!ta.value.trim()) { toast('Write the answer first. lojo makes the video from it.'); ta.focus(); return; }
+    const scenes = ta.value.split(/(?<=[.!?])\s+|\n+/).filter(x => x.trim()).length;
+    const id = 'v' + Date.now();
+    eAtt.push({ t: 'video', id, name: 'Short video of this answer', state: 'making' }); attRedraw();
+    setTimeout(() => {
+      const dur = '0:' + String(Math.min(59, 6 + scenes * 5)).padStart(2, '0');
+      [eAtt, it.att].forEach(l => (l || []).forEach(a => { if (a.id === id) Object.assign(a, { state: 'ready', dur }); }));
+      if (it.att && it.att.some(a => a.id === id)) change(it, { att: it.att });
+      if (ksel === it.id) { if (isEditing()) attRedraw(); else detail(); }
+      toast('The short video is ready. Play it to check it.');
+    }, 2800);
+  }
+  async function applyStd(name, box) {
+    const ta = $('kAns'); if (!ta) return;
+    if (!ta.value.trim()) { toast('Write the answer first, then apply a standard'); ta.focus(); return; }
+    eStd = name; attRedraw();
+    const note = box.querySelector('.khw__note'); if (note) note.hidden = true;
+    ta.classList.add('is-busy'); box.classList.add('is-busy'); const t0 = Date.now();
+    const ai = await lojoAI({ action: 'refine', kind: 'standard', instruction: 'Rewrite this answer so it follows the team standard "' + name + '": its tone, structure and wording rules. Keep every fact.', text: ta.value });
+    const next = ai && ai.text ? ai.text : refineText('formal', ta.value);
+    await new Promise(r => setTimeout(r, Math.max(0, 900 - (Date.now() - t0))));
+    ta.classList.remove('is-busy'); box.classList.remove('is-busy'); box._own = true; lojoPut(ta, next); ta.dispatchEvent(new Event('input', { bubbles: true })); box._own = false; hwStep(box, 1);
+    if (note) { note.hidden = false; note.textContent = 'Rewritten to follow “' + name + '”. ' + (/Mac/.test(navigator.platform) ? '⌘Z' : 'Ctrl+Z') + ' undoes it.'; }
+  }
+  window.kAttHw = (box, k) => {
+    const m = box.querySelector('.khw__attm'), btn = box.querySelector('.khw__add');
+    if (k === 'add') { if (m.hidden) { m.innerHTML = attMenu(); m.hidden = false; btn.setAttribute('aria-expanded', 'true'); m.querySelector('button').focus(); } else attClose(box); return; }
+    if (k === 'att:link') { const u = m.querySelector('.kam__url'); u.hidden = false; u.querySelector('input').focus(); return; }
+    if (k === 'att:linkgo') { const inp = m.querySelector('.kam__in'), v = inp.value.trim(); if (!v) { inp.focus(); return; } attClose(box); addLink(v); return; }
+    if (k === 'att:doc' || k === 'att:std') { m.querySelector('[data-attfile="' + k.slice(4) + '"]').click(); return; }
+    if (k === 'att:video') { attClose(box); makeVideo(); return; }
+    if (k.startsWith('std:')) { attClose(box); applyStd(S.stds[+k.slice(4)], box); }
+  };
+  document.addEventListener('change', (e) => {
+    const f = e.target.closest && e.target.closest('[data-attfile]'); if (!f || !f.files.length || !eAtt) return;
+    const box = f.closest('.khw'), files = [...f.files]; attClose(box);
+    if (f.dataset.attfile === 'doc') { files.forEach(x => eAtt.push({ t: 'doc', name: x.name, size: kbOf(x.size) })); attRedraw(); toast(files.length > 1 ? files.length + ' documents added to the resources' : 'Document added to the resources'); return; }
+    const name = files[0].name.replace(/\.[^.]+$/, '');
+    if (!S.stds.includes(name)) { S.stds.push(name); keep(); }
+    toast('Standard uploaded. lojo can apply it to any answer.'); applyStd(name, box);
+  });
+  // Enter in the link field adds the link (and doesn't submit the answer)
+  document.addEventListener('keydown', (e) => {
+    if (!e.target.classList || !e.target.classList.contains('kam__in') || e.key !== 'Enter') return;
+    e.preventDefault(); e.stopPropagation(); window.kAttHw(e.target.closest('.khw'), 'att:linkgo');
+  }, true);
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const v = document.getElementById('kVid'); if (v && v.open) { e.preventDefault(); e.stopPropagation(); v.close(); return; }
+    const pa = document.getElementById('kArt'); if (pa && pa.open) { e.preventDefault(); e.stopPropagation(); pa.close(); return; }
+    const m = document.querySelector('.khw__attm:not([hidden])'); if (m) { e.preventDefault(); e.stopPropagation(); const box = m.closest('.khw'); attClose(box); box.querySelector('.khw__add').focus(); return; }
+    const lm = $('kLangMenu'); if (lm && !lm.hidden) { e.preventDefault(); e.stopPropagation(); langMenu(false); $('kLangBtn').focus(); }
+  }, true);
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll('.khw__attm:not([hidden])').forEach(m => { if (!m.parentElement.contains(e.target) && !e.target.closest('[data-attq]')) attClose(m.closest('.khw')); });
+    const lm = $('kLangMenu'); if (lm && !lm.hidden && !e.target.closest('.klang')) langMenu(false);
+  });
+  function vidPlay(a, text) {
+    const caps = String(text || '').replace(/\s*\[\d+(?:,\s*\d+)*\]/g, '').split(/(?<=[.!?])\s+|\n+/).map(x => x.trim()).filter(Boolean).slice(0, 8);
+    let d = document.getElementById('kVid'); if (d) d.remove();
+    d = document.createElement('dialog'); d.id = 'kVid'; d.className = 'kvid'; d.setAttribute('aria-label', a.name);
+    d.innerHTML = '<div class="kvid__stage"><span class="kvid__brand">lojo · short video</span><span class="kvid__n"></span><p class="kvid__cap" aria-live="polite"></p><div class="kvid__bar"><i></i></div></div>' +
+      '<div class="kvid__foot"><p>Each sentence of the answer becomes a scene with a voice-over. This preview shows the scenes.</p><button type="button" class="btn btn--secondary btn--sm" data-kv="again">Play again</button><button type="button" class="btn btn--ghost btn--sm" data-kv="close">Close</button></div>';
+    document.body.appendChild(d); d.showModal();
+    let n = 0, tm; const cap = d.querySelector('.kvid__cap'), bar = d.querySelector('.kvid__bar i'), num = d.querySelector('.kvid__n');
+    const step = () => { if (!d.open || n >= caps.length) return; cap.textContent = caps[n]; cap.style.animation = 'none'; void cap.offsetWidth; cap.style.animation = ''; n++; num.textContent = 'Scene ' + n + ' of ' + caps.length; bar.style.width = (n / caps.length * 100) + '%'; tm = setTimeout(step, 2400); };
+    step();
+    d.addEventListener('click', (e) => { const k = e.target.closest('[data-kv]'); if (!k) return; if (k.dataset.kv === 'close') d.close(); else { clearTimeout(tm); n = 0; step(); } });
+    d.addEventListener('close', () => { clearTimeout(tm); d.remove(); });
+  }
+  // the answer as a help article, the way customers see it, with its resources at the end
+  function preview(i) {
+    const en = (i.status === 'approved' ? i.answer : i.draft) || '', t = klang !== 'en' ? trOf(i, klang, en) : null;
+    const text = (t && t.fresh ? t.text : en).replace(/\s*\[\d+(?:,\s*\d+)*\]/g, '');
+    const res = i.att || [];
+    const card = (a, n) => {
+      if (a.t === 'video') return '<button type="button" class="kres kres--vid" data-pv="' + n + '"' + (a.state === 'making' ? ' disabled' : '') + '><span class="kres__th kres__th--lojo">' + AT_IC.video + '</span><span class="kres__t"><b>Watch: ' + esc(i.q.replace(/\?$/, '')) + '</b><small>Video · ' + (a.dur || '…') + '</small></span></button>';
+      const yt = a.t === 'link' && ytId(a.url);
+      const th = yt ? '<span class="kres__th" style="background-image:url(https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg)">' + AT_IC.video + '</span>' : '<span class="kres__ic">' + AT_IC[a.t] + '</span>';
+      const inner = th + '<span class="kres__t"><b>' + esc(a.name) + '</b><small>' + esc(a.t === 'doc' ? 'Download · ' + a.size : yt ? 'Video · YouTube' : hostOf(a.url)) + '</small></span>';
+      return a.url ? '<a class="kres" href="' + esc(a.url) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<span class="kres">' + inner + '</span>';
+    };
+    let d = document.getElementById('kArt'); if (d) d.remove();
+    d = document.createElement('dialog'); d.id = 'kArt'; d.className = 'kart'; d.setAttribute('aria-label', 'Preview as customer');
+    d.innerHTML = '<div class="kart__bar"><span>Preview · how customers see this answer' + (klang !== 'en' ? ' in ' + LANGS[klang] : '') + '</span><button type="button" class="kart__x" data-pvx aria-label="Close preview">×</button></div>' +
+      '<article class="kart__page"><p class="kart__crumb">Help centre › ' + esc(((tagsOf(i).map(tagOf)[0]) || {}).name || 'Answers') + '</p><h1>' + esc(i.q) + '</h1>' +
+      (i.status !== 'approved' ? '<p class="kart__draft">Not published yet: this is still a draft.</p>' : '') +
+      '<div class="kart__body md">' + md(text) + '</div>' +
+      (res.length ? '<section class="kart__res"><h2>Resources</h2><div class="kart__grid">' + res.map(card).join('') + '</div></section>' : '') +
+      '<p class="kart__help">Was this helpful? <button type="button">Yes</button><button type="button">No</button></p></article>';
+    document.body.appendChild(d); d.showModal();
+    d.addEventListener('click', (e) => {
+      if (e.target === d || e.target.closest('[data-pvx]')) { d.close(); return; }
+      const v = e.target.closest('[data-pv]'); if (v) vidPlay(res[+v.dataset.pv], text);
+    });
+    d.addEventListener('close', () => d.remove());
+  }
+  // languages: the English answer is the original; lojo translates it and keeps each translation in step
+  const hsh = (x) => { let h = 0; for (let n = 0; n < x.length; n++) h = (h * 31 + x.charCodeAt(n)) | 0; return String(h); };
+  const trOf = (i, l, text) => { const t = (i.tr || {})[l]; return t ? Object.assign({ fresh: t.of === hsh(text || '') }, t) : null; };
+  const trBusy = {}, trFail = {};
+  const langMenu = (open) => { const m = $('kLangMenu'), b = $('kLangBtn'); if (!m) return; m.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (open) { const f = m.querySelector('[aria-selected="true"]'); if (f) f.focus(); } };
+  function langPicker(i, text) {
+    const row = (l) => {
+      const t = l === 'en' ? null : trOf(i, l, text);
+      const st = l === 'en' ? 'Original' : !t ? 'Translated when you open it' : !t.fresh ? 'Out of date · updates when you open it' : t.ok ? 'Checked by a person' : 'Auto-translated';
+      return '<button type="button" class="kpm__o klang__o" role="option" aria-selected="' + (l === klang) + '" data-lang="' + l + '"><span class="klang__c">' + l.toUpperCase() + '</span><span>' + LANGS[l] + '<small>' + st + '</small></span>' + (l === klang ? '<svg class="kpm__ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>' : '') + '</button>';
+    };
+    const more = Object.keys(LANGS).filter(l => l !== 'en' && !S.langs.includes(l));
+    return '<div class="kprio klang"><button type="button" class="kpriobtn" id="kLangBtn" aria-haspopup="true" aria-expanded="false" title="Answer language" aria-label="Answer language: ' + LANGS[klang] + '">' + AT_IC.globe + '<span>' + klang.toUpperCase() + '</span></button>' +
+      '<div class="kpriomenu klangmenu" id="kLangMenu" role="dialog" aria-label="Answer language" hidden><p class="klang__h">Answer language</p><div class="kpm__list" role="listbox">' + ['en'].concat(S.langs).map(row).join('') + '</div>' +
+      (more.length ? '<details class="klang__more"><summary>Add a language</summary><div class="klang__add">' + more.map(l => '<button type="button" data-addlang="' + l + '">' + LANGS[l] + '</button>').join('') + '</div></details>' : '') +
+      '<p class="klang__note">Customers get the answer in their own language. lojo translates every answer and updates the translations when the English one changes.</p></div></div>';
+  }
+  async function trOne(i, l, text) {
+    const fk = i.id + '|' + l; if (trBusy[fk]) return; trBusy[fk] = true;
+    const out = await kTranslate(text, l, LANGS[l]); trBusy[fk] = false;
+    if (out) { delete trFail[fk]; change(i, { tr: Object.assign({}, i.tr, { [l]: { text: out, of: hsh(text), ok: false } }) }); } else trFail[fk] = true;
+    if (ksel === i.id && klang === l && !mode) detail();
+  }
+  const trBar = (t) => '<div class="ktrbar"><span>' + (t ? (t.ok ? AT_IC.check + 'Checked by a person' : SPARK + 'Auto-translated from English') : '') + '</span>' +
+    '<button class="ktextbtn" type="button" data-a="tredit">' + (t ? 'Edit translation' : 'Write it yourself') + '</button>' +
+    (t && !t.ok ? '<button class="ktextbtn" type="button" data-a="trok">Mark as checked</button>' : '') +
+    '<button class="ktextbtn" type="button" data-a="tren">Show English</button></div>';
+  // the answer as shown: English, or its translation
+  function shownAnswer(i, label, text) {
+    if (klang === 'en' || !text) return stuck(label, answerHtml(i, text));
+    const L = ' <span class="kwhen">· ' + LANGS[klang] + '</span>', t = trOf(i, klang, text), fk = i.id + '|' + klang;
+    if (t && t.fresh) return stuck(label + L, answerHtml(i, t.text)) + trBar(t);
+    if (trFail[fk]) return stuck(label + L, '<p class="ktr__fail">Automatic translation isn’t available in this browser preview. In lojo, every answer is translated for you. You can also write the ' + LANGS[klang] + ' answer yourself.</p>') + trBar(null);
+    trOne(i, klang, text);
+    return stuck(label + L, '<span class="lojo-load" role="status"><span class="lojo-load__c"><span class="spin"></span></span>Translating from English…</span>');
+  }
   function detail() {
     const box = $('kDetail');
     box.classList.toggle('is-approved', !!BY[ksel] && BY[ksel].status === 'approved' && ktab === 'approved' && mode !== 'addq');
@@ -4862,12 +5179,22 @@ function prioIc(p, cls) {
     // top row: badges on the left, the tag in the right corner
     let h = '<div class="khead"><div class="meta">' + (badges(i, true) || '<span class="badge badge--muted">Question</span>') + '</div>' +
       ((i.sources || []).length ? '<button type="button" class="ksrcbtn" data-srcs title="Sources: open the list" aria-label="' + plural(i.sources.length, 'source') + '. Open the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg><span>' + i.sources.length + '</span></button>' : '') +
+      ((i.answer || i.draft) && !isEditing() && mode !== 'writetr' ? '<button type="button" class="kpriobtn kprev" data-a="preview" title="Preview as customer" aria-label="Preview as customers see it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>' + langPicker(i, i.status === 'approved' ? i.answer : i.draft) : '') +
       (i.status !== 'approved' ? prioPicker(i) : '') + tagPicker(i) + (i.status === 'open' || i.status === 'human' ? assignPicker(i) : '') + '</div>' +
       '<h2>' + esc(i.q) + (i.status !== 'approved' ? (aiArea(i.q), prioLine(prioOf(i), i._p)) : '') + '</h2>' +
       (i.gap && i.status === 'open' ? '<p class="kgap">🧩 The draft says your documents don’t cover part of this question. Add a source, or edit the answer yourself.</p>' : '');
+    if (mode === 'writetr' && klang !== 'en') {
+      const src = (i.status === 'approved' ? i.answer : i.draft) || '', t = trOf(i, klang, src);
+      h += '<p class="seclbl">Editing the ' + LANGS[klang] + ' answer</p><form class="kedit" id="kTrW"><div class="kedit__box"><textarea class="text kedit__ta" id="kTr" aria-label="' + LANGS[klang] + ' answer" placeholder="Write the answer in ' + LANGS[klang] + '">' + esc(t ? t.text : '') + '</textarea></div></form>' +
+        '<details class="ktr__src" open><summary>English original</summary><div class="answer">' + answerHtml(i, src) + '</div></details>' +
+        foot('<div class="kact kacts"><button class="btn btn--primary btn--sm" type="submit" form="kTrW">Save translation</button><button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel <kbd>Esc</kbd></button></div>');
+      setDetail(h); fitPanel();
+      const ta = $('kTr'); if (ta) { ta.style.height = Math.max(160, ta.scrollHeight + 2) + 'px'; ta.focus(); }
+      return;
+    }
     if (i.status === 'approved') {
       h += (isEditing() ? '<p class="seclbl">Editing the approved answer</p>' + editor(i, i.answer, 'Write the answer customers will get')
-          : i.answer ? stuck('Approved answer' + (i.at ? ' <span class="kwhen">· ' + when(i.at) + '</span>' : ''), answerHtml(i, i.answer))
+          : i.answer ? shownAnswer(i, 'Approved answer' + (i.at ? ' <span class="kwhen">· ' + when(i.at) + '</span>' : ''), i.answer) + attStrip(i.att, i.std, false)
           : '<p class="seclbl">Approved answer</p><div class="kpend">Draft answer with ' + plural(i.src, 'source') + ' — approved here in the prototype.</div>') +
         sopLine(i) + sourcesHtml(i, i.answer) +
         foot(isEditing() ? editFoot('Update') :
@@ -4884,7 +5211,7 @@ function prioIc(p, cls) {
         (isEditing() ? editor(i, '', 'Write the answer customers will get') : '<div class="kpend"><span class="spin"></span> lojo is drafting it from your documents. It goes to a person only if nothing answers it.</div>') +
         foot(isEditing() ? editFoot('Save &amp; approve', true) : '<div class="kact"><button class="btn btn--secondary btn--sm" data-a="write" type="button">Write the answer <kbd>E</kbd></button></div>');
     } else {
-      h += (isEditing() ? '<p class="seclbl">Editing the answer</p>' + editor(i, i.draft, 'Write the answer customers will get') : (i.redrafting ? '<div class="kstick"><p class="seclbl">Draft answer</p><div class="answer kredraft" role="status"><span class="lojo-load"><span class="lojo-load__c"><span class="spin"></span></span>lojo is drafting it again from your documents…</span></div></div>' : stuck(i.redrafted ? 'Redrafted answer' : 'Draft answer', answerHtml(i, i.draft)))) +
+      h += (isEditing() ? '<p class="seclbl">Editing the answer</p>' + editor(i, i.draft, 'Write the answer customers will get') : (i.redrafting ? '<div class="kstick"><p class="seclbl">Draft answer</p><div class="answer kredraft" role="status"><span class="lojo-load"><span class="lojo-load__c"><span class="spin"></span></span>lojo is drafting it again from your documents…</span></div></div>' : shownAnswer(i, i.redrafted ? 'Redrafted answer' : 'Draft answer', i.draft) + attStrip(i.att, i.std, false))) +
         sopLine(i) + sourcesHtml(i, i.draft) +
         foot(isEditing() ? editFoot('Save &amp; approve', true) : mode === 'leave' ? leaveForm() :
           // one line: compact buttons, room on the right for the chat button
@@ -5098,6 +5425,20 @@ function prioIc(p, cls) {
     const ml = e.target.closest('[data-mlv]');
     if (ml) { kprio.clear(); if (ml.dataset.mlv !== 'all') kprio.add(+ml.dataset.mlv); ksel = null; shown = PAGE; meterOpen(false); draw(); $('kItems').scrollTop = 0;
       toast(ml.dataset.mlv === 'all' ? 'Showing all priorities' : 'Showing ' + PRIO_NAMES[+ml.dataset.mlv] + ' only'); return; }
+    const aq = e.target.closest('[data-attq]');
+    if (aq) { const box = document.querySelector('.khw[data-ta="kAns"]'); if (!box) return; const k = aq.dataset.attq;
+      if (k === 'video') { window.kAttHw(box, 'att:video'); return; }
+      if (box.querySelector('.khw__attm').hidden) window.kAttHw(box, 'add');
+      if (k === 'link') window.kAttHw(box, 'att:link'); else if (k === 'doc') window.kAttHw(box, 'att:doc');
+      else { const f = box.querySelector('[data-hw^="std:"], [data-hw="att:std"]'); if (f) f.focus(); }
+      return; }
+    const ax = e.target.closest('[data-attx]'); if (ax && eAtt) { eAtt.splice(+ax.dataset.attx, 1); attRedraw(); return; }
+    if (e.target.closest('[data-stdx]')) { eStd = null; attRedraw(); return; }
+    const vp = e.target.closest('[data-vid]'); if (vp) { const it = BY[ksel]; if (!it) return; const ed = isEditing() && eAtt, a = (ed ? eAtt : it.att || [])[+vp.dataset.vid]; if (a) vidPlay(a, ed ? $('kAns').value : (it.status === 'approved' ? it.answer : it.draft)); return; }
+    if (e.target.closest('#kLangBtn')) { langMenu($('kLangMenu').hidden); return; }
+    const lg = e.target.closest('[data-lang]'); if (lg) { klang = lg.dataset.lang; mode = null; detail(); const b = $('kLangBtn'); if (b) b.focus(); return; }
+    const la = e.target.closest('[data-addlang]'); if (la) { S.langs.push(la.dataset.addlang); keep(); klang = la.dataset.addlang; mode = null; detail(); toast(LANGS[klang] + ' added. lojo translates every answer into it.'); return; }
+    if (e.target.closest('.klangmenu')) return;
     if (e.target.closest('#kPrioBtn')) { prioMenu($('kPrioMenu').hidden); return; }
     const rp = e.target.closest('[data-rp]');
     if (rp) { e.stopPropagation(); const id = rp.dataset.rp; if (ksel !== id) { ksel = id; mode = null; draw(); }
@@ -5117,6 +5458,11 @@ function prioIc(p, cls) {
   function act(name) {
     if (name === 'cancel') { mode = null; detail(); return; }
     const i = BY[ksel]; if (!i) return;
+    if (name === 'preview') { preview(i); return; }
+    if (name === 'tredit') { mode = 'writetr'; detail(); return; }
+    if (name === 'tren') { klang = 'en'; detail(); return; }
+    if (name === 'trok') { const t = (i.tr || {})[klang]; if (!t) return; change(i, { tr: Object.assign({}, i.tr, { [klang]: Object.assign({}, t, { ok: true }) }) }); detail(); toast('Marked as checked'); return; }
+    if (name === 'write') eAtt = null;
     if (name === 'approve') { const nx = nextAfter(i); change(i, { status: 'approved', answer: i.answer || i.draft, at: new Date().toISOString() }); ksel = nx; mode = null; draw(); toast('Approved'); }
     else if (name === 'undo') { change(i, { status: i.kind === 'human' ? 'human' : 'open', answer: i.kind === 'approved' ? i.answer : undefined, at: undefined }); ksel = null; mode = null; draw(); toast('Moved back'); }
     else if (name === 'reject') { mode = 'reject'; detail(); $('kWhy').focus(); }
@@ -5132,7 +5478,7 @@ function prioIc(p, cls) {
       if (!v) { if (t) t.focus(); return; }
       const changed = v !== (i.draft || '').trim();
       i._t = null;   // search text changes with the draft
-      change(i, { draft: v, edited: !!i.edited || (changed && !!i.draft) });
+      change(i, { draft: v, edited: !!i.edited || (changed && !!i.draft), att: (eAtt || []).slice(), std: eStd || undefined });
       mode = null; draw(); toast(changed ? 'Saved. It stays in Review until you approve it.' : 'No changes to save');
     }
     else if (name === 'reassign') { mode = 'assign'; detail(); $('kWho').focus(); }
@@ -5281,8 +5627,13 @@ function prioIc(p, cls) {
       if (n > 2) { change(i, { rejects: n, status: 'human' }); toast('Still wrong after two rewrites. It now waits for a human answer.'); ksel = null; }
       else { change(i, { rejects: n }); toast('Sent back to be written again (' + n + ' of 2): “' + why + '”'); }
       mode = null; draw();
+    } else if (e.target.id === 'kTrW') {
+      const v = $('kTr').value.trim(); if (!v) { $('kTr').focus(); return; }
+      const src = (i.status === 'approved' ? i.answer : i.draft) || '';
+      change(i, { tr: Object.assign({}, i.tr, { [klang]: { text: v, of: hsh(src), ok: true } }) }); mode = null; detail(); toast(LANGS[klang] + ' answer saved');
     } else if (e.target.id === 'kWrite') {
       const v = $('kAns').value.trim(); if (!v) { $('kAns').focus(); return; }
+      if (eAtt) change(i, { att: eAtt.slice(), std: eStd || undefined });
       if (i.status === 'approved') { change(i, { answer: v, edited: true }); mode = null; draw(); toast('Updated. The new answer is live in Ask lojo.'); return; }
       const nx = nextAfter(i);
       change(i, { status: 'approved', answer: v, edited: !!i.draft && v !== i.draft.trim(), at: new Date().toISOString() });
@@ -5875,6 +6226,7 @@ async function refineApply(row, kind, label) {
   const n = row.querySelector('.krefine__done'); n.hidden = false;
   n.textContent = (ai && ai.error ? ai.error + ' Used the simple built-in rewrite. ' : '') + (label || REFINE_DONE[kind]) + '. Read it over; ' + (/Mac/.test(navigator.platform) ? '⌘Z' : 'Ctrl+Z') + ' undoes it.';
 }
+const KPLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const WAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.6 6.4-4-4L3 17v4h4L21.6 6.4Z"/><path d="m14 6 4 4"/><path d="M5 3v4M3 5h4M19 15v4M17 17h4"/></svg>';
 const POLISH_MENU = [
   ['formal', 'Formalize', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>'],
@@ -5902,7 +6254,9 @@ function helpWrite(taId, kind) {
   // undo / redo sit inside the pill, before Polish and send
   const ur = '<div class="khw__ur"><button type="button" data-hw="undo" aria-label="Undo" title="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>' +
     '<button type="button" data-hw="redo" aria-label="Redo" title="Redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></div>';
-  return '<div class="khw" data-ta="' + taId + '"' + (ed ? ' data-kind="edit"' : '') + '><div class="khw__bar">' + WAND +
+  const att = taId === 'kAns' && !!window.kAttHw;
+  return '<div class="khw" data-ta="' + taId + '"' + (ed ? ' data-kind="edit"' : '') + '><div class="khw__bar">' +
+    (att ? '<div class="khw__addw"><button type="button" class="khw__add" data-hw="add" aria-haspopup="menu" aria-expanded="false" aria-label="Add a resource for customers, or apply a standard" title="Add a resource or apply a standard">' + KPLUS + '</button><div class="khw__attm" role="menu" aria-label="Add a resource or apply a standard" hidden></div></div>' : WAND) +
     '<textarea class="khw__in" rows="1" placeholder="' + (ed ? 'Describe your change' : 'Describe your answer') + '" aria-label="Describe your answer and lojo writes it"></textarea>' + ur +
     (ed ? '<button type="button" class="khw__polish" data-hw="polish" title="Tidy wording and grammar, keep the facts">' + WAND + 'Polish</button>' : '') +
     '<button type="button" class="khw__go" data-hw="go" aria-label="Write it" title="Write it">' +
@@ -5954,13 +6308,14 @@ async function hwRun(box) {
   inp.value = ''; khwGrow(inp); inp.placeholder = 'Describe your answer'; inp.focus();
 }
 document.addEventListener('click', (e) => {
-  if (e.target.closest && e.target.closest('.khw') && !e.target.closest('[data-hw]')) { e.stopPropagation(); return; }
+  if (e.target.closest && e.target.closest('.khw') && !e.target.closest('[data-hw]') && !e.target.closest('.katt')) { e.stopPropagation(); return; }
   const b = e.target.closest('.khw [data-hw]'); if (!b) return;
   e.preventDefault(); e.stopPropagation();
   const box = b.closest('.khw'), ta = document.getElementById(box.dataset.ta);
   if (b.dataset.hw === 'go') { if (box._stop) hwStop(box); else hwRun(box); return; }
   if (b.dataset.hw === 'polish') { hwRefine(box, 'polish'); return; }
   if (b.dataset.hw === 'more') { hwMenu(box, box.querySelector('.khw__menu').hidden); return; }
+  if (b.dataset.hw === 'add' || /^(att|std):/.test(b.dataset.hw)) { if (window.kAttHw) window.kAttHw(box, b.dataset.hw); return; }
   if (b.dataset.hw.startsWith('r:')) { hwMenu(box, false); hwRefine(box, b.dataset.hw.slice(2)); return; }
   if (ta && !b.disabled) { box._own = true; ta.focus(); document.execCommand(b.dataset.hw); box._own = false; hwStep(box, b.dataset.hw === 'undo' ? -1 : 2); }
 }, true);
@@ -6009,6 +6364,20 @@ async function lojoAI(payload, stopSig) {
     if (!r.ok) return { error: j.error || 'The AI helper returned an error.' };
     return { text: j.text };
   } catch (err) { if (err.name !== 'AbortError') lojoAiDown = true; return null; }
+}
+async function kTranslate(text, lang, name) {
+  const ai = await lojoAI({ action: 'translate', language: name, text });
+  if (ai && ai.text) return ai.text;
+  try {
+    if ('Translator' in self) {
+      const o = { sourceLanguage: 'en', targetLanguage: lang };
+      // the browser may need to download its language model first: give up after a while rather than spin forever
+      const late = (ms) => new Promise(r => setTimeout(() => r(null), ms));
+      const av = await Promise.race([Translator.availability(o), late(4000)]);
+      if (av && av !== 'unavailable') return await Promise.race([(async () => (await Translator.create(o)).translate(text))(), late(av === 'available' ? 15000 : 30000)]);
+    }
+  } catch (e) {}
+  return null;
 }
 function lojoPut(ta, next) { ta.focus(); ta.setSelectionRange(0, ta.value.length); if (!document.execCommand || !document.execCommand('insertText', false, next) || ta.value !== next) ta.value = next; ansGrow(ta); lojoFresh(ta); }
 // tag the list while the Approved tab is on, so its picked row can turn light mint

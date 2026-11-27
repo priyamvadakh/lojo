@@ -1,11 +1,12 @@
 """Local AI helper for the lojo prototype's answer editor.
 
 The prototype is static HTML, so it can't hold an API key. This small server
-keeps the key on your machine and calls Claude for three actions:
+keeps the key on your machine and calls Claude for these actions:
 
   write   - "Describe your answer": turn a rough note into a customer answer
   edit    - "Tell lojo what to change": apply an instruction to the current answer
   refine  - the chips: shorter / steps / friendly / grammar
+  translate - an answer into one of the workspace's languages
   classify - which priority area a customer question belongs to (Review → Priority)
 
 Run it (needs Python 3.10+):
@@ -53,6 +54,10 @@ def build_prompt(body):
     q = f"Customer question:\n{question}\n\n" if question else ""
     if action == "write":
         return f"{q}The team's note on what the answer should say:\n{instruction}\n\nWrite the answer a customer will get."
+    if action == "translate":
+        lang = (body.get("language") or "").strip() or "French"
+        return (f"Translate this customer-support answer into {lang}. Keep its meaning, tone and formatting, "
+                f"and keep any [1]-style source markers exactly where they are. Return only the translation.\n\n{text}")
     if action == "refine":
         how = REFINES.get(body.get("kind"), instruction)
         return f"{q}Current answer:\n{text}\n\nInstruction: {how}\n\nReturn the full revised answer."
