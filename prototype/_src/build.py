@@ -3324,8 +3324,6 @@ REVIEW = dict(
   .katt__h a{color:inherit;text-decoration:underline}
   .katt__h .ktextbtn{margin-left:auto;font-size:.78rem}
   .kam__note{margin:-2px 10px 4px;font-size:.74rem;line-height:1.35;color:var(--muted)}
-  .kprev{width:32px;padding:0;justify-content:center}
-  .kprev svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .kart{width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:0;border-radius:16px;overflow:auto;background:var(--panel);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
   .kart::backdrop{background:rgba(20,16,14,.45)}
   .kart__bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 20px;border-bottom:1px solid var(--line);background:var(--color-bg-subtle);font-size:.78rem;font-weight:600;color:var(--muted)}
@@ -3498,12 +3496,13 @@ REVIEW = dict(
   .lhead__add--label svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
   /* bulk actions: checkbox sits over the row icon, shows on hover (always while selecting) */
   .list .items .item[data-id]{position:relative}
-  .bk{position:absolute;left:16px;top:16px;z-index:2;width:22px;height:22px;border-radius:7px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line-2);cursor:pointer;opacity:0;transition:opacity .12s}
+  /* same checkbox as the design system (16px, see .bktags__box): thin border, small centred tick */
+  .bk{position:absolute;left:16px;top:16px;z-index:2;display:grid;place-items:center;width:16px;height:16px;border-radius:5px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line-2);cursor:pointer;opacity:0;transition:opacity .12s}
   .list .items .item:hover > .bk,.bulk-on .list .items .item > .bk,.bk[aria-checked="true"]{opacity:1}
   .list .items .item:hover > .bk ~ .rav,.bulk-on .list .items .item > .bk ~ .rav{visibility:hidden}
   .bk:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
   .bk[aria-checked="true"]{background:var(--color-bg-inverse);box-shadow:none}
-  .bk[aria-checked="true"]::after{content:"";position:absolute;left:7.5px;top:3.5px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .bk[aria-checked="true"]::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
   .list .items .item.bk-on,.list .items .item.bk-on:hover{background:var(--color-bg-subtle)}
   .bkbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 24px);margin:0;padding:6px 6px 6px 16px;border-radius:999px;background:var(--color-bg-inverse);color:var(--color-text-inverse);box-shadow:0 18px 36px -16px rgba(36,26,20,.6);font-size:.8rem;animation:bkIn .16s ease}
   @keyframes bkIn{from{opacity:0;transform:translate(-50%,8px)}}
@@ -4013,7 +4012,7 @@ REVIEW = dict(
   .rvp--hum{background:#FFE9D4;color:#8A3000}
   .rv > .list.has-tb .items .item > .rside{display:flex!important;flex-direction:row!important;align-items:center;gap:8px}
   .rv > .list.has-tb .items .item > .rside .rwho{width:22px;height:22px}
-  .rv > .list.has-tb .items .item > .bk{left:auto;right:14px;top:14px;width:18px;height:18px;border-radius:6px}
+  .rv > .list.has-tb .items .item > .bk{left:auto;right:15px;top:15px}
   .rv > .list.has-tb .items .item > b{font-size:13px;font-weight:550;color:#5E5F61}
   .rv > .list.has-tb .items .item .meta .badge{height:26px;padding:0 10px;border:0;border-radius:8px;font-size:.78rem;font-weight:500;letter-spacing:0;text-transform:none}
   .rv > .list.has-tb .items .item .meta .badge--tag{background:#F2F2F2;color:#6A6B6D}
@@ -4385,6 +4384,8 @@ function prioIc(p, cls) {
   QDATA.questions.forEach(q => { const k = q.text.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase(); ASKED[k] = Math.max(ASKED[k] || 0, q.asked || 1); });
   const askedOf = (i) => i.asked || ASKED[i.q.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase()] || 1;
   const change = (i, patch) => { Object.assign(i, patch); S.ov[i.id] = Object.assign(S.ov[i.id] || {}, patch); keep(); };
+  // a reload in the middle of a rewrite: treat it as finished rather than spinning forever
+  ITEMS.forEach(i => { if (i.redrafting) change(i, { redrafting: false, rejecting: false, redrafted: true }); });
 
   // Needs you: open gaps and drafts that failed (from the Questions & gaps export)
   const GS = QDATA.gaps.map(g => Object.assign({}, g, S.gov[g.id] || {}));
@@ -4640,11 +4641,21 @@ function prioIc(p, cls) {
   const sel = (id) => id === ksel ? ' is-sel' : '';
   // source count on a row; hover or focus says what the number is
   const kSrc = (n, what, id) => { const t = plural(n, 'source') + ': ' + what + '. Open them'; return '<span class="srcb ksrcb" tabindex="0" role="button" data-srcof="' + id + '" aria-label="' + esc(t) + '"><svg class="srcic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>' + n + '</span>'; };
+  // a rejected draft is rewritten with the reviewer's note: spinner on its row and in the detail, then a toast
+  function rewrite(ids) {
+    ids.forEach(id => change(BY[id], { redrafting: true, rejecting: true }));
+    setTimeout(() => {
+      const done = ids.filter(id => BY[id] && BY[id].redrafting);
+      done.forEach(id => change(BY[id], { redrafting: false, rejecting: false, redrafted: true }));
+      if (!done.length) return; draw();
+      toast(done.length === 1 ? 'Rewritten. Check the new draft before you approve.' : fmt(done.length) + ' drafts rewritten. Check them before you approve.');
+    }, 2200);
+  }
   function rowHtml(i) {
     const side = i.status !== 'human';
     return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + '" data-id="' + i.id + '" tabindex="0">' + rowAv(i.gap ? 'gap' : 'question') +
       '<b>' + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + badges(i) + '</span>' +
-      (side ? '<span class="rside">' + ((i.fromGap || i.fromYou) && !i.draft ? '<span class="spin" style="width:14px;height:14px"></span>' : kSrc(i.src, 'the documents this draft is based on', i.id)) + rowWho(i.assigned) + '</span>' : '') + '</li>';
+      (side ? '<span class="rside">' + (((i.fromGap || i.fromYou) && !i.draft) || i.redrafting ? '<span class="spin" style="width:20px;height:20px"' + (i.redrafting ? ' title="lojo is rewriting it" aria-label="Rewriting"' : '') + '></span>' : kSrc(i.src, 'the documents this draft is based on', i.id)) + rowWho(i.assigned) + '</span>' : '') + '</li>';
   }
   const QST = { 'Draft in review': 'rev', 'Drafting': 'drafting', 'Nothing answers it yet': 'none', 'Failed': 'failed', 'retrying': 'drafting', 'Answered': 'done', 'Left out': 'out' };
   const qStateLabel = (q) => q.state === 'retrying' ? 'Drafting again' : q.state;
@@ -4729,10 +4740,10 @@ function prioIc(p, cls) {
     tagCount: (ids, tid) => ids.filter(id => BY[id] && tagsOf(BY[id]).includes(tid)).length,
     setTag: (ids, tid, add) => { ids.forEach(id => { const i = BY[id], cur = tagsOf(i); if (add === cur.includes(tid)) return; const t2 = add ? cur.concat(tid) : cur.filter(x => x !== tid); change(i, { tag_ids: t2, tag_id: t2[0] || null, tag_set_by: 'reviewer' }); }); draw(); },
     // reject: each goes back to be written again with the reason; the third time it goes to a person
-    reject: (ids, why) => { let human = 0; ids.forEach(id => { const i = BY[id], n = (i.rejects || 0) + 1, whys = (i.whys || []).concat(why);
-        if (n > 2) { change(i, { rejects: n, status: 'human', whys }); human++; } else change(i, { rejects: n, whys }); }); ksel = null; draw(); return human; },
+    reject: (ids, why) => { let human = 0; const again = []; ids.forEach(id => { const i = BY[id], n = (i.rejects || 0) + 1, whys = (i.whys || []).concat(why);
+        if (n > 2) { change(i, { rejects: n, status: 'human', whys }); human++; } else { change(i, { rejects: n, whys }); again.push(id); } }); rewrite(again); ksel = null; draw(); return human; },
     rejSnap: (ids) => ids.map(id => ({ id, rejects: BY[id].rejects, status: BY[id].status, whys: BY[id].whys })),
-    rejRestore: (snap) => { snap.forEach(x => change(BY[x.id], { rejects: x.rejects, status: x.status, whys: x.whys })); draw(); },
+    rejRestore: (snap) => { snap.forEach(x => change(BY[x.id], { rejects: x.rejects, status: x.status, whys: x.whys, redrafting: false, rejecting: false })); draw(); },
     sops: () => S.sops.slice(),
     linkSop: (ids, name) => { if (!S.sops.includes(name)) S.sops.push(name); let step = ITEMS.filter(x => x.sop === name).length;
       ids.forEach(id => { const i = BY[id]; if (i.sop !== name) change(i, { sop: name, sopStep: ++step }); }); draw(); },
@@ -5210,7 +5221,7 @@ function prioIc(p, cls) {
     // top row: badges on the left, the tag in the right corner
     let h = '<div class="khead"><div class="meta">' + (badges(i, true) || '<span class="badge badge--muted">Question</span>') + '</div>' +
       ((i.sources || []).length ? '<button type="button" class="ksrcbtn" data-srcs title="Sources: open the list" aria-label="' + plural(i.sources.length, 'source') + '. Open the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg><span>' + i.sources.length + '</span></button>' : '') +
-      ((i.answer || i.draft) && !isEditing() && mode !== 'writetr' ? '<button type="button" class="kpriobtn kprev" data-a="preview" title="Preview as customer" aria-label="Preview as customers see it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>' + langPicker(i, i.status === 'approved' ? i.answer : i.draft) : '') +
+      ((i.answer || i.draft) && !isEditing() && mode !== 'writetr' ? langPicker(i, i.status === 'approved' ? i.answer : i.draft) : '') +
       (i.status !== 'approved' ? prioPicker(i) : '') + tagPicker(i) + (i.status === 'open' || i.status === 'human' ? assignPicker(i) : '') + '</div>' +
       '<h2>' + esc(i.q) + (i.status !== 'approved' ? (aiArea(i.q), prioLine(prioOf(i), i._p)) : '') + '</h2>' +
       (i.gap && i.status === 'open' ? '<p class="kgap">🧩 The draft says your documents don’t cover part of this question. Add a source, or edit the answer yourself.</p>' : '');
@@ -5242,7 +5253,7 @@ function prioIc(p, cls) {
         (isEditing() ? editor(i, '', 'Write the answer customers will get') : '<div class="kpend"><span class="spin"></span> lojo is drafting it from your documents. It goes to a person only if nothing answers it.</div>') +
         foot(isEditing() ? editFoot('Save &amp; approve', true) : '<div class="kact"><button class="btn btn--secondary btn--sm" data-a="write" type="button">Write the answer <kbd>E</kbd></button></div>');
     } else {
-      h += (isEditing() ? '<p class="seclbl">Editing the answer</p>' + editor(i, i.draft, 'Write the answer customers will get') : (i.redrafting ? '<div class="kstick"><p class="seclbl">Draft answer</p><div class="answer kredraft" role="status"><span class="lojo-load"><span class="lojo-load__c"><span class="spin"></span></span>lojo is drafting it again from your documents…</span></div></div>' : shownAnswer(i, i.redrafted ? 'Redrafted answer' : 'Draft answer', i.draft) + attStrip(i.att, i.std, false))) +
+      h += (isEditing() ? '<p class="seclbl">Editing the answer</p>' + editor(i, i.draft, 'Write the answer customers will get') : (i.redrafting ? '<div class="kstick"><p class="seclbl">Draft answer</p><div class="answer kredraft" role="status"><span class="lojo-load"><span class="lojo-load__c"><span class="spin"></span></span>' + (i.rejecting ? 'lojo is rewriting it with your note…' : 'lojo is drafting it again from your documents…') + '</span></div></div>' : shownAnswer(i, i.redrafted ? 'Redrafted answer' : 'Draft answer', i.draft) + attStrip(i.att, i.std, false))) +
         sopLine(i) + sourcesHtml(i, i.draft) +
         foot(isEditing() ? editFoot('Save &amp; approve', true) : mode === 'leave' ? leaveForm() :
           // one line: compact buttons, room on the right for the chat button
@@ -5675,7 +5686,7 @@ function prioIc(p, cls) {
       const n = (i.rejects || 0) + 1;
       // written again up to twice; the third "still wrong" sends it to a person
       if (n > 2) { change(i, { rejects: n, status: 'human' }); toast('Still wrong after two rewrites. It now waits for a human answer.'); ksel = null; }
-      else { change(i, { rejects: n }); toast('Sent back to be written again (' + n + ' of 2): “' + why + '”'); }
+      else { change(i, { rejects: n }); rewrite([i.id]); toast('Rejected. lojo is rewriting it with your note (' + n + ' of 2)'); }
       mode = null; draw();
     } else if (e.target.id === 'kTrW') {
       const v = $('kTr').value.trim(); if (!v) { $('kTr').focus(); return; }
@@ -6553,7 +6564,8 @@ new MutationObserver((muts) => muts.forEach(m => {
       (folded.length ? icn('more', IC_MORE, 'More actions') : '') +
       '<button type="button" class="bkbar__i bkbar__i--x" data-bulk-clear data-tip="Clear  Esc" aria-label="Clear selection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' + pop;
   }
-  function bar() {
+  // refit: re-measure the fold even if nothing in the bar changed (the window was resized)
+  function bar(refit) {
     const L = list(); if (!L) return; let b = L.querySelector('.bkbar');
     if (!on()) { if (b) b.remove(); document.body.classList.remove('bulk-on'); return; }
     document.body.classList.add('bulk-on');
@@ -6561,6 +6573,9 @@ new MutationObserver((muts) => muts.forEach(m => {
     place();
     const set = (html) => { if (b._html !== html) { b._html = html; b.innerHTML = html; } };
     if (confirmApprove) { const n = ids().length; set('<span class="bkbar__q">Approve ' + fmtN(n) + ' drafts? They go live in Ask lojo.</span><button type="button" class="bkbar__b bkbar__b--go" data-bulk-yes>' + IC_OK + 'Approve ' + fmtN(n) + '</button><button type="button" class="bkbar__x" data-bulk-no aria-label="Back">Back</button>'); return; }
+    // nothing changed: leave the buttons alone. Other parts of the page animate all the time, and
+    // rebuilding here swapped the button out between mouse down and up, so clicks never landed.
+    if (!refit && b._k != null && build(b._k) === b._html) return;
     // while a menu is open keep the layout it opened from; otherwise fold until everything fits
     let k = menu ? (b._k || 0) : 0;
     for (;;) { set(build(k)); if (menu || k >= FOLD.length) break; const over = b.scrollWidth > b.clientWidth + 1; if (!over) break; k++; }
@@ -6571,7 +6586,7 @@ new MutationObserver((muts) => muts.forEach(m => {
     const r = L.getBoundingClientRect(), bottom = Math.max(16, innerHeight - Math.min(r.bottom, innerHeight) + 14);
     b.style.left = (r.left + r.width / 2) + 'px'; b.style.bottom = bottom + 'px'; b.style.maxWidth = (r.width - 20) + 'px';
   }
-  addEventListener('resize', place); addEventListener('scroll', place, true);
+  addEventListener('resize', () => { place(); bar(true); }); addEventListener('scroll', place, true);
   function deco() {
     const a = api(); if (!a) return;
     document.querySelectorAll('.list .items .item[data-id]').forEach(li => {
