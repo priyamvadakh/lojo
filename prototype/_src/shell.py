@@ -2392,6 +2392,7 @@ def page(active, title, css, body, js, desc='', persona='admin'):
 <title>{title} · lojo</title>
 <link rel="icon" type="image/svg+xml" href="assets/lojo-icon.svg">
 <script src="assets/oslo-pack.js"></script>
+<script type="module" src="assets/vercel-toolbar.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
