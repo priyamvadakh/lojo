@@ -321,6 +321,19 @@ CSS = r"""
   .empty{text-align:center;padding:36px 20px;color:var(--muted)}
   .empty b{display:block;font-family:var(--display);font-size:1.05rem;color:var(--ink);margin-bottom:4px}
   /* loader: the lojo cloud bouncing (replaces the ring spinner everywhere) */
+  /* left out: the question is struck through, like a closed item */
+  .is-leftout > b{color:var(--muted);text-decoration:line-through;text-decoration-color:currentColor;text-decoration-thickness:1px}
+  .tagtip{position:fixed;z-index:200;display:grid;gap:6px;min-width:160px;max-width:260px;padding:10px 12px;border:1px solid var(--line,#e6e6e6);border-radius:12px;background:var(--panel,#fff);color:var(--ink,#1a1a1a);box-shadow:0 18px 40px -18px rgba(36,26,20,.45);font-size:.8rem;pointer-events:none}
+  .tagtip[hidden]{display:none}
+  .tagtip p{margin:0 0 2px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#888)}
+  .tagtip span{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aimark{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 6px 1px 4px;border-radius:999px;background:var(--color-bg-brand-subtle,rgba(198,60,84,.08));color:var(--color-text-brand,#A82E45);font-size:.66rem;font-style:normal;font-weight:700;letter-spacing:.02em;vertical-align:1px;line-height:1.5}
+  .aimark svg{width:11px;height:11px;fill:currentColor;stroke:none}
+  .aimark:not(:has(span)){padding:2px}
+  .tdot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--tc,#A0A2A5);vertical-align:1px}
+  .tstack{display:inline-flex;align-items:center;flex:none}
+  .tstack .tdot{width:10px;height:10px;box-shadow:0 0 0 2px var(--panel,#fff)}
+  .tstack .tdot + .tdot{margin-left:-4px}
   .spin{display:inline-block;flex:none;width:14px;height:14px;border:0!important;border-radius:0;background:var(--color-bg-brand,#C63C54);vertical-align:-2px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;transform-origin:50% 100%;animation:lojoBounce .9s cubic-bezier(.4,0,.6,1) infinite}
   @keyframes lojoBounce{0%,100%{transform:translateY(0) scale(1.08,.9)}12%{transform:translateY(0) scale(1)}50%{transform:translateY(-38%) scale(.96,1.04)}88%{transform:translateY(0) scale(1)}}
   @keyframes spin{to{transform:rotate(360deg)}}
@@ -1343,6 +1356,36 @@ function draftSop({ title, rids, fmt, from, by, missing, area: pre, sec: given, 
   rs.forEach((r, i) => { ST.sopLinks[r.id] = { sop: id, step: Math.max(0, sop.steps.findIndex(x => x.ans === r.id)) }; });
   return sop;
 }
+// Tag colours. Tags lojo made (no colour) are grey; a tag someone creates gets one of these
+const TAG_COLORS = [['rose', '#C63C54', 'Rose'], ['amber', '#D08A1C', 'Amber'], ['green', '#2E9E6A', 'Green'], ['teal', '#1F95A3', 'Teal'], ['blue', '#2F74E8', 'Blue'], ['violet', '#7A5AE0', 'Violet']];
+const TAG_GRAY = '#A0A2A5';
+// tags lojo generated from the data (the defaults) carry the AI sparkle
+const AI_TAG_IDS = ['t-post', 't-pre', 't-pay'];
+const isAiTag = (t) => !!t && AI_TAG_IDS.includes(t.id);
+const aiMark = (label) => '<span class="aimark" title="Generated by lojo AI from your conversations" aria-label="AI generated"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>' + (label ? '<span>' + label + '</span>' : '') + '</span>';
+const tagColor = (t) => (t && t.color && (TAG_COLORS.find(c => c[0] === t.color) || [])[1]) || TAG_GRAY;
+const tagDot = (t) => '<i class="tdot" style="--tc:' + tagColor(t) + '" aria-hidden="true"></i>';
+// overlapping circles, one per tag (up to 3), like stacked avatars
+const tagStack = (ts) => '<span class="tstack" aria-hidden="true">' + ts.slice(0, 3).map(t => '<i class="tdot" style="--tc:' + tagColor(t) + '"></i>').join('') + '</span>';
+// hover or focus a tags badge ([data-tagtip]): a small card listing every tag with its colour
+(function () {
+  let tip = null, on = null;
+  const hide = () => { if (tip) tip.hidden = true; on = null; };
+  const show = (el) => {
+    if (on === el) return; on = el;
+    let L = []; try { L = JSON.parse(el.dataset.tagtip); } catch (e) { return; }
+    if (!tip) { tip = document.createElement('div'); tip.className = 'tagtip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
+    tip.innerHTML = '<p>' + L.length + ' tag' + (L.length === 1 ? '' : 's') + '</p>' + L.map(([n, c]) => '<span><i class="tdot" style="--tc:' + c + '"></i>' + n.replace(/[&<>]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[x]) + '</span>').join('');
+    tip.hidden = false;
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    const below = r.bottom + 8 + h < innerHeight;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left)) + 'px';
+    tip.style.top = (below ? r.bottom + 8 : r.top - h - 8) + 'px';
+  };
+  document.addEventListener('mouseover', (e) => { const el = e.target.closest && e.target.closest('[data-tagtip]'); el ? show(el) : on && hide(); });
+  document.addEventListener('focusin', (e) => { const el = e.target.closest && e.target.closest('[data-tagtip]'); el ? show(el) : on && hide(); });
+  addEventListener('scroll', hide, true); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+})();
 const KEY = 'lojo-poc-v2';
 function load() {
   try { const s = JSON.parse(sessionStorage.getItem(KEY)); if (s && s.v === 2) return s; } catch (e) {}
@@ -2099,7 +2142,11 @@ if (document.body.dataset.persona !== 'super') {
     drawNotes();
   }
 
-  $('resetDemo').addEventListener('click', () => { try { sessionStorage.removeItem(KEY); } catch (e) {} location.reload(); });
+  // every workspace's demo data (Oslo and Drapewell), not who is signed in or view preferences
+  $('resetDemo').addEventListener('click', () => {
+    try { [KEY, 'lojo-drapewell-v4', 'lojo-ai-areas'].forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
+    location.reload();
+  });
   // G21 / G23: workspaces in the account menu
   const TRASH = '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
   const DOWN = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
