@@ -3156,6 +3156,27 @@ REVIEW = dict(
   .khw__go:hover{background:var(--action-hover)}
   .khw__go svg,.khw__ur svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .khw__ur{display:flex;align-items:center;gap:2px;height:48px;padding:0 6px;border-radius:999px;background:var(--color-bg-subtle)}
+  /* mic: tap to dictate, tap again (or Esc) to stop; red with a timer while it listens */
+  .khw__mic{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;align-self:flex-end;min-width:34px;height:36px;padding:0 8px;margin-right:2px;border:0;border-radius:999px;background:none;color:var(--color-text-secondary);font:inherit;font-size:.78rem;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+  .khw__mic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .khw__mic:hover{background:var(--color-border-default);color:var(--ink)}
+  .khw__mic.is-rec{background:var(--color-bg-brand,#C63C54);color:#fff;padding:0 12px 0 10px;animation:micPulse 1.4s ease-out infinite}
+  .khw__mic.is-rec svg rect{fill:currentColor}
+  .khw__micT:empty{display:none}
+  @keyframes micPulse{0%{box-shadow:0 0 0 0 rgba(198,60,84,.45)}100%{box-shadow:0 0 0 10px rgba(198,60,84,0)}}
+  @media (prefers-reduced-motion:reduce){.khw__mic.is-rec{animation:none}}
+  .khw.is-rec .khw__in::placeholder{color:var(--color-bg-brand,#C63C54)}
+  .khw__mic.is-demo{background:var(--ink)}
+  @keyframes micPulseInk{0%{box-shadow:0 0 0 0 rgba(26,28,31,.3)}100%{box-shadow:0 0 0 10px rgba(26,28,31,0)}}
+  .khw__mic.is-demo{animation-name:micPulseInk}
+  /* the answer box's own mic sits in its bottom-right corner */
+  .tamic{position:relative;display:block}
+  .tamic > textarea{display:block;width:100%;padding-bottom:46px!important}
+  .tamic > .khw__mic{position:absolute;right:8px;bottom:8px;align-self:auto;margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+  .tamic > .khw__mic:hover{background:var(--color-bg-subtle)}
+  .tamic > .khw__mic.is-rec{background:var(--color-bg-brand,#C63C54);box-shadow:none}
+  .tamic > .khw__mic.is-demo{background:var(--ink)}
+  .tamic.is-rec > textarea::placeholder{color:var(--color-bg-brand,#C63C54)}
   .khw__ur button{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--color-text-secondary);cursor:pointer}
   .khw__ur button:hover{background:var(--color-border-default);color:var(--ink)}
   .khw.is-busy .khw__go{animation:khwp 1s ease-in-out infinite}
@@ -4224,9 +4245,9 @@ document.addEventListener('mouseover', (e) => { const b = e.target.closest && e.
 // Review: top bar like a mail inbox. "Inbox" with sort, filter and search icons beside it; under it quick filters,
 // then one grey bar with the status (the old tabs), the active filters and Clear.
 const RVQ = []; // Assigned to me lives in the filter menu (Assignee)
-// one chip per view, in tab order: To review, Needs a person, Approved, Gaps
+// one chip per view, in tab order: To review, Needs an answer, Approved, Gaps
 const RVV = [['To review', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.1436 3.77861C8.45957 1.66169 11.5404 1.66169 12.8564 3.77861L17.9877 12.0334C19.3805 14.2738 17.7694 17.1723 15.1313 17.1723H4.86865C2.23067 17.1723 0.619572 14.2738 2.01225 12.0334L7.1436 3.77861ZM10.0002 7.08232C10.4646 7.08232 10.841 7.45876 10.841 7.92314V10.4456C10.841 10.91 10.4646 11.2864 10.0002 11.2864C9.53583 11.2864 9.15939 10.91 9.15939 10.4456V7.92314C9.15939 7.45876 9.53583 7.08232 10.0002 7.08232ZM8.94918 12.9681C8.94918 12.3876 9.41971 11.9171 10.0002 11.9171C10.5807 11.9171 11.0512 12.3876 11.0512 12.9681C11.0512 13.5486 10.5807 14.0191 10.0002 14.0191C9.41971 14.0191 8.94918 13.5486 8.94918 12.9681Z" fill="currentColor"></path></svg>'],
-  ['Needs a person', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 16.75C13.728 16.75 16.75 13.728 16.75 10C16.75 6.27208 13.728 3.25 10 3.25C6.27208 3.25 3.25 6.27208 3.25 10C3.25 13.728 6.27208 16.75 10 16.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 13V13.0075" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M10.0005 10.75C10.0005 9.5206 11.5005 9.94893 11.5005 8.5C11.5005 7.67157 10.8289 7 10.0005 7C9.44525 7 8.96052 7.30165 8.70117 7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>'],
+  ['Needs an answer', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 16.75C13.728 16.75 16.75 13.728 16.75 10C16.75 6.27208 13.728 3.25 10 3.25C6.27208 3.25 3.25 6.27208 3.25 10C3.25 13.728 6.27208 16.75 10 16.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 13V13.0075" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M10.0005 10.75C10.0005 9.5206 11.5005 9.94893 11.5005 8.5C11.5005 7.67157 10.8289 7 10.0005 7C9.44525 7 8.96052 7.30165 8.70117 7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>'],
   ['Approved', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M7.5 5L8.53131 7.78706C8.73388 8.3345 9.1655 8.76612 9.71294 8.96869L12.5 10L9.71294 11.0313C9.1655 11.2339 8.73388 11.6655 8.53131 12.2129L7.5 15L6.46869 12.2129C6.26612 11.6655 5.8345 11.2339 5.28706 11.0313L2.5 10L5.28706 8.96869C5.8345 8.76612 6.26612 8.3345 6.46869 7.78706L7.5 5Z" fill="currentColor"></path><path d="M13.5 3L14.0157 4.39353C14.1169 4.66725 14.3327 4.88306 14.6065 4.98435L16 5.5L14.6065 6.01565C14.3327 6.11694 14.1169 6.33275 14.0157 6.60647L13.5 8L12.9843 6.60647C12.8831 6.33275 12.6673 6.11694 12.3935 6.01565L11 5.5L12.3935 4.98435C12.6673 4.88306 12.8831 4.66725 12.9843 4.39353L13.5 3Z" fill="currentColor"></path><path d="M13.5 12L14.0157 13.3935C14.1169 13.6673 14.3327 13.8831 14.6065 13.9843L16 14.5L14.6065 15.0157C14.3327 15.1169 14.1169 15.3327 14.0157 15.6065L13.5 17L12.9843 15.6065C12.8831 15.3327 12.6673 15.1169 12.3935 15.0157L11 14.5L12.3935 13.9843C12.6673 13.8831 12.8831 13.6673 12.9843 13.3935L13.5 12Z" fill="currentColor"></path></svg>'],
   ['Gaps', '<svg viewBox="0 0 24 24"><path d="M9 3h6v3a2 2 0 1 0 4 0h2v6h-3a2 2 0 1 0 0 4h3v5h-6v-2a2 2 0 1 0-4 0v2H3v-6h2a2 2 0 1 0 0-4H3V3h6Z"/></svg>'],
   ['Left out', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.75" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 14.5l9-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>']];
@@ -4315,7 +4336,7 @@ new MutationObserver(() => { if (document.querySelector('.rv > .list:not([data-t
 document.addEventListener('DOMContentLoaded', rvToolbar);
 // list rows: a status tag that names the tab the row belongs to
 function rvPill(st) {
-  const P = { open: ['To review', 'rvp--rev'], human: ['Needs a person', 'rvp--hum'] }[st];
+  const P = { open: ['To review', 'rvp--rev'], human: ['Needs an answer', 'rvp--hum'] }[st];
   return P ? '<span class="rvp ' + P[1] + '">' + P[0] + '</span>' : '';
 }
 // Review detail, reading mode: the question, its answer and a "tell lojo what to change" box sit in one card
@@ -4760,7 +4781,7 @@ function prioIc(p, cls) {
     if ((i.rejects || 0) < 2) return '<form class="krej" id="kRej"' + open + '><label class="seclbl" for="kWhyRB">Reason</label>' + rselHtml('kWhyR', RJ) +
       '<textarea class="text" id="kWhy" placeholder="What should change? (optional)"></textarea><p class="krej__n">lojo writes it again using your reason. A draft is rewritten up to twice.</p>' +
       '<div class="kact"><button class="btn btn--primary btn--sm" type="submit">Send for rewrite</button><button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel</button></div></form>';
-    return '';   // rewritten twice: no reject form, the action row offers Edit and Move to Needs a person
+    return '';   // rewritten twice: no reject form, the action row offers Edit and Move to Needs an answer
   }
   // Something else: the comment becomes required, and its placeholder says so
   document.addEventListener('change', (e) => {
@@ -4955,7 +4976,7 @@ function prioIc(p, cls) {
     }
     // To review: how many are being rewritten, and a way to see just those (and the ones just rewritten)
     if (ktab === 'open') { if (krew && !ITEMS.some(i => rewIds.has(i.id) && i.status === 'open')) krew = false; html = rewLine() + html; }
-    // Needs a person: one banner for the failed drafts, not an error on every row
+    // Needs an answer: one banner for the failed drafts, not an error on every row
     if (ktab === 'human' && /data-id="q-/.test(html) && failNow().some(q => html.includes('data-id="' + q.id + '"'))) html = failLine() + html;
     $('kItems').innerHTML = html;
     syncUrl();
@@ -5405,7 +5426,7 @@ function prioIc(p, cls) {
           '<button class="btn btn--secondary btn--sm" data-a="write" type="button" title="Edit the answer (E)">Edit <kbd>E</kbd></button>' +
           ((i.rejects || 0) >= 2
             // rewritten twice: no more rewriting. The why sits in a small ⓘ; the row stays one line
-            ? '<button class="btn btn--secondary btn--sm" data-a="rej3asg" type="button" title="Pick someone who knows the answer. It moves to Needs a person.">Assign</button>' +
+            ? '<button class="btn btn--secondary btn--sm" data-a="rej3asg" type="button" title="Pick someone who knows the answer. It moves to Needs an answer.">Assign</button>' +
               '<button class="btn btn--secondary btn--sm" data-a="sop" type="button" title="Link to SOP (L)">Link to SOP <kbd>L</kbd></button>' +
               '<button class="ktextbtn" data-a="leave" type="button">Leave out</button>' +
               ((t) => '<i class="htip kact__info" tabindex="0" role="note" aria-label="' + esc(t) + '" data-tip="' + esc(t) + '">i</i>')('Rejected twice, so lojo won’t rewrite it again. Edit it yourself, or assign it to someone who knows the answer.\n' + rejHist(i))
@@ -5633,7 +5654,7 @@ function prioIc(p, cls) {
       if (who && (i.rejects || 0) >= 2 && i.status === 'open') {   // rejected twice: assigning hands it to a person
         const prev = { assigned: i.assigned, assignedAt: i.assignedAt, status: i.status }, nx = nextAfter(i);
         change(i, { assigned: who, assignedAt: new Date().toISOString(), status: 'human' }); ksel = nx; mode = null; draw();
-        toastUndo('Assigned to ' + who + ' · moved to Needs a person', () => { change(i, prev); ksel = i.id; draw(); toast('Undone'); }); return; }
+        toastUndo('Assigned to ' + who + ' · moved to Needs an answer', () => { change(i, prev); ksel = i.id; draw(); toast('Undone'); }); return; }
       change(i, { assigned: who || undefined }); draw(); toast(who ? 'Asked ' + who + ' to review it. They get an email with the draft and its sources.' : 'No one is assigned now'); const b = $('kAsgBtn'); if (b) b.focus(); return; }
     const st = e.target.closest('[data-settag]'); if (st) { setTag(st.dataset.settag); return; }
     if (e.target.closest('#kMeter')) { meterOpen($('kMM').hidden); return; }
@@ -6474,6 +6495,102 @@ async function hwRefine(box, kind) {
 function hwMenu(box, open) { const m = box.querySelector('.khw__menu'), b = box.querySelector('.khw__more'); if (!m) return; m.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (open) m.querySelector('button').focus(); }
 document.addEventListener('click', (e) => { document.querySelectorAll('.khw__menu:not([hidden])').forEach(m => { if (!m.parentElement.contains(e.target)) hwMenu(m.closest('.khw'), false); }); });
 document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const m = document.querySelector('.khw__menu:not([hidden])'); if (m) { e.stopPropagation(); hwMenu(m.closest('.khw'), false); m.closest('.khw').querySelector('.khw__more').focus(); } }, true);
+// ---- voice: say the change instead of typing it. The words land in the box; nothing is sent until you press Polish ----
+const MIC = '<button type="button" class="khw__mic" data-mic aria-pressed="false" aria-label="Dictate" title="Dictate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="khw__micT" aria-hidden="true"></span></button>';
+const SPEECH_LANG = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', nl: 'nl-NL', es: 'es-ES', it: 'it-IT', pt: 'pt-PT', pl: 'pl-PL', ar: 'ar-SA', hi: 'hi-IN', zh: 'zh-CN', ja: 'ja-JP' };
+(function dictate() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  // big answer boxes get their own mic, in the corner
+  const ANSWER_BOXES = ['kAns', 'fBox', 'oBox', 'editBox'];
+  // what a sample recording "says" when this browser can't listen (no mic, blocked, or no voice typing)
+  // the sample answer follows the question's topic, so it reads like someone actually answered it
+  const TOPICS = [
+    [/availab|earliest|appointment|schedul|book|visit|when can|today|tomorrow|weekend/i, 'Our earliest slot is usually within five working days. We also have Saturday mornings, and if someone cancels we can often come sooner. Book through the website or reply here and we’ll confirm a time.'],
+    [/how long|take|install/i, 'Most installations take two to four hours per room. Our fitters bring all the tools, and they take the packaging away when they’re done.'],
+    [/price|cost|quote|fee|charge|discount|pay|invoice|refund/i, 'Every quote is free and based on your window sizes and the fabric you choose. You pay a fifty percent deposit to confirm the order, and the rest after installation.'],
+    [/warrant|guarantee|repair|broken|damag|defect/i, 'All our curtains and tracks come with a two year warranty. If something breaks, send us a photo and we’ll arrange a free repair or replacement.'],
+    [/deliver|ship|stock|order/i, 'Made-to-measure orders arrive in about two weeks. We’ll send you a text the day before with a two hour delivery window.'],
+  ];
+  const sampleAnswer = () => { const h = document.querySelector('#kDetail h2, #detail h2, .detail h2'); const q = h ? h.textContent : ''; const t = TOPICS.find(([re]) => re.test(q)); return t ? t[1] : 'Thanks for asking. We’ll check this with the team and get back to you within one working day.'; };
+  const SAMPLE = {
+    get answer() { return sampleAnswer(); },
+    edit: 'Make it shorter, and mention that we also install on Saturdays.',
+    write: 'Say installation takes two to four hours per room, and that the fitters clean up afterwards.',
+  };
+  let rec = null, demo = 0, btn = null, inp = null, base = '', t0 = 0, tick = 0;
+  // the draft's language (the EN chip in the draft header), so an Arabic draft is dictated in Arabic
+  const lang = () => { const b = document.getElementById('kLangBtn'); const k = b && (b.dataset.lang || b.textContent.trim().slice(0, 2).toLowerCase()); return SPEECH_LANG[k] || navigator.language || 'en-US'; };
+  const join = (a, b) => (a && b && !/\s$/.test(a) ? a + ' ' : a) + b;
+  const targetOf = (b) => b.dataset.micFor ? document.getElementById(b.dataset.micFor) : b.closest('.khw').querySelector('.khw__in');
+  const kindOf = (b) => b.dataset.micFor ? 'answer' : b.closest('.khw[data-kind="edit"]') ? 'edit' : 'write';
+  function show(text) { if (!inp) return; inp.value = text; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.scrollTop = inp.scrollHeight; }
+  function busy(b, on, label) {
+    b.classList.toggle('is-rec', on); b.classList.toggle('is-demo', on && !!label); b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Stop (Esc)' : 'Dictate';
+    const w = b.closest('.khw, .tamic'); if (w) w.classList.toggle('is-rec', on);
+    const T = b.querySelector('.khw__micT'); clearInterval(tick);
+    if (!on) { T.textContent = ''; return; }
+    t0 = Date.now(); const paint = () => { const s = Math.floor((Date.now() - t0) / 1000); T.textContent = (label ? label + ' ' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }; paint(); tick = setInterval(paint, 250);
+  }
+  function done() {
+    if (btn) busy(btn, false);
+    if (inp) { if (inp.dataset.ph) inp.placeholder = inp.dataset.ph; inp.focus(); const n = inp.value.length; inp.setSelectionRange(n, n); }
+    rec = null; demo = 0; btn = null; inp = null;
+  }
+  function begin(b) { btn = b; inp = targetOf(b); base = inp.value; inp.dataset.ph = inp.placeholder; inp.placeholder = 'Listening…'; }
+  // a sample recording: the words arrive the way they would from a real one
+  function playSample(b, why) {
+    if (!btn) begin(b);
+    busy(b, true, 'Sample');
+    toast(why + ' Here’s a sample of what it does.');
+    const words = SAMPLE[kindOf(b)].split(' '); let n = 0;
+    demo = setInterval(() => {
+      n++; show(join(base, words.slice(0, n).join(' ')));
+      if (n >= words.length) { clearInterval(demo); setTimeout(done, 500); }
+    }, 170);
+  }
+  function start(b) {
+    if (!SR) { playSample(b, 'This browser can’t do voice typing.'); return; }
+    begin(b);
+    rec = new SR(); rec.lang = lang(); rec.continuous = true; rec.interimResults = true;
+    let finalText = '', heard = false, fallback = '';
+    rec.onresult = (e) => {
+      heard = true; let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) finalText = join(finalText, r[0].transcript.trim()); else interim = join(interim, r[0].transcript.trim()); }
+      show(join(base, join(finalText, interim)));
+    };
+    rec.onerror = (e) => {
+      if (['not-allowed', 'service-not-allowed', 'audio-capture', 'network'].includes(e.error) && !heard)
+        fallback = e.error === 'audio-capture' ? 'No microphone found.' : e.error === 'network' ? 'Voice typing needs a connection.' : 'The microphone is blocked for this page.';
+      else if (e.error === 'no-speech') toast('Didn’t catch that. Tap the mic and try again.');
+      else if (e.error !== 'aborted') toast('Voice typing stopped: ' + e.error + '.');
+    };
+    rec.onend = () => { rec = null; if (fallback) { const b2 = btn; playSample(b2, fallback); return; } show(join(base, finalText)); done(); };
+    try { rec.start(); } catch (e) { rec = null; playSample(b, 'Voice typing couldn’t start here.'); return; }
+    busy(b, true, '');
+  }
+  function stop() {
+    if (demo) { clearInterval(demo); done(); return; }
+    if (rec) { try { rec.stop(); } catch (e) { done(); } }
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-mic]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    if (rec || demo) { const same = b === btn; stop(); if (same) return; }
+    start(b);
+  }, true);
+  document.addEventListener('keydown', (e) => { if ((rec || demo) && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); stop(); } }, true);
+  // mics for the answer boxes, and stop listening if the box goes away
+  new MutationObserver(() => {
+    if ((rec || demo) && btn && !btn.isConnected) { if (rec) { try { rec.abort(); } catch (e) {} } clearInterval(demo); done(); }
+    ANSWER_BOXES.forEach(id => {
+      const ta = document.getElementById(id); if (!ta || ta.dataset.mic) return;
+      ta.dataset.mic = '1';
+      const w = document.createElement('span'); w.className = 'tamic';
+      ta.parentNode.insertBefore(w, ta); w.appendChild(ta);
+      w.insertAdjacentHTML('beforeend', MIC.replace('data-mic ', 'data-mic data-mic-for="' + id + '" ').replace('aria-label="Dictate"', 'aria-label="Dictate the answer"'));
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
 function helpWrite(taId, kind) {
   const ed = kind === 'edit';
   // undo / redo sit inside the pill, before Polish and send
@@ -6482,7 +6599,7 @@ function helpWrite(taId, kind) {
   const att = taId === 'kAns' && !!window.kAttHw;
   return '<div class="khw" data-ta="' + taId + '"' + (ed ? ' data-kind="edit"' : '') + '><div class="khw__bar">' +
     (att ? '<div class="khw__addw"><button type="button" class="khw__add" data-hw="add" aria-haspopup="menu" aria-expanded="false" aria-label="Add a resource for customers, or apply a standard" title="Add a resource or apply a standard">' + KPLUS + '</button><div class="khw__attm" role="menu" aria-label="Add a resource or apply a standard" hidden></div></div>' : WAND) +
-    '<textarea class="khw__in" rows="1" placeholder="' + (ed ? 'Describe your change' : 'Describe your answer') + '" aria-label="Describe your answer and lojo writes it"></textarea>' + ur +
+    '<textarea class="khw__in" rows="1" placeholder="' + (ed ? 'Describe your change' : 'Describe your answer') + '" aria-label="Describe your answer and lojo writes it"></textarea>' + MIC + ur +
     (ed ? '<button type="button" class="khw__polish" data-hw="polish" title="Tidy wording and grammar, keep the facts">' + WAND + 'Polish</button>' : '') +
     '<button type="button" class="khw__go" data-hw="go" aria-label="Write it" title="Write it">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>' +
@@ -6742,7 +6859,7 @@ document.addEventListener('keydown', (e) => {
       rselHtml('bkWhyR', ['Wrong answer', 'Outdated source', 'Missing detail', 'Something else']) + '<div style="height:6px"></div>' +
       '<textarea class="bkpop__in" id="bkWhy" rows="2" placeholder="What should change? (optional)"></textarea>' +
       '<p class="bkpop__n">lojo writes each one again using your reason. A draft rejected for the third time goes to a person.</p>' +
-      ((tw) => tw ? '<p class="bkpop__n bkpop__warn">' + (tw === n ? (n === 1 ? 'It has' : 'All ' + fmtN(n) + ' have') : fmtN(tw) + ' of these ' + (tw === 1 ? 'has' : 'have')) + ' been rewritten twice, so ' + (tw === 1 ? 'it goes' : 'they go') + ' to Needs a person instead.</p>' : '')(api().twice ? api().twice(ids()) : 0) +
+      ((tw) => tw ? '<p class="bkpop__n bkpop__warn">' + (tw === n ? (n === 1 ? 'It has' : 'All ' + fmtN(n) + ' have') : fmtN(tw) + ' of these ' + (tw === 1 ? 'has' : 'have')) + ' been rewritten twice, so ' + (tw === 1 ? 'it goes' : 'they go') + ' to Needs an answer instead.</p>' : '')(api().twice ? api().twice(ids()) : 0) +
       '<button type="button" class="bkpop__go" data-bulk-rejgo>' + ((tw) => !tw ? 'Send ' + fmtN(n) + ' for rewrite' : tw === n ? 'Send ' + (n === 1 ? 'it' : 'them') + ' to a person' : 'Reject ' + fmtN(n))(api().twice ? api().twice(ids()) : 0) + '</button></div>';
   }
   function sopMenu(n) {
@@ -10718,6 +10835,9 @@ ADMIN_CSS = r"""
   :root[data-theme="dark"] .wso.is-on{background:rgba(255,177,153,.08)}
   :root[data-theme="dark"] .fnote{background:rgba(201,162,74,.14);color:#E9CF8E}
   @media (max-width:860px){ .rhead{display:none} .rrow2{grid-template-columns:1fr!important} .rstat{justify-content:flex-start} .fgrid{grid-template-columns:1fr} }
+  /* stacked company rows: the bare numbers need their column names back */
+  @media (max-width:860px){ .rrow2.crow > span.num{display:inline;color:var(--muted);font-size:.84rem} .rrow2.crow > span.num b{color:var(--ink)}
+    .rrow2.crow > span.num:nth-of-type(1)::after{content:" workspaces"} .rrow2.crow > span.num:nth-of-type(2)::after{content:" users"} }
 """
 ADMIN_JS = r"""
 // what each fixed role can do

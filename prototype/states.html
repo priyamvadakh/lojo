@@ -425,12 +425,36 @@
   @media (max-width:760px){
     /* hidden tooltips and menus poking past the right edge must not widen the page */
     html,body{overflow-x:clip}
-    .rv > .detail{display:none!important}
+    .rv > .detail,.wrap2 > #qDetail,.kb > .kdet{display:none!important}
     body.m-det{overflow:hidden}
-    body.m-det .rv > .detail{display:flex!important;flex-direction:column;position:fixed!important;inset:56px 0 0 0!important;z-index:70;width:auto!important;height:auto!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--panel);overflow:auto;overscroll-behavior:contain;top:56px!important}
+    body.m-det .wrap2 > #qDetail,body.m-det .kb > .kdet{display:block!important;position:fixed!important;inset:60px 0 0 0!important;z-index:70;width:auto!important;height:auto!important;max-height:none!important;margin:0!important;padding:18px 16px 40px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--panel);overflow:auto;overscroll-behavior:contain}
+    body.m-det main .wrap2 > #qDetail{padding:0 0 40px!important}
+    [data-fs],.kfs,.kfs--head,[aria-label="Full screen"],[title="Full screen"],.fsbtn,#fsBtn{display:none!important}
+    /* Knowledge: the list is the page, not a little scroll box; one column (the answer opens full screen) */
+    body .kb{grid-template-columns:minmax(0,1fr)!important}
+    body .kb > .klist{max-height:none!important;height:auto!important;overflow:visible!important;border-right:0!important}
+    body .kb > .klist ul,body .kb > .klist .items{overflow:visible!important;max-height:none!important;height:auto!important}
+    #sopTable,table.ctab{overflow-x:auto}
+    /* number tiles: two across, as tall as their content */
+    /* Home greeting: one row, like other pages; the loop button shrinks to its ring and the approved count */
+    main.wrap > .head:has(> .hello){flex-wrap:nowrap!important;align-items:center;gap:10px}
+    .head > .hello{flex:1 1 auto;min-width:0}
+    .head > .hello h1{font-size:1.15rem!important;line-height:1.25;white-space:normal}
+    .head > .hello p{font-size:.68rem!important;letter-spacing:.08em}
+    .head > .mini{flex:none;margin:0!important;padding:4px 12px 4px 4px!important;gap:8px!important;width:auto!important}
+    .head > .mini > span:not(.k),.head > .mini > .sep{display:none!important}
+    .head > .mini svg{width:40px!important;height:40px!important}
+    .head > .mini .k{display:flex!important;flex-direction:column-reverse;align-items:flex-start;padding:0!important;border:0!important}
+    .head > .mini .k b{font-size:1rem!important;line-height:1}
+    .head > .mini .k small{font-size:.6rem!important}
+    body .kpis,body .bobody--pad .kpis{grid-template-columns:1fr 1fr!important;gap:10px!important}
+    .kpi{aspect-ratio:auto!important;min-height:0!important;padding:16px!important}
+    table.ctab{display:block;max-width:100%;-webkit-overflow-scrolling:touch}
+    .snav{justify-content:flex-start!important}
+    body.m-det .rv > .detail{display:flex!important;flex-direction:column;position:fixed!important;inset:60px 0 0 0!important;z-index:70;width:auto!important;height:auto!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--panel);overflow:auto;overscroll-behavior:contain;top:60px!important}
     body.m-det .rv > .detail > .kbody{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
     body.m-det .rv > .detail > .kfoot{flex:none;position:sticky;bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
-    body.m-det .mback{display:flex;align-items:center;gap:6px;position:fixed;top:0;left:0;right:0;z-index:71;height:56px;padding:0 10px;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:.95rem;font-weight:600;text-align:left;cursor:pointer}
+    body.m-det .mback{display:flex;align-items:center;gap:6px;position:fixed;top:0;left:0;right:0;z-index:71;height:60px;padding:0 10px;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:.95rem;font-weight:600;text-align:left;cursor:pointer}
     .rv > .detail .khead{flex-wrap:wrap;justify-content:flex-start!important;row-gap:8px;height:auto!important;min-height:0;padding:10px 16px!important}
     .rv > .detail .khead > *{margin-left:0!important}
     /* no keyboard on a phone: drop the shortcut hints, give the Polish box room */
@@ -439,11 +463,12 @@
     .rv > .detail .khead .meta{display:none}
     /* list screen: one header row, tabs you swipe sideways */
     .head .kfs--head{display:none!important}
-    main.wrap > .kr > .head,main.wrap > .head{flex-wrap:wrap;row-gap:8px;padding:12px 16px 12px 68px!important}
+    /* ☰ sits at top 14, 40 tall: the title row centres on it; the meter takes a full row underneath */
+    main.wrap > .kr > .head,main.wrap > .head{flex-wrap:wrap;row-gap:10px;min-height:0;padding:14px 16px 12px!important;margin-bottom:0!important}
     .fab::after{display:none!important}
     body.m-det .fab{display:none!important}
-    .head > .kmeter{order:5;width:100%;justify-content:flex-start}
-    .rvbar{padding:10px 0 10px!important}
+    main.wrap > .kr > .head > .kmeter,main.wrap > .head > .kmeter{order:5;flex:1 1 100%;width:auto!important;max-width:none!important;margin:0!important;height:36px;justify-content:flex-start}
+    .rvbar{padding:12px 0!important;margin:0 -14px!important;border-bottom:0!important}
     .rvq.rvq--tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 16px;scroll-padding:0 16px;-webkit-overflow-scrolling:touch}
     .rvq.rvq--tabs::-webkit-scrollbar{display:none}
     .rvq.rvq--tabs > *{flex:none}
@@ -924,6 +949,7 @@
   .mnav{display:none;position:fixed;top:14px;left:12px;z-index:35;width:40px;height:40px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);place-items:center;cursor:pointer;box-shadow:0 8px 20px -14px rgba(36,26,20,.5)}
   .mnav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
   .mscrim{display:none}
+  .mbrand{display:none}
   @media (max-width:760px){
     body,body.is-collapsed{--side:0px}
     .mnav{display:grid}
@@ -933,11 +959,24 @@
     body.is-collapsed .nav-item{justify-content:flex-start;padding:0 12px}
     body.nav-open .side{transform:none}
     body.nav-open .mnav{left:296px;transition:left .3s cubic-bezier(.2,.8,.2,1)}
+    body::before{content:"";position:fixed;top:0;left:0;right:0;height:60px;z-index:34;background:var(--panel);border-bottom:1px solid var(--line)}
+    body.nav-open::before{z-index:28}
+    .mnav{top:10px;left:12px;box-shadow:none}
+    .mbrand{display:flex;align-items:center;gap:7px;position:fixed;top:0;left:62px;height:60px;z-index:35;color:var(--ink);text-decoration:none}
+    .mbrand img{width:26px;height:26px}
+    .mbrand b{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+    .mbrand i{color:#E45A72;font-style:normal}
+    body.nav-open .mbrand{z-index:28}
+    .main{padding-top:60px}
     body.nav-open .mscrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(20,14,10,.35)}
     .side__collapse{display:none}
     .main{margin-left:0}
     .wrap{padding:16px 14px 80px}
-    .head{margin:-16px -14px 18px;padding:12px 14px 14px 64px;min-height:68px}
+    .head{margin:-16px -14px 18px;padding:14px 14px 14px;min-height:0}
+    .wrap > .head,.wrap > * > .head{position:relative!important;top:auto!important}
+    /* full-bleed sections bleed by the phone gutter (14px), not the desktop one (36px) */
+    .utabs,.wrap2,.kb,.klib__h,.flow,#sopTable,.snav{margin-left:-14px!important;margin-right:-14px!important;max-width:none}
+    .utabs,.snav{padding-left:14px!important;padding-right:14px!important}
     .head h1,.hello h1{font-size:1.3rem}
     .hello img{display:none}
     .head p{font-size:.84rem}
@@ -1239,7 +1278,7 @@ if(document.readyState==='complete')done();else addEventListener('load',done);})
   </div>
 </aside>
 
-<button class="mnav" id="mnav" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button class="mnav" id="mnav" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="mbrand" href="dashboard.html" aria-label="lojo home"><img src="assets/lojo-icon.svg" alt="" width="26" height="26"><b>lojo<i>.</i></b></a>
 <div class="mscrim" id="mscrim"></div>
 <div class="main">
   
@@ -1636,25 +1675,33 @@ const tagStack = (ts) => '<span class="tstack" aria-hidden="true">' + ts.slice(0
   const go = () => { scan(); new MutationObserver(() => { clearTimeout(go._t); go._t = setTimeout(scan, 60); }).observe(document.body, { childList: true, subtree: true }); };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
 })();
-// phones: tapping a row opens the draft full screen; ← (or the phone's back) returns to the list
-(function mInbox() {
+// phones: tapping a row opens its detail full screen (Inbox, Insights, Questions, Knowledge);
+// ← (or the phone's back) returns to the list
+(function mDetail() {
   const mq = matchMedia('(max-width:760px)');
-  let bar = null;
-  const rv = () => [...document.querySelectorAll('.rv')].find(r => r.offsetParent || r.querySelector(':scope > .list').offsetParent);
+  // [list, detail, row]
+  const PAIRS = [['.rv > .list', '.rv > .detail', '.items > .item'], ['.wrap2 > .tlist', '.wrap2 > #qDetail', '.titem'], ['.kb > .klist', '.kb > .kdet', '[data-id]']];
+  let bar = null, cur = null;
+  const shown = (e) => e && (e.offsetParent || getComputedStyle(e).position === 'fixed');
+  const listOf = (pr) => [...document.querySelectorAll(pr[0])].find(shown);
   function label() {
-    const r = rv(); if (!r) return '';
-    const tab = r.parentElement.querySelector('.rvq--tabs .rvq__c[aria-selected="true"] span, #kTabs .tab[aria-selected="true"], #rtabs .tab[aria-selected="true"]');
-    return tab ? tab.childNodes[0].textContent.trim() : 'Inbox';
+    if (cur && cur[0].startsWith('.rv')) {
+      const l = listOf(cur), tab = l && l.parentElement.parentElement.querySelector('.rvq--tabs .rvq__c[aria-selected="true"] span, #kTabs .tab[aria-selected="true"], #rtabs .tab[aria-selected="true"]');
+      if (tab) return tab.childNodes[0].textContent.trim();
+    }
+    const h = document.querySelector('main .head h1'); return h ? h.childNodes[0].textContent.trim() : 'Back';
   }
   function count() {
-    const r = rv(); if (!r) return '';
-    const rows = [...r.querySelectorAll(':scope > .list .items > .item')], at = rows.findIndex(x => x.classList.contains('is-sel'));
-    const n = r.parentElement.querySelector('#kInboxT .lhead__n, #oInboxT .lhead__n');
+    if (!cur || !cur[0].startsWith('.rv')) return '';
+    const l = listOf(cur); if (!l) return '';
+    const rows = [...l.querySelectorAll(':scope .items > .item')], at = rows.findIndex(x => x.classList.contains('is-sel'));
+    const n = l.querySelector('#kInboxT .lhead__n, #oInboxT .lhead__n');
     return at < 0 ? '' : (at + 1) + ' of ' + (n ? n.title || n.textContent : rows.length);
   }
   function paint() { if (bar) { bar.querySelector('b').textContent = label(); bar.querySelector('em').textContent = count(); } }
-  function open() {
+  function open(pr) {
     if (!mq.matches) return;
+    cur = pr;
     if (!bar) {
       bar = document.createElement('button'); bar.type = 'button'; bar.className = 'mback';
       bar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><b></b><em></em>';
@@ -1664,20 +1711,26 @@ const tagStack = (ts) => '<span class="tstack" aria-hidden="true">' + ts.slice(0
     }
     if (!document.body.classList.contains('m-det')) { document.body.classList.add('m-det'); try { history.pushState({ mdet: 1 }, ''); } catch (e) {} }
     paint(); window.dispatchEvent(new Event('resize'));
-    const r = rv(), d = r && r.querySelector(':scope > .detail'); if (d) { d.scrollTop = 0; const kb = d.querySelector('.kbody'); if (kb) kb.scrollTop = 0; }
+    const d = [...document.querySelectorAll(pr[1])][0]; if (d) { d.scrollTop = 0; const kb = d.querySelector('.kbody'); if (kb) kb.scrollTop = 0; }
   }
   function close() {
     document.body.classList.remove('m-det');
-    // back on the list, at the row you had open
-    const r = rv(), s = r && r.querySelector(':scope > .list .items > .item.is-sel'); if (s) s.scrollIntoView({ block: 'center' });
+    const l = cur && listOf(cur), s = l && l.querySelector('.is-sel, [aria-selected="true"], [aria-current="true"]'); if (s) s.scrollIntoView({ block: 'center' });
   }
+  // capture: decide before the page redraws the row
   document.addEventListener('click', (e) => {
     if (!mq.matches || document.body.classList.contains('m-det')) return;
-    const path = e.composedPath(), at = (sel) => path.some(x => x.matches && x.matches(sel));
-    if (!at('.items > .item') || !at('.rv > .list') || at('.bk, button, a, input, label, [role="button"]')) return;
-    setTimeout(open, 0);   // after the page has drawn the draft
-  }, true);   // capture: decide before the page redraws the row
-  document.addEventListener('keydown', (e) => { if (mq.matches && e.key === 'Enter' && e.target.closest && e.target.closest('.rv > .list .items > .item')) setTimeout(open, 0); });
+    const path = e.composedPath().filter(x => x.matches);
+    for (const pr of PAIRS) {
+      const li = path.findIndex(x => x.matches(pr[0])); if (li < 0) continue;
+      const row = path.findIndex(x => x.matches(pr[2])); if (row < 0 || row > li) return;
+      // a control inside the row (checkbox, source link, Try now…) does its own thing
+      const ctl = path.findIndex(x => x.matches('.bk, button, a, input, label, select, [role="button"]'));
+      if (ctl >= 0 && ctl < row) return;
+      setTimeout(() => open(pr), 0); return;
+    }
+  }, true);
+  document.addEventListener('keydown', (e) => { if (!mq.matches || e.key !== 'Enter' || !e.target.closest) return; const pr = PAIRS.find(p => e.target.closest(p[0] + ' ' + p[2]) || (e.target.matches(p[2]) && e.target.closest(p[0]))); if (pr) setTimeout(() => open(pr), 0); });
   // approving moves on to the next draft: keep the bar's "3 of 965" right
   new MutationObserver(() => { if (document.body.classList.contains('m-det')) requestAnimationFrame(paint); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
   window.addEventListener('popstate', () => { if (document.body.classList.contains('m-det')) close(); });
