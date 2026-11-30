@@ -498,6 +498,36 @@
     body.is-splitting,body.is-splitting *{cursor:col-resize!important;user-select:none!important}
   }
   @media (max-width:1000px){.rvsplit{display:none}}
+  /* phones: Inbox is list → draft → back, like Mail */
+  .mback{display:none}
+  @media (max-width:760px){
+    /* hidden tooltips and menus poking past the right edge must not widen the page */
+    html,body{overflow-x:clip}
+    .rv > .detail{display:none!important}
+    body.m-det{overflow:hidden}
+    body.m-det .rv > .detail{display:flex!important;flex-direction:column;position:fixed!important;inset:56px 0 0 0!important;z-index:70;width:auto!important;height:auto!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--panel);overflow:auto;overscroll-behavior:contain;top:56px!important}
+    body.m-det .rv > .detail > .kbody{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+    body.m-det .rv > .detail > .kfoot{flex:none;position:sticky;bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+    body.m-det .mback{display:flex;align-items:center;gap:6px;position:fixed;top:0;left:0;right:0;z-index:71;height:56px;padding:0 10px;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:.95rem;font-weight:600;text-align:left;cursor:pointer}
+    .rv > .detail .khead{flex-wrap:wrap;justify-content:flex-start!important;row-gap:8px;height:auto!important;min-height:0;padding:10px 16px!important}
+    .rv > .detail .khead > *{margin-left:0!important}
+    /* no keyboard on a phone: drop the shortcut hints, give the Polish box room */
+    .rv > .detail kbd,.rv > .detail .khw__ur{display:none!important}
+    .rv > .detail .kfoot{padding-left:16px!important;padding-right:16px!important}
+    .rv > .detail .khead .meta{display:none}
+    /* list screen: one header row, tabs you swipe sideways */
+    .head .kfs--head{display:none!important}
+    main.wrap > .kr > .head,main.wrap > .head{flex-wrap:wrap;row-gap:8px;padding:12px 16px 12px 68px!important}
+    .fab::after{display:none!important}
+    body.m-det .fab{display:none!important}
+    .head > .kmeter{order:5;width:100%;justify-content:flex-start}
+    .rvbar{padding:10px 0 10px!important}
+    .rvq.rvq--tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 16px;scroll-padding:0 16px;-webkit-overflow-scrolling:touch}
+    .rvq.rvq--tabs::-webkit-scrollbar{display:none}
+    .rvq.rvq--tabs > *{flex:none}
+    .mback svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .mback em{margin-left:auto;font-style:normal;font-weight:500;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  }
   .spin{display:inline-block;flex:none;width:14px;height:14px;border:0!important;border-radius:0;background:var(--color-bg-brand,#C63C54);vertical-align:-2px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;transform-origin:50% 100%;animation:lojoBounce .9s cubic-bezier(.4,0,.6,1) infinite}
   @keyframes lojoBounce{0%,100%{transform:translateY(0) scale(1.08,.9)}12%{transform:translateY(0) scale(1)}50%{transform:translateY(-38%) scale(.96,1.04)}88%{transform:translateY(0) scale(1)}}
   @keyframes spin{to{transform:rotate(360deg)}}
@@ -653,6 +683,12 @@
   .askp__head img{width:30px;height:30px;border-radius:22%}
   .askp__head b{display:block;font-size:.92rem}
   .askp__head span{display:block;font-size:.74rem;color:var(--muted)}
+  /* the title and its line take what's left; the buttons never sit on top of them */
+  .askp__head > .askp__id{flex:1 1 auto;min-width:0}
+  .askp__head > .askp__id > b,.askp__head > .askp__id > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .askp__head > .askp__id > span > span{display:inline}
+  .askp__head > .spacer{display:none}
+  .askp__head > .hbtn,.askp__head > lojo-mascot{flex:none}
   .askp__body{flex:1;display:flex;min-height:0}
   .askp__main{flex:1;display:flex;flex-direction:column;min-width:0}
   .askp__hist{display:none}
@@ -1007,7 +1043,12 @@
     .bar .text,.add{max-width:none}
     .card__head,.card__body{padding-inline:14px}
     .fab{right:14px;bottom:14px}
-    .askp{right:12px;left:12px;width:auto;bottom:84px}
+    /* phones: Ask lojo takes the whole screen, so there's nothing to expand */
+    .askp,.askp.is-full{inset:0!important;width:auto!important;height:auto!important;border-radius:0!important;border:0!important}
+    .askp__head{gap:6px;padding:10px 10px 10px 14px}
+    .askp__head .hbtn{width:38px;height:38px}
+    #askFull{display:none!important}
+    body.ask-open .fab{display:none!important}
     .toast{left:50%}
   }
   @media (max-width:520px){.pop.npop{width:calc(100vw - 24px)}}
@@ -2298,8 +2339,11 @@
   .ksk__load{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(250,250,250,.4),rgba(250,250,250,.85))}
   .ksk__det .ksk__lh{background:var(--panel)}
   .ksk__more{display:block!important;padding:0!important}
-  .kmore__lbl{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px 4px;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
-  .kmore__lbl .spin{width:16px;height:16px}
+  /* batch footer: "◌ Loading 51–100", quiet, centred */
+  .list .items > .kbatch{display:flex!important;align-items:center;justify-content:center;gap:8px;padding:22px 18px 28px!important;border:0!important;background:none!important;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;list-style:none}
+  .kbatch__ring{width:13px;height:13px;flex:none;border-radius:50%;border:1.6px solid var(--line-2);border-top-color:var(--muted);animation:kbatchSpin .8s linear infinite}
+  @keyframes kbatchSpin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.kbatch__ring{animation-duration:2.4s}}
   /* "Showing 100 of 965": sticks to the bottom of the list while you scroll; "All 965 shown" at the very end */
   .list .items > .kcount{position:sticky;bottom:14px;z-index:3;display:flex;justify-content:center;align-items:flex-end;height:0;overflow:visible;transition:opacity .15s ease;padding:0!important;border:0!important;list-style:none;pointer-events:none}
   .list .items > .kcount.is-off{opacity:0}
@@ -3485,6 +3529,53 @@ const tagStack = (ts) => '<span class="tstack" aria-hidden="true">' + ts.slice(0
   const go = () => { scan(); new MutationObserver(() => { clearTimeout(go._t); go._t = setTimeout(scan, 60); }).observe(document.body, { childList: true, subtree: true }); };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
 })();
+// phones: tapping a row opens the draft full screen; ← (or the phone's back) returns to the list
+(function mInbox() {
+  const mq = matchMedia('(max-width:760px)');
+  let bar = null;
+  const rv = () => [...document.querySelectorAll('.rv')].find(r => r.offsetParent || r.querySelector(':scope > .list').offsetParent);
+  function label() {
+    const r = rv(); if (!r) return '';
+    const tab = r.parentElement.querySelector('.rvq--tabs .rvq__c[aria-selected="true"] span, #kTabs .tab[aria-selected="true"], #rtabs .tab[aria-selected="true"]');
+    return tab ? tab.childNodes[0].textContent.trim() : 'Inbox';
+  }
+  function count() {
+    const r = rv(); if (!r) return '';
+    const rows = [...r.querySelectorAll(':scope > .list .items > .item')], at = rows.findIndex(x => x.classList.contains('is-sel'));
+    const n = r.parentElement.querySelector('#kInboxT .lhead__n, #oInboxT .lhead__n');
+    return at < 0 ? '' : (at + 1) + ' of ' + (n ? n.title || n.textContent : rows.length);
+  }
+  function paint() { if (bar) { bar.querySelector('b').textContent = label(); bar.querySelector('em').textContent = count(); } }
+  function open() {
+    if (!mq.matches) return;
+    if (!bar) {
+      bar = document.createElement('button'); bar.type = 'button'; bar.className = 'mback';
+      bar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><b></b><em></em>';
+      bar.setAttribute('aria-label', 'Back to the list');
+      bar.addEventListener('click', () => { history.state && history.state.mdet ? history.back() : close(); });
+      document.body.appendChild(bar);
+    }
+    if (!document.body.classList.contains('m-det')) { document.body.classList.add('m-det'); try { history.pushState({ mdet: 1 }, ''); } catch (e) {} }
+    paint(); window.dispatchEvent(new Event('resize'));
+    const r = rv(), d = r && r.querySelector(':scope > .detail'); if (d) { d.scrollTop = 0; const kb = d.querySelector('.kbody'); if (kb) kb.scrollTop = 0; }
+  }
+  function close() {
+    document.body.classList.remove('m-det');
+    // back on the list, at the row you had open
+    const r = rv(), s = r && r.querySelector(':scope > .list .items > .item.is-sel'); if (s) s.scrollIntoView({ block: 'center' });
+  }
+  document.addEventListener('click', (e) => {
+    if (!mq.matches || document.body.classList.contains('m-det')) return;
+    const path = e.composedPath(), at = (sel) => path.some(x => x.matches && x.matches(sel));
+    if (!at('.items > .item') || !at('.rv > .list') || at('.bk, button, a, input, label, [role="button"]')) return;
+    setTimeout(open, 0);   // after the page has drawn the draft
+  }, true);   // capture: decide before the page redraws the row
+  document.addEventListener('keydown', (e) => { if (mq.matches && e.key === 'Enter' && e.target.closest && e.target.closest('.rv > .list .items > .item')) setTimeout(open, 0); });
+  // approving moves on to the next draft: keep the bar's "3 of 965" right
+  new MutationObserver(() => { if (document.body.classList.contains('m-det')) requestAnimationFrame(paint); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('popstate', () => { if (document.body.classList.contains('m-det')) close(); });
+  mq.addEventListener('change', () => { if (!mq.matches) document.body.classList.remove('m-det'); });
+})();
 const KEY = 'lojo-poc-v2';
 function load() {
   try { const s = JSON.parse(sessionStorage.getItem(KEY)); if (s && s.v === 2) return s; } catch (e) {}
@@ -4341,7 +4432,7 @@ if (document.body.dataset.persona !== 'super') {
   };
   function meta() {
     const n = store().length;
-    $('askMeta').textContent = n ? 'Answers only from approved answers' : 'Nothing approved yet';
+    $('askMeta').textContent = n ? 'Approved answers only' : 'Nothing approved yet';
   }
   function welcome() {
     const s = store(), n = s.length, qs = s.map(x => x.q);
@@ -5252,10 +5343,9 @@ function prioIc(p, cls) {
         (!list.length && !filterEmpty(kprio, kasn, kq || kf.size || ksrc.size || ktags.size) ? '<li class="empty"><b>' + (kq || kf.size || kprio.size || kasn.size ? 'Nothing matches.' : ktag === 'all' ? 'Nothing here.' : 'No answers under this tag.') + '</b>' + (kq || kf.size || kprio.size || kasn.size ? 'Try other words or another filter.' : '') + '</li>' : '') +
         // infinite scroll: the next 50 load as you near the end
         // a live count while you scroll, then the loading row with the next range
-        // where you are: the number follows your scroll (see jumpState), then "All 965 shown" at the very end
-        (list.length > PAGE ? '<li class="kcount" aria-hidden="true" data-total="' + fmt(list.length) + '" data-sfx="' + (kq || kf.size || kprio.size || kasn.size || ksrc.size || ktags.size ? ' matching' : '') + '"><span><b>' + fmt(Math.min(shown, list.length)) + '</b> of ' + fmt(list.length) + '</span></li>' +
-          (list.length > shown ? '' : '<li class="kcount is-end" aria-hidden="true"><span>All <b>' + fmt(list.length) + '</b> shown</span></li>') : '') +
-        (list.length > shown ? '<li class="kmore kmore--auto ksk__more" aria-live="polite"><span class="kmore__lbl"><span class="spin" aria-hidden="true"></span>Loading ' + fmt(shown + 1) + '–' + fmt(Math.min(shown + PAGE, list.length)) + ' of ' + fmt(list.length) + '…</span>' + [86, 70].map(w => '<span class="ksk__row"><i class="skel skel--circle" style="width:22px;height:22px;flex:none"></i><span style="flex:1"><i class="skel skel--line" style="width:' + w + '%"></i><i class="skel skel--line" style="width:' + (w - 28) + '%"></i></span></span>').join('') + '</li>' : '');
+        // the very end of a long list
+        (list.length > PAGE && list.length <= shown ? '<li class="kcount is-end" aria-hidden="true"><span>All <b>' + fmt(list.length) + '</b> shown</span></li>' : '') +
+        (list.length > shown ? '<li class="kmore kmore--auto kbatch" aria-live="polite"><span class="kbatch__ring" aria-hidden="true"></span>Loading ' + fmt(shown + 1) + '–' + fmt(Math.min(shown + PAGE, list.length)) + '</li>' : '');
     }
     // To review: how many are being rewritten, and a way to see just those (and the ones just rewritten)
     if (ktab === 'open') { if (krew && !ITEMS.some(i => rewIds.has(i.id) && i.status === 'open')) krew = false; html = rewLine() + html; }
@@ -6201,15 +6291,6 @@ function prioIc(p, cls) {
     const L = $('kItems'), more = !!L.querySelector('.kmore--auto');
     root.querySelector('[data-jump="top"]').hidden = L.scrollTop < 240;
     root.querySelector('[data-jump="bottom"]').hidden = !more && L.scrollTop + L.clientHeight >= L.scrollHeight - 40;
-    // the count pill steps aside once the loading row (which says the same) is in view
-    const c = L.querySelector('.kcount:not(.is-end)'); if (!c) return;
-    c.classList.toggle('is-off', L.scrollTop + L.clientHeight > L.scrollHeight - 190);
-    // the last row you can see: binary search, rows are in order
-    const rows = L.querySelectorAll(':scope > .item'), edge = L.getBoundingClientRect().bottom - 24;
-    let lo = 0, hi = rows.length;
-    while (lo < hi) { const m = (lo + hi) >> 1; if (rows[m].getBoundingClientRect().top < edge) lo = m + 1; else hi = m; }
-    const t = '<b>' + Math.max(1, lo).toLocaleString('en-US') + '</b> of ' + c.dataset.total + c.dataset.sfx;
-    if (c.firstChild.innerHTML !== t) c.firstChild.innerHTML = t;
   }
   // re-draw keeping both scroll positions (the list and the open answer)
   function redrawKeep() {

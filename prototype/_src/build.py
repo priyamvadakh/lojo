@@ -3494,8 +3494,11 @@ REVIEW = dict(
   .ksk__load{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(250,250,250,.4),rgba(250,250,250,.85))}
   .ksk__det .ksk__lh{background:var(--panel)}
   .ksk__more{display:block!important;padding:0!important}
-  .kmore__lbl{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px 4px;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
-  .kmore__lbl .spin{width:16px;height:16px}
+  /* batch footer: "◌ Loading 51–100", quiet, centred */
+  .list .items > .kbatch{display:flex!important;align-items:center;justify-content:center;gap:8px;padding:22px 18px 28px!important;border:0!important;background:none!important;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;list-style:none}
+  .kbatch__ring{width:13px;height:13px;flex:none;border-radius:50%;border:1.6px solid var(--line-2);border-top-color:var(--muted);animation:kbatchSpin .8s linear infinite}
+  @keyframes kbatchSpin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.kbatch__ring{animation-duration:2.4s}}
   /* "Showing 100 of 965": sticks to the bottom of the list while you scroll; "All 965 shown" at the very end */
   .list .items > .kcount{position:sticky;bottom:14px;z-index:3;display:flex;justify-content:center;align-items:flex-end;height:0;overflow:visible;transition:opacity .15s ease;padding:0!important;border:0!important;list-style:none;pointer-events:none}
   .list .items > .kcount.is-off{opacity:0}
@@ -4946,10 +4949,9 @@ function prioIc(p, cls) {
         (!list.length && !filterEmpty(kprio, kasn, kq || kf.size || ksrc.size || ktags.size) ? '<li class="empty"><b>' + (kq || kf.size || kprio.size || kasn.size ? 'Nothing matches.' : ktag === 'all' ? 'Nothing here.' : 'No answers under this tag.') + '</b>' + (kq || kf.size || kprio.size || kasn.size ? 'Try other words or another filter.' : '') + '</li>' : '') +
         // infinite scroll: the next 50 load as you near the end
         // a live count while you scroll, then the loading row with the next range
-        // where you are: the number follows your scroll (see jumpState), then "All 965 shown" at the very end
-        (list.length > PAGE ? '<li class="kcount" aria-hidden="true" data-total="' + fmt(list.length) + '" data-sfx="' + (kq || kf.size || kprio.size || kasn.size || ksrc.size || ktags.size ? ' matching' : '') + '"><span><b>' + fmt(Math.min(shown, list.length)) + '</b> of ' + fmt(list.length) + '</span></li>' +
-          (list.length > shown ? '' : '<li class="kcount is-end" aria-hidden="true"><span>All <b>' + fmt(list.length) + '</b> shown</span></li>') : '') +
-        (list.length > shown ? '<li class="kmore kmore--auto ksk__more" aria-live="polite"><span class="kmore__lbl"><span class="spin" aria-hidden="true"></span>Loading ' + fmt(shown + 1) + '–' + fmt(Math.min(shown + PAGE, list.length)) + ' of ' + fmt(list.length) + '…</span>' + [86, 70].map(w => '<span class="ksk__row"><i class="skel skel--circle" style="width:22px;height:22px;flex:none"></i><span style="flex:1"><i class="skel skel--line" style="width:' + w + '%"></i><i class="skel skel--line" style="width:' + (w - 28) + '%"></i></span></span>').join('') + '</li>' : '');
+        // the very end of a long list
+        (list.length > PAGE && list.length <= shown ? '<li class="kcount is-end" aria-hidden="true"><span>All <b>' + fmt(list.length) + '</b> shown</span></li>' : '') +
+        (list.length > shown ? '<li class="kmore kmore--auto kbatch" aria-live="polite"><span class="kbatch__ring" aria-hidden="true"></span>Loading ' + fmt(shown + 1) + '–' + fmt(Math.min(shown + PAGE, list.length)) + '</li>' : '');
     }
     // To review: how many are being rewritten, and a way to see just those (and the ones just rewritten)
     if (ktab === 'open') { if (krew && !ITEMS.some(i => rewIds.has(i.id) && i.status === 'open')) krew = false; html = rewLine() + html; }
@@ -5895,15 +5897,6 @@ function prioIc(p, cls) {
     const L = $('kItems'), more = !!L.querySelector('.kmore--auto');
     root.querySelector('[data-jump="top"]').hidden = L.scrollTop < 240;
     root.querySelector('[data-jump="bottom"]').hidden = !more && L.scrollTop + L.clientHeight >= L.scrollHeight - 40;
-    // the count pill steps aside once the loading row (which says the same) is in view
-    const c = L.querySelector('.kcount:not(.is-end)'); if (!c) return;
-    c.classList.toggle('is-off', L.scrollTop + L.clientHeight > L.scrollHeight - 190);
-    // the last row you can see: binary search, rows are in order
-    const rows = L.querySelectorAll(':scope > .item'), edge = L.getBoundingClientRect().bottom - 24;
-    let lo = 0, hi = rows.length;
-    while (lo < hi) { const m = (lo + hi) >> 1; if (rows[m].getBoundingClientRect().top < edge) lo = m + 1; else hi = m; }
-    const t = '<b>' + Math.max(1, lo).toLocaleString('en-US') + '</b> of ' + c.dataset.total + c.dataset.sfx;
-    if (c.firstChild.innerHTML !== t) c.firstChild.innerHTML = t;
   }
   // re-draw keeping both scroll positions (the list and the open answer)
   function redrawKeep() {
