@@ -11366,6 +11366,18 @@ function boTools(o) {
   mark();
   return o;
 }
+// the invitation link: shown once, and emailed
+function boLink(c, again) {
+  let d = $('lnDlg'); if (!d) { d = document.createElement('dialog'); d.id = 'lnDlg'; d.className = 'dlg dlg--wide'; document.body.appendChild(d); d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }); }
+  const url = 'https://app-poc.lojo.ai/join/' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
+  d.innerHTML = '<div class="dlg__b" style="display:grid;gap:12px"><div><p class="label">' + esc(c.name) + '</p><h3>' + esc(c.admin.split(' ')[0]) + '’s invitation is on its way</h3></div>' +
+    '<p style="margin:0">' + (again ? 'A new link was made and emailed to ' : 'We emailed it to ') + esc(c.email) + '. It works once, for one day.' + (again ? ' The earlier link no longer works.' : '') + '</p>' +
+    '<div class="fld"><label for="lnUrl">Invitation link</label><div style="display:flex;gap:8px"><input class="text" id="lnUrl" readonly value="' + url + '" style="flex:1"><button class="btn btn--secondary" type="button" id="lnCopy">Copy</button></div><span class="fhint">Shown once. Copy it now if you want to send it yourself.</span></div></div>' +
+    '<div class="dlg__f"><button class="btn btn--primary" type="button" data-close>Done</button></div>';
+  d.showModal();
+  $('lnCopy').onclick = () => { try { navigator.clipboard.writeText(url); } catch (e) {} $('lnCopy').textContent = 'Copied'; };
+}
+const staffName = (id) => (ST.staff.find(x => x.id === id) || { name: 'Someone' }).name;
 const boHit = (q, ...xs) => !q || xs.some(x => String(x || '').toLowerCase().includes(q));
 const BO_TI = {
   all: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -11373,6 +11385,8 @@ const BO_TI = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   x: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
   login: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  off: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
 };
 """
 
@@ -11550,7 +11564,7 @@ SUPER = dict(
 """,
   body=r"""
     <div class="head head--bo">
-      <div><h1>Companies</h1><p>Every company on lojo, who owns it, and invitations still waiting. Log in to a workspace to help its team. Every login goes in the audit log.</p></div>
+      <div><h1>Companies</h1><p>Every company on lojo, its admin and its status. Open a company to give support access to its workspaces.</p></div>
       <span class="spacer"></span>
       <button class="btn btn--primary" id="inviteBtn" type="button">+ Invite company admin</button>
     </div>
@@ -11567,12 +11581,11 @@ SUPER = dict(
         <p style="margin:0">They set up the company, create workspaces and invite their team.</p>
         <div class="fgrid">
           <div class="fld"><label for="cName">Company name</label><input class="text" id="cName" autocomplete="off" placeholder="Skagen Maritime"><span class="ferr"></span></div>
-          <div class="fld"><label for="cDomain">Email domain</label><input class="text" id="cDomain" autocomplete="off" placeholder="skagenmaritime.no"><span class="ferr"></span></div>
           <div class="fld"><label for="oName">Admin name</label><input class="text" id="oName" autocomplete="off" placeholder="Tone Skagen"><span class="ferr"></span></div>
           <div class="fld"><label for="oEmail">Admin email</label><input class="text" id="oEmail" type="email" autocomplete="off" placeholder="tone@skagenmaritime.no"><span class="ferr"></span></div>
         </div>
       </div>
-      <div class="dlg__f"><button class="btn btn--secondary" type="button" data-close>Cancel</button><button class="btn btn--primary" type="submit">Send invitation</button></div>
+      <div class="dlg__f"><button class="btn btn--secondary" type="button" data-close>Cancel</button><button class="btn btn--primary" type="submit">Create invitation</button></div>
       </form>
     </dialog>
 
@@ -11595,7 +11608,7 @@ function render() {
       '<div class="cell"><b>' + esc(c.admin) + '</b><span>' + esc(c.email) + '</span></div>' +
       '<span class="num' + (pending ? ' is-none' : '') + '">' + (pending ? '—' : c.ws.length) + '</span>' +
       '<span class="num' + (pending ? ' is-none' : '') + '">' + (pending ? '—' : c.users) + '</span>' +
-      '<div class="rstat">' + (pending ? '<span class="badge badge--amber">Invited ' + esc(c.sent) + '</span><button class="btn btn--secondary" type="button" data-resend="' + c.id + '">Resend</button><button class="btn btn--ghost" type="button" data-revoke="' + c.id + '">Revoke</button>' : '<span class="badge badge--ok">Active</span>' + loginBtn(c)) + '</div></div>';
+      '<div class="rstat">' + (pending ? '<span class="badge badge--amber">Invited ' + esc(c.sent) + '</span><button class="btn btn--secondary" type="button" data-resend="' + c.id + '">Resend invitation</button><button class="btn btn--ghost" type="button" data-revoke="' + c.id + '">Revoke</button>' : '<span class="badge badge--ok">Active</span>') + '</div></div>';
   }).join('') : BT.q ? '<div class="bonone"><b>No companies match “' + esc(BT.q) + '”.</b>Try a name, domain or admin email.</div>' : '<div class="empty2"><b>Nothing here.</b>' + (cTab === 'invited' ? 'Every invited admin has accepted.' : 'Invite a company admin to get started.') + '</div>';
 }
 // support access: the super admin opens a workspace as its admin; every login is logged
@@ -11613,8 +11626,8 @@ function loginTo(c, ws) {
 }
 document.addEventListener('click', (e) => { if (!e.target.closest('.lin')) shutLogin(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shutLogin(); });
-function resend(c) { c.sent = 'just now'; plog('Resent the invitation to ' + c.admin + ' (' + c.name + ')', 'invite'); save(); render(); toast('Invitation resent to ' + c.email + '. The link works for 1 day.'); }
-function revoke(c) { ST.companies.splice(ST.companies.indexOf(c), 1); plog('Revoked the invitation for ' + c.name, 'revoke'); save(); render(); toast('Invitation to ' + c.name + ' revoked'); }
+function resend(c) { c.sent = 'just now'; plog('Resent the invitation to ' + c.admin + ' (' + c.name + ')', 'invite'); save(); render(); boLink(c, true); }
+async function revoke(c) { if (!(await confirmDlg('Revoke the invitation for ' + esc(c.name) + '?', 'The link stops working and ' + esc(c.name) + ' leaves the list. This is logged.', 'Revoke', true))) return; ST.companies.splice(ST.companies.indexOf(c), 1); plog('Revoked the invitation for ' + c.name, 'revoke'); save(); render(); toast('Invitation to ' + c.name + ' revoked'); }
 $('cList').addEventListener('click', (e) => {
   const r = e.target.closest('[data-resend]'), v = e.target.closest('[data-revoke]'), o = e.target.closest('[data-open]');
   const lb = e.target.closest('[data-login]'), lw = e.target.closest('[data-ws-login]');
@@ -11628,28 +11641,25 @@ $('cList').addEventListener('click', (e) => {
 $('cList').addEventListener('keydown', (e) => { const o = e.target.closest('[data-open]'); if (o && e.target === o && (e.key === 'Enter' || e.key === ' ') && e.target === o) { e.preventDefault(); location.href = 'company.html?id=' + o.dataset.open; } });
 
 // ---------- invite a company admin
-const dlg = $('invDlg'), F = ['cName', 'cDomain', 'oName', 'oEmail'];
+const dlg = $('invDlg'), F = ['cName', 'oName', 'oEmail'];
 const openInv = () => { $('invForm').reset(); F.forEach(id => fieldErr($(id), '')); dlg.showModal(); $('cName').focus(); };
 $('inviteBtn').addEventListener('click', openInv);
 if (new URLSearchParams(location.search).get('invite')) openInv();
 dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
 F.forEach(id => $(id).addEventListener('input', (e) => fieldErr(e.target, '')));
-// the domain fills in from the admin's email if left empty
-$('oEmail').addEventListener('blur', () => { const d = domainOf($('oEmail').value.trim()); if (d && !$('cDomain').value.trim()) $('cDomain').value = d; });
 $('invForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const v = Object.fromEntries(F.map(id => [id, $(id).value.trim()]));
-  const dom = v.cDomain.toLowerCase().replace(/^@/, ''), em = v.oEmail.toLowerCase();
-  const onLojo = ST.companies.find(c => c.domain === dom);
-  let ok = fieldErr($('cName'), v.cName ? '' : 'Enter the company name.');
-  ok = fieldErr($('cDomain'), !dom ? 'Enter the email domain.' : !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(dom) ? 'Use a domain like company.com.' : onLojo ? onLojo.name + ' already uses this domain.' : '') && ok;
+  const em = v.oEmail.toLowerCase(), dom = domainOf(em);
+  let ok = fieldErr($('cName'), !v.cName ? 'Enter the company name.' : ST.companies.some(c => c.name.toLowerCase() === v.cName.toLowerCase()) ? v.cName + ' is already on the list.' : '');
   ok = fieldErr($('oName'), v.oName ? '' : 'Enter the admin’s name.') && ok;
-  ok = fieldErr($('oEmail'), !em ? 'Enter the admin’s email.' : !validEmail(em) ? 'That doesn’t look like an email address.' : dom && domainOf(em) !== dom ? 'The email should end in @' + dom + '.' : '') && ok;
+  ok = fieldErr($('oEmail'), !em ? 'Enter the admin’s email.' : !validEmail(em) ? 'That doesn’t look like an email address.' : '') && ok;
   if (!ok) { document.querySelector('#invForm .is-bad').focus(); return; }
-  ST.companies.push({ id: 'c' + Date.now(), name: v.cName, domain: dom, admin: v.oName, email: em, ws: [], users: 0, status: 'invited', sent: 'just now' });
+  const nc = { id: 'c' + Date.now(), name: v.cName, domain: dom, admin: v.oName, email: em, ws: [], users: 0, status: 'invited', sent: 'just now' };
+  ST.companies.push(nc);
   plog('Invited ' + v.oName + ' as admin of ' + v.cName, 'invite');
   save(); dlg.close(); cTab = 'invited'; render();
-  toast('Invitation sent to ' + em);
+  boLink(nc);
 });
 render();
 """)
@@ -11996,7 +12006,9 @@ PLATFORM = dict(
   .hello h1{font-family:var(--display);font-weight:700;font-size:1.55rem;letter-spacing:-.02em;margin:0;color:#862437}
   .hello p{margin:2px 0 0;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
-  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:22px}
+  @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}}
   .kpi{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:center}
   .kpi small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .kpi b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.15;margin:6px 0 2px}
@@ -12042,11 +12054,12 @@ function render() {
   $('pKpis').innerHTML = [
     ['Active companies', act.length, inv.length + ' invitation' + (inv.length === 1 ? '' : 's') + ' open'],
     ['People', people, 'in ' + ws + ' workspaces'],
-    ['Approved answers', sum(2), 'from ' + sum(0) + ' documents'],
+    ['Documents', sum(0), 'read this month'],
+    ['Approved answers', sum(2), 'reviewed by a person'],
     ['Ask lojo questions', sum(3), 'this month'],
-    ['Processing cost', '$' + (sum(0) * 1.84).toFixed(2), '$1.84 per item read · lojo only'],
+    ['Processing cost', '$' + (sum(0) * 1.84).toFixed(2), '$1.84 per item read'],
   ].map(([l, n, sub]) => '<div class="kpi"><small>' + l + '</small><b>' + n + '</b><span>' + sub + '</span></div>').join('');
-  $('pTable').innerHTML = '<thead><tr><th>Company</th><th>People</th><th>Documents</th><th>Approved</th><th>Questions</th><th>Cost</th></tr></thead><tbody>' +
+  $('pTable').innerHTML = '<thead><tr><th>Company</th><th>People</th><th>Documents</th><th>Approved answers</th><th>Ask lojo questions</th><th>Processing cost</th></tr></thead><tbody>' +
     ST.companies.map((c, i) => { const u = CO_USAGE[c.id], p = c.status === 'invited';
       return '<tr class="is-click" data-open="' + c.id + '"><td><div class="who"><span class="av av--org ' + tone(c.name) + '">' + ini(c.name) + '</span><div><b>' + esc(c.name) + '</b><span>' + (p ? 'Invited ' + esc(c.sent) : esc(c.domain)) + '</span></div></div></td>' +
         [p ? '—' : c.users, u ? u[0] : '—', u ? u[2] : '—', u ? u[3] : '—', u ? '$' + (u[0] * 1.84).toFixed(2) : '—'].map(v => '<td>' + v + '</td>').join('') + '</tr>'; }).join('') + '</tbody>';
@@ -12060,6 +12073,19 @@ render();
 COMPANY = dict(
   active='companies', title='Company', persona='super',
   css=ADMIN_CSS + BO_CSS + r"""
+  .kpis--4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media (max-width:700px){.kpis--4{grid-template-columns:repeat(2,1fr)}}
+  .cws{list-style:none;margin:0;padding:0;display:grid}
+  .cws__r{padding:14px 0;border-top:1px solid var(--line)}.cws__r:first-child{border-top:0;padding-top:4px}
+  .cws__h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cws__u{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .cws__u li{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 4px 0 4px;border-radius:999px;border:1px solid var(--line-2);font-size:.8rem;font-weight:600}
+  .cws__u .av{width:22px;height:22px;min-width:22px;font-size:.66rem;display:inline-grid;place-items:center;line-height:1;padding:0;border-radius:50%}.cws__u .dx{width:22px;height:22px;font-size:.9rem}
+  .cws__g{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.cws__g select{height:34px;max-width:220px}
+  .lnk{border:0;background:none;padding:0;margin-top:8px;font:inherit;font-size:.82rem;font-weight:600;color:var(--brand,#C63C54);cursor:pointer}
+  .cppl{list-style:none;margin:0;padding:0;display:grid}
+  .cppl li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.cppl li:first-child{border-top:0}
+  .cppl b{display:block;font-size:.88rem}.cppl span{font-size:.78rem;color:var(--muted)}
+  .cppl__ws{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.cppl__ws .wsc{color:var(--ink)}
   .bobody--pad{padding:22px 24px 40px}
   .bobody--pad .sec{margin:0 0 14px;padding:16px 18px;border:1px solid var(--color-border-list,var(--line));border-radius:14px;background:var(--panel);box-shadow:none}
   .bobody--pad .sec h2{font:600 14px/1.4 var(--body);letter-spacing:0;margin:0 0 10px}
@@ -12103,31 +12129,40 @@ COMPANY = dict(
     </div>
     <div class="bobody bobody--pad" id="cBody"></div>
 """,
-  js=ADMIN_JS + r"""
+  js=ADMIN_JS + BO_JS + r"""
 const c = ST.companies.find(x => x.id === new URLSearchParams(location.search).get('id')) || ST.companies[0];
 // counts only: super admins never see a company's sources, drafts or answers
-const USAGE = CO_USAGE;
+const ME = 's1';
+const sup = (w) => ST.support[c.id + '|' + w] || (ST.support[c.id + '|' + w] = []);
+const active = () => ST.staff.filter(x => x.state === 'active');
+let giving = null;
 function render() {
-  const pending = c.status === 'invited', u = USAGE[c.id] || [0, 0, 0, 0];
+  const pending = c.status === 'invited', u = CO_USAGE[c.id] || [0, 0, 0, 0, 0], ppl = CO_PEOPLE[c.id] || [];
   document.title = c.name + ' · lojo';
   $('cName').textContent = c.name;
-  $('cSub').innerHTML = esc(c.domain) + ' · ' + (pending ? '<span class="badge badge--amber">Invited ' + esc(c.sent) + '</span>' : '<span class="badge badge--ok">Active</span> since ' + esc(c.since));
+  $('cSub').innerHTML = esc(c.domain) + ' · ' + (pending ? '<span class="badge badge--amber">Invited ' + esc(c.sent) + '</span>' : '<span class="badge badge--ok">Active</span> since ' + esc(c.since) + ' · ' + c.ws.length + ' workspace' + (c.ws.length === 1 ? '' : 's') + ' · ' + ppl.length + ' people');
   $('cActs').innerHTML = pending ? '<button class="btn btn--ghost" type="button" data-act="revoke">Revoke</button><button class="btn btn--secondary" type="button" data-act="resend">Resend invitation</button>' : '';
-  $('cBody').innerHTML = (pending ? '<div class="sec"><div class="empty2"><b>Waiting for ' + esc(c.admin) + ' to accept.</b>Workspaces, people and usage show up once they set up ' + esc(c.name) + '. The link works for 1 day.</div></div>' :
-    '<div class="kpis" style="margin-bottom:22px">' + [[c.ws.length, 'Workspaces'], [c.users, 'People'], [u[0], 'Documents'], [u[2], 'Approved answers']].map(([n, l]) => '<div class="kpi"><b>' + n + '</b><span>' + l + '</span></div>').join('') + '</div>') +
+  if (pending) { $('cBody').innerHTML = '<div class="sec"><div class="empty2"><b>Waiting for ' + esc(c.admin) + ' to accept.</b>Workspaces, people and usage show up once they set up ' + esc(c.name) + '. The link works once, for one day.</div></div><section class="sec"><h2>History</h2>' + hist() + '</section>'; return; }
+  const cost = u[0] * 1.84;
+  $('cBody').innerHTML =
+    '<div class="kpis kpis--4" style="margin-bottom:22px">' + [[c.ws.length, 'Workspaces'], [ppl.length, 'People'], [u[0], 'Items read this month'], [u[2], 'Approved answers']].map(([n, l]) => '<div class="kpi"><b>' + n + '</b><span>' + l + '</span></div>').join('') + '</div>' +
     '<div class="cgrid"><div>' +
-      '<section class="sec"><h2>Admin</h2><div class="who"><span class="av av--p ' + tone(c.admin) + '">' + ini(c.admin) + '</span><div><b>' + esc(c.admin) + ' <span class="badge badge--rose">Admin</span></b><span>' + esc(c.email) + '</span></div></div></section>' +
-      (pending ? '' : '<section class="sec"><h2>Workspaces</h2><div class="wsl">' + c.ws.map(w => '<span class="wsc">' + esc(w) + '</span>').join('') + '</div></section>' +
-      '<section class="sec"><h2>Processing cost <span class="rhelp" style="font-weight:500">· lojo only, metered on every model call</span></h2><div>' +
-        '<div class="srow"><div><b>Items read</b><span>Documents, emails, pages and calls</span></div><b>' + u[0] + '</b></div>' +
-        '<div class="srow"><div><b>Total so far</b><span>Indexing, question finding, drafting, rewrites and Ask lojo</span></div><b>$' + (u[0] * 1.84).toFixed(2) + '</b></div>' +
-        '<div class="srow"><div><b>Per item read</b><span>Average</span></div><b>$1.84</b></div></div></section>' +
-      '<section class="sec"><h2>Usage this month</h2><div>' +
-        '<div class="srow"><div><b>Questions found</b><span>From their documents</span></div><b>' + u[1] + '</b></div>' +
-        '<div class="srow"><div><b>Approved answers</b><span>Reviewed by a person</span></div><b>' + u[2] + '</b></div>' +
-        '<div class="srow"><div><b>Ask lojo questions</b><span>From their team</span></div><b>' + u[3] + '</b></div></div></section>') +
+      '<section class="sec"><h2>Workspaces <span class="rhelp" style="font-weight:500">· support access</span></h2><ul class="cws">' + c.ws.map(w => {
+        const ids = sup(w), mine = ids.includes(ME), left = active().filter(x => !ids.includes(x.id));
+        return '<li class="cws__r"><div class="cws__h"><b>' + esc(w) + '</b>' +
+          (mine ? '<a class="btn btn--secondary btn--sm" href="dashboard.html?as=admin" data-open-ws="' + esc(w) + '">Open workspace ↗</a>' : '') + '</div>' +
+          (ids.length ? '<ul class="cws__u">' + ids.map(id => '<li><span class="av av--p ' + tone(staffName(id)) + '">' + ini(staffName(id)) + '</span>' + esc(staffName(id)) + (id === ME ? ' <span class="rhelp">(you)</span>' : '') + '<button class="dx" type="button" aria-label="Remove ' + esc(staffName(id)) + '’s access" data-rm="' + esc(w) + '|' + id + '">×</button></li>').join('') + '</ul>' : '<p class="rhelp" style="margin:6px 0 0">No user has access</p>') +
+          (giving === w ? (left.length ? '<div class="cws__g"><select class="text" id="giveSel">' + left.map(x => '<option value="' + x.id + '">' + esc(x.name) + (x.id === ME ? ' (you)' : '') + '</option>').join('') + '</select><button class="btn btn--primary btn--sm" type="button" data-give-go="' + esc(w) + '">Give access</button><button class="btn btn--ghost btn--sm" type="button" data-give-x>Cancel</button></div>' : '<p class="rhelp" style="margin:8px 0 0">Every active user has access already.</p>')
+            : '<button class="lnk" type="button" data-give="' + esc(w) + '">+ Give access</button>') + '</li>';
+      }).join('') + '</ul><p class="rhelp" style="margin:10px 0 0">Support access lets a lojo user work inside the workspace. The customer doesn’t see it. Every change is in the audit log.</p></section>' +
+      '<section class="sec"><h2>People <span class="rhelp" style="font-weight:500">· read only; ' + esc(c.name) + ' changes access in lojo</span></h2>' + (ppl.length ? '<ul class="cppl">' + ppl.map(([n, e, r, ws]) => '<li><span class="av av--p ' + tone(n) + '">' + ini(n) + '</span><div><b>' + esc(n) + (r === 'Admin' ? ' <span class="badge badge--rose">Company admin</span>' : '') + '</b><span>' + esc(e) + '</span><span class="cppl__ws">' + ws.map(([w, wr]) => '<span class="wsc">' + esc(w) + ' · ' + wr + '</span>').join('') + '</span></div></li>').join('') + '</ul>' : '<p class="rhelp">Nobody has joined yet.</p>') + '</section>' +
     '</div><div>' +
-      '<section class="sec"><h2>Privacy</h2><div class="lock"><span>🔒</span><span>Sources, drafts and answers belong to ' + esc(c.name) + '. lojo staff see counts only.</span></div></section>' +
+      '<section class="sec"><h2>Usage this month</h2><div>' +
+        '<div class="srow"><div><b>Items read</b><span>Documents, emails, pages and calls</span></div><b>' + u[0] + '</b></div>' +
+        '<div class="srow"><div><b>Questions found</b><span>' + u[1] + ' from their documents, ' + u[4] + ' from their team</span></div><b>' + (u[1] + u[4]) + '</b></div>' +
+        '<div class="srow"><div><b>Approved answers</b><span>Reviewed by a person</span></div><b>' + u[2] + '</b></div>' +
+        '<div class="srow"><div><b>Ask lojo questions</b><span>From their team</span></div><b>' + u[3] + '</b></div>' +
+        '<div class="srow"><div><b>Processing cost</b><span>Total so far · $' + (u[0] ? (cost / u[0]).toFixed(2) : '0.00') + ' per item read on average. Indexing, question finding, drafting, rewrites and Ask lojo</span></div><b>$' + cost.toFixed(2) + '</b></div></div></section>' +
       '<section class="sec"><h2>History</h2>' + hist() + '</section>' +
     '</div></div>';
 }
@@ -12135,9 +12170,16 @@ function hist() {
   const L = ST.platformLog.filter(x => x.msg.includes(c.name));
   return L.length ? '<ul class="alog">' + L.map(x => '<li><b>' + esc(x.msg) + '</b><span>' + esc(x.by) + ' · ' + esc(x.at) + '</span></li>').join('') + '</ul>' : '<p class="rhelp">Nothing yet.</p>';
 }
+$('cBody').addEventListener('click', async (e) => {
+  const g = e.target.closest('[data-give]'); if (g) { giving = g.dataset.give; render(); const s = $('giveSel'); if (s) s.focus(); return; }
+  if (e.target.closest('[data-give-x]')) { giving = null; render(); return; }
+  const go = e.target.closest('[data-give-go]'); if (go) { const w = go.dataset.giveGo, id = $('giveSel').value; sup(w).push(id); giving = null; plog('Gave ' + staffName(id) + ' support access to ' + w + ' (' + c.name + ')', 'access'); save(); render(); toast(staffName(id) + ' can open ' + w + ' now'); return; }
+  const rm = e.target.closest('[data-rm]'); if (rm) { const [w, id] = rm.dataset.rm.split('|'); const L = sup(w); L.splice(L.indexOf(id), 1); plog('Removed ' + staffName(id) + '’s support access to ' + w + ' (' + c.name + ')', 'access'); save(); render(); toast(staffName(id) + '’s access to ' + w + ' removed'); return; }
+  const op = e.target.closest('[data-open-ws]'); if (op) { plog('Opened ' + op.dataset.openWs + ' (' + c.name + ') with support access', 'access'); save(); }
+});
 $('cActs').addEventListener('click', async (e) => {
   const a = e.target.closest('[data-act]'); if (!a) return;
-  if (a.dataset.act === 'resend') { c.sent = 'just now'; plog('Resent the invitation to ' + c.admin + ' (' + c.name + ')', 'invite'); save(); render(); toast('Invitation resent to ' + c.email); }
+  if (a.dataset.act === 'resend') { c.sent = 'just now'; plog('Resent the invitation to ' + c.admin + ' (' + c.name + ')', 'invite'); save(); render(); boLink(c, true); }
   if (a.dataset.act === 'revoke' && await confirmDlg('Revoke the invitation for ' + esc(c.name) + '?', 'The link stops working and ' + esc(c.name) + ' leaves the list. This is logged.', 'Revoke', true)) {
     ST.companies.splice(ST.companies.indexOf(c), 1); plog('Revoked the invitation for ' + c.name, 'revoke'); save(); location.href = 'superadmin.html';
   }
@@ -12154,18 +12196,20 @@ AUDIT = dict(
 """,
   body=r"""
     <div class="head head--bo">
-      <div><h1>Audit log</h1><p>Everything done in this admin area: who did it and when. Entries can’t be edited or deleted.</p></div>
+      <div><h1>Audit log</h1><p>Every invitation, resend, revoke, company activation, user change and support-access change, with who and when. Entries never change.</p></div>
     </div>
     <div class="utabs" id="lTabs" role="tablist" aria-label="Filter"></div>
     <div class="bobody"><section class="sec">
       <div class="rhead lrow" id="lHead"><span>What happened</span><span>Who</span><span>When</span></div>
       <div class="roster" id="lList"></div>
+      <div style="text-align:center;padding:16px 0" id="lMoreW" hidden><button class="btn btn--secondary btn--sm" type="button" id="lMore">Show older entries</button></div>
     </section></div>
 """,
   js=ADMIN_JS + BO_JS + r"""
-const KINDS = { all: 'All', invite: 'Invitations', accept: 'Accepted', revoke: 'Revoked', login: 'Workspace logins' };
-const KIC = { all: BO_TI.all, invite: BO_TI.mail, accept: BO_TI.ok, revoke: BO_TI.x, login: BO_TI.login };
-let f = 'all';
+const KINDS = { all: 'All', invite: 'Invitations', accept: 'Accepted', revoke: 'Revoked', access: 'Workspace access', user: 'Users' };
+const KIC = { all: BO_TI.all, invite: BO_TI.mail, accept: BO_TI.ok, revoke: BO_TI.x, access: BO_TI.login, user: BO_TI.user };
+ST.platformLog.forEach(x => { if (x.kind === 'login') x.kind = 'access'; });
+let f = 'all', shown = 10;
 const BT = boTools({ placeholder: 'Search the log…', sort: 'new', onChange: () => render(), filterTitle: 'Who',
   sorts: [['new', 'Newest first'], ['old', 'Oldest first']],
   filters: () => [['all', 'Everyone', ST.platformLog.length]].concat([...new Set(ST.platformLog.map(x => x.by))].map(w => [w, w, ST.platformLog.filter(x => x.by === w).length])) });
@@ -12175,10 +12219,116 @@ function render() {
   let list = (f === 'all' ? L : L.filter(x => x.kind === f)).filter(x => (BT.filter === 'all' || x.by === BT.filter) && boHit(BT.q, x.msg, x.by));
   if (BT.sort === 'old') list = list.slice().reverse();
   $('lHead').hidden = !list.length;
+  $('lMoreW').hidden = list.length <= shown; list = list.slice(0, shown);
   $('lList').innerHTML = list.length ? list.map(x => '<div class="rrow2 lrow"><div class="cell"><b>' + esc(x.msg) + '</b><span>' + esc(KINDS[x.kind] || 'Change') + '</span></div><span>' + esc(x.by) + '</span><span class="rhelp">' + esc(x.at) + '</span></div>').join('')
-    : BT.q || BT.filter !== 'all' ? '<div class="bonone"><b>Nothing matches.</b>Try other words or clear the filter.</div>' : '<div class="empty2"><b>Nothing here yet.</b>Actions in Companies show up here.</div>';
+    : BT.q || BT.filter !== 'all' ? '<div class="bonone"><b>Nothing matches.</b>Try other words or clear the filter.</div>' : '<div class="empty2"><b>Nothing here yet.</b>Actions in Companies and Users show up here.</div>';
 }
+$('lMore').addEventListener('click', () => { shown += 10; render(); });
 render();
+""")
+
+
+# ============================================================ CONSOLE: users and roles (spec D)
+CUSERS = dict(
+  active='cusers', title='Users', persona='super',
+  css=ADMIN_CSS + BO_CSS + r"""
+  .urow{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.1fr) auto}
+""",
+  body=r"""
+    <div class="head head--bo">
+      <div><h1>Users</h1><p>lojo staff who run the console. Each one signs in with their lojo Google account and sees every company. The first one is named at deploy.</p></div>
+      <span class="spacer"></span>
+      <button class="btn btn--primary" id="addBtn" type="button">+ Add user</button>
+    </div>
+    <div class="utabs" id="uTabs" role="tablist" aria-label="Users"></div>
+    <div class="bobody"><section class="sec">
+      <div class="rhead urow" id="uHead"><span>User</span><span>State</span><span>Added</span><span></span></div>
+      <div class="roster" id="uList"></div>
+    </section></div>
+    <dialog class="dlg" id="addDlg" aria-labelledby="addT">
+      <form id="addForm" novalidate>
+      <div class="dlg__b" style="display:grid;gap:14px">
+        <div><h3 id="addT">Add user</h3><p style="margin:0">They sign in to the console with their lojo Google account and see every company.</p></div>
+        <div class="fld"><label for="uName">Name</label><input class="text" id="uName" autocomplete="off" placeholder="Ingrid Aas"><span class="ferr"></span></div>
+        <div class="fld"><label for="uEmail">lojo email</label><input class="text" id="uEmail" type="email" autocomplete="off" placeholder="ingrid@lojo.ai"><span class="ferr"></span></div>
+      </div>
+      <div class="dlg__f"><button class="btn btn--secondary" type="button" data-close>Cancel</button><button class="btn btn--primary" type="submit">Add user</button></div>
+      </form>
+    </dialog>
+""",
+  js=ADMIN_JS + BO_JS + r"""
+const ME = 's1';
+const STATE = { active: ['Active', 'ok'], pending: ['Not signed in yet', 'amber'], disabled: ['Disabled', 'muted'] };
+let tab = 'all';
+const BT = boTools({ placeholder: 'Search users…', sort: 'az', onChange: () => render(), sorts: [['az', 'Name A–Z'], ['new', 'Newest first']] });
+const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+function render() {
+  const L = ST.staff, n = (k) => L.filter(x => x.state === k).length, lastActive = n('active') === 1;
+  boTabs($('uTabs'), [['all', 'All', L.length, BO_TI.all], ['active', 'Active', n('active'), BO_TI.ok], ['pending', 'Not signed in yet', n('pending'), BO_TI.mail], ['disabled', 'Disabled', n('disabled'), BO_TI.off]], tab, (k) => { tab = k; render(); });
+  let list = L.filter(x => (tab === 'all' || x.state === tab) && boHit(BT.q, x.name, x.email));
+  list = BT.sort === 'new' ? list.slice().reverse() : list.slice().sort((a, b) => a.name.localeCompare(b.name));
+  $('uHead').hidden = !list.length;
+  $('uList').innerHTML = list.length ? list.map(x => {
+    const lock = x.state === 'active' && lastActive;
+    return '<div class="rrow2 urow"><div class="who"><span class="av av--p ' + tone(x.name) + '">' + ini(x.name) + '</span><div><b>' + esc(x.name) + (x.id === ME ? ' <span class="rhelp">(you)</span>' : '') + '</b><span>' + esc(x.email) + '</span></div></div>' +
+      '<span><span class="badge badge--' + STATE[x.state][1] + '">' + STATE[x.state][0] + '</span></span>' +
+      '<div class="cell"><b>' + esc(x.by) + '</b><span>' + esc(x.at) + '</span></div>' +
+      '<div class="rstat">' + (x.state === 'disabled' ? '<button class="btn btn--secondary btn--sm" type="button" data-on="' + x.id + '">Enable</button>'
+        : '<button class="btn btn--ghost btn--sm" type="button" data-off="' + x.id + '"' + (lock ? ' disabled title="The last active user can’t be disabled."' : '') + '>Disable</button>') + '</div></div>';
+  }).join('') : BT.q ? '<div class="bonone"><b>No users match “' + esc(BT.q) + '”.</b>Try a name or email.</div>' : '<div class="empty2"><b>Nobody here.</b>Pick another tab.</div>';
+}
+function enable(x) { x.state = 'pending'; x.by = staffName(ME); x.at = today(); plog('Enabled ' + x.name + ' again', 'user'); save(); render(); toast(x.name + ' is enabled again. They sign in with their lojo Google account.'); }
+$('uList').addEventListener('click', async (e) => {
+  const on = e.target.closest('[data-on]'); if (on) return enable(ST.staff.find(x => x.id === on.dataset.on));
+  const off = e.target.closest('[data-off]'); if (!off || off.disabled) return;
+  const x = ST.staff.find(y => y.id === off.dataset.off);
+  if (ST.staff.filter(y => y.state === 'active').length === 1 && x.state === 'active') { toast('The last active user can’t be disabled.'); return; }
+  const n = Object.values(ST.support).filter(l => l.includes(x.id)).length;
+  if (!(await confirmDlg('Disable ' + esc(x.name) + '?', 'They can’t sign in to the console any more' + (n ? ', and their support access to ' + n + ' workspace' + (n === 1 ? '' : 's') + ' ends' : '') + '. This is logged.', 'Disable', true))) return;
+  x.state = 'disabled'; Object.keys(ST.support).forEach(k => { ST.support[k] = ST.support[k].filter(id => id !== x.id); });
+  plog('Disabled ' + x.name, 'user'); save(); render(); toast(x.name + ' is disabled' + (n ? '. Their support access ended everywhere.' : ''));
+});
+const dlg = $('addDlg');
+$('addBtn').addEventListener('click', () => { $('addForm').reset(); ['uName', 'uEmail'].forEach(id => fieldErr($(id), '')); dlg.showModal(); $('uName').focus(); });
+dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+['uName', 'uEmail'].forEach(id => $(id).addEventListener('input', (e) => fieldErr(e.target, '')));
+$('addForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nm = $('uName').value.trim(), em = $('uEmail').value.trim().toLowerCase(), had = ST.staff.find(x => x.email === em);
+  let ok = fieldErr($('uName'), nm ? '' : 'Enter their name.');
+  ok = fieldErr($('uEmail'), !em ? 'Enter their lojo email.' : !validEmail(em) ? 'That doesn’t look like an email address.' : domainOf(em) !== 'lojo.ai' ? 'Use their lojo email, ending in @lojo.ai.' : had && had.state !== 'disabled' ? 'Already a user.' : '') && ok;
+  if (!ok) { dlg.querySelector('.is-bad').focus(); return; }
+  dlg.close();
+  if (had) { tab = 'all'; return enable(had); }
+  ST.staff.push({ id: 's' + Date.now(), name: nm, email: em, role: 'super', status: 'member', state: 'pending', by: staffName(ME), at: today() });
+  plog('Added ' + nm, 'user'); save(); tab = 'all'; render(); toast(nm + ' is added. They sign in with their lojo Google account.');
+});
+render();
+""")
+
+CROLES = dict(
+  active='croles', title='Roles', persona='super',
+  css=ADMIN_CSS + BO_CSS + r"""
+  .rolec{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:18px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);max-width:760px}
+  .rolec h2{margin:0 0 4px;font-size:1rem}.rolec p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.5}
+  .rolec__ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#FFF0E8;color:#8A4B2F}
+  .rolec__ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .rolec__who{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .rolec__who span.wsc{gap:6px}
+""",
+  body=r"""
+    <div class="head head--bo">
+      <div><h1>Roles</h1><p>What each user may do in the console. Admin is the only role for now; every user has it.</p></div>
+    </div>
+    <div class="bobody bobody--pad" id="rBody"></div>
+""",
+  js=ADMIN_JS + BO_JS + r"""
+const on = ST.staff.filter(x => x.state !== 'disabled');
+$('rBody').innerHTML = '<div class="rolec"><span class="rolec__ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>' +
+  '<div><h2>Admin</h2><p>Everything in the console: companies and their invitations, workspace access, users and the audit log.</p>' +
+  '<div class="rolec__who">' + on.map(x => '<span class="wsc">' + esc(x.name) + '</span>').join('') + '</div></div>' +
+  '<span class="badge badge--muted">' + on.length + ' user' + (on.length === 1 ? '' : 's') + '</span></div>' +
+  '<p class="rhelp" style="margin:14px 0 0;max-width:760px">More roles may come later. A disabled user has no role until they’re enabled again in <a href="users.html">Users</a>.</p>';
 """)
 
 ACCOUNT = dict(
@@ -13013,7 +13163,7 @@ else render();
 import hashlib
 # version stamp for the Drapewell data files: changes whenever they are regenerated
 DWV = hashlib.md5(b''.join(open(os.path.join(OUT, 'assets', f), 'rb').read() for f in ('drapewell-review.js', 'drapewell-questions.js'))).hexdigest()[:8]
-PAGES = {'readout': RO_PAGE, 'emails': EMAILS_PAGE, 'platform': PLATFORM, 'superadmin': SUPER, 'company': COMPANY, 'auditlog': AUDIT, 'account': ACCOUNT, 'people': PEOPLE, 'settings': SETTINGS, 'states': STATES, 'dashboard': OVERVIEW, 'sources': DOCUMENTS, 'insights': QUESTIONS_PAGE, 'build': REVIEW, 'distribute': APPROVED, 'chat': CHAT, 'knowledge': READOUT, 'sops': SOPS, 'activity': ACTIVITY}
+PAGES = {'readout': RO_PAGE, 'emails': EMAILS_PAGE, 'platform': PLATFORM, 'superadmin': SUPER, 'users': CUSERS, 'roles': CROLES, 'company': COMPANY, 'auditlog': AUDIT, 'account': ACCOUNT, 'people': PEOPLE, 'settings': SETTINGS, 'states': STATES, 'dashboard': OVERVIEW, 'sources': DOCUMENTS, 'insights': QUESTIONS_PAGE, 'build': REVIEW, 'distribute': APPROVED, 'chat': CHAT, 'knowledge': READOUT, 'sops': SOPS, 'activity': ACTIVITY}
 for name, p in PAGES.items():
     html = page(p['active'], p['title'], p['css'], p['body'], p['js'], p.get('desc', ''), p.get('persona', 'admin')).replace('__DWV__', DWV)
     with open(os.path.join(OUT, name + '.html'), 'w') as f:

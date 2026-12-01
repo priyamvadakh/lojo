@@ -1861,23 +1861,43 @@ const PEOPLE_SEED = () => [
 ];
 const COMPANIES_SEED = () => [
   { id: 'c1', name: 'Oslo', domain: 'oslo.com', admin: 'Eric Ouisse', email: 'eric@oslo.com', ws: ['Oslo', 'Oslo — Sandbox'], users: 5, status: 'active', since: '9 Sep' },
-  { id: 'c2', name: 'Fjord Health', domain: 'fjordhealth.no', admin: 'Ingrid Solberg', email: 'ingrid@fjordhealth.no', ws: ['Clinics', 'Patient services'], users: 9, status: 'active', since: '21 Aug' },
-  { id: 'c3', name: 'Aurora Energy', domain: 'auroraenergy.no', admin: 'Lena Berg', email: 'lena.berg@auroraenergy.no', ws: ['Customer care', 'Field', 'Billing', 'Trading', 'HR'], users: 31, status: 'active', since: '2 Jul' },
+  { id: 'c2', name: 'Fjord Health', domain: 'fjordhealth.no', admin: 'Ingrid Solberg', email: 'ingrid@fjordhealth.no', ws: ['Clinics', 'Patient services'], users: 4, status: 'active', since: '21 Aug' },
+  { id: 'c3', name: 'Aurora Energy', domain: 'auroraenergy.no', admin: 'Lena Berg', email: 'lena.berg@auroraenergy.no', ws: ['Customer care', 'Field', 'Billing', 'Trading', 'HR'], users: 5, status: 'active', since: '2 Jul' },
   { id: 'c4', name: 'Halvorsen Legal', domain: 'halvorsen.law', admin: 'Martin Halvorsen', email: 'martin@halvorsen.law', ws: [], users: 0, status: 'invited', sent: '20 hours ago' },
 ];
 // the super admin's own account and what happened on the platform
+// console users: lojo staff. state is active, pending (not signed in yet) or disabled
 const STAFF_SEED = () => [
-  { id: 's1', name: 'Sadaf Farman', email: 'sadaf@lojo.ai', role: 'super', title: 'Head of Customer Success', status: 'member' },
+  { id: 's1', name: 'Sadaf Farman', email: 'sadaf@lojo.ai', role: 'super', title: 'Head of Customer Success', status: 'member', state: 'active', by: 'Named at deploy', at: '1 Jul' },
+  { id: 's2', name: 'Jakob Strand', email: 'jakob@lojo.ai', role: 'super', status: 'member', state: 'active', by: 'Sadaf Farman', at: '14 Aug' },
+  { id: 's3', name: 'Mina Aas', email: 'mina@lojo.ai', role: 'super', status: 'member', state: 'pending', by: 'Sadaf Farman', at: '28 Nov' },
+  { id: 's4', name: 'Bob Builder', email: 'bob@lojo.ai', role: 'super', status: 'member', state: 'disabled', by: 'Jakob Strand', at: '3 Sep' },
 ];
+// support access: which console users work inside which workspace ('company id|workspace')
+const SUPPORT_SEED = () => ({ 'c1|Oslo': ['s1'], 'c3|Customer care': ['s2'], 'c3|Billing': ['s1', 's2'] });
+// each company's people, as lojo reports them: [name, email, company role, [[workspace, role]…]]. Read only here
+const CO_PEOPLE = {
+  c1: [['Eric Ouisse', 'eric@oslo.com', 'Admin', [['Oslo', 'Admin'], ['Oslo — Sandbox', 'Admin']]], ['Lena Okafor', 'lena@oslo.com', 'member', [['Oslo', 'Editor']]], ['Maria Eide', 'maria@oslo.com', 'member', [['Oslo', 'Editor'], ['Oslo — Sandbox', 'Editor']]], ['Sofie Berg', 'sofie@oslo.com', 'member', [['Oslo', 'Editor']]], ['Jonas Lie', 'jonas@oslo.com', 'member', [['Oslo', 'Viewer']]]],
+  c2: [['Ingrid Solberg', 'ingrid@fjordhealth.no', 'Admin', [['Clinics', 'Admin'], ['Patient services', 'Admin']]], ['Ola Moen', 'ola@fjordhealth.no', 'member', [['Clinics', 'Editor']]], ['Kari Lund', 'kari@fjordhealth.no', 'member', [['Patient services', 'Editor']]], ['Per Vik', 'per@fjordhealth.no', 'member', [['Clinics', 'Viewer'], ['Patient services', 'Viewer']]]],
+  c3: [['Lena Berg', 'lena.berg@auroraenergy.no', 'Admin', [['Customer care', 'Admin'], ['Billing', 'Admin'], ['HR', 'Admin']]], ['Tor Hansen', 'tor@auroraenergy.no', 'member', [['Field', 'Admin'], ['Trading', 'Editor']]], ['Siri Nes', 'siri@auroraenergy.no', 'member', [['Customer care', 'Editor']]], ['Emil Ruud', 'emil@auroraenergy.no', 'member', [['Billing', 'Editor']]], ['Anja Holm', 'anja@auroraenergy.no', 'member', [['Customer care', 'Viewer'], ['Field', 'Viewer']]]],
+};
 const STAFF_ROLES = { super: ['Super admin', 'Every company on lojo, counts only'] };
 const PLOG_SEED = () => [
   { msg: 'Invited Martin Halvorsen as admin of Halvorsen Legal', by: 'Sadaf Farman', at: '20 Oct, 10:12', kind: 'invite' },
+  { msg: 'Gave Sadaf Farman support access to Billing (Aurora Energy)', by: 'Jakob Strand', at: '2 Oct, 16:40', kind: 'access' },
+  { msg: 'Disabled Bob Builder', by: 'Jakob Strand', at: '30 Sep, 09:15', kind: 'user' },
+  { msg: 'Gave Sadaf Farman support access to Oslo (Oslo)', by: 'Sadaf Farman', at: '10 Sep, 11:02', kind: 'access' },
   { msg: 'Eric Ouisse accepted, Oslo is active', by: 'System', at: '9 Sep, 09:03', kind: 'accept' },
   { msg: 'Ingrid Solberg accepted, Fjord Health is active', by: 'System', at: '21 Aug, 14:22', kind: 'accept' },
   { msg: 'Invited Ingrid Solberg as admin of Fjord Health', by: 'Sadaf Farman', at: '19 Aug, 11:05', kind: 'invite' },
+  { msg: 'Added Jakob Strand', by: 'Sadaf Farman', at: '14 Aug, 10:30', kind: 'user' },
+  { msg: 'Lena Berg accepted, Aurora Energy is active', by: 'System', at: '2 Jul, 13:48', kind: 'accept' },
+  { msg: 'Invited Lena Berg as admin of Aurora Energy', by: 'Sadaf Farman', at: '1 Jul, 15:20', kind: 'invite' },
 ];
 function plog(msg, kind) { ST.platformLog.unshift({ msg, by: 'Sadaf Farman', at: new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }), kind: kind || 'change' }); }
-const CO_USAGE = { c1: [10, 24, 7, 48], c2: [6, 15, 11, 120], c3: [42, 88, 61, 930] };
+// usage this month: [items read, questions from their documents, approved answers, Ask lojo questions, questions from their team]
+const CO_USAGE = { c1: [10, 24, 7, 48, 3], c2: [6, 15, 11, 120, 5], c3: [42, 88, 61, 930, 14] };
+const CO_COST = (c) => ((CO_USAGE[c] || [0])[0] * 1.84);
 const ROLES = { admin: ['Admin', 'Everything, plus settings and people'], editor: ['Editor', 'Adds sources and approves answers'], viewer: ['Viewer', 'Asks lojo and reads Knowledge'] };
 // SOPs: approved, owned, versioned procedures. A step links to the approved answer that holds its rule instead of copying it
 const SOP_SECTIONS = [['purpose', 'Purpose'], ['scope', 'Scope'], ['resp', 'Responsibilities'], ['defs', 'Definitions'], ['prereq', 'Prerequisites'], ['steps', 'Procedure'], ['cautions', 'Cautions and exceptions'], ['records', 'Records and QC'], ['refs', 'References'], ['history', 'Revision history']];
@@ -2122,7 +2142,8 @@ if (ST.workspaces) {
 (ST.xdrafts || []).forEach(d => { if (!DRAFTS.some(x => x.id === d.id)) DRAFTS.push(d); });
 ST.people = ST.people || PEOPLE_SEED();
 ST.companies = ST.companies || COMPANIES_SEED();
-ST.staff = ST.staff || STAFF_SEED();
+ST.staff = ST.staff && ST.staff.every(x => x.state) ? ST.staff : STAFF_SEED();
+ST.support = ST.support || SUPPORT_SEED();
 ST.platformLog = ST.platformLog || PLOG_SEED();
 ST.sops = ST.sops || SOP_SEED();
 // ZIWO joined the connected sources: add it once to sessions saved before it
