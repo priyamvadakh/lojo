@@ -1281,6 +1281,14 @@
   #spane .btn.pr-add,.spane .btn.pr-add{width:auto!important;display:inline-flex}
   .pr-out em{font-style:normal;color:var(--muted);font-size:.78rem}
   @media (max-width:700px){.pr-row{grid-template-columns:1fr 110px auto}.pr-words{grid-column:1 / -1;grid-row:2}}
+  .pr-cuts{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:18px 0 6px}
+  .pr-cuts .fld{display:grid;gap:8px;margin:0}
+  .pr-cuts .fld label{font-size:.88rem;color:var(--ink)}
+  .pr-cuts input{width:120px}
+  .pr-cuts input.is-err{border-color:var(--color-text-danger,#C64545)}
+  .pr-cuts .btn{margin-left:8px}
+  .pr-err{margin:6px 0 0;font-size:.82rem;color:var(--color-text-danger,#C64545)}
+  .pr-note{margin:14px 0 0;font-size:.88rem;color:var(--muted)}
   .ktrow{display:flex;gap:14px;align-items:flex-start;padding:14px 16px}
   .ktrow + .ktrow{border-top:1px solid var(--line)}
   .ktrow > div:first-child{flex:1;min-width:0}
@@ -1981,11 +1989,15 @@ const PRIO_DEFAULT = () => ({
     { id: 'a7', name: 'Delivery & installation', level: 2, words: 'deliver, install, fitting, schedul, resched, appointment, visit, measur, how long, timeline, lead time, when will' },
     { id: 'a8', name: 'Product info', level: 1, words: 'fabric, blackout, sheer, curtain, blind, shade, colour, color, material, clean, wash, care, motoris, motoriz, remote, track, rod, thermal, energy, light, privacy, smart, style' },
   ],
+  // priority comes from how often customers asked: High from `high` asks, Medium from `medium`, otherwise Low
+  high: 10, medium: 3,
   fallback: 2,   // a question that fits no area
   signals: { hot: true, conflict: true, gap: true, rare: true },
 });
 const curWsId = () => ((ST.workspaces || []).find(w => w.current) || {}).id || 'w1';
 function prioRules(ws) { ST.prioRules = ST.prioRules || {}; const id = ws || curWsId(); if (!ST.prioRules[id]) ST.prioRules[id] = PRIO_DEFAULT(); return ST.prioRules[id]; }
+// High from `high` asks, Medium from `medium` (always below High)
+const prioCuts = () => { const R = prioRules(), H = Math.max(2, +R.high || 10); return { H, M: Math.max(1, Math.min(+R.medium || 3, H - 1)) }; };
 function savePrioRules(r, ws) { ST.prioRules = ST.prioRules || {}; ST.prioRules[ws || curWsId()] = r; save(); }
 // keywords match the start of a word: "refund" finds refunds and refunded
 const prioRe = (words) => { const w = String(words || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
@@ -1994,6 +2006,16 @@ const prioRe = (words) => { const w = String(words || '').split(',').map(x => x.
 function decision(r) { return ST.decisions[r.id] || { status: 'pending' }; }
 function answerOf(r) { const d = decision(r); return d.answer || (d.pick && d.pick === r.conflict && r.alt) || (d.redrafted ? r.redraft : r.draft); }
 function allQuestions() { return QUESTIONS.concat(ST.extra); }
+// every time a question came in: channel (c chat, e email, k call, d documents), day in October, hour
+const ASKED = {
+  q22: 'k2.10 e6.14 c9.11 c13.15 k15.10 c17.9 e18.16 c19.11', q9: 'd4.9 c4.15 c8.10 e12.14 c16.11 c18.15 c19.9',
+  q1: 'd4.10 e6.11 c11.9 k14.13 c16.10 e19.10', q21: 'e5.15 c10.12 c15.14 c18.10 e19.13', q10: 'c4.11 d4.12 c13.16 c18.14',
+  q5: 'k4.11 c9.10 c17.15', q8: 'e6.10 c12.11 e17.9', q2: 'c3.14 c16.9 c19.15', q23: 'k8.10 c14.11 k18.12',
+  q17: 'k5.9 c15.10', q16: 'e3.11 c13.14', q4: 'c7.10 d4.13', q7: 'c9.9 c17.10', q12: 'c11.15 k18.11',
+  q19: 'c12.9 c16.16', q20: 'e14.10 c18.9', q3: 'd4.14 c19.12', q11: 'k3.15 e9.10', q14: 'e7.11',
+};
+const ASKS = Object.fromEntries(Object.entries(ASKED).map(([id, v]) => [id, v.split(' ').map(t => { const [d, h] = t.slice(1).split('.'); return { ch: t[0], at: new Date(2026, 9, +d, +h) }; })]));
+const asksFor = (id) => (ASKS[id] || []).concat(...Object.keys(ST.merged || {}).filter(k => ST.merged[k] === id).map(k => ASKS[k] || []));
 function matters(q) { return q.id in ST.matters ? ST.matters[q.id] : true; }
 function counts() {
   const qs = allQuestions();
@@ -3039,47 +3061,39 @@ const PANES = {
     '<div><button class="btn btn--primary" type="button" data-save="profile">Save</button></div>',
 };
 if (IS_K) PANES.tags = kTagsPane;
-// Workspace → Priority: the same structure in every workspace; a new workspace starts from the defaults
-const PR_OPT = (v) => [4, 3, 2, 1, 0].map(lv => '<option value="' + lv + '"' + (+v === lv ? ' selected' : '') + '>' + PRIO_NAMES[lv] + '</option>').join('');
-let prTry = '';
-function prTest(q) {
-  const R = prioRules(), t = String(q || '').toLowerCase(), hit = R.areas.find(a => { const re = prioRe(a.words); return re && re.test(t); });
-  const lv = hit ? +hit.level : +R.fallback;
-  return { lv, area: hit ? hit.name : 'No clear area' };
-}
+// Workspace → Priority: by how often customers asked. Two numbers; everything below Medium is Low
 PANES.priority = () => {
-  const R = prioRules(), ws = (ST.workspaces || []).find(w => w.current) || {}, T = prTry ? prTest(prTry) : null;
-  return '<h2>Priority</h2><p>lojo gives every question a priority so the important ones are reviewed first. The <b>area</b> a question falls in sets where it starts; real signals then move it up or down one level. Only an Urgent area makes a question Urgent. These rules are for <b>' + esc(ws.name || 'this workspace') + '</b>; every new workspace starts with the default set.</p>' +
-    '<h3 class="pr-h">Areas <span>First match wins, top to bottom</span></h3>' +
-    '<div class="pr-list">' + R.areas.map((a, i) => '<div class="pr-row" data-pr-row="' + i + '">' +
-      '<input class="text pr-name" data-pr="name" value="' + esc(a.name) + '" aria-label="Area name">' +
-      '<select class="text pr-lv" data-pr="level" aria-label="Starts at">' + PR_OPT(a.level) + '</select>' +
-      '<input class="text pr-words" data-pr="words" value="' + esc(a.words) + '" aria-label="Keywords, comma separated" placeholder="Keywords, comma separated">' +
-      '<span class="pr-mv"><button type="button" data-pr-up="' + i + '" aria-label="Move up"' + (i ? '' : ' disabled') + '>↑</button><button type="button" data-pr-rm="' + i + '" aria-label="Remove ' + esc(a.name) + '">×</button></span></div>').join('') + '</div>' +
-    '<button type="button" class="btn btn--secondary btn--sm pr-add" data-pr-add>Add an area</button>' +
-    '<div class="srow" style="margin-top:22px"><div><b>A question that fits no area</b><span>It starts here, and is flagged so someone checks it.</span></div><select class="text pr-lv" data-pr-fallback aria-label="Fits no area">' + PR_OPT(R.fallback) + '</select></div>' +
-    '<h3 class="pr-h">Signals <span>Each moves a question one level, never past High</span></h3>' +
-    [['hot', 'Asked often', 'Among the top 10% of questions by how often customers ask. Up one level.'], ['conflict', 'Sources disagree', 'Two documents say different things. Up one level.'],
-     ['gap', 'Relies on a gap', 'The answer leans on something no document explains. Up one level.'], ['rare', 'Rarely asked and well sourced', 'Asked once, with three or more sources. Down one level, never below the area’s floor.']]
-      .map(([k, t, d]) => '<label class="srow pr-sig"><div><b>' + t + '</b><span>' + d + '</span></div><input type="checkbox" data-pr-sig="' + k + '"' + (R.signals[k] !== false ? ' checked' : '') + '></label>').join('') +
-    '<h3 class="pr-h">Try a question</h3><div class="pr-try"><input class="text" id="prTry" value="' + esc(prTry) + '" placeholder="For example: Can I get a refund after installation?" aria-label="Try a question" autocomplete="off">' +
-    '<span class="pr-out" aria-live="polite">' + (T ? '<b>' + PRIO_NAMES[T.lv] + '</b> · ' + esc(T.area) + ' <em>before signals</em>' : '') + '</span></div>' +
-    '<div style="margin-top:22px"><button type="button" class="btn btn--ghost btn--sm" data-pr-reset>Reset to the default rules</button></div>' +
+  const { H, M } = prioCuts();
+  return '<h2>Priority</h2><p>Each question gets a priority by how often customers asked it. Review shows High first. A reviewer can change any question’s priority.</p>' +
+    '<div class="pr-cuts">' +
+    '<div class="fld"><label for="prHigh">High: asked at least</label><input class="text" id="prHigh" type="number" min="2" step="1" inputmode="numeric" value="' + H + '"></div>' +
+    '<div class="fld"><label for="prMed">Medium: asked at least</label><input class="text" id="prMed" type="number" min="1" step="1" inputmode="numeric" value="' + M + '"></div>' +
+    '<button type="button" class="btn btn--primary" data-pr-save disabled>Save</button></div>' +
+    '<p class="pr-err" id="prErr" role="alert" hidden></p>' +
+    '<p class="pr-note" id="prLow">Asked fewer than ' + M + ' time' + (M === 1 ? '' : 's') + ': Low.</p>' +
+    '<p class="pr-note">A workspace no customer has asked anything yet shows no priority.</p>' +
     '<a class="ktback" href="build.html">← Back to Review</a>';
 };
-{ const pane = () => document.getElementById('spane'), redo = () => { const y = scrollY; render(); scrollTo(0, y); };
-  document.addEventListener('change', (e) => { if (cur !== 'priority' || !pane().contains(e.target)) return; const R = prioRules();
-    const f = e.target.dataset.pr, row = e.target.closest('[data-pr-row]');
-    if (f && row) { const a = R.areas[+row.dataset.prRow]; a[f] = f === 'level' ? +e.target.value : e.target.value.trim(); if (f === 'name' && !a.name) a.name = 'Untitled area'; savePrioRules(R); toast('Saved. Review uses it next time it opens.'); return; }
-    if (e.target.matches('[data-pr-fallback]')) { R.fallback = +e.target.value; savePrioRules(R); toast('Saved'); return; }
-    if (e.target.matches('[data-pr-sig]')) { R.signals[e.target.dataset.prSig] = e.target.checked; savePrioRules(R); toast('Saved'); } });
-  document.addEventListener('input', (e) => { if (e.target.id !== 'prTry') return; prTry = e.target.value; const T = prTry.trim() ? prTest(prTry) : null;
-    pane().querySelector('.pr-out').innerHTML = T ? '<b>' + PRIO_NAMES[T.lv] + '</b> · ' + esc(T.area) + ' <em>before signals</em>' : ''; });
-  document.addEventListener('click', (e) => { if (cur !== 'priority' || !pane().contains(e.target)) return; const R = prioRules();
-    if (e.target.closest('[data-pr-add]')) { R.areas.push({ id: 'a' + Date.now(), name: 'New area', level: 2, words: '' }); savePrioRules(R); redo(); const n = pane().querySelectorAll('.pr-name'); n[n.length - 1].select(); return; }
-    const up = e.target.closest('[data-pr-up]'); if (up) { const i = +up.dataset.prUp; [R.areas[i - 1], R.areas[i]] = [R.areas[i], R.areas[i - 1]]; savePrioRules(R); redo(); return; }
-    const rm = e.target.closest('[data-pr-rm]'); if (rm) { const a = R.areas.splice(+rm.dataset.prRm, 1)[0]; savePrioRules(R); redo(); toast('Removed ' + a.name); return; }
-    if (e.target.closest('[data-pr-reset]')) { savePrioRules(PRIO_DEFAULT()); redo(); toast('Back to the default rules'); } }); }
+{ const pane = () => document.getElementById('spane');
+  const read = () => ({ h: Math.round(+document.getElementById('prHigh').value), m: Math.round(+document.getElementById('prMed').value) });
+  const check = ({ h, m }) => !(m >= 1) ? 'Medium needs to be at least 1.' : !(h > m) ? 'High needs a bigger number than Medium.' : '';
+  document.addEventListener('input', (e) => {
+    if (cur !== 'priority' || !e.target.matches || !e.target.matches('#prHigh, #prMed')) return;
+    const v = read(), err = check(v), { H, M } = prioCuts(), E = document.getElementById('prErr');
+    E.hidden = !err; E.textContent = err;
+    document.getElementById('prHigh').classList.toggle('is-err', !!err && /High/.test(err)); document.getElementById('prMed').classList.toggle('is-err', !!err && /Medium needs/.test(err));
+    pane().querySelector('[data-pr-save]').disabled = !!err || (v.h === H && v.m === M);
+    if (!err) document.getElementById('prLow').textContent = 'Asked fewer than ' + v.m + ' time' + (v.m === 1 ? '' : 's') + ': Low.';
+  });
+  document.addEventListener('click', (e) => {
+    if (cur !== 'priority' || !e.target.closest('[data-pr-save]')) return;
+    const v = read(); if (check(v)) return;
+    const R = prioRules(); R.high = v.h; R.medium = v.m; savePrioRules(R);
+    e.target.closest('[data-pr-save]').disabled = true;
+    toast('Saved. High from ' + v.h + ' asks, Medium from ' + v.m + '.');
+  });
+  document.addEventListener('keydown', (e) => { if (cur === 'priority' && e.key === 'Enter' && e.target.matches && e.target.matches('#prHigh, #prMed')) { const b = pane().querySelector('[data-pr-save]'); if (!b.disabled) b.click(); } });
+}
 // every keyboard shortcut in the app, in one place
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform), CMD = MAC ? '⌘' : 'Ctrl';
 const KEYS = [
@@ -3087,7 +3101,7 @@ const KEYS = [
   ['Review inbox', [
     [['Esc'], 'Leave search, so the keys below work'], [['J'], 'Next item'], [['K'], 'Previous item'],
     [['N'], 'Add a question from you'], [['F'], 'Full screen on or off'], [['Esc'], 'Exit full screen']]],
-  ['On a draft answer', [[['A'], 'Approve'], [['E'], 'Edit'], [['R'], 'Reject'], [['L'], 'Link to an SOP'], [['P'], 'Change priority (then 0–4)'], [['T'], 'Tags'], [['I'], 'Assign someone'], [['Esc'], 'Close the open panel or form']]],
+  ['On a draft answer', [[['A'], 'Approve'], [['E'], 'Edit'], [['R'], 'Reject'], [['L'], 'Link to an SOP'], [['P'], 'Change priority (then 1 High, 2 Medium, 3 Low, 0 lojo’s pick)'], [['T'], 'Tags'], [['I'], 'Assign someone'], [['Esc'], 'Close the open panel or form']]],
   ['Selecting several', [[['X'], 'Select the open draft'], [['⇧', 'J'], 'Select and move down'], [['⇧', 'K'], 'Select and move up'], [['Esc'], 'Clear the selection']]],
   ['While editing an answer', [[[CMD, '↵'], 'Save & approve'], [[CMD, 'S'], 'Save without approving'], [['Esc'], 'Cancel'], [[CMD, 'Z'], 'Undo, including a lojo rewrite']]],
   ['Describe your answer', [[['↵'], 'Send it to lojo'], [['⇧', '↵'], 'New line']]],
