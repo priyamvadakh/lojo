@@ -2679,6 +2679,7 @@ REVIEW = dict(
   .pct i{display:block;height:4px;border-radius:4px;background:var(--bg-soft);overflow:hidden}
   .pct i::before{content:"";display:block;height:100%;width:var(--w);background:var(--info);border-radius:4px}
   .sopnew{display:grid;gap:14px}
+  .sopta{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:10px}#sopA{text-transform:uppercase}
   .sopfmt{display:flex;gap:6px;flex-wrap:wrap}
   .sopfmt .chip{display:inline-flex;align-items:center;gap:6px}
   .sopfmt .chip small{font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--success)}
@@ -6170,7 +6171,7 @@ function prioIc(p, cls) {
   }
 })();
 let tab = 'pending', sel = null, mode = 'view', linking = false, refs = [];
-let sopOpen = false, sopTab = 'map', sopFmt = null, sopTitle = null, sopRel = null;
+let sopOpen = false, sopTab = 'map', sopFmt = null, sopTitle = null, sopRel = null, sopAreaV = null;
 const AIC = {
   doc: '<svg viewBox="0 0 24 24"><path d="m21 12-8.6 8.6a6 6 0 0 1-8.5-8.5l8.6-8.6a4 4 0 0 1 5.7 5.7l-8.6 8.6a2 2 0 0 1-2.8-2.8l7.9-7.9"/></svg>',
   link: '<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
@@ -7723,7 +7724,11 @@ function sopPanel(r) {
     : '<div class="empty" style="padding:18px"><b>No SOP covers this yet.</b>Build one around this answer.<div style="margin-top:12px"><button class="btn btn--primary btn--sm" type="button" data-st="new">Build a new SOP</button></div></div>';
   else {
     const n = 1 + rel.filter(x => sopRel.has(x.id)).length;
-    b = '<div class="sopnew"><div class="fld"><label class="seclbl" for="sopT" style="margin:0">Title</label><input class="text" id="sopT" value="' + esc(sopTitle) + '"></div>' +
+    if (sopAreaV === null) sopAreaV = sopArea(sopTitle + ' ' + Q(r))[0];
+    const nextN = String(Math.max(0, ...ST.sops.map(x => +x.id.split('-').pop() || 0)) + 1).padStart(3, '0');
+    b = '<div class="sopnew"><div class="sopta"><div class="fld"><label class="seclbl" for="sopT" style="margin:0">Title</label><input class="text" id="sopT" value="' + esc(sopTitle) + '"></div>' +
+      '<div class="fld"><label class="seclbl" for="sopA" style="margin:0">Area</label><input class="text" id="sopA" value="' + esc(sopAreaV) + '" maxlength="4" autocomplete="off" title="2–4 letters, such as BIL or SEC; GEN when none fits"></div></div>' +
+      '<p class="sopwhy" id="sopNum">Its number will be <b>SOP-' + esc(sopAreaV) + '-' + nextN + '</b>. Suggested by lojo; you can change the area.</p>' +
       '<div><p class="seclbl">Format</p><div class="sopfmt">' + Object.keys(SOP_FORMATS).map(f => '<button class="chip" type="button" data-fmt="' + f + '" aria-pressed="' + (sopFmt === f) + '">' + SOP_FORMATS[f] + (f === sug[0] ? '<small>Suggested</small>' : '') + '</button>').join('') + '</div><p class="sopwhy">' + esc(sug[1]) + '. You can switch views later.</p></div>' +
       '<div><p class="seclbl">From these answers</p><ul class="soprel"><li><label><span>' + esc(Q(r)) + '</span><span class="badge badge--muted">This one</span></label></li>' +
       rel.map(x => '<li><label><span>' + esc(Q(x)) + '</span>' + (decision(x).status === 'approved' ? '' : '<span class="badge badge--amber">In review</span>') + '</label></li>').join('') + '</ul></div>' +
@@ -7733,8 +7738,9 @@ function sopPanel(r) {
     '<div class="sopp__tabs" role="tablist"><button type="button" role="tab" data-st="map" aria-selected="' + (sopTab === 'map') + '"><b>A</b>Add to an existing SOP<em>' + (ms.length || 'none') + '</em></button><button type="button" role="tab" data-st="new" aria-selected="' + (sopTab === 'new') + '"><b>B</b>Build a new SOP</button></div>' +
     '<div class="sopp__b">' + b + '</div></div>';
 }
+document.addEventListener('input', (e) => { if (e.target.id !== 'sopA') return; const v = e.target.value.toUpperCase().replace(/[^A-Z]/g, ''); sopAreaV = v; const n = $('sopNum'); if (n) n.querySelector('b').textContent = n.querySelector('b').textContent.replace(/^SOP-[A-Z]*-/, 'SOP-' + v + '-'); });
 function sopToggle(r) {
-  sopOpen = !sopOpen; sopFmt = null; sopTitle = null; sopRel = null;
+  sopOpen = !sopOpen; sopFmt = null; sopTitle = null; sopRel = null; sopAreaV = null;
   if (sopOpen) { sopTab = sopMatches(r).length ? 'map' : 'new'; sopFocus = true; }
   renderDetail();
 }
@@ -7803,7 +7809,8 @@ function act(a) {
   if (a === 'sopdraft') {
     const t = $('sopT').value.trim(); if (!t) { $('sopT').focus(); return; }
     const me = ST.people.find(p => p.id === ROLE_PERSON[window.LOJO_ROLE || 'admin']);
-    const s = draftSop({ title: t, rids: [r.id].concat([...sopRel]), fmt: sopFmt, from: 'answers', by: me ? me.name : 'You' });
+    const ar = ($('sopA') ? $('sopA').value : '').toUpperCase().replace(/[^A-Z]/g, ''); if (ar.length < 2) { $('sopA').focus(); toast('The area is 2–4 letters, such as BIL'); return; }
+    const s = draftSop({ title: t, rids: [r.id].concat([...sopRel]), fmt: sopFmt, from: 'answers', by: me ? me.name : 'You', area: ar });
     save(); location.href = 'sops.html?id=' + s.id + '&new=1'; return;
   }
   if (a === 'leave') { d.status = 'left'; mode = 'view'; save(); toast('Left out. It won’t be answered.'); next(); render(); return; }
@@ -7867,7 +7874,7 @@ $('detail').addEventListener('click', (e) => {
   // the question goes to lojo first; a person gets it only if lojo can't find an answer
   const gq = e.target.closest('[data-gapq]'); if (gq) { const g = GAPS.find(x => x.id === gq.dataset.gapq); const q = { id: 'qx' + Date.now(), q: 'What is the ' + (/^The /.test(g.term) ? g.term.slice(4) : g.term.replace(/^([A-Z])(?=[a-z])/, m => m.toLowerCase())) + '?', origin: 'you', docs: [], gap: g.id, drafting: true }; ST.extra.push(q); ST.gaps[g.id] = true; save(); const rt = document.querySelector('#rtabs .tab[data-f="pending"]'); if (rt) rt.click(); else render(); toast('Moved to Review as a question. lojo is drafting it.'); finishGapDraft(q.id); return; }
   const st = e.target.closest('[data-st]'); if (st) { e.preventDefault(); if ($('sopT')) sopTitle = $('sopT').value; sopTab = st.dataset.st; sopFocus = true; renderDetail(); return; }
-  const fm = e.target.closest('[data-fmt]'); if (fm) { sopTitle = $('sopT').value; sopFmt = fm.dataset.fmt; renderDetail(); return; }
+  const fm = e.target.closest('[data-fmt]'); if (fm) { sopTitle = $('sopT').value; if ($('sopA')) sopAreaV = $('sopA').value; sopFmt = fm.dataset.fmt; renderDetail(); return; }
   const sl = e.target.closest('[data-sopl]'); if (sl) { const [sid, step] = sl.dataset.sopl.split('|'); ST.sopLinks[sel] = { sop: sid, step: +step }; sopOpen = false; save(); render(); toast('Linked to ' + sid + ', step ' + (+step + 1)); return; }
   const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a);
 });
@@ -12598,6 +12605,18 @@ SOPS = dict(
   .snew__menu .st:hover,.snew__menu .st:focus-visible{background:var(--color-bg-subtle);outline:none}
   .snew__menu .st .st__ic{grid-row:span 2;width:34px;height:34px}
   .snew__menu .st b{font-size:.9rem}
+  .snew__menu .st[disabled]{opacity:.6;cursor:default}.snew__menu .st[disabled]:hover{background:none}
+  .st .soon{font-style:normal;font-size:.66rem;font-weight:700;margin-left:6px;padding:2px 7px;border-radius:999px;background:var(--color-bg-subtle);color:var(--muted);vertical-align:1px}
+  .sbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.sbar[hidden]{display:none}.sbar .flow{margin:0;flex:1;min-width:0}
+  .sview{margin-left:auto}
+  .scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.scards[hidden]{display:none}
+  .scard{display:grid;gap:6px;align-content:start;text-align:left;font:inherit;color:var(--ink);padding:16px;cursor:pointer;border:1px solid var(--line-2)}
+  .scard:hover{border-color:rgba(198,60,84,.45)}.scard.is-retired{opacity:.6}
+  .scard__m{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.scard b{font-size:.95rem;line-height:1.3}.scard small{color:var(--muted);font-size:.8rem}
+  .scard__f{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:6px;font-size:.78rem;color:var(--muted)}.scard__f .late{color:#B5452A;font-weight:600}
+  .sdet{display:grid;gap:10px;margin:0}.sdet div{display:grid;gap:3px}.sdet dt{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.sdet dd{margin:0;font-size:.86rem}.sdet select.text{height:34px;padding:0 10px;font-size:.84rem;width:100%}
+  .bylojo{color:var(--muted)}
+  .sbk{border:0;padding:0;margin:0;display:grid;gap:6px}.sbk legend{font-weight:600;font-size:.85rem;margin-bottom:6px}.sbk__r{display:flex;gap:8px;align-items:center;font-size:.88rem;cursor:pointer}.sbk__e{color:#B5452A;font-size:.8rem;margin:2px 0 0}
   .snew__menu .st span:not(.st__ic){font-size:.78rem;color:var(--muted);line-height:1.35}
   .flow .sep,.flow .arr{display:none}
   /* same chips as the Review tabs: grey, borderless; the picked one light rose with rose text */
@@ -12634,7 +12653,7 @@ SOPS = dict(
       <div>
         <p class="label">Decide</p>
         <h1>SOPs</h1>
-        <p>Step-by-step procedures your team follows, built from approved answers.</p>
+        <p>Approved, owned procedures your team follows. Every step cites where it came from, and rules link to approved answers instead of being copied.</p>
       </div>
       <span class="spacer"></span>
       <div class="snew">
@@ -12643,16 +12662,17 @@ SOPS = dict(
           <a class="st is-main" href="build.html?tab=approved&amp;sop=new"><span class="st__ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><b>From approved answers</b><span>Pick an answer in Build and press Link to SOP</span></a>
           <button class="st" type="button" data-start="ask"><span class="st__ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span><b>Ask lojo to write one</b><span>In Ask lojo: “Write the SOP for refund escalations”</span></button>
           <button class="st" type="button" data-start="ext"><span class="st__ic"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><b>Link an external SOP</b><span>Keep it in Notion or Drive, with an owner and review date</span></button>
-          <span hidden><button class="st" type="button" data-start="import"><span class="st__ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><b>Import a document</b><span id="impHint">Documents lojo marked as procedures</span></button></span>
+          <button class="st" type="button" data-start="import" disabled aria-disabled="true"><span class="st__ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><b>Import a document <em class="soon">Coming next</em></b><span id="impHint">Documents lojo marked as procedures · coming next</span></button>
         </div>
       </div>
     </div>
     <div id="sopList">
-      <div class="flow" id="flow" aria-label="Filter by stage"></div>
+      <div class="sbar"><div class="flow" id="flow" aria-label="Filter by stage"></div><span class="views sview" role="group" aria-label="Show as"><button type="button" data-v="cards" aria-pressed="false">Cards</button><button type="button" data-v="list" aria-pressed="true">List</button></span></div>
+      <div class="scards" id="sopCards" hidden></div>
       <section class="card sempty" id="sopEmpty" hidden>
         <span class="sempty__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
         <h2>No SOPs yet</h2>
-        <p>An SOP turns answers you’ve approved into steps your team can follow. Each step keeps a link to where it came from.</p>
+        <p>Start one above. An SOP turns answers you’ve approved into steps your team can follow; each step keeps a link to where it came from.</p>
         <div class="sempty__a"><a class="btn btn--primary" href="build.html?tab=approved&amp;sop=new">Build from approved answers</a><button class="btn btn--secondary" type="button" data-empty-start="ask">Ask lojo to write one</button><button class="btn btn--ghost" type="button" data-empty-start="ext">Link an external SOP</button></div>
       </section>
       <section class="card" id="sopTable" style="overflow:auto"><table class="stbl">
@@ -12683,7 +12703,7 @@ const missingOf = (s) => s.from === 'external' ? [] : SOP_SECTIONS.filter(([k]) 
 const visible = () => ST.sops.filter(s => !VIEWER || ['approved', 'due'].includes(s.status));
 const linkedAnswers = (s) => [...new Set(s.steps.filter(x => x.ans).map(x => x.ans).concat(Object.keys(ST.sopLinks).filter(r => ST.sopLinks[r].sop === s.id)))];
 const isLate = (s) => s.status === 'due';
-let filter = 'all', view = null, editing = false, xOpen = false;
+let filter = 'all', view = null, editing = false, xOpen = false, lview = (() => { try { return localStorage.getItem('lojo.sopview') || 'list'; } catch (e) { return 'list'; } })();
 
 /* ---------------- list ---------------- */
 const STAGES = ['draft', 'review', 'approved', 'due', 'retired'];
@@ -12691,7 +12711,8 @@ function renderList() {
   const all = visible(), n = (k) => all.filter(s => s.status === k).length;
   const stages = VIEWER ? ['approved', 'due'] : STAGES;
   const none = !all.length;
-  $('sopEmpty').hidden = !none; $('sopTable').hidden = none; $('flow').hidden = none;
+  $('sopEmpty').hidden = !none; $('sopTable').hidden = none || lview !== 'list'; $('sopCards').hidden = none || lview !== 'cards'; $('flow').parentElement.hidden = none;
+  document.querySelectorAll('.sview [data-v]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === lview)));
   // only stages that have something (plus the one you picked)
   $('flow').innerHTML = '<button type="button" data-f="all" aria-pressed="' + (filter === 'all') + '">All <em>' + all.length + '</em></button>' +
     stages.filter(k => n(k) || filter === k).map(k => '<button type="button" data-f="' + k + '" aria-pressed="' + (filter === k) + '"><i class="dot-' + k + '"></i>' + SOP_STATUS[k][0] + ' <em>' + n(k) + '</em></button>').join('');
@@ -12705,7 +12726,15 @@ function renderList() {
       '<td>' + (s.status === 'retired' ? '<span class="sub">—</span>' : s.next ? '<span' + (isLate(s) ? ' class="late"' : '') + '>' + esc(s.next) + (isLate(s) ? ' · overdue' : '') + '</span>' : '<span class="sub">After approval</span>') + '</td>' +
       '<td class="hide-s">' + (ext ? '<span class="sub">In ' + esc(s.ext.app) + '</span>' : s.steps.length) + '</td></tr>';
   }).join('') : '<tr><td colspan="6"><div class="empty"><b>No SOPs at this stage.</b>Pick another stage, or start one above.</div></td></tr>';
+  $('sopCards').innerHTML = list.length ? list.map(s => {
+    const ext = s.from === 'external', miss = missingOf(s).length;
+    return '<button type="button" class="scard card' + (s.status === 'retired' ? ' is-retired' : '') + '" data-id="' + s.id + '"><span class="scard__m"><span class="sid">' + s.id + '</span>' + statusBadge(s) + (s.status !== 'retired' && miss ? '<span class="badge badge--amber">' + miss + ' missing</span>' : '') + '</span>' +
+      '<b>' + esc(s.title) + '</b><small>' + (ext ? 'External · ' + esc(s.ext.app) : esc(FROM[s.from]) + ' · ' + s.steps.length + ' step' + (s.steps.length === 1 ? '' : 's')) + '</small>' +
+      '<span class="scard__f"><span class="who">' + avatar(s.owner) + esc(person(s.owner).name) + '</span><span' + (isLate(s) ? ' class="late"' : '') + '>' + (s.status === 'retired' ? 'Retired' : s.next ? 'Review ' + esc(s.next) : 'After approval') + '</span></span></button>';
+  }).join('') : '<div class="card empty"><b>No SOPs at this stage.</b>Pick another stage, or start one above.</div>';
 }
+document.querySelector('.sview').addEventListener('click', (e) => { const v = e.target.closest('[data-v]'); if (!v) return; lview = v.dataset.v; try { localStorage.setItem('lojo.sopview', lview); } catch (er) {} renderList(); });
+$('sopCards').addEventListener('click', (e) => { const c = e.target.closest('[data-id]'); if (c) openSop(c.dataset.id); });
 $('flow').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderList(); } });
 $('rows').addEventListener('click', (e) => { const r = e.target.closest('tr[data-id]'); if (r) openSop(r.dataset.id); });
 $('rows').addEventListener('keydown', (e) => { const r = e.target.closest('tr[data-id]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSop(r.dataset.id); } });
@@ -12744,7 +12773,7 @@ function actionsHtml(s) {
   if (editing) return '';
   const ext = s.from === 'external';
   const b = (a, l, cls) => '<button class="btn ' + (cls || 'btn--secondary') + '" type="button" data-a="' + a + '">' + l + '</button>';
-  if (s.status === 'review') return (canApprove(s) ? '<button class="btn btn--primary" type="button" data-a="approve">Approve and publish v' + nextVer(s, true) + '</button>' : '') + b('edit', 'Edit');
+  if (s.status === 'review') return (canApprove(s) ? '<button class="btn btn--primary" type="button" data-a="approve">Approve v' + nextVer(s, true) + '</button>' + b('back', 'Send back') : '') + b('edit', 'Edit');
   if (s.status === 'draft') return b('submit', 'Send for review', 'btn--primary') + b('edit', 'Edit');
   if (s.status === 'due') return (ext ? '' : b('revise', 'Revise · starts v' + nextVer(s), 'btn--primary')) + exportBtn(s) + b('retire', 'Retire', ext ? 'btn--secondary' : 'btn--ghost');
   if (s.status === 'approved') return (ext ? '<a class="btn btn--primary" href="https://' + esc(s.ext.url) + '" target="_blank" rel="noopener">' + IC.out.replace('<svg', '<svg class="ic14"') + 'Open in ' + esc(s.ext.app) + '</a>' : b('revise', 'Edit · starts v' + nextVer(s))) + exportBtn(s) + b('retire', 'Retire', 'btn--ghost');
@@ -12762,8 +12791,10 @@ function nextVer(s, publish) {
 function bannerHtml(s) {
   const miss = missingOf(s), names = miss.map(k => SOP_SECTIONS.find(x => x[0] === k)[1]);
   let h = '';
-  if (s.status === 'review') h += '<div class="banner banner--info"><span>' + (canApprove(s) ? '<b>Your approval is needed.</b> ' : '<b>Waiting for ' + esc(person(s.approver).name) + ' to approve.</b> ') + (s.by ? 'Sent by ' + esc(s.by) + ' ' + esc(s.sent || '') + '. ' : '') + 'Nobody sees it in Ask lojo until it’s approved.</span></div>';
-  if (miss.length && s.status !== 'retired') h += '<div class="banner banner--warn"><span><b>' + miss.length + ' section' + (miss.length === 1 ? '' : 's') + ' missing:</b> ' + esc(names.join(', ')) + '. The document didn’t cover ' + (miss.length === 1 ? 'it' : 'them') + '.</span></div>';
+  if (s.status === 'review') h += '<div class="banner banner--info"><span>' + (canApprove(s) ? '<b>Your approval is needed.</b> Approve it, or send it back with a reason. ' : '<b>Waiting for the approver.</b> ' + esc(person(s.approver).name) + ' approves it or sends it back. ') + (s.by ? 'Sent by ' + esc(s.by) + ' ' + esc(s.sent || '') + '. ' : '') + (s.live ? 'v' + esc(s.live) + ' stays in use until then.' : 'Nobody sees it until it’s approved.') + '</span></div>';
+  if (s.status === 'draft' && s.back) h += '<div class="banner banner--warn"><span><b>Sent back by ' + esc(s.back.by) + ': ' + esc(s.back.why.toLowerCase()) + '.</b> ' + (s.back.note ? '“' + esc(s.back.note) + '” ' : '') + 'They edit it and send it for review again. Nobody sees it until it’s approved.</span></div>';
+  if (s.status === 'draft' && !s.back && !s.from.startsWith('ext')) h += '<div class="banner banner--muted"><span>Every step cites its source. It goes to review like any draft: press <b>Send for review</b> when it’s ready.</span></div>';
+  if (miss.length && s.status !== 'retired') h += '<div class="banner banner--warn"><span><b>' + miss.length + ' section' + (miss.length === 1 ? '' : 's') + ' missing:</b> ' + esc(names.join(', ')) + '. The sources didn’t cover ' + (miss.length === 1 ? 'it' : 'them') + '.</span></div>';
   if (s.status === 'due') h += '<div class="banner banner--warn"><span><b>Review was due ' + esc(s.next) + '.</b> Revise it or retire it. It stays in use meanwhile.</span></div>';
   if (s.status === 'retired') h += '<div class="banner banner--muted"><span>Retired. Archived, never deleted.</span></div>';
   if (s.from === 'external' && s.status !== 'retired') h += '<div class="banner banner--muted"><span>This SOP lives in ' + esc(s.ext.app) + '. lojo keeps its owner and review date, and approved answers can link to it.</span></div>';
@@ -12778,9 +12809,9 @@ function render() {
   const ext = s.from === 'external', miss = missingOf(s), ans = linkedAnswers(s);
   let h = '<a class="back" href="sops.html" data-back>← SOPs</a>' +
     '<div class="dhead"><div class="dhead__t"><div class="dhead__m"><span class="sid">' + s.id + '</span>' + statusBadge(s) + (ext ? '' : '<span class="ver">v' + s.ver + '</span>') + '</div><h1>' + esc(s.title) + '</h1>' +
-    '<p class="orig">' + (ext ? 'External · ' + esc(s.ext.app) : esc(FROM[s.from])) + ' · owned by ' + esc(person(s.owner).name) + '</p></div><div class="dhead__a">' + actionsHtml(s) + '</div></div>' +
+    '<p class="orig">' + (ext ? 'External · ' + esc(s.ext.app) : esc(FROM[s.from])) + ' · owned by ' + esc(person(s.owner).name) + ' · approver ' + esc(person(s.approver).name) + (!ext && s.ver.startsWith('0.') && s.from !== 'import' ? ' · <span class="bylojo">Drafted by lojo · SOP builder agent</span>' : '') + '</p></div><div class="dhead__a">' + actionsHtml(s) + '</div></div>' +
     lifeHtml(s) + bannerHtml(s);
-  const ctl = [['Title', s.title, 'ctl__t'], ['ID', s.id], ['Version', ext ? '—' : 'v' + s.ver], ['Effective', s.eff || 'On approval'], ['Owner', person(s.owner).name], ['Approver', person(s.approver).name], ['Next review', (s.next || 'On approval') + ' · every ' + SOP_RISK[s.risk] + ' mo, ' + s.risk.toLowerCase() + ' risk']];
+  const ctl = [['Title', s.title, 'ctl__t'], ['ID', s.id], ['Version', ext ? '—' : 'v' + s.ver], ['Effective', s.eff || 'On approval'], ['Owner', person(s.owner).name], ['Approver', person(s.approver).name], ['Risk', s.risk], ['Next review', (s.next || 'On approval') + ' · every ' + SOP_RISK[s.risk] + ' mo, ' + s.risk.toLowerCase() + ' risk']];
   let doc = '<dl class="ctl" aria-label="Control header">' + ctl.map(([k, v, c]) => '<div' + (c ? ' class="' + c + '"' : '') + '><dt>' + k + '</dt><dd title="' + esc(v) + '">' + esc(v) + '</dd></div>').join('') + '</dl>';
   if (ext) doc += '<section class="ssec"><h2>Where it lives</h2><p><a href="https://' + esc(s.ext.url) + '" target="_blank" rel="noopener">' + esc(s.ext.url) + '</a></p></section>';
   else SOP_SECTIONS.forEach(([k, l], i) => {
@@ -12789,18 +12820,28 @@ function render() {
     if (k === 'steps') inner = s.steps.length ? stepsHtml(s) : '<p>No steps yet.</p>';
     else if (k === 'history') inner = '<ul class="rlist vers">' + s.hist.slice().reverse().map(x => '<li><b>v' + x[0] + '</b><span>' + esc(x[3]) + '<small>' + esc(x[2]) + ' · ' + esc(x[1]) + '</small></span></li>').join('') + '</ul>';
     else if (editing) inner = '<textarea class="text" data-sec="' + k + '" rows="2" placeholder="Write the ' + l.toLowerCase() + '">' + esc(s.sec[k] || '') + '</textarea>';
-    else inner = '<p>' + (m ? 'Missing. The document didn’t say.' : esc(s.sec[k])) + '</p>';
+    else inner = '<p>' + (m ? 'Missing. The sources didn’t say.' : esc(s.sec[k])) + '</p>';
     const vw = k === 'steps' && s.steps.length ? '<span class="views" role="group" aria-label="Show the procedure as">' + Object.keys(SOP_FORMATS).map(f => '<button type="button" data-fmt="' + f + '" aria-pressed="' + (s.fmt === f) + '">' + SOP_FORMATS[f] + '</button>').join('') + '</span>' : '';
     doc += '<section class="ssec' + (m ? ' is-miss' : '') + '" id="s-' + k + '"><h2><span class="n">' + (i + 1) + '</span>' + l + vw + '</h2>' + inner + '</section>';
   });
   if (editing) doc += '<div class="editbar"><span>' + (s.status === 'approved' || s.status === 'due' ? 'Saving starts v' + nextVer(s) + ' and sends it for review. v' + s.ver + ' stays in use until then.' : 'Edit the sections and steps, then save.') + '</span><button class="btn btn--secondary" type="button" data-a="cancel">Cancel</button><button class="btn btn--grad" type="button" data-a="save">' + (s.status === 'approved' || s.status === 'due' ? 'Save as v' + nextVer(s) + ' and send for review' : 'Save changes') + '</button></div>';
-  const isLive = ['approved', 'due'].includes(s.status);
-  const rail = (ext ? '' : '<div class="card rbox"><h3>Sections <span>' + (10 - miss.length) + ' of 10</span></h3><ol class="toc">' + SOP_SECTIONS.map(([k, l]) => '<li' + (miss.includes(k) ? ' class="is-miss"' : '') + '><a href="#s-' + k + '"><i>' + (miss.includes(k) ? '!' : '✓') + '</i>' + l + '</a></li>').join('') + '</ol></div>') +
+  const isLive = ['approved', 'due'].includes(s.status), liveV = isLive ? s.ver : s.status !== 'retired' && s.live ? s.live : null;
+  const canSet = !VIEWER && s.status !== 'retired';
+  const opt = (list, cur) => list.map(([v, l]) => '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + esc(l) + '</option>').join('');
+  const reviewers = ST.people.filter(p => p.status === 'member' && Object.values(p.ws || {}).some(r => r !== 'viewer')).map(p => [p.id, p.name]);
+  const det = '<div class="card rbox"><h3>Details</h3><dl class="sdet">' +
+    '<div><dt>Effective</dt><dd>' + esc(s.eff || 'On approval') + '</dd></div>' +
+    '<div><dt>Next review</dt><dd>' + (s.status === 'retired' ? '—' : esc((s.next || 'On approval') + ' · every ' + SOP_RISK[s.risk] + ' mo, ' + s.risk.toLowerCase() + ' risk')) + '</dd></div>' +
+    (canSet ? '<div><dt><label for="sdOwn">Owner</label></dt><dd><select class="text" id="sdOwn" data-set="owner">' + opt(ST.people.filter(p => p.status === 'member').map(p => [p.id, p.name]), s.owner) + '</select></dd></div>' +
+      '<div><dt><label for="sdApp">Approver</label></dt><dd><select class="text" id="sdApp" data-set="approver">' + opt(reviewers, s.approver) + '</select></dd></div>' +
+      '<div><dt><label for="sdRisk">Risk</label></dt><dd><select class="text" id="sdRisk" data-set="risk">' + opt(Object.keys(SOP_RISK).map(k => [k, k + ' · review every ' + SOP_RISK[k] + ' mo']), s.risk) + '</select></dd></div>'
+      : '<div><dt>Owner</dt><dd>' + esc(person(s.owner).name) + '</dd></div><div><dt>Approver</dt><dd>' + esc(person(s.approver).name) + '</dd></div><div><dt>Risk</dt><dd>' + esc(s.risk) + '</dd></div>') + '</dl></div>';
+  const rail = det + (ext ? '' : '<div class="card rbox"><h3>Sections <span>' + (10 - miss.length) + ' of 10</span></h3><ol class="toc">' + SOP_SECTIONS.map(([k, l]) => '<li' + (miss.includes(k) ? ' class="is-miss"' : '') + '><a href="#s-' + k + '"><i>' + (miss.includes(k) ? '!' : '✓') + '</i>' + l + '</a></li>').join('') + '</ol></div>') +
     (ans.length ? '<div class="card rbox"><h3>Linked answers <span>' + ans.length + '</span></h3><ul class="rlist">' + ans.map(r => { const d = DRAFTS.find(x => x.id === r); const st = decision(d).status;
       return '<li><a href="build.html?sel=' + r + '">' + esc(allQuestions().find(q => q.id === d.qid).q) + '</a><small>' + (st === 'approved' ? 'Approved answer' : 'In review in Build') + '</small></li>'; }).join('') + '</ul><p class="sub" style="margin-top:10px">Rules stay in these answers and aren’t copied into the SOP.</p></div>' : '') +
     (s.hist.length > 1 || s.diff ? '<div class="card rbox"><h3>Versions <span>' + s.hist.length + '</span></h3><ul class="rlist vers">' + s.hist.slice().reverse().slice(0, 3).map((x, i) => '<li><b>v' + x[0] + '</b><span>' + esc(x[3]) + '<small>' + esc(x[1]) + (i === 0 && isLive ? ' · current' : '') + '</small></span></li>').join('') + '</ul>' +
       (s.diff ? '<button class="btn btn--secondary btn--sm" type="button" data-a="diff" style="margin-top:12px">Compare v' + s.hist[s.hist.length - 2][0] + ' → v' + s.hist[s.hist.length - 1][0] + '</button>' : '') + '</div>' : '') +
-    '<div class="card rbox"><h3>Available in</h3><div class="live' + (isLive ? ' is-on' : '') + '">' + ['Ask lojo', 'Brain API', 'MCP'].map(x => '<div><i></i>' + x + '<span>' + (isLive ? 'Live' : 'After approval') + '</span></div>').join('') + '</div></div>';
+    '<div class="card rbox"><h3>Available in</h3><div class="live' + (liveV ? ' is-on' : '') + '">' + ['Ask lojo', 'Slack', 'Brain API', 'MCP'].map(x => '<div><i></i>' + x + '<span>' + (liveV ? 'Live · v' + esc(liveV) : s.status === 'retired' ? 'Retired' : 'After approval') + '</span></div>').join('') + '</div>' + (liveV && !isLive ? '<p class="sub" style="margin-top:10px">v' + esc(liveV) + ' stays in use until v' + esc(s.ver) + ' is approved.</p>' : '') + '</div>';
   h += '<div class="dgrid"><article class="card doc">' + doc + '</article><aside class="rail">' + rail + '</aside></div>';
   $('sopDetail').innerHTML = h;
   if (P.get('step') !== null) { const el = document.querySelector('.step.is-hl'); if (el) el.scrollIntoView({ block: 'center' }); }
@@ -12822,21 +12863,29 @@ function act(a) {
     readEdits(s); editing = false;
     if (s.status === 'approved' || s.status === 'due') {
       const v = nextVer(s), changed = s.steps.map((x, i) => [i + 1, before[i], x.t]).filter(x => x[1] !== x[2]);
-      s.diff = changed.length ? changed : null;
-      s.ver = v; s.status = 'review'; s.by = person(ME).name; s.sent = 'just now'; s.hist.push([v, 'Today', person(ME).name, 'Revision sent for review']);
+      s.diff = changed.length ? changed : 'same';
+      s.live = s.ver; s.ver = v; s.status = 'review'; s.by = person(ME).name; s.sent = 'just now'; s.hist.push([v, 'Today', person(ME).name, changed.length ? 'Revision sent for review' : 'Revision sent for review. The steps are the same; only other sections changed.']);
       toast('Saved as v' + v + '. It’s waiting for ' + person(s.approver).name.split(' ')[0] + '’s approval.');
     } else toast('Saved');
     save(); render(); return;
   }
   if (a === 'approve') {
-    const v = nextVer(s, true); s.ver = v; s.status = 'approved'; s.eff = sopToday(); s.next = sopPlus(SOP_RISK[s.risk]);
+    const v = nextVer(s, true); s.ver = v; s.live = v; s.status = 'approved'; s.eff = sopToday(); s.next = sopPlus(SOP_RISK[s.risk]);
     const last = s.hist[s.hist.length - 1]; if (last && last[0] !== v) s.hist.push([v, 'Today', person(ME).name, 'Approved and published']); else if (last) last[3] += ', approved by ' + person(ME).name;
-    save(); render(); toast('Published v' + v + '. Ask lojo, the Brain API and MCP use it now.'); return;
+    save(); render(); toast('Approved v' + v + '. Ask lojo, Slack, the API and MCP use it now.'); return;
   }
-  if (a === 'submit') { s.status = 'review'; s.by = person(ME).name; s.sent = 'just now'; save(); render(); toast('Sent to ' + person(s.approver).name + ' for approval'); return; }
+  if (a === 'submit') { s.status = 'review'; s.back = null; s.by = person(ME).name; s.sent = 'just now'; save(); render(); toast('Sent to ' + person(s.approver).name + ' for approval'); return; }
   if (a === 'diff') return openDiff(s);
+  if (a === 'back') return openBack(s);
   if (a === 'retire') return openRetire(s);
 }
+$('sopDetail').addEventListener('change', (e) => {
+  const f = e.target.closest('[data-set]'); if (!f) return; const s = sopById(view); if (!s) return;
+  const k = f.dataset.set; s[k] = f.value;
+  if (k === 'risk' && ['approved', 'due'].includes(s.status)) { s.next = sopPlus(SOP_RISK[s.risk]); if (s.status === 'due') s.status = 'approved'; }
+  save(); render();
+  toast(k === 'risk' ? 'Risk set to ' + s.risk.toLowerCase() + (s.next ? '. Next review ' + s.next : '') : (k === 'owner' ? 'Owner' : 'Approver') + ': ' + person(s[k]).name + (k === 'approver' && s.status === 'review' ? '. Only they can approve it now.' : ''));
+});
 $('sopDetail').addEventListener('click', (e) => {
   const bk = e.target.closest('[data-back]'); if (bk) { e.preventDefault(); view = null; history.pushState({}, '', 'sops.html'); render(); return; }
   const f = e.target.closest('[data-fmt]'); if (f) { const s = sopById(view); if (editing) readEdits(s); s.fmt = f.dataset.fmt; save(); render(); return; }
@@ -12861,13 +12910,27 @@ const foot = (go, label, cls) => '<div class="dlg__f"><button class="btn btn--se
 function openDiff(s) {
   const a = s.hist[s.hist.length - 2], b = s.hist[s.hist.length - 1];
   dlg.innerHTML = '<div class="dlg__b"><p class="label">' + s.id + '</p><h3 id="sDlgH">v' + a[0] + ' → v' + b[0] + '</h3><p>' + esc(b[3]) + ' · ' + esc(b[2]) + ', ' + esc(b[1]) + '</p><div class="diff">' +
-    s.diff.map(([n, o, x]) => '<small>Step ' + n + '</small>' + (o ? '<del>' + esc(o) + '</del>' : '') + '<ins>' + esc(x) + '</ins>').join('') + '</div></div><div class="dlg__f"><button class="btn btn--primary" type="button" data-close>Close</button></div>';
+    (s.diff === 'same' ? '<p style="margin:0">The steps are the same; only other sections changed.</p>' : s.diff.map(([n, o, x]) => '<small>Step ' + n + '</small>' + (o ? '<del>' + esc(o) + '</del>' : '') + '<ins>' + esc(x) + '</ins>').join('')) + '</div></div><div class="dlg__f"><button class="btn btn--primary" type="button" data-close>Close</button></div>';
   dlg.showModal();
 }
-function openRetire(s) {
-  dlg.innerHTML = '<div class="dlg__b"><h3 id="sDlgH">Retire ' + esc(s.title) + '?</h3><p style="margin:0">It stops being used in Ask lojo, the Brain API and MCP. Old versions are archived, never deleted.</p></div>' + foot('rtGo', 'Retire', 'btn--danger');
+function openBack(s) {
+  const R = ['Wrong answer', 'Outdated source', 'Missing detail'];
+  dlg.innerHTML = '<div class="dlg__b" style="display:grid;gap:14px"><div><h3 id="sDlgH">Send back ' + esc(s.title) + '?</h3><p style="margin:0">It goes back to ' + esc(person(s.owner).name) + ' as a draft. They edit it and send it for review again. Nobody sees it until it’s approved.</p></div>' +
+    '<fieldset class="fld sbk"><legend>Why</legend>' + R.map((r, i) => '<label class="sbk__r"><input type="radio" name="sbk" value="' + r + '"> ' + r + '</label>').join('') + '<p class="sbk__e" id="sbkE" hidden>Choose a reason to send it back.</p></fieldset>' +
+    '<div class="fld"><label for="sbkN">What should change? (optional)</label><textarea class="text" id="sbkN" rows="2" placeholder="Step 3 still uses the 2025 prices"></textarea></div></div>' + foot('sbkGo', 'Send back');
   dlg.showModal();
-  $('rtGo').addEventListener('click', () => { s.status = 'retired'; s.hist.push([s.ver, 'Today', person(ME).name, 'Retired']); save(); shut(); render(); toast('Retired'); });
+  $('sbkGo').addEventListener('click', () => {
+    const r = dlg.querySelector('input[name="sbk"]:checked'); if (!r) { $('sbkE').hidden = false; return; }
+    const note = $('sbkN').value.trim();
+    s.status = 'draft'; s.back = { why: r.value, note, by: person(ME).name };
+    s.hist.push([s.ver, 'Today', person(ME).name, 'Sent back: ' + r.value.toLowerCase() + (note ? '. “' + note + '”' : '')]);
+    save(); shut(); render(); toast('Sent back to ' + person(s.owner).name.split(' ')[0] + ': ' + r.value.toLowerCase());
+  });
+}
+function openRetire(s) {
+  dlg.innerHTML = '<div class="dlg__b"><h3 id="sDlgH">Retire ' + esc(s.title) + '?</h3><p style="margin:0">It stops being used in Ask lojo, Slack, the API and MCP. It’s kept, read-only; nothing is deleted.</p></div>' + foot('rtGo', 'Retire', 'btn--danger');
+  dlg.showModal();
+  $('rtGo').addEventListener('click', () => { s.status = 'retired'; s.live = null; s.hist.push([s.ver, 'Today', person(ME).name, 'Retired']); save(); shut(); render(); toast('Retired'); });
 }
 // documents lojo has marked as procedures; a person can correct the mark
 const IMPORTS = [
@@ -12915,10 +12978,10 @@ function openExt() {
     ST.sops.unshift(s); save(); shut(); openSop(s.id); toast('External SOP added');
   });
 }
-$('starts').addEventListener('click', (e) => { const b = e.target.closest('[data-start]'); if (!b) return; ({ import: openImport, ask: askLojo, ext: openExt })[b.dataset.start](); });
+$('starts').addEventListener('click', (e) => { const b = e.target.closest('[data-start]'); if (!b || b.disabled) return; ({ import: openImport, ask: askLojo, ext: openExt })[b.dataset.start](); });
 // the doc puts "write the SOP for X" in Companion, so the card opens Ask lojo with the sentence started
 function askLojo() { window.__openAsk(); const t = $('askIn'); t.value = 'Write the SOP for '; t.dispatchEvent(new Event('input')); t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
-function updImpHint() { const n = impLeft().length; $('impHint').textContent = n ? n + ' document' + (n === 1 ? '' : 's') + ' look like procedures' : 'Nothing new to import'; }
+function updImpHint() { /* importing a document isn't built yet: the menu says "coming next" */ }
 // the agent fills the template, one section at a time, then the SOP opens in review
 function drafting(s, line) {
   view = s.id; history.pushState({ id: s.id }, '', 'sops.html?id=' + s.id);
@@ -12926,9 +12989,11 @@ function drafting(s, line) {
   const miss = missingOf(s);
   $('sopDetail').innerHTML = '<div class="card drafting" role="status"><p class="label">SOP builder agent</p><h2>' + esc(line || 'Drafting ' + s.title) + '</h2><p class="sub">Every step cites its source. It goes to review like any draft.</p><ol>' +
     SOP_SECTIONS.map(([k, l]) => '<li data-k="' + k + '"><i></i>' + l + '</li>').join('') + '</ol></div>';
+  const h2 = document.querySelector('.drafting h2'), final = h2.textContent;
+  h2.textContent = 'Finding SOPs…'; setTimeout(() => { h2.textContent = 'Suggesting a title and format…'; }, 450); setTimeout(() => { h2.textContent = final; }, 900);
   const lis = [...document.querySelectorAll('.drafting li')];
   lis.forEach((li, i) => setTimeout(() => { if (i) { const p = lis[i - 1], m = miss.includes(p.dataset.k); p.className = m ? 'is-miss' : 'is-done'; p.querySelector('i').textContent = m ? '!' : '✓'; } li.className = 'is-now'; }, i * 160));
-  setTimeout(() => { editing = false; render(); scrollTo(0, 0); toast(miss.length ? 'Drafted. ' + miss.length + ' section' + (miss.length === 1 ? '' : 's') + ' missing' : 'Drafted and sent to review'); }, SOP_SECTIONS.length * 160 + 300);
+  setTimeout(() => { editing = false; render(); scrollTo(0, 0); toast(miss.length ? 'Drafted v0.1. ' + miss.length + ' section' + (miss.length === 1 ? '' : 's') + ' missing' : 'Drafted v0.1. Send it for review when it’s ready.'); }, SOP_SECTIONS.length * 160 + 1000);
 }
 
 /* ---------------- start ---------------- */

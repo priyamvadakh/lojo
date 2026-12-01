@@ -1443,6 +1443,7 @@
   .pct i{display:block;height:4px;border-radius:4px;background:var(--bg-soft);overflow:hidden}
   .pct i::before{content:"";display:block;height:100%;width:var(--w);background:var(--info);border-radius:4px}
   .sopnew{display:grid;gap:14px}
+  .sopta{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:10px}#sopA{text-transform:uppercase}
   .sopfmt{display:flex;gap:6px;flex-wrap:wrap}
   .sopfmt .chip{display:inline-flex;align-items:center;gap:6px}
   .sopfmt .chip small{font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--success)}
@@ -3569,7 +3570,7 @@ function draftSop({ title, rids, fmt, from, by, missing, area: pre, sec: given, 
     defs: 'None needed yet.', prereq: 'Access to the Oslo admin console.', cautions: 'If a document disagrees with a linked answer, follow the answer and flag the document.', records: 'Note on the ticket which step applied.', refs: docs.join(' · ') || 'Approved answers only' };
   Object.assign(sec, given || {});
   (missing || []).forEach(k => { sec[k] = null; });
-  const sop = { id, title: title || area[1] || qs[0], status: 'review', ver: '0.1', eff: '', next: '', owner: ROLE_PERSON[window.LOJO_ROLE] || 'p1', approver: 'p1', risk: 'Medium', fmt: fmt || 'steps', from: from || 'answers', by: by, sent: 'just now', sec, steps: mapped || steps.slice(0, 6),
+  const sop = { id, title: title || area[1] || qs[0], status: 'draft', ver: '0.1', eff: '', next: '', owner: ROLE_PERSON[window.LOJO_ROLE] || 'p1', approver: 'p1', risk: 'Medium', fmt: fmt || 'steps', from: from || 'answers', by: by, sent: 'just now', sec, steps: mapped || steps.slice(0, 6),
     hist: [['0.1', 'Today', 'lojo', (from === 'ask' ? 'Drafted from your request and ' : 'Drafted from ') + rs.length + ' approved answer' + (rs.length === 1 ? '' : 's')]] };
   ST.sops.unshift(sop);
   rs.forEach((r, i) => { ST.sopLinks[r.id] = { sop: id, step: Math.max(0, sop.steps.findIndex(x => x.ans === r.id)) }; });
@@ -6511,7 +6512,7 @@ function prioIc(p, cls) {
   }
 })();
 let tab = 'pending', sel = null, mode = 'view', linking = false, refs = [];
-let sopOpen = false, sopTab = 'map', sopFmt = null, sopTitle = null, sopRel = null;
+let sopOpen = false, sopTab = 'map', sopFmt = null, sopTitle = null, sopRel = null, sopAreaV = null;
 const AIC = {
   doc: '<svg viewBox="0 0 24 24"><path d="m21 12-8.6 8.6a6 6 0 0 1-8.5-8.5l8.6-8.6a4 4 0 0 1 5.7 5.7l-8.6 8.6a2 2 0 0 1-2.8-2.8l7.9-7.9"/></svg>',
   link: '<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
@@ -8064,7 +8065,11 @@ function sopPanel(r) {
     : '<div class="empty" style="padding:18px"><b>No SOP covers this yet.</b>Build one around this answer.<div style="margin-top:12px"><button class="btn btn--primary btn--sm" type="button" data-st="new">Build a new SOP</button></div></div>';
   else {
     const n = 1 + rel.filter(x => sopRel.has(x.id)).length;
-    b = '<div class="sopnew"><div class="fld"><label class="seclbl" for="sopT" style="margin:0">Title</label><input class="text" id="sopT" value="' + esc(sopTitle) + '"></div>' +
+    if (sopAreaV === null) sopAreaV = sopArea(sopTitle + ' ' + Q(r))[0];
+    const nextN = String(Math.max(0, ...ST.sops.map(x => +x.id.split('-').pop() || 0)) + 1).padStart(3, '0');
+    b = '<div class="sopnew"><div class="sopta"><div class="fld"><label class="seclbl" for="sopT" style="margin:0">Title</label><input class="text" id="sopT" value="' + esc(sopTitle) + '"></div>' +
+      '<div class="fld"><label class="seclbl" for="sopA" style="margin:0">Area</label><input class="text" id="sopA" value="' + esc(sopAreaV) + '" maxlength="4" autocomplete="off" title="2–4 letters, such as BIL or SEC; GEN when none fits"></div></div>' +
+      '<p class="sopwhy" id="sopNum">Its number will be <b>SOP-' + esc(sopAreaV) + '-' + nextN + '</b>. Suggested by lojo; you can change the area.</p>' +
       '<div><p class="seclbl">Format</p><div class="sopfmt">' + Object.keys(SOP_FORMATS).map(f => '<button class="chip" type="button" data-fmt="' + f + '" aria-pressed="' + (sopFmt === f) + '">' + SOP_FORMATS[f] + (f === sug[0] ? '<small>Suggested</small>' : '') + '</button>').join('') + '</div><p class="sopwhy">' + esc(sug[1]) + '. You can switch views later.</p></div>' +
       '<div><p class="seclbl">From these answers</p><ul class="soprel"><li><label><span>' + esc(Q(r)) + '</span><span class="badge badge--muted">This one</span></label></li>' +
       rel.map(x => '<li><label><span>' + esc(Q(x)) + '</span>' + (decision(x).status === 'approved' ? '' : '<span class="badge badge--amber">In review</span>') + '</label></li>').join('') + '</ul></div>' +
@@ -8074,8 +8079,9 @@ function sopPanel(r) {
     '<div class="sopp__tabs" role="tablist"><button type="button" role="tab" data-st="map" aria-selected="' + (sopTab === 'map') + '"><b>A</b>Add to an existing SOP<em>' + (ms.length || 'none') + '</em></button><button type="button" role="tab" data-st="new" aria-selected="' + (sopTab === 'new') + '"><b>B</b>Build a new SOP</button></div>' +
     '<div class="sopp__b">' + b + '</div></div>';
 }
+document.addEventListener('input', (e) => { if (e.target.id !== 'sopA') return; const v = e.target.value.toUpperCase().replace(/[^A-Z]/g, ''); sopAreaV = v; const n = $('sopNum'); if (n) n.querySelector('b').textContent = n.querySelector('b').textContent.replace(/^SOP-[A-Z]*-/, 'SOP-' + v + '-'); });
 function sopToggle(r) {
-  sopOpen = !sopOpen; sopFmt = null; sopTitle = null; sopRel = null;
+  sopOpen = !sopOpen; sopFmt = null; sopTitle = null; sopRel = null; sopAreaV = null;
   if (sopOpen) { sopTab = sopMatches(r).length ? 'map' : 'new'; sopFocus = true; }
   renderDetail();
 }
@@ -8144,7 +8150,8 @@ function act(a) {
   if (a === 'sopdraft') {
     const t = $('sopT').value.trim(); if (!t) { $('sopT').focus(); return; }
     const me = ST.people.find(p => p.id === ROLE_PERSON[window.LOJO_ROLE || 'admin']);
-    const s = draftSop({ title: t, rids: [r.id].concat([...sopRel]), fmt: sopFmt, from: 'answers', by: me ? me.name : 'You' });
+    const ar = ($('sopA') ? $('sopA').value : '').toUpperCase().replace(/[^A-Z]/g, ''); if (ar.length < 2) { $('sopA').focus(); toast('The area is 2–4 letters, such as BIL'); return; }
+    const s = draftSop({ title: t, rids: [r.id].concat([...sopRel]), fmt: sopFmt, from: 'answers', by: me ? me.name : 'You', area: ar });
     save(); location.href = 'sops.html?id=' + s.id + '&new=1'; return;
   }
   if (a === 'leave') { d.status = 'left'; mode = 'view'; save(); toast('Left out. It won’t be answered.'); next(); render(); return; }
@@ -8208,7 +8215,7 @@ $('detail').addEventListener('click', (e) => {
   // the question goes to lojo first; a person gets it only if lojo can't find an answer
   const gq = e.target.closest('[data-gapq]'); if (gq) { const g = GAPS.find(x => x.id === gq.dataset.gapq); const q = { id: 'qx' + Date.now(), q: 'What is the ' + (/^The /.test(g.term) ? g.term.slice(4) : g.term.replace(/^([A-Z])(?=[a-z])/, m => m.toLowerCase())) + '?', origin: 'you', docs: [], gap: g.id, drafting: true }; ST.extra.push(q); ST.gaps[g.id] = true; save(); const rt = document.querySelector('#rtabs .tab[data-f="pending"]'); if (rt) rt.click(); else render(); toast('Moved to Review as a question. lojo is drafting it.'); finishGapDraft(q.id); return; }
   const st = e.target.closest('[data-st]'); if (st) { e.preventDefault(); if ($('sopT')) sopTitle = $('sopT').value; sopTab = st.dataset.st; sopFocus = true; renderDetail(); return; }
-  const fm = e.target.closest('[data-fmt]'); if (fm) { sopTitle = $('sopT').value; sopFmt = fm.dataset.fmt; renderDetail(); return; }
+  const fm = e.target.closest('[data-fmt]'); if (fm) { sopTitle = $('sopT').value; if ($('sopA')) sopAreaV = $('sopA').value; sopFmt = fm.dataset.fmt; renderDetail(); return; }
   const sl = e.target.closest('[data-sopl]'); if (sl) { const [sid, step] = sl.dataset.sopl.split('|'); ST.sopLinks[sel] = { sop: sid, step: +step }; sopOpen = false; save(); render(); toast('Linked to ' + sid + ', step ' + (+step + 1)); return; }
   const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a);
 });

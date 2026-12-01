@@ -1724,7 +1724,7 @@ function draftSop({ title, rids, fmt, from, by, missing, area: pre, sec: given, 
     defs: 'None needed yet.', prereq: 'Access to the Oslo admin console.', cautions: 'If a document disagrees with a linked answer, follow the answer and flag the document.', records: 'Note on the ticket which step applied.', refs: docs.join(' · ') || 'Approved answers only' };
   Object.assign(sec, given || {});
   (missing || []).forEach(k => { sec[k] = null; });
-  const sop = { id, title: title || area[1] || qs[0], status: 'review', ver: '0.1', eff: '', next: '', owner: ROLE_PERSON[window.LOJO_ROLE] || 'p1', approver: 'p1', risk: 'Medium', fmt: fmt || 'steps', from: from || 'answers', by: by, sent: 'just now', sec, steps: mapped || steps.slice(0, 6),
+  const sop = { id, title: title || area[1] || qs[0], status: 'draft', ver: '0.1', eff: '', next: '', owner: ROLE_PERSON[window.LOJO_ROLE] || 'p1', approver: 'p1', risk: 'Medium', fmt: fmt || 'steps', from: from || 'answers', by: by, sent: 'just now', sec, steps: mapped || steps.slice(0, 6),
     hist: [['0.1', 'Today', 'lojo', (from === 'ask' ? 'Drafted from your request and ' : 'Drafted from ') + rs.length + ' approved answer' + (rs.length === 1 ? '' : 's')]] };
   ST.sops.unshift(sop);
   rs.forEach((r, i) => { ST.sopLinks[r.id] = { sop: id, step: Math.max(0, sop.steps.findIndex(x => x.ans === r.id)) }; });
