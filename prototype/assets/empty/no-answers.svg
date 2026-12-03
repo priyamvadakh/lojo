@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140"><path d="M14 64C14 35 43 5 70 5C99 5 113 34 139 51C160 65 176 76 176 98C176 125 144 139 116 134C80 128 14 101 14 64Z" fill="#FCE9ED"/><rect x="49" y="47" width="65" height="72" rx="8" fill="#F3F0F0" stroke="#B3ABAD" stroke-width="2.2" transform="rotate(-12 81 83)"/><g transform="translate(64 37)"><rect width="65" height="72" rx="8" fill="#FFFDFD" stroke="#B3ABAD" stroke-width="2.2" /><path d="M14 15h37" stroke="#F8D4D7" stroke-width="5" stroke-linecap="round"/><path d="M14 29h31M14 42h14" stroke="#E4E0E1" stroke-width="5" stroke-linecap="round"/><path d="M18 52q8 11 16 0" fill="none" stroke="#241C1C" stroke-width="3.2" stroke-linecap="round"/></g><circle cx="123" cy="99" r="23" fill="#FAD9DB" stroke="white" stroke-width="3.5"/><path d="m113 99 7 7 14-17" fill="none" stroke="#A72B45" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m143 35 4-11m4 16 10-9m-7 17 12-1" fill="none" stroke="#F45C68" stroke-width="3.5" stroke-linecap="round"/></svg>
+<svg width="180" height="140" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 64C14 35 43 5 70 5C99 5 113 34 139 51C160 65 176 76 176 98C176 125 144 139 116 134C80 128 14 101 14 64Z" fill="#FCE9ED"/>
+<path d="M97.9688 42.5889L50.0395 52.7766C45.7178 53.6952 42.959 57.9433 43.8776 62.2651L55.5207 117.041C56.4393 121.363 60.6874 124.122 65.0092 123.203L112.938 113.016C117.26 112.097 120.019 107.849 119.1 103.527L107.457 48.7508C106.539 44.4291 102.29 41.6703 97.9688 42.5889Z" fill="#F3F0F0" stroke-width="2.2" stroke="#B3ABAD"/>
+<path d="M121 37H72C67.5817 37 64 40.5817 64 45V101C64 105.418 67.5817 109 72 109H121C125.418 109 129 105.418 129 101V45C129 40.5817 125.418 37 121 37Z" fill="#FFFDFD" stroke-width="2.2" stroke="#B3ABAD"/>
+<path d="M78 52H115Z" fill="black"/>
+<path d="M78 52H115" stroke-width="5" stroke-linecap="round" stroke="#F8D4D7"/>
+<path d="M78 66H109ZM78 79H92Z" fill="black"/>
+<path d="M78 66H109M78 79H92" stroke-width="5" stroke-linecap="round" stroke="#E4E0E1"/>
+<path d="M123 122C135.703 122 146 111.703 146 99C146 86.2975 135.703 76 123 76C110.297 76 100 86.2975 100 99C100 111.703 110.297 122 123 122Z" fill="#FAD9DB" stroke-width="3.5" stroke="white"/>
+<path d="M113 99L120 106L134 89" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke="#A72B45"/>
+<path d="M143 35L147 24M151 40L161 31M154 48L166 47" stroke-width="3.5" stroke-linecap="round" stroke="#F45C68"/>
+<path d="M155 109C158.333 113 161.667 113 165 109" stroke-width="3" stroke-linecap="round" stroke="#241C1C"/>
+</svg>

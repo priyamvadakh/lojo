@@ -69,6 +69,12 @@
 :root[data-theme="dark"] main.wrap #feed{background:#0F1011}
 :root[data-theme="dark"] main.wrap .sec.next > .next__main,:root[data-theme="dark"] main.wrap .sec.next > .next__side{background:#0F1011!important}
 :root[data-theme="dark"] .dt{background:#0F1011}
+:root[data-theme="dark"] .dt{background:var(--panel,#0F1011)}
+:root[data-theme="dark"] .dt__hd{border-bottom:1px solid var(--line,#23252A)}
+:root[data-theme="dark"] .dt__val{background:#232427;color:#EE8FA0!important}
+:root[data-theme="dark"] .dt__gauge .g-fg{stroke:#EE8FA0}
+:root[data-theme="dark"] .dt__gauge .g-dot{fill:#EE8FA0}
+:root[data-theme="dark"] .dt__gauge b{color:#EE8FA0}
 :root[data-theme="dark"] #ovDate{color:#62666D!important}
 :root[data-theme="dark"] .hello h1{color:#F3A5B4}
 :root[data-theme="dark"] .stack .card{background:#0F1011}
@@ -1147,28 +1153,28 @@
   main.wrap .checks{border-top:0!important;box-shadow:none!important}
   main.wrap #feed{background:#FFFFFF;border-radius:14px;padding:6px 18px;margin:0}
   /* Up next: a grey box holding two white cards, text on white */
-  main.wrap .sec.next{padding:8px!important;gap:8px!important}
+  main.wrap .sec.next{padding:16px!important;gap:16px!important}
   main.wrap .sec.next > .next__main,main.wrap .sec.next > .next__side{background:#FFFFFF!important;border:0!important;border-radius:14px;box-shadow:none!important}
   main.wrap .sec.next > .next__side{padding:16px 20px!important}
   /* one spacing scale on Home: 8px grey gutter around and between white cards, 24px inside every card,
      section titles and footers lined up with the card content */
-  main.wrap .sec{padding:8px!important;margin-bottom:16px}
+  main.wrap .sec{padding:16px!important;margin-bottom:16px}
   main.wrap .sec.next > .next__main,main.wrap .sec.next > .next__side{padding:24px!important}
   main.wrap .sec.next > .next__main .btn{margin-top:20px}
-  main.wrap .sec > .sec__head{margin:0;padding:16px 24px 12px}
-  main.wrap .sec .tiles{gap:8px!important}
+  main.wrap .sec > .sec__head{margin:0;padding:4px 8px 16px}
+  main.wrap .sec .tiles{gap:16px!important}
   main.wrap .sec .tile{padding:24px!important;border-radius:14px}
-  main.wrap .sec .checks{margin:0!important;padding:14px 24px 12px!important}
+  main.wrap .sec .checks{margin:0!important;padding:16px 8px 4px!important}
   main.wrap #feed{padding:8px 24px}
   main.wrap .sec > .agl,main.wrap .sec > .agf{margin-left:0;margin-right:0}
-  main.wrap .sec > .agf{padding:0 24px 12px}
+  main.wrap .sec > .agf{padding:0 8px 16px}
   main.wrap .sec.next > .next__main{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
   main.wrap .sec.next > .next__main > *{margin-top:0}
   main.wrap .sec.next > .next__main h2{margin-top:8px}
   main.wrap .sec.next > .next__main .btn{margin-top:20px}
   /* knowledge tiles: square cards in a row, not stretched across the page */
   /* Your knowledge today: four equal tiles across the row, one shape each */
-  #today.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+  #today.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
   @media (max-width:1100px){#today.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
   .dt{display:flex;flex-direction:column;gap:4px;min-height:168px;padding:20px 22px;border-radius:14px;background:#fff;color:inherit;text-decoration:none;transition:box-shadow .15s ease}
   :root[data-theme="dark"] .dt{background:var(--panel)}
@@ -1189,6 +1195,28 @@
   .dt__chip--ok{color:#1E7A5C;background:rgba(30,122,92,.08)}
   .dt{justify-content:flex-start}.dt > .dt__chip{margin-top:auto}
   .dt .dt__sub{margin-bottom:14px}
+  /* KPI cards: title row with a hairline under it, centred figure in a soft brand blob */
+  .dt{position:relative;display:flex;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;gap:0;min-height:0;padding:0!important;border:0;border-radius:14px;background:var(--panel,#fff);overflow:hidden}
+  .dt__hd{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 20px;border-bottom:1px solid var(--line,#EDEDED)}
+  .dt__lbl{flex:1;min-width:0;font-size:.92rem!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;gap:6px!important}
+  .dt__lbl .tip{width:14px!important;height:14px!important;background:transparent!important;color:var(--muted)!important;box-shadow:inset 0 0 0 1.2px currentColor!important;font-size:.52rem!important}
+  .dt__pill{flex:none}
+  .dt__bd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 20px 24px;text-align:center}
+  .dt__val{display:inline-grid;place-items:center;min-width:100px;height:52px;margin:0!important;padding:0 22px;border-radius:999px;background:#FBEEF1;font-size:1.45rem!important;font-weight:700!important;line-height:1!important;letter-spacing:-.01em!important;color:#A82E45!important;font-variant-numeric:tabular-nums}
+  .dt .dt__sub{margin:0!important;font-size:.84rem;color:var(--muted)}
+  .dt__gauge{position:relative;display:block;width:120px;height:66px}
+  .dt__gauge svg{width:120px;height:66px;overflow:visible}
+  .dt__gauge path{fill:none;stroke-width:10;stroke-linecap:round}
+  .dt__gauge .g-tr{stroke:#EBC9D1}
+  .dt__gauge .g-fg{stroke:#A82E45}
+  .dt__gauge .g-dot{fill:#A82E45}
+  .dt__gauge b{position:absolute;left:0;right:0;bottom:2px;font-family:var(--display);font-weight:700;font-size:1.3rem;color:#A82E45}
+  .dt__go{font-style:normal;font-size:1rem;color:var(--muted);transition:transform .15s ease}
+  .dt:hover .dt__go{transform:translateX(3px);color:var(--ink)}
+  .dt:hover{box-shadow:0 14px 28px -22px rgba(36,26,20,.5)}
+  :root[data-theme="dark"] .dt__val{background:rgba(198,60,84,.16);color:#F0A3B2!important}
+  :root[data-theme="dark"] .dt__gauge .g-tr{stroke:rgba(255,255,255,.12)}
+  :root[data-theme="dark"] .dt__gauge b{color:#F0A3B2}
   /* the line under the tiles: checks on the left, the link on the right */
   #checks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0!important;font-size:.8rem!important}
   #checks > span{display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-left:1px solid var(--line)}
@@ -2638,14 +2666,14 @@ function toast(msg) {
       el.classList.add('lnr');
       if (inList) {
         el.classList.add('lnr--list');
-        el.innerHTML = '<img class="lnr__img" src="assets/empty/nothing-matches.svg" alt="" width="180" height="140">' +
+        el.innerHTML = '<img class="lnr__img" src="assets/empty/nothing-matches.svg?v=3" alt="" width="180" height="140">' +
           '<b class="lnr__t">No ' + tabWord() + ' found</b>' +
           '<span class="lnr__s">' + (qv ? 'We couldn’t find any results for “' + esc(qv) + '”.<br>' : '') + 'Try a different keyword or filter.</span>' +
           '<span class="lnr__a">' + (qv ? '<button type="button" class="btn btn--primary btn--sm" data-lnr-clear>Clear search</button>' : '') +
           '<button type="button" class="btn btn--secondary btn--sm lnr__f" data-lnr-filter><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>Adjust filters</button></span>';
       } else {
         el.classList.add('lnr--doc');
-        el.innerHTML = '<img class="lnr__img" src="assets/empty/nothing-matches.svg" alt="" width="180" height="140">' +
+        el.innerHTML = '<img class="lnr__img" src="assets/empty/nothing-matches.svg?v=3" alt="" width="180" height="140">' +
           '<b class="lnr__t">Nothing matches</b><span class="lnr__s">No items fit your current search and filters.</span>' +
           (qv ? '<span class="lnr__a"><button type="button" class="lnr__clear" data-lnr-clear>Clear search</button></span>' : '');
       }
@@ -2665,7 +2693,7 @@ function toast(msg) {
     [/no open gaps|no gaps|every gap is/i, 'no-gaps'],
     [/no questions/i, 'no-questions'],
     [/no answers|nothing approved|no public answers|answers under this tag/i, 'no-answers'],
-    [/nothing to review|nothing needs you|nothing assigned to you|^\s*no (urgent|high|medium|low|no priority)\b|nothing here\.|nothing here$/i, 'no-items-to-review'],
+    [/nothing to review|nothing needs you|nothing assigned to you|^\s*no (urgent|high|medium|low|no priority|unprioritized)\b|nothing here\.|nothing here$/i, 'no-items-to-review'],
     [/nothing here yet|nothing left to import|no sops? at this stage/i, 'no-saved-items'],
     [/nothing matches/i, 'nothing-matches'],
   ];
@@ -2674,7 +2702,7 @@ function toast(msg) {
     const t = el.textContent.trim(), hit = ART.find(([re]) => re.test(t));
     if (!hit) return;
     el.classList.add('lemp');
-    el.insertAdjacentHTML('afterbegin', '<img class="lemp__img" src="assets/empty/' + hit[1] + '.svg" alt="" width="180" height="140">');
+    el.insertAdjacentHTML('afterbegin', '<img class="lemp__img" src="assets/empty/' + hit[1] + '.svg?v=3" alt="" width="180" height="140">');
   });
   new MutationObserver(deco).observe(document.documentElement, { childList: true, subtree: true });
   deco();
@@ -3307,11 +3335,14 @@ function render() {
   const yours = allQuestions().filter(q => q.origin === 'you').length, S = sourceSummary();
   // four tiles, one shape: label, number, one line, and a status chip at the foot
   const pct = c.drafts ? Math.round(decided / c.drafts * 100) : 0;
-  const chip = (kind, text) => '<span class="dt__chip dt__chip--' + kind + '"><i></i>' + text + '<em>→</em></span>';
-  const tileH = (href, label, tipText, val, sub, extra, foot) => '<a class="dt" href="' + href + '"><span class="dt__lbl">' + label + ' ' + tip(tipText) + '</span><span class="dt__val">' + val + '</span><span class="dt__sub">' + sub + '</span>' + (extra || '') + foot + '</a>';
+  // tinted card by state, status pill in the top-right corner, centred label · number · line
+  const chip = (kind, text) => ({ kind, html: '<span class="badge badge--' + (kind === 'ok' ? 'ok' : 'amber') + ' dt__pill">' + text + '</span>' });
+  const tileH = (href, label, tipText, val, sub, extra, foot) => '<a class="dt" href="' + href + '"><span class="dt__hd"><span class="dt__lbl">' + label + ' ' + tip(tipText) + '</span>' + (foot ? foot.html : '<em class="dt__go" aria-hidden="true">→</em>') + '</span>' +
+    '<span class="dt__bd">' + (extra || '<span class="dt__val">' + val + '</span>') + '<span class="dt__sub">' + sub + '</span></span></a>';
+  const gauge = (v) => '<span class="dt__gauge" role="progressbar" aria-valuenow="' + v + '" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 120 66" aria-hidden="true"><path class="g-tr" d="M10 60a50 50 0 0 1 100 0" pathLength="100"/><path class="g-fg" d="M10 60a50 50 0 0 1 100 0" pathLength="100" stroke-dasharray="' + v + ' 100"/><circle class="g-dot" cx="10" cy="60" r="6"/></svg><b>' + v + '%</b></span>';
   $('today').innerHTML = [
     tileH('build.html', 'Review progress', 'Drafts in the first batch that you have approved, edited or left for a human answer.', pct + '%', decided + ' of ' + c.drafts + ' decided · ' + c.approved + ' approved',
-      '<span class="dt__bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></span>', c.pending ? chip('warn', c.pending + ' to review') : chip('ok', 'All decided')),
+      gauge(pct), null),
     tileH('sources.html', 'Sources', 'Uploaded documents plus the apps lojo reads: Website, Notion, Gmail and ZIWO calls.', S.sources, 'connected · ' + S.passages.toLocaleString('en-GB') + ' passages', '', S.warn ? chip('warn', S.warn + ' need' + (S.warn === 1 ? 's' : '') + ' attention') : chip('ok', 'Healthy')),
     tileH(c.needCall ? 'build.html?tab=needs&kind=triage' : 'build.html', 'Questions', 'Questions your documents answer, found by the agent, plus the ones you added.', c.questions, (c.questions - yours) + ' found · ' + yours + ' from you', '', c.needCall ? chip('warn', c.needCall + ' need your call') : chip('ok', 'All triaged')),
     tileH('insights.html#gaps', 'Gaps', 'Things your documents refer to but never explain. Expected at this stage: send a document or answer them yourself.', c.gaps, 'Referred to, never explained', '', c.gaps ? chip('warn', 'Needs input') : chip('ok', 'None open')),

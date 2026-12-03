@@ -21,28 +21,28 @@ OVERVIEW = dict(
   main.wrap .checks{border-top:0!important;box-shadow:none!important}
   main.wrap #feed{background:#FFFFFF;border-radius:14px;padding:6px 18px;margin:0}
   /* Up next: a grey box holding two white cards, text on white */
-  main.wrap .sec.next{padding:8px!important;gap:8px!important}
+  main.wrap .sec.next{padding:16px!important;gap:16px!important}
   main.wrap .sec.next > .next__main,main.wrap .sec.next > .next__side{background:#FFFFFF!important;border:0!important;border-radius:14px;box-shadow:none!important}
   main.wrap .sec.next > .next__side{padding:16px 20px!important}
   /* one spacing scale on Home: 8px grey gutter around and between white cards, 24px inside every card,
      section titles and footers lined up with the card content */
-  main.wrap .sec{padding:8px!important;margin-bottom:16px}
+  main.wrap .sec{padding:16px!important;margin-bottom:16px}
   main.wrap .sec.next > .next__main,main.wrap .sec.next > .next__side{padding:24px!important}
   main.wrap .sec.next > .next__main .btn{margin-top:20px}
-  main.wrap .sec > .sec__head{margin:0;padding:16px 24px 12px}
-  main.wrap .sec .tiles{gap:8px!important}
+  main.wrap .sec > .sec__head{margin:0;padding:4px 8px 16px}
+  main.wrap .sec .tiles{gap:16px!important}
   main.wrap .sec .tile{padding:24px!important;border-radius:14px}
-  main.wrap .sec .checks{margin:0!important;padding:14px 24px 12px!important}
+  main.wrap .sec .checks{margin:0!important;padding:16px 8px 4px!important}
   main.wrap #feed{padding:8px 24px}
   main.wrap .sec > .agl,main.wrap .sec > .agf{margin-left:0;margin-right:0}
-  main.wrap .sec > .agf{padding:0 24px 12px}
+  main.wrap .sec > .agf{padding:0 8px 16px}
   main.wrap .sec.next > .next__main{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
   main.wrap .sec.next > .next__main > *{margin-top:0}
   main.wrap .sec.next > .next__main h2{margin-top:8px}
   main.wrap .sec.next > .next__main .btn{margin-top:20px}
   /* knowledge tiles: square cards in a row, not stretched across the page */
   /* Your knowledge today: four equal tiles across the row, one shape each */
-  #today.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+  #today.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
   @media (max-width:1100px){#today.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
   .dt{display:flex;flex-direction:column;gap:4px;min-height:168px;padding:20px 22px;border-radius:14px;background:#fff;color:inherit;text-decoration:none;transition:box-shadow .15s ease}
   :root[data-theme="dark"] .dt{background:var(--panel)}
@@ -63,6 +63,28 @@ OVERVIEW = dict(
   .dt__chip--ok{color:#1E7A5C;background:rgba(30,122,92,.08)}
   .dt{justify-content:flex-start}.dt > .dt__chip{margin-top:auto}
   .dt .dt__sub{margin-bottom:14px}
+  /* KPI cards: title row with a hairline under it, centred figure in a soft brand blob */
+  .dt{position:relative;display:flex;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;gap:0;min-height:0;padding:0!important;border:0;border-radius:14px;background:var(--panel,#fff);overflow:hidden}
+  .dt__hd{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 20px;border-bottom:1px solid var(--line,#EDEDED)}
+  .dt__lbl{flex:1;min-width:0;font-size:.92rem!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;gap:6px!important}
+  .dt__lbl .tip{width:14px!important;height:14px!important;background:transparent!important;color:var(--muted)!important;box-shadow:inset 0 0 0 1.2px currentColor!important;font-size:.52rem!important}
+  .dt__pill{flex:none}
+  .dt__bd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 20px 24px;text-align:center}
+  .dt__val{display:inline-grid;place-items:center;min-width:100px;height:52px;margin:0!important;padding:0 22px;border-radius:999px;background:#FBEEF1;font-size:1.45rem!important;font-weight:700!important;line-height:1!important;letter-spacing:-.01em!important;color:#A82E45!important;font-variant-numeric:tabular-nums}
+  .dt .dt__sub{margin:0!important;font-size:.84rem;color:var(--muted)}
+  .dt__gauge{position:relative;display:block;width:120px;height:66px}
+  .dt__gauge svg{width:120px;height:66px;overflow:visible}
+  .dt__gauge path{fill:none;stroke-width:10;stroke-linecap:round}
+  .dt__gauge .g-tr{stroke:#EBC9D1}
+  .dt__gauge .g-fg{stroke:#A82E45}
+  .dt__gauge .g-dot{fill:#A82E45}
+  .dt__gauge b{position:absolute;left:0;right:0;bottom:2px;font-family:var(--display);font-weight:700;font-size:1.3rem;color:#A82E45}
+  .dt__go{font-style:normal;font-size:1rem;color:var(--muted);transition:transform .15s ease}
+  .dt:hover .dt__go{transform:translateX(3px);color:var(--ink)}
+  .dt:hover{box-shadow:0 14px 28px -22px rgba(36,26,20,.5)}
+  :root[data-theme="dark"] .dt__val{background:rgba(198,60,84,.16);color:#F0A3B2!important}
+  :root[data-theme="dark"] .dt__gauge .g-tr{stroke:rgba(255,255,255,.12)}
+  :root[data-theme="dark"] .dt__gauge b{color:#F0A3B2}
   /* the line under the tiles: checks on the left, the link on the right */
   #checks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0!important;font-size:.8rem!important}
   #checks > span{display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-left:1px solid var(--line)}
@@ -562,11 +584,14 @@ function render() {
   const yours = allQuestions().filter(q => q.origin === 'you').length, S = sourceSummary();
   // four tiles, one shape: label, number, one line, and a status chip at the foot
   const pct = c.drafts ? Math.round(decided / c.drafts * 100) : 0;
-  const chip = (kind, text) => '<span class="dt__chip dt__chip--' + kind + '"><i></i>' + text + '<em>→</em></span>';
-  const tileH = (href, label, tipText, val, sub, extra, foot) => '<a class="dt" href="' + href + '"><span class="dt__lbl">' + label + ' ' + tip(tipText) + '</span><span class="dt__val">' + val + '</span><span class="dt__sub">' + sub + '</span>' + (extra || '') + foot + '</a>';
+  // tinted card by state, status pill in the top-right corner, centred label · number · line
+  const chip = (kind, text) => ({ kind, html: '<span class="badge badge--' + (kind === 'ok' ? 'ok' : 'amber') + ' dt__pill">' + text + '</span>' });
+  const tileH = (href, label, tipText, val, sub, extra, foot) => '<a class="dt" href="' + href + '"><span class="dt__hd"><span class="dt__lbl">' + label + ' ' + tip(tipText) + '</span>' + (foot ? foot.html : '<em class="dt__go" aria-hidden="true">→</em>') + '</span>' +
+    '<span class="dt__bd">' + (extra || '<span class="dt__val">' + val + '</span>') + '<span class="dt__sub">' + sub + '</span></span></a>';
+  const gauge = (v) => '<span class="dt__gauge" role="progressbar" aria-valuenow="' + v + '" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 120 66" aria-hidden="true"><path class="g-tr" d="M10 60a50 50 0 0 1 100 0" pathLength="100"/><path class="g-fg" d="M10 60a50 50 0 0 1 100 0" pathLength="100" stroke-dasharray="' + v + ' 100"/><circle class="g-dot" cx="10" cy="60" r="6"/></svg><b>' + v + '%</b></span>';
   $('today').innerHTML = [
     tileH('build.html', 'Review progress', 'Drafts in the first batch that you have approved, edited or left for a human answer.', pct + '%', decided + ' of ' + c.drafts + ' decided · ' + c.approved + ' approved',
-      '<span class="dt__bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></span>', c.pending ? chip('warn', c.pending + ' to review') : chip('ok', 'All decided')),
+      gauge(pct), null),
     tileH('sources.html', 'Sources', 'Uploaded documents plus the apps lojo reads: Website, Notion, Gmail and ZIWO calls.', S.sources, 'connected · ' + S.passages.toLocaleString('en-GB') + ' passages', '', S.warn ? chip('warn', S.warn + ' need' + (S.warn === 1 ? 's' : '') + ' attention') : chip('ok', 'Healthy')),
     tileH(c.needCall ? 'build.html?tab=needs&kind=triage' : 'build.html', 'Questions', 'Questions your documents answer, found by the agent, plus the ones you added.', c.questions, (c.questions - yours) + ' found · ' + yours + ' from you', '', c.needCall ? chip('warn', c.needCall + ' need your call') : chip('ok', 'All triaged')),
     tileH('insights.html#gaps', 'Gaps', 'Things your documents refer to but never explain. Expected at this stage: send a document or answer them yourself.', c.gaps, 'Referred to, never explained', '', c.gaps ? chip('warn', 'Needs input') : chip('ok', 'None open')),
@@ -3903,6 +3928,29 @@ REVIEW = dict(
   .kpm__reset:hover{color:var(--ink)}
   .lfitem .prio{margin-right:-2px}
   .lfdates{display:grid;gap:8px;padding:6px 10px 8px}
+  .kcal{margin:4px 6px 6px;padding:10px;border-top:1px solid var(--line)}
+  .kcal__sum{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+  .kcal__sum span{display:grid;gap:1px;padding:6px 9px;border-radius:9px;background:var(--bg-soft,#F5F5F5);font-size:.8rem;font-weight:600;color:var(--ink)}
+  .kcal__sum span.is-act{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .kcal__sum small{font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .kcal__hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .kcal__hd b{font-size:.84rem;font-weight:700}
+  .kcal__hd button{width:28px;height:28px;border:0;border-radius:8px;background:none;font-size:1.1rem;line-height:1;color:var(--ink);cursor:pointer}
+  .kcal__hd button:hover:not(:disabled){background:var(--bg-soft)}
+  .kcal__hd button:disabled{color:var(--line-2,#ccc);cursor:default}
+  .kcal__wk,.kcal__g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px}
+  .kcal__wk span{height:22px;display:grid;place-items:center;font-size:.66rem;font-weight:700;color:var(--muted)}
+  .kcal__g > *{height:30px}
+  .kcal__d{display:grid;place-items:center;border:0;border-radius:8px;background:none;font:500 .78rem var(--body);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+  .kcal__d:hover:not(:disabled){background:var(--bg-soft)}
+  .kcal__d:disabled{color:#C9C9C9;cursor:default}
+  .kcal__d.is-today{font-weight:800;box-shadow:inset 0 -2px 0 -0px transparent;text-decoration:underline;text-underline-offset:3px}
+  .kcal__d.is-in{border-radius:0;background:#FBEEF1;color:#A82E45}
+  .kcal__d.is-from,.kcal__d.is-to{background:#A82E45!important;color:#fff;font-weight:700}
+  .kcal__d.is-from:has(~ .is-in),.kcal__d.is-from:has(~ .is-to){border-radius:8px 0 0 8px}
+  .is-in + .kcal__d.is-to,.kcal__d.is-from + .kcal__d.is-to{border-radius:0 8px 8px 0}
+  :root[data-theme="dark"] .kcal__d.is-in{background:rgba(198,60,84,.18);color:#F0A3B2}
+  :root[data-theme="dark"] .kcal__d:disabled{color:rgba(255,255,255,.2)}
   .lfdates label{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:8px;font-size:.72rem;font-weight:600;color:var(--muted)}
   .lfdates input{height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;font:500 .8rem var(--body);color:var(--ink);background:var(--panel);min-width:0}
   .lfdates input:focus{outline:none;border-color:var(--ink)}
@@ -4595,7 +4643,7 @@ function prioLine(p, auto) {
 function filterEmpty(prio, asn, searching) {
   if (searching) return '';
   if (asn && asn.size === 1 && asn.has('me') && !(prio && prio.size)) return '<li class="empty kempty--ok"><b>Nothing assigned to you.</b>When someone asks you to review a draft, it shows here.</li>';
-  if (prio && prio.size && !(asn && asn.size)) return '<li class="empty kempty--ok"><b>No ' + [...prio].sort((a, b) => b - a).map(lv => PRIO_NAMES[lv]).join(' or ') + ' drafts.</b>' + (prio.has(4) || prio.has(3) ? 'Nice: nothing that important is waiting.' : 'Try another priority.') + '</li>';
+  if (prio && prio.size && !(asn && asn.size)) return '<li class="empty kempty--ok"><b>No ' + [...prio].sort((a, b) => b - a).map(lv => lv ? PRIO_NAMES[lv] : 'unprioritized').join(' or ') + ' drafts.</b>' + (prio.has(4) || prio.has(3) ? 'Nice: nothing that important is waiting.' : 'Try another priority.') + '</li>';
   return '';
 }
 // a question cut short by its row shows in full on hover
@@ -4788,6 +4836,22 @@ function dateIn(d, f, from, to) {
   if (f === '7') return d >= day0 - 6 * 864e5; if (f === '30') return d >= day0 - 29 * 864e5; if (f === 'older') return d < day0 - 29 * 864e5;
   if (f === 'custom') { const a = from ? new Date(from + 'T00:00') : null, b = to ? new Date(to + 'T23:59:59') : null; return (!a || d >= a) && (!b || d <= b); }
   return true;
+}
+// small range calendar for Custom range: no days after today, From then To
+const isoD = (d) => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+function calHtml(from, to, month) {
+  const today = isoD(new Date()), m = month || (to || today).slice(0, 7), y = +m.slice(0, 4), mo = +m.slice(5, 7) - 1;
+  const first = new Date(y, mo, 1), lead = (first.getDay() + 6) % 7, days = new Date(y, mo + 1, 0).getDate();
+  const prev = isoD(new Date(y, mo - 1, 1)).slice(0, 7), next = isoD(new Date(y, mo + 1, 1)).slice(0, 7), canNext = next <= today.slice(0, 7);
+  let cells = ''; for (let k = 0; k < lead; k++) cells += '<span></span>';
+  for (let d = 1; d <= days; d++) {
+    const v = m + '-' + p2(d), fut = v > today, a = from && v === from, b = to && v === to, inR = from && to && v > from && v < to;
+    cells += '<button type="button" class="kcal__d' + (a ? ' is-from' : '') + (b ? ' is-to' : '') + (inR ? ' is-in' : '') + (v === today ? ' is-today' : '') + '" data-cald="' + v + '"' + (fut ? ' disabled' : '') + ' aria-label="' + TMON[mo] + ' ' + d + '"' + ((a || b) ? ' aria-pressed="true"' : '') + '>' + d + '</button>';
+  }
+  const f = (v, ph) => v ? TMON[+v.slice(5, 7) - 1] + ' ' + +v.slice(8) + ', ' + v.slice(0, 4) : ph;
+  return '<div class="kcal" data-calm="' + m + '"><div class="kcal__sum"><span class="' + (from && !to ? 'is-act' : '') + '"><small>From</small>' + f(from, 'Pick a day') + '</span><span class="' + (!from || to ? '' : '') + '"><small>To</small>' + f(to, 'Pick a day') + '</span></div>' +
+    '<div class="kcal__hd"><button type="button" data-calnav="' + prev + '" aria-label="Previous month">‹</button><b>' + TMON[mo] + ' ' + y + '</b><button type="button" data-calnav="' + next + '" aria-label="Next month"' + (canNext ? '' : ' disabled') + '>›</button></div>' +
+    '<div class="kcal__wk"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div class="kcal__g">' + cells + '</div></div>';
 }
 const dateLbl = (f, from, to) => f === 'custom' ? (from || to ? (from ? TMON[+from.slice(5, 7) - 1] + ' ' + +from.slice(8) : '…') + ' – ' + (to ? TMON[+to.slice(5, 7) - 1] + ' ' + +to.slice(8) : '…') : 'Custom range') : (DATE_F.find(x => x[0] === f) || DATE_F[0])[1];
 function rowSub(evs, src) {
@@ -5092,7 +5156,7 @@ function prioIc(p, cls) {
   const ksrc = new Set();
   // priority: lojo's score, unless a reviewer set it (i.prio)
   const kprio = new Set();
-  let kdate = 'any', kdFrom = '', kdTo = '';   // Filter → Date
+  let kdate = 'any', kdFrom = '', kdTo = '', kdMon = '';   // Filter → Date
   const dateOk = (i) => kdate === 'any' || dateIn((subEv(evsOf(i)) || {}).t, kdate, kdFrom, kdTo);
   const kasn = new Set();   // Filter → Assignee: 'me', 'none' or a person's name
   const asnOk = (i) => !kasn.size || [...kasn].some(k => { const r = reviewerOf(i); return k === 'me' ? r && r === ME_NAME() : k === 'none' ? !r : r === k; });
@@ -5197,7 +5261,7 @@ function prioIc(p, cls) {
       } else if (fview === 'date') {
         const base = inTab.filter(i => match(i, ktag) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i)), ds = base.map(i => (subEv(evsOf(i)) || {}).t);
         html = back('Date') + DATE_F.map(([k, l]) => box('data-datef="' + k + '"', l, k === 'custom' ? (kdate === 'custom' ? ds.filter(d => dateIn(d, 'custom', kdFrom, kdTo)).length : '') : ds.filter(d => dateIn(d, k)).length, kdate === k, 'radio', 'kDateR').replace(k === 'custom' && kdate !== 'custom' ? /( is-zero)|<em>[^<]*<\/em>/g : /$^/, '')).join('') +
-          (kdate === 'custom' ? '<div class="lfdates"><label>From<input type="date" id="kdFrom" value="' + kdFrom + '"' + (kdTo ? ' max="' + kdTo + '"' : '') + '></label><label>To<input type="date" id="kdTo" value="' + kdTo + '"' + (kdFrom ? ' min="' + kdFrom + '"' : '') + '></label></div>' : '');
+          (kdate === 'custom' ? calHtml(kdFrom, kdTo, kdMon) : '');
       } else if (fview === 'sources') {
         const ORG = { Uploaded: 'upload', Website: 'website', Notion: 'notion' };
         const qv = qMode() ? QS.filter(q => qOk(q, qf) && qSearch(q) && qTagOk(q, ktag)) : null;
@@ -6198,10 +6262,17 @@ function prioIc(p, cls) {
     const ut = e.target.closest('[data-untag]'); if (ut) { ut.dataset.untag ? ktags.delete(ut.dataset.untag) : ktags.clear(); syncTag(); ksel = null; shown = PAGE; draw(); return; }
     const us = e.target.closest('[data-unsrcf]'); if (us) { ksrc.delete(us.dataset.unsrcf); ksel = null; shown = PAGE; draw(); return; }
     const ua = e.target.closest('[data-unasnf]'); if (ua) { kasn.delete(ua.dataset.unasnf); ksel = null; shown = PAGE; draw(); return; }
-    if (e.target.closest('[data-undatef]')) { kdate = 'any'; kdFrom = kdTo = ''; ksel = null; shown = PAGE; draw(); return; }
+    const cnav = e.target.closest('[data-calnav]');
+    const calKeep = () => { const m = document.querySelector('.lfmenu'), t = m ? m.scrollTop : 0; return () => { const n = document.querySelector('.lfmenu'); if (n) n.scrollTop = t; }; };
+    if (cnav) { const k = calKeep(); kdMon = cnav.dataset.calnav; draw(); k(); return; }
+    const cday = e.target.closest('[data-cald]');
+    if (cday) { const v = cday.dataset.cald; kdMon = v.slice(0, 7);
+      if (!kdFrom || kdTo) { kdFrom = v; kdTo = ''; } else if (v < kdFrom) { kdTo = kdFrom; kdFrom = v; } else kdTo = v;
+      const k = calKeep(); ksel = null; shown = PAGE; draw(); k(); return; }
+    if (e.target.closest('[data-undatef]')) { kdate = 'any'; kdFrom = kdTo = kdMon = ''; ksel = null; shown = PAGE; draw(); return; }
     const up = e.target.closest('[data-unpriof]'); if (up) { kprio.delete(+up.dataset.unpriof); ksel = null; shown = PAGE; draw(); return; }
     const un = e.target.closest('[data-unkind]'); if (un) { kf.delete(un.dataset.unkind); if (un.dataset.unkind === 'question') qf = 'all'; ksel = null; shown = PAGE; draw(); return; }
-    if (e.target.closest('[data-kfclear]')) { kf.clear(); if (gapTab) ['gaps', 'gap', 'conflict'].forEach(k => kf.add(k)); ktags.clear(); ksrc.clear(); kprio.clear(); kasn.clear(); kdate = 'any'; kdFrom = kdTo = ''; syncTag(); qf = 'all'; ksel = null; shown = PAGE; draw(); return; }
+    if (e.target.closest('[data-kfclear]')) { kf.clear(); if (gapTab) ['gaps', 'gap', 'conflict'].forEach(k => kf.add(k)); ktags.clear(); ksrc.clear(); kprio.clear(); kasn.clear(); kdate = 'any'; kdFrom = kdTo = kdMon = ''; syncTag(); qf = 'all'; ksel = null; shown = PAGE; draw(); return; }
     if (e.target.closest('#kfMenu')) return;
     const sb = e.target.closest('.ksrcb'); if (sb) { goSources(sb.dataset.srcof); return; }
     const so2 = e.target.closest('[data-src]'); if (so2) { openSource(+so2.dataset.src, so2); return; }
@@ -6331,7 +6402,7 @@ function prioIc(p, cls) {
     const af = e.target.closest('[data-asnf]');
     if (af) { af.checked ? kasn.add(af.dataset.asnf) : kasn.delete(af.dataset.asnf); ksel = null; shown = PAGE; draw(); return; }
     const dfr = e.target.closest('[data-datef]');
-    if (dfr) { kdate = dfr.dataset.datef; ksel = null; shown = PAGE; draw(); if (kdate === 'custom') { const f = $('kdFrom'); if (f) f.focus(); } return; }
+    if (dfr) { kdate = dfr.dataset.datef; if (kdate === 'custom' && !kdFrom && !kdTo) { const t = new Date(); kdTo = isoD(t); kdFrom = isoD(new Date(t - 6 * 864e5)); kdMon = ''; } ksel = null; shown = PAGE; draw(); if (kdate === 'custom') { const c = document.querySelector('.kcal'); if (c) c.scrollIntoView({ block: 'nearest' }); } return; }
     if (e.target.id === 'kdFrom' || e.target.id === 'kdTo') { kdFrom = $('kdFrom').value; kdTo = $('kdTo').value; ksel = null; shown = PAGE; draw(); return; }
     const pf = e.target.closest('[data-priof]');
     if (pf) { pf.checked ? kprio.add(+pf.dataset.priof) : kprio.delete(+pf.dataset.priof); ksel = null; shown = PAGE; draw(); return; }

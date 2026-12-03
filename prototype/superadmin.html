@@ -2360,14 +2360,14 @@ function toast(msg) {
       el.classList.add('lnr');
       if (inList) {
         el.classList.add('lnr--list');
-        el.innerHTML = '<img class="lnr__img" src="assets/empty/nothing-matches.svg" alt="" width="180" height="140">' +
+        el.innerHTML = '<img class="lnr__img" src="assets/empty/nothing-matches.svg?v=3" alt="" width="180" height="140">' +
           '<b class="lnr__t">No ' + tabWord() + ' found</b>' +
           '<span class="lnr__s">' + (qv ? 'We couldn’t find any results for “' + esc(qv) + '”.<br>' : '') + 'Try a different keyword or filter.</span>' +
           '<span class="lnr__a">' + (qv ? '<button type="button" class="btn btn--primary btn--sm" data-lnr-clear>Clear search</button>' : '') +
           '<button type="button" class="btn btn--secondary btn--sm lnr__f" data-lnr-filter><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>Adjust filters</button></span>';
       } else {
         el.classList.add('lnr--doc');
-        el.innerHTML = '<img class="lnr__img" src="assets/empty/nothing-matches.svg" alt="" width="180" height="140">' +
+        el.innerHTML = '<img class="lnr__img" src="assets/empty/nothing-matches.svg?v=3" alt="" width="180" height="140">' +
           '<b class="lnr__t">Nothing matches</b><span class="lnr__s">No items fit your current search and filters.</span>' +
           (qv ? '<span class="lnr__a"><button type="button" class="lnr__clear" data-lnr-clear>Clear search</button></span>' : '');
       }
@@ -2387,7 +2387,7 @@ function toast(msg) {
     [/no open gaps|no gaps|every gap is/i, 'no-gaps'],
     [/no questions/i, 'no-questions'],
     [/no answers|nothing approved|no public answers|answers under this tag/i, 'no-answers'],
-    [/nothing to review|nothing needs you|nothing assigned to you|^\s*no (urgent|high|medium|low|no priority)\b|nothing here\.|nothing here$/i, 'no-items-to-review'],
+    [/nothing to review|nothing needs you|nothing assigned to you|^\s*no (urgent|high|medium|low|no priority|unprioritized)\b|nothing here\.|nothing here$/i, 'no-items-to-review'],
     [/nothing here yet|nothing left to import|no sops? at this stage/i, 'no-saved-items'],
     [/nothing matches/i, 'nothing-matches'],
   ];
@@ -2396,7 +2396,7 @@ function toast(msg) {
     const t = el.textContent.trim(), hit = ART.find(([re]) => re.test(t));
     if (!hit) return;
     el.classList.add('lemp');
-    el.insertAdjacentHTML('afterbegin', '<img class="lemp__img" src="assets/empty/' + hit[1] + '.svg" alt="" width="180" height="140">');
+    el.insertAdjacentHTML('afterbegin', '<img class="lemp__img" src="assets/empty/' + hit[1] + '.svg?v=3" alt="" width="180" height="140">');
   });
   new MutationObserver(deco).observe(document.documentElement, { childList: true, subtree: true });
   deco();
