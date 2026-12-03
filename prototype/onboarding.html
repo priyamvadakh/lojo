@@ -788,7 +788,7 @@
           <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
           <strong>Drop files here, or browse</strong>
           <p class="hint">Up to 50 files, 25 MB each.</p>
-          <input type="file" id="fileInput" multiple accept=".pdf,.docx,.doc,.md,.txt" hidden>
+          <input type="file" id="fileInput" multiple accept=".pdf,.docx,.doc,.md,.txt,.csv" hidden>
           <span class="row">
             <span class="btn btn--secondary btn--sm" id="browse">Browse files</span>
             <button type="button" class="btn btn--ghost btn--sm" id="useSample">Use Oslo sample documents</button>
@@ -846,7 +846,7 @@
     <section class="step" data-step="4" aria-labelledby="h5">
       <p class="label">Step 3 of 5 · Human validation</p>
       <h1 id="h5">Review the queue</h1>
-      <p class="lead">Approve, edit, or reject with a reason. A rejected draft is written again once, using your reason.</p>
+      <p class="lead">Approve, edit, or reject with a reason. A rejected draft is written again up to twice, using your reason; if it’s still wrong, it waits for a human answer.</p>
       <div class="toolbar">
         <div class="meter"><b id="revCount">0 of 0</b><span>decided</span><div class="bar"><i id="revBar"></i></div></div>
         <!-- ASSUMPTION: low-risk = backed by one source with no conflict. check with Eric -->
@@ -885,7 +885,7 @@
         <button class="itab" role="tab" data-it="o" aria-selected="false">Opportunities</button>
       </div>
       <div class="panel"><p class="sub" id="itSub"></p><ul class="ilines" id="itList"></ul></div>
-      <p class="note" style="margin-top:12px">The full Insights page opens in the app once setup is done.</p>
+      <p class="note" style="margin-top:12px">Insights is open from day one. <a href="insights.html" target="_blank" rel="noopener">Open Insights →</a></p>
       <div class="actions">
         <button class="btn btn--secondary" data-back>Back</button>
         <span class="spacer"></span>
@@ -916,7 +916,8 @@
       <div class="actions">
         <button class="btn btn--secondary" data-back>Back to insights</button>
         <span class="spacer"></span>
-        <button class="btn btn--primary" id="finish">Go to dashboard →</button>
+        <span class="note" id="finNote">Ask it one question to finish setup.</span>
+        <button class="btn btn--primary" id="finish" disabled>Go to dashboard →</button>
       </div>
     </section>
   </main>
@@ -1474,10 +1475,12 @@ function renderDrafts() {
   } else {
     $('agentSub').innerHTML = (n ? n + ' drafted so far…' : 'Looking for questions your documents can answer.') + ' · <b class="clock" id="agentClock">' + secs(Date.now() - (S.draftT0 || Date.now())) + '</b>';
   }
-  $('toReview').disabled = !(seedDone && !drafting);
-  $('draftNote').textContent = seedDone && !drafting ? n + ' drafts ready' : '';
+  const none = seedDone && !drafting && !S.seedCount;
+  $('toReview').disabled = !(seedDone && !drafting) || none;
+  $('draftNote').innerHTML = none ? 'No question found. <a href="#" id="backDocs">Go back and send more documents</a>' : seedDone && !drafting ? n + ' drafts ready' : '';
 }
 $('toReview').addEventListener('click', () => go(4));
+document.addEventListener('click', (e) => { if (e.target.closest('#backDocs')) { e.preventDefault(); go(2); } });
 
 /* ---------------- 4 · review ---------------- */
 // arriving from a knowledge gap in Insights: say where the draft came from, and offer the way back
@@ -1513,9 +1516,9 @@ function renderReview() {
   renderFromIns();
   $('gapBar').hidden = !gapsOpen;
   if (gapsOpen) $('gapBar').innerHTML = '<b>' + gapsOpen + ' to check</b><span>' + (gapsOpen === 1 ? 'This draft needs' : 'These drafts need') + ' a closer look before you approve: the sources disagree or don’t answer the question.</span>';
-  // continuing is always allowed; undecided drafts stay in the queue for later
-  $('toInsights').textContent = (approved ? 'Continue to' : 'Skip and move to') + ' 03 Insights →';
-  $('revNote').textContent = !approved ? open + ' left for later' : open > 0 ? approved + ' approved · ' + open + ' left for later' : approved + ' approved';
+  // Validation is done once at least one answer is approved; undecided drafts stay in the queue for later
+  $('toInsights').textContent = 'Continue to 03 Insights →'; $('toInsights').disabled = !approved;
+  $('revNote').textContent = !approved ? 'Approve at least one to continue' : open > 0 ? approved + ' approved · ' + open + ' left for later' : approved + ' approved';
   renderSel();
 }
 function renderSel() {
@@ -1556,8 +1559,8 @@ function reviewCard(it, i) {
       body += '<div class="reject"><label class="field"><span style="font-weight:600;font-size:.88rem">Reason</span><select id="why' + i + '">' +
         REASONS.map(r => '<option>' + r + '</option>').join('') + '</select></label>' +
         '<textarea class="text" id="note' + i + '" placeholder="What should change? (optional)" style="min-height:70px"></textarea>' +
-        '<p class="hint">' + (it.redrafted ? 'This draft was already rewritten once. Rejecting again leaves it for a human answer.' : 'The agent rewrites this draft once, using your reason.') + '</p>' +
-        '<div style="display:flex;gap:8px"><button class="btn btn--danger btn--sm" data-act="confirmReject" data-i="' + i + '">' + (it.redrafted ? 'Reject' : 'Reject & redraft') + '</button>' +
+        '<p class="hint">' + ((it.redrafted || 0) >= 2 ? 'This draft was already rewritten twice. Rejecting again leaves it for a human answer.' : 'The agent rewrites this draft using your reason. ' + (2 - (it.redrafted || 0)) + ' rewrite' + ((it.redrafted || 0) === 1 ? '' : 's') + ' left.') + '</p>' +
+        '<div style="display:flex;gap:8px"><button class="btn btn--danger btn--sm" data-act="confirmReject" data-i="' + i + '">' + ((it.redrafted || 0) >= 2 ? 'Reject' : 'Reject & redraft') + '</button>' +
         '<button class="btn btn--ghost btn--sm" data-act="cancel" data-i="' + i + '">Cancel</button></div></div>';
     } else if (settled(it)) {
       actions = '<button class="btn btn--ghost btn--sm" data-act="undo" data-i="' + i + '">Undo</button>';
@@ -1587,9 +1590,9 @@ $('selApprove').addEventListener('click', () => {
   S.picked.clear(); renderReview(); toast(n + ' approved');
 });
 $('selReject').addEventListener('click', () => {
-  const again = [...S.picked].filter(i => S.queue[i].redrafted).length;
+  const again = [...S.picked].filter(i => (S.queue[i].redrafted || 0) >= 2).length;
   $('selWhy').innerHTML = REASONS.map(r => '<option>' + r + '</option>').join('');
-  $('selRejTxt').textContent = 'One reason for all ' + S.picked.size + '. Each is written again once' + (again ? '; ' + again + ' already rewritten will be left for a human answer.' : '.');
+  $('selRejTxt').textContent = 'One reason for all ' + S.picked.size + '. Each is written again (up to twice)' + (again ? '; ' + again + ' already rewritten twice will be left for a human answer.' : '.');
   $('selRej').hidden = false;
 });
 $('selRejX').addEventListener('click', () => { $('selRej').hidden = true; });
@@ -1597,9 +1600,9 @@ $('selRejGo').addEventListener('click', () => {
   const reason = $('selWhy').value, ids = [...S.picked];
   ids.forEach(i => {
     const it = S.queue[i];
-    if (it.redrafted) { it.status = 'final'; it.reason = reason; return; }
+    if ((it.redrafted || 0) >= 2) { it.status = 'final'; it.reason = reason; return; }
     it.reason = reason; it.prevAnswer = it.answer; it.status = 'redrafting';
-    setTimeout(() => { it.answer = it.redraft; it.redrafted = true; it.status = 'pending'; renderReview(); }, 1400);
+    setTimeout(() => { it.answer = it.redraft; it.redrafted = (it.redrafted || 0) + 1; it.status = 'pending'; renderReview(); }, 1400);
   });
   S.picked.clear(); $('selRej').hidden = true; renderReview(); toast(ids.length + ' sent back');
 });
@@ -1623,9 +1626,9 @@ $('reviewList').addEventListener('click', (e) => {
     case 'confirmReject': {
       const note = $('note' + i).value.trim();
       const reason = $('why' + i).value + (note ? ': ' + note : '');
-      if (it.redrafted) { it.status = 'final'; it.reason = reason; toast('Left for a human answer'); break; }
+      if ((it.redrafted || 0) >= 2) { it.status = 'final'; it.reason = reason; toast('Left for a human answer'); break; }
       it.reason = reason; it.prevAnswer = it.answer; it.status = 'redrafting';
-      setTimeout(() => { it.answer = it.redraft; it.redrafted = true; it.status = 'pending'; renderReview(); }, 1400);
+      setTimeout(() => { it.answer = it.redraft; it.redrafted = (it.redrafted || 0) + 1; it.status = 'pending'; renderReview(); }, 1400);
       break;
     }
     case 'undo': it.status = 'pending'; it.edited = false; break;
@@ -1741,6 +1744,7 @@ function bot(html, cls) {
   return d;
 }
 function ask(q) {
+  S.asked = (S.asked || 0) + 1; $('finish').disabled = false; $('finNote').textContent = 'Setup is done.';
   const me = document.createElement('div');
   me.className = 'msg msg--me';
   me.textContent = q;

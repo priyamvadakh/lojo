@@ -41,8 +41,36 @@ OVERVIEW = dict(
   main.wrap .sec.next > .next__main h2{margin-top:8px}
   main.wrap .sec.next > .next__main .btn{margin-top:20px}
   /* knowledge tiles: square cards in a row, not stretched across the page */
-  #today.tiles{grid-template-columns:repeat(auto-fill,210px)!important;justify-content:start}
-  #today .tile{width:210px;aspect-ratio:1/1;min-height:0!important;justify-content:center!important}
+  /* Your knowledge today: four equal tiles across the row, one shape each */
+  #today.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+  @media (max-width:1100px){#today.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+  .dt{display:flex;flex-direction:column;gap:4px;min-height:168px;padding:20px 22px;border-radius:14px;background:#fff;color:inherit;text-decoration:none;transition:box-shadow .15s ease}
+  :root[data-theme="dark"] .dt{background:var(--panel)}
+  .dt:hover{text-decoration:none;box-shadow:0 12px 26px -22px rgba(36,26,20,.55)}
+  .dt__lbl{display:flex;align-items:center;gap:6px;font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .dt__lbl .tip{width:14px;height:14px;background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.2px currentColor;font-size:.56rem}
+  .dt__val{margin-top:8px;font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .dt__sub{font-size:.82rem;color:var(--muted)}
+  .dt__bar{display:block;height:6px;margin-top:6px;border-radius:999px;background:var(--bg-soft);overflow:hidden}
+  .dt__bar i{display:block;height:100%;border-radius:inherit;background:#1E7A5C}
+  .dt__chip{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;margin-top:auto;height:26px;padding:0 10px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap}
+  .dt__sub + .dt__chip,.dt__bar + .dt__chip{margin-top:auto}
+  .dt > .dt__chip{position:relative;top:0}
+  .dt__chip i{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .dt__chip em{font-style:normal;opacity:.7;transition:transform .15s ease}
+  .dt:hover .dt__chip em{transform:translateX(2px)}
+  .dt__chip--warn{color:var(--color-text-brand,#C63C54);background:rgba(198,60,84,.07)}
+  .dt__chip--ok{color:#1E7A5C;background:rgba(30,122,92,.08)}
+  .dt{justify-content:flex-start}.dt > .dt__chip{margin-top:auto}
+  .dt .dt__sub{margin-bottom:14px}
+  /* the line under the tiles: checks on the left, the link on the right */
+  #checks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0!important;font-size:.8rem!important}
+  #checks > span{display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-left:1px solid var(--line)}
+  #checks > span:first-child{padding-left:0;border-left:0}
+  #checks > a{margin-left:auto;font-weight:600}
+  .dt .dt__sub:has(+ .dt__bar){margin-bottom:0}
+  .dt__bar{margin:12px 0 16px}
+  @media (max-width:1100px){#checks > span{border-left:0;padding:0 16px 0 0}}
   #ovDate{color:#A3A3A3!important}
   .wave{display:inline-block;transform-origin:70% 70%;animation:wave 1.8s ease-in-out 1}
   @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
@@ -432,12 +460,19 @@ const ICON = {
   doc: '<svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
 };
 const TARGET = 20, DUE = 'Fri 2 Oct';
-function miniLoop(c) {
-  const valNow = c.pending > 0, idx = valNow ? 4 : 5, L = 2 * Math.PI * 21;
+function miniLoop(c, o) {
+  o = o || {};
+  const pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  const [idx, now, why] = o.setupLeft ? [2, 'Set up', 'Setup step 2 of 5']
+    : c.pending ? [3, 'Human validation', pl(c.pending, 'draft') + ' waiting']
+    : o.human ? [3, 'Human validation', pl(o.human, 'question') + ' need' + (o.human === 1 ? 's' : '') + ' you']
+    : o.reading ? [2, '02 Build', pl(o.reading, 'document') + ' processing']
+    : [5, '04 Distribute', 'Chat ready to try'];
+  const L = 2 * Math.PI * 21;
   $('miniArc').setAttribute('stroke-dasharray', (L * idx / 5).toFixed(1) + ' ' + L.toFixed(1));
   $('miniFrac').textContent = idx + '/5';
-  $('miniNow').textContent = valNow ? 'Human validation' : '04 Distribute';
-  $('miniWhy').textContent = valNow ? c.pending + ' draft' + (c.pending === 1 ? '' : 's') + ' waiting' : 'Ask lojo ready to try';
+  $('miniNow').textContent = now;
+  $('miniWhy').textContent = why;
   $('miniK').textContent = c.approved;
 }
 // agents at work: one list, filtered by stage or by who's running now
@@ -482,28 +517,33 @@ function render() {
   const hr = new Date().getHours();
   $('ovTitle').innerHTML = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', ' + esc(first) + ' <span class="wave" aria-hidden="true">👋</span>';
   $('ovDate').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-  miniLoop(c);
 
   // up next + weekly target
   const decided = c.approved + c.final, mins = Math.max(1, Math.round(c.pending * 1.2));
+  // Up next picks exactly one thing: drafts → human answers → setup → documents being read → the chat
+  const T = tasks(), human = T.human, failedDrafts = T.failed.length;
+  const reading = (ST.docx || []).filter(d => d.status === 'waiting' || d.status === 'running').length;
+  let setupLeft = false; try { setupLeft = !!JSON.parse(sessionStorage.getItem('lojo-setup-skipped')); } catch (e) {}
+  const next = (h, sub, cta, href) => { $('nextH').innerHTML = h; $('nextSub').textContent = sub; $('nextCta').innerHTML = cta + ' <span class="ar">→</span>'; $('nextCta').href = href; $('stack').hidden = true; };
   if (c.pending) {
     $('nextH').innerHTML = 'Review <span class="num">' + c.pending + '</span> draft' + (c.pending > 1 ? 's' : '');
     $('stackN').textContent = c.pending; $('stack').hidden = false; stackCycle();
-    $('nextSub').textContent = 'Approve, edit, or reject with a reason. Reject to have it rewritten, or send it to a person.';
+    $('nextSub').textContent = 'Approve, edit, or reject with a reason; a rejected draft is written again up to twice.';
     $('nextCta').innerHTML = 'Start reviewing <span class="ar">→</span>'; $('nextCta').href = 'build.html';
-  } else {
-    $('nextH').textContent = 'Try Ask lojo';
-    $('nextSub').textContent = 'The first batch is reviewed. Ask it questions: it answers only from what you approved.';
-    $('nextCta').innerHTML = 'Open Ask lojo <span class="ar">→</span>'; $('nextCta').href = 'chat.html'; $('stack').hidden = true;
-  }
+  } else if (human) next('Answer <span class="num">' + human + '</span> question' + (human > 1 ? 's' : '') + ' yourself', 'Nothing in your documents answers them, or their drafts were rejected three times.', 'Write the answers', 'build.html?tab=final');
+  else if (setupLeft) next('Finish setting up your loop', 'Pick up where you left off. Each step shows what is still missing.', 'Continue setup', 'onboarding.html?resume=1');
+  else if (reading) next('<span class="num">' + reading + '</span> document' + (reading > 1 ? 's are' : ' is') + ' being read', 'Questions are found and drafted as soon as each one is indexed.', 'See the documents', 'sources.html');
+  else next('Try the chat', 'Everything waiting on you is done. Ask it questions: it answers only from what you approved.', 'Open the chat', 'chat.html');
+  miniLoop(c, { human, setupLeft, reading });
 
   const also = [];
   // the same counts as the Build tabs and the nav badge
-  const T = tasks(), human = T.human, failedDrafts = T.failed.length;
   if (human) also.push({ ic: 'hand', t: human + ' question' + (human === 1 ? ' needs' : 's need') + ' a human answer', s: 'No source, or sent to a person', href: 'build.html?tab=final' });
   if (failedDrafts) also.push({ ic: 'q', t: failedDrafts + ' draft' + (failedDrafts === 1 ? '' : 's') + ' could not be written', s: 'Try ' + (failedDrafts === 1 ? 'it' : 'them') + ' again in Build', href: 'build.html?tab=needs&fq=' + T.failed[0].id });
   if (T.triage.length) also.push({ ic: 'q', t: 'Say whether ' + T.triage.length + ' question' + (T.triage.length > 1 ? 's matter' : ' matters'), s: 'Only those get drafted', href: 'build.html?tab=needs&kind=triage' });
   if (T.gaps.length) also.push({ ic: 'gap', t: T.gaps.length + ' gap' + (T.gaps.length === 1 ? ' needs' : 's need') + ' a source', s: 'Upload a document, ask an owner, or add them as questions', href: 'build.html?tab=needs&kind=gap' });
+  const docFail = (ST.docx || []).filter(d => d.status === 'failed').length;
+  if (docFail) also.push({ ic: 'doc', t: docFail + ' document' + (docFail === 1 ? '' : 's') + ' could not be read', s: 'See why on the Sources page', href: 'sources.html' });
   $('alsoMore').hidden = also.length <= 2; $('alsoMore').textContent = '+' + (also.length - 2) + ' more ↓';
   $('also').innerHTML = also.length ? also.map(i => '<a class="also" href="' + i.href + '"><span class="ic t-' + i.ic + '">' + ICON[i.ic] + '</span><div><b>' + esc(i.t) + '</b><span>' + esc(i.s) + '</span></div><em>→</em></a>').join('') : '<p class="sub">Nothing else right now.</p>';
 
@@ -520,20 +560,25 @@ function render() {
 
   // merged tiles
   const yours = allQuestions().filter(q => q.origin === 'you').length, S = sourceSummary();
+  // four tiles, one shape: label, number, one line, and a status chip at the foot
+  const pct = c.drafts ? Math.round(decided / c.drafts * 100) : 0;
+  const chip = (kind, text) => '<span class="dt__chip dt__chip--' + kind + '"><i></i>' + text + '<em>→</em></span>';
+  const tileH = (href, label, tipText, val, sub, extra, foot) => '<a class="dt" href="' + href + '"><span class="dt__lbl">' + label + ' ' + tip(tipText) + '</span><span class="dt__val">' + val + '</span><span class="dt__sub">' + sub + '</span>' + (extra || '') + foot + '</a>';
   $('today').innerHTML = [
-    '<a class="tile tile--soft" href="build.html">' + gauge(decided / c.drafts, '#1E7A5C') + '<span class="tile__lbl">Review progress ' + tip('Drafts in the first batch that you have approved, edited or left for a human answer.') + '</span><span class="tile__sub">' + decided + ' of ' + c.drafts + ' decided · ' + c.approved + ' approved</span><span class="tile__go">→</span></a>',
-    '<a class="tile ' + (S.warn ? 'tile--warn' : 'tile--ok') + '" href="sources.html"><span class="tile__tag">' + (S.warn ? S.warn + ' need' + (S.warn === 1 ? 's' : '') + ' attention' : 'Healthy') + '</span><span class="tile__lbl">Sources ' + tip('Uploaded documents plus the apps lojo reads: Website, Notion, Gmail and ZIWO calls.') + '</span><span class="tile__val">' + S.sources + '</span><span class="tile__sub">connected · ' + S.passages.toLocaleString('en-GB') + ' passages</span></a>',
-    '<a class="tile' + (c.needCall ? ' tile--warn' : '') + '" href="' + (c.needCall ? 'build.html?tab=needs&kind=triage' : 'build.html') + '">' + (c.needCall ? '<span class="tile__tag">' + c.needCall + ' need your call</span>' : '') + '<span class="tile__lbl">Questions ' + tip('Questions your documents answer, found by the agent, plus the ones you added.') + '</span><span class="tile__val">' + c.questions + '</span><span class="tile__sub">' + (c.questions - yours) + ' found · ' + yours + ' from you</span></a>',
-    '<a class="tile' + (c.gaps ? ' tile--warn' : ' tile--ok') + '" href="insights.html#gaps">' + (c.gaps ? '<span class="tile__tag">Needs input</span>' : '') + '<span class="tile__lbl">Gaps ' + tip('Things your documents refer to but never explain. Expected at this stage: send a document or answer them yourself.') + '</span><span class="tile__val">' + c.gaps + '</span><span class="tile__sub">Referred to, never explained</span></a>',
+    tileH('build.html', 'Review progress', 'Drafts in the first batch that you have approved, edited or left for a human answer.', pct + '%', decided + ' of ' + c.drafts + ' decided · ' + c.approved + ' approved',
+      '<span class="dt__bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></span>', c.pending ? chip('warn', c.pending + ' to review') : chip('ok', 'All decided')),
+    tileH('sources.html', 'Sources', 'Uploaded documents plus the apps lojo reads: Website, Notion, Gmail and ZIWO calls.', S.sources, 'connected · ' + S.passages.toLocaleString('en-GB') + ' passages', '', S.warn ? chip('warn', S.warn + ' need' + (S.warn === 1 ? 's' : '') + ' attention') : chip('ok', 'Healthy')),
+    tileH(c.needCall ? 'build.html?tab=needs&kind=triage' : 'build.html', 'Questions', 'Questions your documents answer, found by the agent, plus the ones you added.', c.questions, (c.questions - yours) + ' found · ' + yours + ' from you', '', c.needCall ? chip('warn', c.needCall + ' need your call') : chip('ok', 'All triaged')),
+    tileH('insights.html#gaps', 'Gaps', 'Things your documents refer to but never explain. Expected at this stage: send a document or answer them yourself.', c.gaps, 'Referred to, never explained', '', c.gaps ? chip('warn', 'Needs input') : chip('ok', 'None open')),
   ].join('');
 
   // outcome checks; approval rate stays neutral until there are enough decisions
   const rate = decided ? Math.round(c.approved / decided * 100) : 0, early = decided < 10;
   $('checks').innerHTML = '<span><span class="ok">✓</span>Every draft shows its sources</span>' +
     '<span><span class="ok">✓</span>' + rewrites + ' rejected draft' + (rewrites === 1 ? '' : 's') + ' rewritten once</span>' +
-    '<span class="' + (early ? 'muted' : '') + '">Approval rate ' + rate + '% · ' + decided + ' decided' + (early ? ' (too early to judge)' : '') + '</span>' +
+    (decided ? '<span class="' + (early ? 'muted' : '') + '">Approval rate ' + rate + '% · ' + decided + ' decided' + (early ? ' (too early to judge)' : '') + '</span>' : '<span class="muted">No drafts decided yet</span>') +
     '<span class="muted">Processing $18.40 · $1.84 per document</span>' +
-    '<a href="knowledge.html">See knowledge →</a>';
+    (window.LOJO_ROLE === 'admin' ? '<a href="readout.html">See readout →</a>' : '<a href="knowledge.html">See knowledge →</a>');
 
   $('scopeBy').innerHTML = '<b>Scope signed off</b> by ' + esc(ST.scope.by) + ' on ' + esc(ST.scope.at) + ' · personal details are not removed automatically';
 }
@@ -2157,7 +2202,7 @@ let qRange = 'month', qSel = null, qMore = false;
 const qOpen = new Set();
 function qRows() {
   const w = winFor(qRange);
-  return allQuestions().filter(q => !ST.merged[q.id]).map(q => ({ q, r: draftByQ(q.id), list: inWin(asksFor(q.id), w) })).filter(x => x.list.length)
+  return allQuestions().filter(q => !ST.merged[q.id]).map(q => ({ q, r: draftByQ(q.id), list: inWin(asksFor(q.id), w) })).filter(x => x.list.length >= 2)
     .sort((a, b) => b.list.length - a.list.length);
 }
 const qState = (x) => isApproved(x.q) ? 'ok' : matters(x.q) === false ? 'out' : 'todo';
@@ -2183,6 +2228,7 @@ function renderQ() {
     return '<button class="titem is-row' + (failed ? ' is-failed' : '') + (qState(x) === 'out' ? ' is-leftout' : '') + (x.q.id === qSel ? ' is-sel' : '') + '" data-sel="' + x.q.id + '">' + rav(failed ? 'fail' : x.q.gap ? 'gap' : 'q') + '<b>' + esc(x.q.q) + '</b>' +
       '<span class="tmeta"><span class="badge badge--q">Question</span>' + (failed ? '' : '<span class="badge ' + (c === 'c-amber' ? 'badge--amber' : c === 'c-green' ? 'badge--ok' : 'badge--muted') + '">' + l + '</span>') + '</span>' +
       '<span class="tside">' + (failed ? '<em class="tfail">Draft failed</em>' : '') + cntPill(n, 'ask', 'Asked ' + n + (n === 1 ? ' time' : ' times')) + '</span></button>'; };
+  if (!rows.length) { $('qList').innerHTML = '<div class="tnone">Nothing asked twice yet. Questions show here once asked two times.</div>'; if ($('qDetail')) $('qDetail').innerHTML = ''; return; }
   $('qList').innerHTML = '<div class="th"><span>To handle</span><span>' + todo.length + '</span></div>' + (todo.length ? todo.map(item).join('') : '<div class="tnone">Nothing to handle ' + R.now + '.</div>') +
     listGroup('ok', 'Approved', by('ok'), item, qOpen) + listGroup('out', 'Left out', by('out'), item, qOpen);
   renderQDetail(rows.find(x => x.q.id === qSel));
@@ -2237,7 +2283,10 @@ function gapItems() {
   const never = GAPS.map(g => ({ id: g.id, kind: 'never', title: g.term, n: g.where.length, unit: 'document', g, last: new Date(2026, 9, GAP_SEEN[g.id][0], GAP_SEEN[g.id][1]) }));
   const un = allQuestions().filter(q => !(q.docs || []).length && !isApproved(q) && !ST.merged[q.id]).map(q => { const list = inWin(asksFor(q.id), winFor('month'));
     return { id: q.id, kind: 'un', title: q.q, n: list.length, unit: 'ask', q, list, last: list.reduce((a, y) => y.at > a ? y.at : a, (list[0] || {}).at) }; }).filter(x => x.n);
-  const wrong = WRONG.map(w => ({ ...w, kind: 'wrong', title: w.said, n: w.reports, unit: 'report', q: qById(w.qid), last: w.at }));
+  // answers marked wrong in Ask lojo join the seeded ones, linked to their approved answer
+  const plain = (t) => String(t || '').replace(/[#*_>`\[\]]/g, '').replace(/\s+/g, ' ').trim();
+  const marked = (ST.flags || []).filter(f => f.key).map((f, i) => { const r = DRAFTS.find(d => plain(answerOf(d)).includes(plain(f.key).slice(0, 40))); return r && { id: 'wf' + i, qid: r.qid, said: qById(r.qid).q, reports: 1, at: new Date(f.at), why: 'Marked “' + f.why.toLowerCase() + '” in Ask lojo.' }; }).filter(Boolean);
+  const wrong = WRONG.concat(marked).map(w => ({ ...w, kind: 'wrong', title: w.said, n: w.reports, unit: 'report', q: qById(w.qid), last: w.at }));
   const sort = (a, b) => b.n - a.n;
   return never.sort(sort).concat(un.sort(sort), wrong.sort(sort));
 }
@@ -3689,6 +3738,26 @@ REVIEW = dict(
   .list .items > .kcount.is-off{opacity:0}
   .kcount > span{flex:none;line-height:1.3;padding:5px 11px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px -10px rgba(36,26,20,.4);font-size:.74rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
   .kcount b{color:var(--ink);font-weight:600}
+  .kcount--nav > span{display:inline-flex;align-items:center;height:34px;padding:0 3px;gap:0;pointer-events:auto;border-radius:999px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);border:1px solid var(--line);box-shadow:0 8px 24px -12px rgba(36,26,20,.35);font-size:.76rem;color:var(--muted)}
+  :root[data-theme="dark"] .kcount--nav > span{background:rgba(30,30,32,.9)}
+  .kcount__a,.kcount__n{border:0;background:none;font:inherit;color:inherit;cursor:pointer;outline:none}
+  .kcount__a{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+  .kcount__a svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .kcount__a:disabled{color:var(--line-2);cursor:default}
+  .kcount__n{height:28px;padding:0 10px;border-radius:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .kcount__n b{color:var(--ink);font-weight:600}
+  .kcount__a:not(:disabled):hover,.kcount__n:hover{background:var(--bg-soft);color:var(--ink)}
+  .kcount__a:focus-visible,.kcount__n:focus-visible{box-shadow:0 0 0 2px var(--panel),0 0 0 4px rgba(198,60,84,.45)}
+  .kcount__n{position:relative;margin:0 2px}
+  .kcount__n::before,.kcount__n::after{content:"";position:absolute;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .kcount__n::before{left:-2px}.kcount__n::after{right:-2px}
+  .kcount__go{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;white-space:nowrap}
+  .kcount__go input{width:56px;height:24px;padding:0 6px;border:1px solid var(--line-2);border-radius:7px;font:600 .76rem var(--body);color:var(--ink);background:var(--panel);outline:none}
+  .kcount__go input{-moz-appearance:textfield;appearance:textfield;text-align:center}
+  .kcount__go input::-webkit-inner-spin-button,.kcount__go input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  .kcount__go input:focus{border-color:rgba(198,60,84,.6);box-shadow:0 0 0 3px rgba(198,60,84,.12)}
+  .list .items > .kcount.is-end .kcount--nav > span,.kcount.is-end.kcount--nav > span{background:var(--panel);border:1px solid var(--line)}
+  #kItems > li.is-jump{box-shadow:inset 0 0 0 2px rgba(198,60,84,.45);transition:box-shadow .3s ease}
   .list .items > .kcount.is-end{position:static;height:auto;padding:16px 0 20px!important}
   .kcount.is-end > span{background:none;border:0;box-shadow:none}
   @media (max-width:1000px){.ksk__grid{grid-template-columns:1fr}.ksk__det{display:none}}
@@ -3833,6 +3902,10 @@ REVIEW = dict(
   .kpm__reset{display:block;width:calc(100% - 12px);margin:6px 6px 0;padding:8px 10px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:.76rem;font-weight:600;color:var(--muted);text-align:left;cursor:pointer}
   .kpm__reset:hover{color:var(--ink)}
   .lfitem .prio{margin-right:-2px}
+  .lfdates{display:grid;gap:8px;padding:6px 10px 8px}
+  .lfdates label{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:8px;font-size:.72rem;font-weight:600;color:var(--muted)}
+  .lfdates input{height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;font:500 .8rem var(--body);color:var(--ink);background:var(--panel);min-width:0}
+  .lfdates input:focus{outline:none;border-color:var(--ink)}
   .ktagsel{position:relative;flex:none;margin:0}
   /* the draft answer is the main thing: document-like type, a measured line length, clear lists */
   .detail .kstick .answer{max-width:70ch;font-size:.95rem;line-height:1.72;color:var(--ink);letter-spacing:.002em}
@@ -3878,6 +3951,8 @@ REVIEW = dict(
   /* jump to top / bottom: one frosted pill, neutral, both arrows inside it */
   .list .kjump{right:16px;bottom:16px;gap:0;padding:3px;border:1px solid rgba(36,26,20,.08);border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 8px 24px -14px rgba(36,26,20,.45),0 1px 2px rgba(36,26,20,.06)}
   .list .kjump:not(:has(.kjump__b:not([hidden]))){display:none}
+  /* the count pill at the bottom of the list has ↑ and ↓ now, so the floating jump buttons are not shown */
+  .list .kjump{display:none!important}
   .list .kjump .kjump__b,.list .kjump .kjump__b[data-jump="top"],.list .kjump .kjump__b[data-jump="bottom"]{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--ink);box-shadow:none;transition:background-color .15s ease}
   .list .kjump .kjump__b:hover,.list .kjump .kjump__b[data-jump="top"]:hover,.list .kjump .kjump__b[data-jump="bottom"]:hover{background:rgba(36,26,20,.07);color:var(--ink);border:0}
   .list .kjump .kjump__b svg{width:16px;height:16px;stroke-width:2.2}
@@ -3885,6 +3960,9 @@ REVIEW = dict(
   .list .kjump .kjump__b:not([hidden]) + .kjump__b:not([hidden])::before{content:"";position:absolute;top:-1px;left:8px;right:8px;height:1px;background:rgba(36,26,20,.1)}
   :root[data-theme="dark"] .list .kjump{background:rgba(15,16,17,.8);border-color:rgba(255,255,255,.08)}
   :root[data-theme="dark"] .list .kjump .kjump__b{color:#F7F7F7}
+  .list .rav--who{width:34px;height:34px;border-radius:50%;font:800 .72rem/1 var(--body);letter-spacing:.02em}
+  .list .rav--none{background:transparent;border:1.5px dashed var(--line-2);color:var(--muted)}
+  .list .rav--none svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
   .rwho{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 .58rem/1 var(--body);letter-spacing:.02em;box-shadow:0 0 0 2px var(--panel);cursor:default}
   /* assigned: the reviewer's initials and first name, so it reads as a person at a glance */
   .badge.badge--asg{display:inline-flex;align-items:center;gap:5px;padding:0 8px 0 2px;background:#FDECEF;color:var(--color-text-brand,#A82E45);text-transform:none;letter-spacing:0;font-weight:700}
@@ -4046,7 +4124,16 @@ REVIEW = dict(
   .ksrcpop li{display:flex;gap:8px;align-items:flex-start;font-size:.8rem;line-height:1.35}
   .ksrcpop li b{display:block;font-weight:600;overflow-wrap:anywhere}
   .ksrcpop li em{display:block;font-style:normal;font-size:.72rem;color:var(--muted)}
-  .ksrcpop__more{margin:8px 0 0;font-size:.74rem;color:var(--muted)}
+  .ksrcpop__more{margin:6px 0 0 30px;font-size:.74rem;color:var(--muted)}
+  .ksrcg2 + .ksrcg2{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .ksrcg2__h{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:.78rem;font-weight:700;color:var(--ink)}
+  .ksrcg2__h em{margin-left:auto;font-style:normal;font-size:.72rem;font-weight:700;color:var(--muted);background:var(--bg-soft);border-radius:999px;padding:2px 8px}
+  .ksrcg2__ic{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--bg-soft);color:var(--ink)}
+  .ksrcg2__ic svg{width:14px;height:14px}
+  .ksrcg2__ic--website{background:rgba(47,116,232,.1);color:#2F74E8}
+  .ksrcg2__ic--uploaded{background:rgba(208,138,28,.12);color:#B4740F}
+  .ksrcg2 ul{list-style:none;margin:0;padding:0 0 0 30px;display:grid;gap:6px}
+  .ksrcg2 li{display:block;font-size:.8rem;font-weight:500;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
   .ksrcpop__go{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;padding:9px 10px;border:0;border-radius:9px;background:var(--bg-soft);font:inherit;font-size:.8rem;font-weight:700;color:var(--ink);cursor:pointer}
   .ksrcpop__go:hover{background:var(--ink);color:#fff}
   .ksrcpop__go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -4137,6 +4224,91 @@ REVIEW = dict(
   .krej__n{margin:0;font-size:.78rem;line-height:1.45;color:var(--muted)}
   .badge--out{background:rgba(36,26,20,.07);color:var(--muted);font-weight:600}
   .kpend--out span{display:block;margin-top:4px;color:var(--muted)}
+
+  /* row time (24-hour) and the draft timeline */
+  .rts{display:block;font:400 .8rem/1.2 var(--body);color:#8A8B8E;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:default;letter-spacing:-.005em}
+  .item.is-sel .rts{color:#6A6B6D}
+  .items .item > .rside:has(.rts),.rv > .list.has-tb .items .item > .rside:has(.rts){display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:flex-start;gap:8px;align-self:start!important;padding-top:1px}
+  /* the select box takes the time's corner on hover and while selecting */
+  .list .items .item:hover > .bk ~ .rside .rts,.bulk-on .list .items .item > .bk ~ .rside .rts{visibility:hidden}
+  #kItems .item .meta,#items .item .meta{align-items:center}
+  /* second line: when it was drafted, and its sources */
+  #kItems > .item > .rsub,#items > .item > .rsub{grid-column:2/-1!important;grid-row:2!important;display:flex;align-items:center;gap:0;margin:0;min-width:0;font:400 .78rem/1.3 var(--body);color:#8A8B8E;white-space:nowrap;overflow:hidden}
+  .rsub__i{display:inline-flex;align-items:center;gap:4px}
+  .rsub__i + .rsub__i::before{content:'';width:3px;height:3px;border-radius:50%;background:#C4C5C7;margin:0 8px 0 10px;flex:none}
+  .rsub .srcb{display:inline-flex;align-items:center;gap:3px;padding:0;background:none;color:#8A8B8E;font:inherit}
+  .rsub .srcb .srcic{width:14px;height:14px}
+  .rsub .ksrcb:hover{color:var(--ink)}
+  #kItems > .item > .rside .srcb,#items > .item > .rside .srcb{display:inline-flex;align-items:center;gap:3px;padding:0;background:none;color:#8A8B8E;font:500 .78rem/1 var(--body)}
+  #kItems > .item > .rside .srcb .srcic,#items > .item > .rside .srcb .srcic{width:15px;height:15px}
+  #kItems > .item > .rside .ksrcb:hover{color:var(--ink)}
+  /* the open row */
+  #kItems > .item.is-sel,#items > .item.is-sel,#kItems > .item.is-sel:hover,#items > .item.is-sel:hover{background:#F7F7F7!important;box-shadow:none!important}
+  #kItems > .item:not(.is-sel):hover,#items > .item:not(.is-sel):hover{background:#FAFAFA!important}
+  :root[data-theme="dark"] #kItems > .item.is-sel,:root[data-theme="dark"] #items > .item.is-sel{background:rgba(255,255,255,.12)!important}
+  .ksrcbtn .ksrcbtn__ic{width:17px;height:17px;fill:none;stroke:none}
+  .ksrcbtn .ksrcbtn__ic path{stroke:currentColor}
+  /* one line per row, like Linear: avatar · priority · question … badges · tag dot · sources · time */
+  #kItems > .item,#items > .item{display:grid!important;grid-template-columns:28px minmax(0,1fr) auto auto;grid-auto-rows:auto;min-width:0;max-width:100%;width:auto;box-sizing:border-box;overflow:hidden;align-items:center;column-gap:12px;row-gap:6px;min-height:64px;height:auto!important;padding:16px 16px 16px 14px!important}
+  #kItems > .item > .rav,#items > .item > .rav{grid-column:1!important;grid-row:1/span 2!important;width:28px;height:28px;font-size:.76rem;font-weight:700;align-self:center}
+  /* assignee avatars in the brand colour */
+  #kItems > .item > .rav--who:not(.rav--none),#items > .item > .rav--who:not(.rav--none){background:#FBEAED!important;color:#C63C54!important}
+  :root[data-theme="dark"] #kItems > .item > .rav--who:not(.rav--none),:root[data-theme="dark"] #items > .item > .rav--who:not(.rav--none){background:rgba(198,60,84,.22)!important;color:#F29AAB!important}
+  #kItems > .item > b,#items > .item > b{grid-column:2!important;grid-row:1!important;min-width:0;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;-webkit-line-clamp:unset}
+  #kItems > .item > b .prio,#items > .item > b .prio{vertical-align:-2px}
+  #kItems > .item > .meta,#items > .item > .meta{grid-column:3!important;grid-row:1!important;display:flex!important;flex-wrap:nowrap;align-items:center;gap:4px;margin:0 0 0 6px!important;max-width:45%;overflow:visible}
+  #kItems > .item > .meta > *,#items > .item > .meta > *{margin:0!important}
+  #kItems > .item > .rside,#items > .item > .rside{grid-column:4!important;grid-row:1!important;align-self:center!important;padding:0!important;margin-left:-4px;min-width:0;justify-content:center!important}
+  #kItems > .item .rts,#items > .item .rts{font-size:.76rem}
+  #kItems > .item > .fstate,#items > .item > .fstate{flex:none;margin:0}
+  /* select box: on the left, in place of the avatar (hover, or always while selecting) */
+  #kItems > .item > .bk,#items > .item > .bk{left:19px!important;right:auto!important;top:50%!important;transform:translateY(-50%);width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #A0A2A5}
+  #kItems > .item > .bk:hover,#items > .item > .bk:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  #kItems > .item > .bk[aria-checked="true"],#items > .item > .bk[aria-checked="true"]{box-shadow:none}
+  #kItems > .item:hover > .bk ~ .rav,#items > .item:hover > .bk ~ .rav,.bulk-on #kItems > .item > .bk ~ .rav,.bulk-on #items > .item > .bk ~ .rav,#kItems > .item > .bk[aria-checked="true"] ~ .rav,#items > .item > .bk[aria-checked="true"] ~ .rav{visibility:hidden}
+  #kItems > .item:hover > .bk ~ .rside .rts,#items > .item:hover > .bk ~ .rside .rts,.bulk-on #kItems > .item > .bk ~ .rside .rts,.bulk-on #items > .item > .bk ~ .rside .rts{visibility:visible}
+  /* tags on a list row: just the colour dot; the names show on hover */
+  #kItems .item .meta .badge--tags,#items .item .meta .badge--tags{padding:0 4px;min-width:0;height:18px;background:none!important;box-shadow:none;gap:0;cursor:default}
+  #kItems .item .meta .badge--tags .badge__nm,#items .item .meta .badge--tags .badge__nm{display:none}
+  #kItems .item .meta .badge--tags .tdot,#items .item .meta .badge--tags .tdot{width:10px;height:10px;box-shadow:0 0 0 1.5px var(--rowbg,#fff);position:relative}
+  /* stacked tags: each dot sits a little over the next, cut out by a ring in the row's own colour */
+  #kItems .item .meta .badge--tags .tstack,#items .item .meta .badge--tags .tstack{display:inline-flex;align-items:center;padding-left:2px}
+  #kItems .item .meta .badge--tags .tdot + .tdot,#items .item .meta .badge--tags .tdot + .tdot{margin-left:-1px}
+  #kItems .item .meta .badge--tags .tdot:nth-child(1),#items .item .meta .badge--tags .tdot:nth-child(1){z-index:3}
+  #kItems .item .meta .badge--tags .tdot:nth-child(2),#items .item .meta .badge--tags .tdot:nth-child(2){z-index:2}
+  #kItems .item .meta .badge--tags .tdot:nth-child(3),#items .item .meta .badge--tags .tdot:nth-child(3){z-index:1}
+  #kItems > .item,#items > .item{--rowbg:#fff}
+  #kItems > .item:hover,#items > .item:hover{--rowbg:#FAFAFA}
+  #kItems > .item.is-sel,#items > .item.is-sel{--rowbg:#F7F7F7}
+  #kItems .item .meta .badge--tags:focus-visible,#items .item .meta .badge--tags:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:6px}
+  .tstip{position:fixed;z-index:1000;max-width:280px;padding:8px 11px;border-radius:9px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:500 .74rem/1.45 var(--body);white-space:pre-line;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s;left:-999px;top:-999px}
+  .tstip.is-on{opacity:1;transform:none;transition-delay:.15s}
+  /* same chip as documents / language / priority beside it */
+  .ktl{flex:none;width:32px;height:32px;border-radius:999px;border:1px solid transparent;background:var(--bg-soft,#F2F2F2);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+  .meta > .ktl{margin-left:auto}
+  .ktl:hover,.ktl.is-on{border-color:transparent;background:#EDEAE6;color:var(--ink)}
+  .ktl:focus{outline:none}.ktl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .ktl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .tlpop{position:fixed;z-index:900;width:340px;max-width:calc(100vw - 24px);max-height:min(460px,calc(100vh - 24px));display:flex;flex-direction:column;background:var(--panel,#fff);border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 48px -20px rgba(16,24,40,.35);animation:tlin .14s ease}
+  @keyframes tlin{from{opacity:0;transform:translateY(-4px)}}
+  .tlpop__h{display:flex;align-items:baseline;gap:8px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+  .tlpop__h b{font-size:.92rem}
+  .tlpop__h span{font-size:.74rem;color:var(--muted);flex:1}
+  .tlpop__x{border:0;background:none;font-size:1.2rem;line-height:1;color:var(--muted);cursor:pointer;padding:2px 4px;border-radius:6px}
+  .tlpop__x:hover{color:var(--ink);background:var(--bg-soft)}
+  .tlpop__b{overflow:auto;padding:4px 16px 14px}
+  .tlpop__d{margin:12px 0 6px;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .tlpop ol{list-style:none;margin:0;padding:0;position:relative}
+  .tlpop ol::before{content:'';position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
+  .tlpop li{position:relative;display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:start;padding:6px 0}
+  .tlpop li > i{width:12px;height:12px;border-radius:50%;margin-top:3px;background:var(--panel,#fff);border:2px solid #98A2B3;position:relative;z-index:1}
+  .tlpop li.tl--approve > i,.tlpop li.tl--edit > i{border-color:#12B76A;background:#12B76A}
+  .tlpop li.tl--reject > i{border-color:var(--rose,#D92D50)}
+  .tlpop li.tl--human > i,.tlpop li.tl--out > i{border-color:#F79009}
+  .tlpop li.tl--draft > i,.tlpop li.tl--rewrite > i{border-color:#7A5AF8}
+  .tlpop li b{display:block;font-size:.82rem;font-weight:650;line-height:1.35}
+  .tlpop li span{display:block;font-size:.75rem;color:var(--muted);line-height:1.4;margin-top:1px}
+  .tlpop li time{font:600 .74rem/1.35 var(--body);font-variant-numeric:tabular-nums;color:var(--ink);padding:1px 6px;border-radius:6px;background:var(--bg-soft);cursor:default}
   .khist2{margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}
   .khist2 summary{cursor:pointer;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);list-style:none}
   .khist2 summary::-webkit-details-marker{display:none}
@@ -4583,6 +4755,88 @@ document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !e.target.closest || !e.target.closest('.khw--read .khw__in')) return;
   e.preventDefault(); e.stopImmediatePropagation(); if (e.target.value.trim()) rvHandoff(e.target.closest('.khw'), 'go');
 }, true);
+// ---- timestamps (24-hour) and a draft's timeline ----
+const TMON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], TDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const tlN = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const p2 = (n) => String(n).padStart(2, '0');
+const hhmm = (d) => p2(d.getHours()) + ':' + p2(d.getMinutes());   // 24-hour, "09:05"
+const sameDay = (a, b) => a.toDateString() === b.toDateString();
+// in the last 24 hours the time ("14:08"), older the date ("Dec 2"), older the date ("Dec 2")
+function tsShort(d) { const n = new Date(); return n - d < 864e5 && n - d >= 0 ? hhmm(d) : TMON[d.getMonth()] + ' ' + d.getDate() + (d.getFullYear() !== n.getFullYear() ? ', ' + d.getFullYear() : ''); }
+const tsFull = (d) => TDAY[d.getDay()] + ', ' + TMON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + ' · ' + hhmm(d) + ':' + p2(d.getSeconds());
+function tsAgo(d) { const m = Math.round((Date.now() - d) / 6e4); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; const h = Math.round(m / 60); if (h < 24) return h + ' h ago'; const n = Math.round(h / 24); return n + (n === 1 ? ' day' : ' days') + ' ago'; }
+function tsHash(x) { let h = 7; for (const c of String(x)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+const evTip = (e) => e.what + (e.who ? ' · ' + e.who : '') + '\n' + tsFull(e.t) + ' (' + tsAgo(e.t) + ')' + (e.note ? '\n' + e.note : '');
+// the time on a list row: when the draft last moved; hover for the date, who, and when it was drafted
+const TL = {};
+function rowTime(id, evs) {
+  TL[id] = evs; if (!evs.length) return '';
+  const last = evs[evs.length - 1], first = evs.find(e => e.k === 'draft') || evs[0];
+  const tip = evTip(last) + (first !== last ? '\n\n' + first.what + (first.who ? ' · ' + first.who : '') + ' · ' + tsShort(first.t) : '') + '\n' + tlN(evs.length, 'event') + ' · open the timeline in the draft';
+  return '<time class="rts" datetime="' + last.t.toISOString() + '" data-ts="' + esc(tip) + '">' + tsShort(last.t) + '</time>';
+}
+// "a few seconds ago", "5 minutes ago", "2 hours ago", "6 days ago"
+function relAgo(d) { const sec = Math.round((Date.now() - d) / 1e3); if (sec < 45) return 'a few seconds ago'; const m = Math.round(sec / 60); if (m < 60) return m === 1 ? 'a minute ago' : m + ' minutes ago';
+  const h = Math.round(m / 60); if (h < 24) return h === 1 ? 'an hour ago' : h + ' hours ago'; const n = Math.round(h / 24); if (n < 30) return n === 1 ? 'a day ago' : n + ' days ago'; const mo = Math.round(n / 30); return mo === 1 ? 'a month ago' : mo + ' months ago'; }
+// second line of a row: "• Drafted a few seconds ago  •  [sources] 3"
+function subEv(evs) { const pick = (k) => evs.filter(e => k.includes(e.k)).pop(); return pick(['approve', 'edit']) || pick(['rewrite']) || pick(['draft', 'human']) || evs[0]; }
+// Filter → Date: the same date the row shows ("Drafted 2 days ago")
+const DATE_F = [['any', 'Any time'], ['today', 'Today'], ['yday', 'Yesterday'], ['7', 'Last 7 days'], ['30', 'Last 30 days'], ['older', 'Older than 30 days'], ['custom', 'Custom range']];
+function dateIn(d, f, from, to) {
+  if (!d || f === 'any') return true; const day0 = new Date(); day0.setHours(0, 0, 0, 0);
+  if (f === 'today') return d >= day0; if (f === 'yday') return d >= day0 - 864e5 && d < day0;
+  if (f === '7') return d >= day0 - 6 * 864e5; if (f === '30') return d >= day0 - 29 * 864e5; if (f === 'older') return d < day0 - 29 * 864e5;
+  if (f === 'custom') { const a = from ? new Date(from + 'T00:00') : null, b = to ? new Date(to + 'T23:59:59') : null; return (!a || d >= a) && (!b || d <= b); }
+  return true;
+}
+const dateLbl = (f, from, to) => f === 'custom' ? (from || to ? (from ? TMON[+from.slice(5, 7) - 1] + ' ' + +from.slice(8) : '…') + ' – ' + (to ? TMON[+to.slice(5, 7) - 1] + ' ' + +to.slice(8) : '…') : 'Custom range') : (DATE_F.find(x => x[0] === f) || DATE_F[0])[1];
+function rowSub(evs, src) {
+  const e = subEv(evs);
+  const verb = !e ? '' : e.k === 'approve' ? 'Approved' : e.k === 'edit' ? 'Edited' : e.k === 'rewrite' ? 'Rewritten' : e.k === 'human' ? 'Waiting for an answer since' : e.k === 'draft' ? 'Drafted' : 'Found';
+  return '<span class="rsub">' + (e ? '<span class="rsub__i" data-ts="' + esc(evTip(e)) + '">' + verb + ' ' + relAgo(e.t) + '</span>' : '') + (src ? '<span class="rsub__i">' + src + '</span>' : '') + '</span>';
+}
+// top-right of the draft: opens its timeline
+const tlBtn = (id) => '<button type="button" class="ktl" data-tl="' + esc(id) + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Timeline" data-ts="Timeline · every step, with its time"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></button>';
+const TL_IC = { found: 'search', draft: 'spark', assign: 'user', reject: 'x', rewrite: 'spark', human: 'user', approve: 'check', edit: 'pen', out: 'minus' };
+function tlOpen(btn) {
+  tlClose(); const evs = TL[btn.dataset.tl] || []; if (!evs.length) return;
+  const pop = document.createElement('div'); pop.className = 'tlpop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Timeline');
+  const days = []; evs.slice().reverse().forEach(e => { const k = e.t.toDateString(); let g = days.find(x => x.k === k); if (!g) days.push(g = { k, d: e.t, l: [] }); g.l.push(e); });
+  const dayName = (d) => sameDay(d, new Date()) ? 'Today' : sameDay(d, new Date(Date.now() - 864e5)) ? 'Yesterday' : TDAY[d.getDay()] + ', ' + TMON[d.getMonth()] + ' ' + d.getDate();
+  pop.innerHTML = '<div class="tlpop__h"><b>Timeline</b><span>' + tlN(evs.length, 'event') + '</span><button type="button" class="tlpop__x" aria-label="Close">×</button></div><div class="tlpop__b">' +
+    days.map(g => '<p class="tlpop__d">' + dayName(g.d) + '</p><ol>' + g.l.map(e => '<li class="tl--' + (e.k || 'x') + '"><i></i><div><b>' + esc(e.what) + '</b>' + (e.who || e.note ? '<span>' + esc([e.who, e.note].filter(Boolean).join(' · ')) + '</span>' : '') + '</div><time datetime="' + e.t.toISOString() + '" data-ts="' + esc(evTip(e)) + '">' + hhmm(e.t) + '</time></li>').join('') + '</ol>').join('') + '</div>';
+  document.body.appendChild(pop);
+  const r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.right - w)) + 'px';
+  pop.style.top = (r.bottom + 8 + h > innerHeight - 12 ? Math.max(12, r.top - h - 8) : r.bottom + 8) + 'px';
+  btn.setAttribute('aria-expanded', 'true'); btn.classList.add('is-on'); tlOpen.btn = btn;
+  pop.querySelector('.tlpop__x').focus();
+}
+function tlClose() { const p = document.querySelector('.tlpop'); if (p) p.remove(); const b = tlOpen.btn; if (b) { b.setAttribute('aria-expanded', 'false'); b.classList.remove('is-on'); } tlOpen.btn = null; tsHide(); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tl]'); if (b) { e.preventDefault(); e.stopPropagation(); if (tlOpen.btn === b && document.querySelector('.tlpop')) { tlClose(); return; } tlOpen(b); return; }
+  if (e.target.closest('.tlpop__x') || !e.target.closest('.tlpop')) { if (document.querySelector('.tlpop')) tlClose(); }
+}, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('.tlpop')) { e.stopImmediatePropagation(); const b = tlOpen.btn; tlClose(); if (b && b.isConnected) b.focus(); } }, true);
+document.addEventListener('scroll', (e) => { if (document.querySelector('.tlpop') && !(e.target.closest && e.target.closest('.tlpop'))) tlClose(); tsHide(); }, true);
+// hover details for any [data-ts]: one floating tip, so it is never cut off by a scrolling list
+let tsEl = null;
+function tsHide() { if (tsEl) tsEl.classList.remove('is-on'); }
+function tsShow(t) {
+  if (!tsEl) { tsEl = document.createElement('div'); tsEl.className = 'tstip'; tsEl.setAttribute('role', 'tooltip'); document.body.appendChild(tsEl); }
+  tsEl.textContent = t.dataset.ts; tsEl.classList.add('is-on');
+  const r = t.getBoundingClientRect(), w = tsEl.offsetWidth, h = tsEl.offsetHeight;
+  tsEl.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+  tsEl.style.top = (r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8) + 'px';
+}
+document.addEventListener('mouseover', (e) => { const t = e.target.closest && e.target.closest('[data-ts]'); if (t) tsShow(t); else tsHide(); });
+document.addEventListener('focusin', (e) => { const t = e.target.closest && e.target.closest('[data-ts]'); if (t) tsShow(t); else tsHide(); });
+// the row leads with the assigned person's avatar; unassigned rows show an empty one
+function rowLead(name) {
+  if (!name) return '<span class="rav rav--who rav--none" title="Not assigned" aria-label="Not assigned"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>';
+  const ini = String(name).trim().charAt(0).toUpperCase();
+  return '<span class="rav rav--who ' + tone(name) + '" title="Assigned to ' + esc(name) + '" aria-label="Assigned to ' + esc(name) + '">' + ini + '</span>';
+}
 function rowWho(name) {
   if (!name) return '';
   const ini = String(name).split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 1).toUpperCase();
@@ -4761,7 +5015,50 @@ function prioIc(p, cls) {
     history.replaceState(null, '', u);
   }
   const PAGE = 50;
-  let shown = PAGE, mode = null;   // mode: 'reject' | 'write' | 'doc' while a form is open
+  let shown = PAGE, mode = null, kgoto = false;
+  // the count pill: ↑ top, ↓ the very end (loads the rest), or type a number to jump to it and open it
+  function kJumpTo(n) {
+    const list = window.__kList || []; if (!list.length) return;
+    n = Math.max(1, Math.min(list.length, n)); kgoto = false;
+    if (n > shown) shown = Math.ceil(n / PAGE) * PAGE;
+    ksel = list[n - 1].id; draw();
+    const rows = [...document.querySelectorAll('#kItems > li')].filter(li => !/\b(lgrp|kcount|kmore|empty)\b/.test(li.className));
+    const el = rows[n - 1]; if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('is-jump'); setTimeout(() => el.classList.remove('is-jump'), 1200); }
+  }
+  document.addEventListener('click', (e) => {
+    const j = e.target.closest('[data-kjump]'); if (!j) return;
+    const box = $('kItems'), sc = (x => { while (x && !(x.scrollHeight > x.clientHeight + 5 && /auto|scroll/.test(getComputedStyle(x).overflowY))) x = x.parentElement; return x; })(box);
+    if (j.dataset.kjump === 'top') { const first = box.querySelector(':scope > li'); if (first) first.scrollIntoView({ block: 'start' }); if (sc) sc.scrollTop = 0; }
+    if (j.dataset.kjump === 'end') kJumpTo((window.__kList || []).length);
+    if (j.dataset.kjump === 'num') { kgoto = true; draw(); const g = $('kGoto'); if (g) g.focus({ preventScroll: true }); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.target.id !== 'kGoto') return;
+    if (e.key === 'Enter') { e.preventDefault(); const n = parseInt(e.target.value, 10); if (n) kJumpTo(n); }
+    if (e.key === 'Escape') { e.preventDefault(); kgoto = false; draw(); }
+    e.stopPropagation();
+  }, true);
+  // the pill follows where you are: the rows on screen right now, up or down
+  let kPosRaf = 0;
+  function kPos() {
+    kPosRaf = 0;
+    const box = $('kItems'), pos = box && box.querySelector('.kc__pos'); if (!pos) return;
+    const rows = [...box.children].filter(li => !/\b(lgrp|kcount|kmore|empty)\b/.test(li.className));
+    if (!rows.length) return;
+    let sc = box; while (sc && !(sc.scrollHeight > sc.clientHeight + 5 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+    const vr = sc ? sc.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+    // binary search for the first row whose bottom is below the top edge
+    let lo = 0, hi = rows.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (rows[m].getBoundingClientRect().bottom <= vr.top + 4) lo = m + 1; else hi = m; }
+    let last = lo; while (last + 1 < rows.length && rows[last + 1].getBoundingClientRect().top < vr.bottom - 40) last++;
+    pos.textContent = fmt(lo + 1) + '–' + fmt(last + 1);
+    const all = (window.__kList || []).length, up = box.querySelector('[data-kjump="top"]'), dn = box.querySelector('[data-kjump="end"]');
+    if (up) up.disabled = lo === 0; if (dn) dn.disabled = last + 1 >= all;
+  }
+  document.addEventListener('scroll', (e) => { if (e.target.contains && e.target.contains($('kItems')) && !kPosRaf) kPosRaf = requestAnimationFrame(kPos); }, true);
+  
+  setInterval(() => { if (!kPosRaf && $('kItems') && $('kItems').querySelector('.kc__pos')) kPosRaf = requestAnimationFrame(kPos); }, 700);
+  document.addEventListener('focusout', (e) => { if (e.target.id === 'kGoto' && kgoto) setTimeout(() => { if (kgoto && document.activeElement && document.activeElement.id !== 'kGoto') { kgoto = false; draw(); } }, 150); });   // mode: 'reject' | 'write' | 'doc' while a form is open
   let kq = '';
   const kf = new Set();            // Filter: kinds of row, like Oslo
   let fview = 'main';              // Filter menu: 'main' (kinds + Tags ›) or 'tags' (the tag list, with Back)
@@ -4795,6 +5092,8 @@ function prioIc(p, cls) {
   const ksrc = new Set();
   // priority: lojo's score, unless a reviewer set it (i.prio)
   const kprio = new Set();
+  let kdate = 'any', kdFrom = '', kdTo = '';   // Filter → Date
+  const dateOk = (i) => kdate === 'any' || dateIn((subEv(evsOf(i)) || {}).t, kdate, kdFrom, kdTo);
   const kasn = new Set();   // Filter → Assignee: 'me', 'none' or a person's name
   const asnOk = (i) => !kasn.size || [...kasn].some(k => { const r = reviewerOf(i); return k === 'me' ? r && r === ME_NAME() : k === 'none' ? !r : r === k; });
   let HOT = null;
@@ -4807,7 +5106,7 @@ function prioIc(p, cls) {
   const SRC_KINDS = [['website', 'Website'], ['upload', 'Uploaded'], ['notion', 'Notion']];
   const srcOk = (i) => !ksrc.size || (i.sources || []).some(x => ksrc.has(x.origin));
   const qSrcOk = (q) => !ksrc.size || q.sources.some(x => ksrc.has(({ Uploaded: 'upload', Website: 'website', Notion: 'notion' })[x.origin] || String(x.origin).toLowerCase()));
-  const pass = (i) => (!kq || words(i).includes(kq)) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i);
+  const pass = (i) => (!kq || words(i).includes(kq)) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i) && dateOk(i);
   const SORTS = [['prio', 'Priority'], ['new', 'Newest first'], ['old', 'Oldest first'], ['asked', 'Most asked'], ['most', 'Most sources'], ['fewest', 'Fewest sources'], ['approved', 'Recently approved']];
   const sortsFor = (tab) => SORTS.filter(([k]) => tab === 'approved' ? k !== 'new' && k !== 'old' && k !== 'prio' : tab === 'human' ? ['prio', 'new', 'old', 'asked'].includes(k) : k !== 'approved');
   const defSort = (tab) => tab === 'approved' ? 'approved' : 'prio';
@@ -4895,6 +5194,10 @@ function prioIc(p, cls) {
       } else if (fview === 'prio') {
         const base = inTab.filter(i => match(i, ktag) && kindOk(i) && srcOk(i));
         html = back('Priority') + [3, 2, 1, 0].map(lv => '<label class="lfitem' + (base.some(i => prioOf(i).lv === lv) ? '' : ' is-zero') + '"><input type="checkbox" data-priof="' + lv + '"' + (kprio.has(lv) ? ' checked' : '') + '>' + prioIc({ lv }) + '<span>' + PRIO_NAMES[lv] + '</span><em>' + fmt(base.filter(i => prioOf(i).lv === lv).length) + '</em></label>').join('');
+      } else if (fview === 'date') {
+        const base = inTab.filter(i => match(i, ktag) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i)), ds = base.map(i => (subEv(evsOf(i)) || {}).t);
+        html = back('Date') + DATE_F.map(([k, l]) => box('data-datef="' + k + '"', l, k === 'custom' ? (kdate === 'custom' ? ds.filter(d => dateIn(d, 'custom', kdFrom, kdTo)).length : '') : ds.filter(d => dateIn(d, k)).length, kdate === k, 'radio', 'kDateR').replace(k === 'custom' && kdate !== 'custom' ? /( is-zero)|<em>[^<]*<\/em>/g : /$^/, '')).join('') +
+          (kdate === 'custom' ? '<div class="lfdates"><label>From<input type="date" id="kdFrom" value="' + kdFrom + '"' + (kdTo ? ' max="' + kdTo + '"' : '') + '></label><label>To<input type="date" id="kdTo" value="' + kdTo + '"' + (kdFrom ? ' min="' + kdFrom + '"' : '') + '></label></div>' : '');
       } else if (fview === 'sources') {
         const ORG = { Uploaded: 'upload', Website: 'website', Notion: 'notion' };
         const qv = qMode() ? QS.filter(q => qOk(q, qf) && qSearch(q) && qTagOk(q, ktag)) : null;
@@ -4905,12 +5208,13 @@ function prioIc(p, cls) {
         fview = 'main';
         html = (open ? next('questions', 'Questions', kf.has('question') ? QF.find(x => x[0] === qf)[1] : fmt(qBase.length)) : '') +
           (S.tags.length ? next('tags', 'Tags', ktags.size === 1 ? ([...ktags][0] === 'none' ? 'No tag' : tagOf([...ktags][0]).name) : sel(ktags.size)) : '') +
+          next('date', 'Date', dateLbl(kdate, kdFrom, kdTo)) +
           next('sources', 'Sources', ksrc.size === 1 ? SRC_KINDS.find(x => x[0] === [...ksrc][0])[1] : sel(ksrc.size)) +
           (ktab !== 'approved' && !qMode() ? next('asn', 'Assignee', kasn.size === 1 ? ({ me: 'Mine', none: 'Unassigned' })[[...kasn][0]] || [...kasn][0] : sel(kasn.size)) + next('prio', 'Priority', kprio.size === 1 ? PRIO_NAMES[[...kprio][0]] : sel(kprio.size)) : '');
       }
     }
     const tabKinds = gapTab ? [...kf].filter(k => ['gaps', 'gap', 'conflict'].includes(k)) : [];
-    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size);
+    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size + (kdate !== 'any' ? 1 : 0));
     $('kfMenu').innerHTML = (html || '<p class="lfitem" style="cursor:default;color:var(--muted)">Nothing to filter here.</p>') +
       (active && fview === 'main' ? '<button type="button" class="lfclear" data-kfclear>Clear all</button>' : '');
     $('kfActive').hidden = !active;
@@ -4918,7 +5222,8 @@ function prioIc(p, cls) {
       (isN ? '' : [...ktags].map(id => { const n = id === 'none' ? 'No tag' : tagOf(id).name; return '<span class="lfchip">' + esc(n) + '<button type="button" data-untag="' + id + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
         [...ksrc].map(k => { const n = SRC_KINDS.find(x => x[0] === k)[1]; return '<span class="lfchip">' + n + '<button type="button" data-unsrcf="' + k + '" aria-label="Remove ' + n + '">×</button></span>'; }).join('') +
         [...kasn].map(k => { const n = ({ me: 'Mine', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
-        [...kprio].sort((a, b) => b - a).map(lv => '<span class="lfchip">' + PRIO_NAMES[lv] + '<button type="button" data-unpriof="' + lv + '" aria-label="Remove ' + PRIO_NAMES[lv] + '">×</button></span>').join('')) +
+        [...kprio].sort((a, b) => b - a).map(lv => '<span class="lfchip">' + PRIO_NAMES[lv] + '<button type="button" data-unpriof="' + lv + '" aria-label="Remove ' + PRIO_NAMES[lv] + '">×</button></span>').join('') +
+        (kdate !== 'any' ? '<span class="lfchip">' + esc(dateLbl(kdate, kdFrom, kdTo)) + '<button type="button" data-undatef aria-label="Remove date filter">×</button></span>' : '')) +
       (active > 1 ? '<button type="button" class="lfreset" data-kfclear>Reset</button>' : '');
     $('kfBtn').classList.toggle('is-on', active > 0);
     $('kfBtn').lastChild.textContent = active ? active : ''; $('kfBtn').setAttribute('aria-label', active ? 'Filter, ' + active + ' on' : 'Filter');
@@ -4942,12 +5247,13 @@ function prioIc(p, cls) {
     else if (i.rejects && i.status === 'open') b += '<span class="badge badge--info">Redrafted</span>';
     // more than two tags: the first one and "+N", the rest on hover, so the row stays one line
     // one badge: stacked colour circles, the first tag's name, +N for the rest (names on hover)
-    if (ts.length) b += '<span class="badge badge--tag badge--tags" tabindex="0" aria-label="Tags: ' + esc(ts.map(t => t.name).join(', ')) + '" data-tagtip="' + esc(JSON.stringify(ts.map(t => [t.name, tagColor(t)]))) + '">' + tagStack(ts) + esc(ts[0].name) + (ts.length > 1 ? '<em>+' + (ts.length - 1) + '</em>' : '') + '</span>';
+    if (ts.length) b += '<span class="badge badge--tag badge--tags" tabindex="0" aria-label="Tags: ' + esc(ts.map(t => t.name).join(', ')) + '" data-tagtip="' + esc(JSON.stringify(ts.map(t => [t.name, tagColor(t)]))) + '">' + tagStack(ts) + '<span class="badge__nm">' + esc(ts[0].name) + (ts.length > 1 ? '<em>+' + (ts.length - 1) + '</em>' : '') + '</span></span>';
     return b;
   }
   const sel = (id) => id === ksel ? ' is-sel' : '';
   // source count on a row; hover or focus says what the number is
-  const kSrc = (n, what, id) => { const t = plural(n, 'source') + ': ' + what + '. Open them'; return '<span class="srcb ksrcb" tabindex="0" role="button" data-srcof="' + id + '" aria-label="' + esc(t) + '"><svg class="srcic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>' + n + '</span>'; };
+  const docN = (i) => { const s = i.sources || []; return s.length ? new Set(s.map(x => (ORIGIN[x.origin] || x.origin) + '|' + x.title)).size : i.src; };
+  const kSrc = (n, what, id) => { const t = plural(n, 'document') + ': ' + what + '. Open them'; return '<span class="srcb ksrcb" tabindex="0" role="button" data-srcof="' + id + '" aria-label="' + esc(t) + '"><svg class="srcic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>' + n + '</span>'; };
   // a rejected draft is rewritten with the reviewer's note: spinner on its row and in the detail, then a toast
   function rewrite(ids) {
     ids.forEach(id => { rewIds.add(id); change(BY[id], { redrafting: true, rejecting: true }); });
@@ -4993,11 +5299,32 @@ function prioIc(p, cls) {
     const req = e.target.value === 'Something else'; t.placeholder = req ? 'What’s wrong with it? (required)' : 'What should change? (optional)'; t.setAttribute('aria-required', String(req)); if (!req) t.classList.remove('is-err');
   });
   document.addEventListener('input', (e) => { if (e.target.classList && e.target.classList.contains('is-err') && e.target.value.trim()) e.target.classList.remove('is-err'); });
+  // a draft's steps, oldest first, for the row time and the timeline (seed drafts get stable times; your actions keep theirs)
+  function evsOf(i) {
+    const n = Math.max(0, ITEMS.indexOf(i)), h = tsHash(i.id), E = [], at = i.at ? new Date(i.at) : null;
+    const made = at && !isNaN(at) ? new Date(at - (3 + h % 30) * 36e5 - (h % 59) * 6e4) : new Date(Date.now() - (n * 4 + 6 + h % 17) * 6e4 - (h % 53) * 1e3);
+    const found = new Date(made - (20 + h % 160) * 6e4 - (h % 41) * 1e3);
+    if (i.fromGap) E.push({ k: 'found', t: found, what: 'Added from a gap', who: 'You' });
+    else if (i.fromYou) E.push({ k: 'found', t: found, what: 'Question added', who: 'You' });
+    else E.push({ k: 'found', t: found, what: 'Question found', who: 'Question finder', note: askedOf(i) > 1 ? 'Asked ' + askedOf(i) + ' times' : 'In your documents' });
+    if (i.kind === 'human') E.push({ k: 'human', t: made, what: 'Needs an answer', who: 'lojo', note: 'Nothing in your documents answers it' });
+    else if (i.draft || i.answer) E.push({ k: 'draft', t: made, what: 'Drafted', who: 'Draft writer', note: plural(i.src || 0, 'document') });
+    const rv = reviewerOf(i);
+    if (i.assignedAt) E.push({ k: 'assign', t: new Date(i.assignedAt), what: 'Assigned to ' + i.assigned, who: 'You' });
+    else if (rv && (i.status === 'open' || i.status === 'human')) E.push({ k: 'assign', t: new Date(+made + (1 + h % 4) * 6e4), what: 'Assigned to ' + rv, who: 'lojo', note: 'Suggested reviewer' });
+    (i.whys || []).forEach((why, k) => { const t = new Date((i.whyAt || [])[k] || +made + (k + 1) * 36e5);
+      E.push({ k: 'reject', t, what: 'Rejected', who: 'You', note: why });
+      if (k < 2 && (k < i.whys.length - 1 || i.redrafted)) E.push({ k: 'rewrite', t: new Date(+t + 2 * 6e4 + 14e3), what: 'Rewritten', who: 'Draft writer', note: 'redraft ' + (k + 1) + ' of 2' }); });
+    if ((i.whys || []).length > 2 && i.status === 'human') E.push({ k: 'human', t: new Date(+new Date(i.whyAt[2] || made) + 1e3), what: 'Left for a human answer', who: 'lojo', note: 'Rejected three times' });
+    if (i.status === 'out') E.push({ k: 'out', t: new Date(i.outAt || Date.now()), what: 'Left out', who: 'You', note: i.outNote || '' });
+    if (i.status === 'approved' && at && !isNaN(at)) E.push({ k: i.edited ? 'edit' : 'approve', t: at, what: i.edited ? 'Edited and approved' : 'Approved', who: i.kind === 'approved' ? 'Sadaf Farman' : 'You' });
+    return E.sort((a, b) => a.t - b.t);
+  }
   function rowHtml(i) {
     const side = i.status !== 'human';
-    return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + (i.status === 'out' ? ' is-leftout' : '') + '" data-id="' + i.id + '" tabindex="0">' + rowAv(i.gap ? 'gap' : 'question') +
-      '<b>' + (i.fresh && !i.redrafting ? '<i class="kfresh" title="New draft, not opened yet" aria-label="New draft"></i>' : '') + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + badges(i) + '</span>' +
-      (side ? '<span class="rside">' + (((i.fromGap || i.fromYou) && !i.draft) || i.redrafting ? '<span class="spin" style="width:20px;height:20px"' + (i.redrafting ? ' title="lojo is rewriting it" aria-label="Rewriting"' : '') + '></span>' : kSrc(i.src, 'the documents this draft is based on', i.id)) + rowWho(reviewerOf(i)) + '</span>' : '') + '</li>';
+    return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + (i.status === 'out' ? ' is-leftout' : '') + '" data-id="' + i.id + '" tabindex="0">' + rowLead(reviewerOf(i)) +
+      '<b>' + (i.fresh && !i.redrafting ? '<i class="kfresh" title="New draft, not opened yet" aria-label="New draft"></i>' : '') + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + badges(i) + '</span>' + rowSub(evsOf(i), '') +
+      (side ? '<span class="rside">' + (((i.fromGap || i.fromYou) && !i.draft) || i.redrafting ? '<span class="spin" style="width:16px;height:16px"' + (i.redrafting ? ' title="lojo is rewriting it" aria-label="Rewriting"' : '') + '></span>' : i.src ? kSrc(docN(i), 'the documents this draft is based on', i.id) : '') + '</span>' : '') + '</li>';
   }
   const QST = { 'Draft in review': 'rev', 'Drafting': 'drafting', 'Nothing answers it yet': 'none', 'Failed': 'failed', 'retrying': 'drafting', 'Answered': 'done', 'Left out': 'out' };
   const qStateLabel = (q) => q.state === 'retrying' ? 'Drafting again' : q.state;
@@ -5104,6 +5431,7 @@ function prioIc(p, cls) {
       setTimeout(() => { ids.forEach(id => change(BY[id], { redrafting: false, redrafted: true })); draw(); toast(fmt(ids.length) + ' new draft' + (ids.length === 1 ? '' : 's') + ' ready. Check them before you approve.'); }, 2200); },
   };
   function draw() {
+    if (!kPosRaf) kPosRaf = requestAnimationFrame(kPos);   // the pill shows the rows on screen after every redraw
     [...ktags].forEach(id => { if (id !== 'none' && !tagOf(id)) ktags.delete(id); });
     if (!S.tags.length) ktags.clear();
     syncTag();
@@ -5166,7 +5494,7 @@ function prioIc(p, cls) {
       const groups = [['New questions', fresh.length], ['Questions', ql.length], ['Gaps', gl.length], ['Not written yet', fl.length], [qMode() ? 'Relies on a gap' : ktab === 'human' ? 'Waiting for an answer' : 'Drafts', dl.length]];
       const heads = groups.filter(g => g[1]).length > 1, starts = {};
       groups.reduce((at, [l, n]) => { if (n) starts[at] = [l, n]; return at + n; }, 0);
-      $('kListN').textContent = fmt(list.length) + ' ' + (qMode() && !gl.length && !dl.length ? (list.length === 1 ? 'question' : 'questions') : ktab === 'open' ? (list.length === 1 ? 'item' : 'items') : ktab === 'approved' ? 'approved' : (list.length === 1 ? 'question' : 'questions'));
+      $('kListN').textContent = (list.length > shown ? fmt(shown) + ' of ' : '') + fmt(list.length) + ' ' + (qMode() && !gl.length && !dl.length ? (list.length === 1 ? 'question' : 'questions') : ktab === 'open' ? (list.length === 1 ? 'item' : 'items') : ktab === 'approved' ? 'approved' : (list.length === 1 ? 'question' : 'questions'));
       html = list.slice(0, shown).map((x, n) =>
         (heads && starts[n] ? '<li class="lgrp" aria-hidden="true">' + starts[n][0] + '<em>' + fmt(starts[n][1]) + '</em></li>' : '') +
         (x.g ? needHtml(['gap', x.g]) : x.fq ? needHtml(['failed', x.fq]) : x.qq ? qCard(x.qq) : rowHtml(x))).join('') +
@@ -5175,7 +5503,10 @@ function prioIc(p, cls) {
         // infinite scroll: the next 50 load as you near the end
         // a live count while you scroll, then the loading row with the next range
         // the very end of a long list
-        (list.length > PAGE && list.length <= shown ? '<li class="kcount is-end" aria-hidden="true"><span>All <b>' + fmt(list.length) + '</b> shown</span></li>' : '') +
+        (list.length > PAGE ? '<li class="kcount kcount--nav"><span><button type="button" class="kcount__a" data-kjump="top" aria-label="Go to the top" title="Go to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>' +
+          (kgoto ? '<label class="kcount__go">Go to <input type="number" id="kGoto" min="1" max="' + list.length + '" placeholder="#" aria-label="Go to number, 1 to ' + list.length + '"> of <b>' + fmt(list.length) + '</b></label>'
+            : '<button type="button" class="kcount__n" data-kjump="num" title="Jump to a number">Showing <b class="kc__pos">1–' + fmt(Math.min(shown, list.length)) + '</b> of <b>' + fmt(list.length) + '</b></button>') +
+          '<button type="button" class="kcount__a" data-kjump="end" aria-label="Go to the end" title="Go to the end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></span></li>' : '') +
         (list.length > shown ? '<li class="kmore kmore--auto kbatch" aria-live="polite"><span class="kbatch__ring" aria-hidden="true"></span>Loading ' + fmt(shown + 1) + '–' + fmt(Math.min(shown + PAGE, list.length)) + '</li>' : '');
     }
     // To review: how many are being rewritten, and a way to see just those (and the ones just rewritten)
@@ -5588,9 +5919,9 @@ function prioIc(p, cls) {
     if (i.fresh && !i.redrafting) { change(i, { fresh: false }); const d = document.querySelector('#kItems .item[data-id="' + i.id + '"] .kfresh'); if (d) d.remove(); const l = document.querySelector('#kItems .krew'); if (l) l.outerHTML = rewLine(); }
     // top row: badges on the left, the tag in the right corner
     let h = '<div class="khead"><div class="meta">' + (badges(i, true) || '<span class="badge badge--muted">Question</span>') + '</div>' +
-      ((i.sources || []).length ? '<button type="button" class="ksrcbtn" data-srcs title="Sources: open the list" aria-label="' + plural(i.sources.length, 'source') + '. Open the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg><span>' + i.sources.length + '</span></button>' : '') +
+      ((i.sources || []).length ? '<button type="button" class="ksrcbtn" data-srcs title="Documents: open the list" aria-label="' + plural(docN(i), 'document') + '. Open the list"><svg class="srcic ksrcbtn__ic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>' + docN(i) + '</span></button>' : '') +
       ((i.answer || i.draft) && !isEditing() && mode !== 'writetr' ? langPicker(i, i.status === 'approved' ? i.answer : i.draft) : '') +
-      (i.status !== 'approved' ? prioPicker(i) : '') + tagPicker(i) + (i.status === 'open' || i.status === 'human' ? assignPicker(i) : '') + '</div>' +
+      (i.status !== 'approved' ? prioPicker(i) : '') + tagPicker(i) + (TL[i.id] = evsOf(i), tlBtn(i.id)) + (i.status === 'open' || i.status === 'human' ? assignPicker(i) : '') + '</div>' +
       '<h2>' + esc(i.q) + (i.status !== 'approved' ? (aiArea(i.q), prioLine(prioOf(i), i._p)) : '') + '</h2>' +
       (i.gap && i.status === 'open' ? '<p class="kgap">🧩 The draft says your documents don’t cover part of this question. Add a source, or edit the answer yourself.</p>' : '');
     if (mode === 'writetr' && klang !== 'en') {
@@ -5605,7 +5936,7 @@ function prioIc(p, cls) {
     if (i.status === 'approved') {
       h += (isEditing() ? '<p class="seclbl">Editing the approved answer</p>' + editor(i, i.answer, 'Write the answer customers will get')
           : i.answer ? shownAnswer(i, 'Approved answer' + (i.at ? ' <span class="kwhen">· ' + when(i.at) + '</span>' : ''), i.answer) + attStrip(i.att, i.std, false)
-          : '<p class="seclbl">Approved answer</p><div class="kpend">Draft answer with ' + plural(i.src, 'source') + ' — approved here in the prototype.</div>') +
+          : '<p class="seclbl">Approved answer</p><div class="kpend">Draft answer with ' + plural(i.src, 'document') + ' — approved here in the prototype.</div>') +
         sopLine(i) + sourcesHtml(i, i.answer) + (isEditing() ? '' : histHtml(i)) +
         foot(isEditing() ? editFoot('Update') :
           '<div class="kact kacts"><button class="btn btn--primary btn--sm" data-a="write" type="button" title="Edit answer (E)">Edit answer <kbd>E</kbd></button>' +
@@ -5714,14 +6045,23 @@ function prioIc(p, cls) {
   document.body.appendChild(pop);
   let popFor = null, popT = 0;
   const srcList = (id) => { const i = BY[id]; if (i) return (i.sources || []).map(s => [ORIGIN[s.origin] || s.origin, s.title]); const x = NBY[id]; return x ? x.sources.map(s => [s.origin, s.name]) : []; };
+  const POP_IC = {
+    notion: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 16.5v-9l6 9v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    website: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    uploaded: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>' };
   function showPop(b) {
     clearTimeout(popT);
     const id = b.dataset.srcof, list = srcList(id), failed = !!NBY[id];
     popFor = id;
-    pop.innerHTML = '<p class="ksrcpop__h">' + plural(list.length, 'source') + (failed ? ' lojo tried' : '') + '</p>' +
-      '<ol>' + list.slice(0, 5).map(([o, t], n) => '<li><span class="kn">' + (n + 1) + '</span><span><b>' + esc(t) + '</b><em>' + esc(o) + '</em></span></li>').join('') + '</ol>' +
-      (list.length > 5 ? '<p class="ksrcpop__more">+' + (list.length - 5) + ' more</p>' : '') +
-      '<button type="button" class="ksrcpop__go" data-go="' + id + '">View sources<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';
+    // grouped by where they come from: Notion, Website, Uploaded…
+    const groups = []; list.forEach(([o, t]) => { let g = groups.find(x => x.o === o); if (!g) groups.push(g = { o, l: [] }); if (!g.l.includes(t)) g.l.push(t); });
+    const nd = groups.reduce((a, g) => a + g.l.length, 0);
+    let left = 6;
+    pop.innerHTML = '<p class="ksrcpop__h">' + (failed ? plural(nd, 'document') + ' lojo tried' : docsFrom(nd, groups.map(g => g.o))) + '</p>' +
+      groups.map(g => { const show = g.l.slice(0, Math.max(0, left)); left -= show.length;
+        return '<section class="ksrcg2"><p class="ksrcg2__h"><span class="ksrcg2__ic ksrcg2__ic--' + esc(String(g.o).toLowerCase()) + '">' + (POP_IC[String(g.o).toLowerCase()] || POP_IC.uploaded) + '</span>' + esc(g.o) + '<em>' + g.l.length + '</em></p>' +
+          (show.length ? '<ul>' + show.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') + (g.l.length > show.length ? '<p class="ksrcpop__more">+' + (g.l.length - show.length) + ' more</p>' : '') + '</section>'; }).join('') +
+      '<button type="button" class="ksrcpop__go" data-go="' + id + '">View documents<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';
     pop.hidden = false;
     // to the left of the count, kept inside the window
     const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
@@ -5776,7 +6116,7 @@ function prioIc(p, cls) {
     const N = i.sources.length, docs = new Set(i.sources.map(s => s.title + '|' + s.origin)).size;
     const miss = missingRefs(i, (i.status === 'approved' ? i.answer : i.draft) || '');
     drw.querySelector('.kdrw__p').innerHTML =
-      '<header class="kdrw__h"><b id="kdrwT">Sources</b><span class="kdrw__c">' + plural(N, 'source') + ' · ' + plural(docs, 'document') + '</span><span class="spacer"></span>' +
+      '<header class="kdrw__h"><b id="kdrwT">Sources</b><span class="kdrw__c">' + docsFrom(docs, [...new Set(i.sources.map(s => ORIGIN[s.origin] || s.origin))]) + (N > docs ? ' · ' + N + ' passages' : '') + '</span><span class="spacer"></span>' +
       '<button type="button" class="kdrw__nb" data-drw="close" aria-label="Close">×</button></header>' +
       '<div class="kdrw__b"><p class="seclbl">For the question</p><p class="kdrw__qq" style="margin-bottom:18px">' + esc(i.q) + '</p>' +
       (miss.length ? '<p class="kmiss">The answer also cites source' + (miss.length > 1 ? 's ' + miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : ' ' + miss[0]) + ', which lojo didn’t include.</p>' : '') +
@@ -5858,9 +6198,10 @@ function prioIc(p, cls) {
     const ut = e.target.closest('[data-untag]'); if (ut) { ut.dataset.untag ? ktags.delete(ut.dataset.untag) : ktags.clear(); syncTag(); ksel = null; shown = PAGE; draw(); return; }
     const us = e.target.closest('[data-unsrcf]'); if (us) { ksrc.delete(us.dataset.unsrcf); ksel = null; shown = PAGE; draw(); return; }
     const ua = e.target.closest('[data-unasnf]'); if (ua) { kasn.delete(ua.dataset.unasnf); ksel = null; shown = PAGE; draw(); return; }
+    if (e.target.closest('[data-undatef]')) { kdate = 'any'; kdFrom = kdTo = ''; ksel = null; shown = PAGE; draw(); return; }
     const up = e.target.closest('[data-unpriof]'); if (up) { kprio.delete(+up.dataset.unpriof); ksel = null; shown = PAGE; draw(); return; }
     const un = e.target.closest('[data-unkind]'); if (un) { kf.delete(un.dataset.unkind); if (un.dataset.unkind === 'question') qf = 'all'; ksel = null; shown = PAGE; draw(); return; }
-    if (e.target.closest('[data-kfclear]')) { kf.clear(); if (gapTab) ['gaps', 'gap', 'conflict'].forEach(k => kf.add(k)); ktags.clear(); ksrc.clear(); kprio.clear(); kasn.clear(); syncTag(); qf = 'all'; ksel = null; shown = PAGE; draw(); return; }
+    if (e.target.closest('[data-kfclear]')) { kf.clear(); if (gapTab) ['gaps', 'gap', 'conflict'].forEach(k => kf.add(k)); ktags.clear(); ksrc.clear(); kprio.clear(); kasn.clear(); kdate = 'any'; kdFrom = kdTo = ''; syncTag(); qf = 'all'; ksel = null; shown = PAGE; draw(); return; }
     if (e.target.closest('#kfMenu')) return;
     const sb = e.target.closest('.ksrcb'); if (sb) { goSources(sb.dataset.srcof); return; }
     const so2 = e.target.closest('[data-src]'); if (so2) { openSource(+so2.dataset.src, so2); return; }
@@ -5989,6 +6330,9 @@ function prioIc(p, cls) {
     if (sf) { sf.checked ? ksrc.add(sf.dataset.srcf) : ksrc.delete(sf.dataset.srcf); ksel = null; shown = PAGE; draw(); return; }
     const af = e.target.closest('[data-asnf]');
     if (af) { af.checked ? kasn.add(af.dataset.asnf) : kasn.delete(af.dataset.asnf); ksel = null; shown = PAGE; draw(); return; }
+    const dfr = e.target.closest('[data-datef]');
+    if (dfr) { kdate = dfr.dataset.datef; ksel = null; shown = PAGE; draw(); if (kdate === 'custom') { const f = $('kdFrom'); if (f) f.focus(); } return; }
+    if (e.target.id === 'kdFrom' || e.target.id === 'kdTo') { kdFrom = $('kdFrom').value; kdTo = $('kdTo').value; ksel = null; shown = PAGE; draw(); return; }
     const pf = e.target.closest('[data-priof]');
     if (pf) { pf.checked ? kprio.add(+pf.dataset.priof) : kprio.delete(+pf.dataset.priof); ksel = null; shown = PAGE; draw(); return; }
     const tc = e.target.closest('[data-tagc]');
@@ -6107,7 +6451,7 @@ function prioIc(p, cls) {
       change(i, { sop: name, sopStep: step }); mode = null; draw(); toast('Linked to ' + name + ', step ' + step);
     } else if (e.target.id === 'kLeave') {
       const nx = nextAfter(i);
-      change(i, { status: 'out', outNote: $('kLeaveWhy').value.trim() || undefined });
+      change(i, { status: 'out', outAt: new Date().toISOString(), outNote: $('kLeaveWhy').value.trim() || undefined });
       const lq = questionOf(i); if (lq) qset(lq, { state: 'Left out', outNote: i.outNote });   // listed under Questions → Left out
       ksel = nx; mode = null; draw();
       toastUndo('Left out · find it under Left out', () => { change(i, { status: 'open', outNote: undefined }); if (lq) qset(lq, { state: 'Draft in review', outNote: undefined }); ksel = i.id; draw(); toast('Brought back'); });
@@ -6349,7 +6693,9 @@ function renderOQ() {
     ((q.docs || []).length ? '<p class="seclbl">Found in</p><ul class="kqsrc kqsrc--full">' + q.docs.map(d => '<li>' + esc(docShort(d)) + '</li>').join('') + '</ul>' : '') +
     (act ? '<div class="acts">' + act + '</div>' : '');
 }
-const nsrc = (n) => n === 1 ? '1 source' : n + ' sources';
+const nsrc = (n) => n === 1 ? '1 document' : n + ' documents';
+// a draft is based on documents; a source is where they come from (Notion, Website, Uploaded)
+const docsFrom = (nd, origins) => { const d = nd === 1 ? ' document' : ' documents'; if (origins.length !== 1) return nd + d + ' from ' + origins.length + ' sources'; const o = String(origins[0]); return /^upload/i.test(o) ? nd + ' uploaded' + d : nd + d + ' from ' + o; };
 // a small avatar at the start of each row says what it is
 // questions: the lojo cloud with a ? inside; gaps: the same cloud with a dashed outline (something missing)
 const ROW_ICON = { question: ['<svg class="rav__cl" viewBox="0 -8.57 90.71 90.71" aria-hidden="true"><path d="M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68Z" class="rav__fill"/><text x="45.4" y="51" text-anchor="middle">?</text></svg>', 'Question'], gap: ['<svg class="rav__cl" viewBox="-3 -11.57 96.71 96.71" aria-hidden="true"><path d="M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68Z" class="rav__dash"/><path class="rav__eye" d="M65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.440,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z"/></svg>', 'Gap'], failed: ['⚠️', 'Draft failed'] };
@@ -6366,8 +6712,8 @@ function badges(r, inList) {
   if (ST.sopLinks[r.id]) b += '<span class="badge badge--sop" title="Linked to ' + ST.sopLinks[r.id].sop + '">SOP</span>';
   // tags: up to two, then "+N"
   const tg = inList ? oTagsOf(r).map(oTagName).filter(Boolean) : [];   // the header has its own tag picker
-  if (tg.length > 2) b += '<span class="badge badge--tag">' + esc(tg[0]) + '</span><span class="badge badge--tag badge--more" title="' + esc(tg.slice(1).join(', ')) + '">+' + (tg.length - 1) + '</span>';
-  else tg.forEach(t => { b += '<span class="badge badge--tag">' + esc(t) + '</span>'; });
+  const tgo = inList ? oTagsOf(r).map(id => O_TAGS.find(t => t.id === id)).filter(Boolean).map(t => ({ name: t.name, color: TAG_COLORS[O_TAGS.indexOf(t) % TAG_COLORS.length][0] })) : [];
+  if (tgo.length) b += '<span class="badge badge--tag badge--tags" tabindex="0" aria-label="Tags: ' + esc(tg.join(', ')) + '" data-tagtip="' + esc(JSON.stringify(tgo.map(t => [t.name, tagColor(t)]))) + '">' + tagStack(tgo) + '<span class="badge__nm">' + esc(tg[0]) + (tg.length > 1 ? '<em>+' + (tg.length - 1) + '</em>' : '') + '</span></span>';
   const asg = (ST.assigned || {})[r.id]; if (false) b += '<span class="badge badge--asg" title="Asked ' + esc(asg) + ' to review it"><i aria-hidden="true">' + ((n) => String(n).split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase())(asg) + '</i>' + esc(asg.split(' ')[0]) + '</span>';
   return b;
 }
@@ -6433,8 +6779,8 @@ function renderList() {
   const oq = tab === 'final' ? ownQs() : [];
   if (osel && !oq.some(q => q.id === osel)) { osel = null; owrite = false; }
   if (tab === 'final' && !list.length && !osel && oq.length) osel = oq[0].id;
-  const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + rowAv(isGap(r) ? 'gap' : 'question') + '' +
-    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + srcBadge(r.src.length) + (decision(r).status === 'pending' ? rowWho((ST.assigned || {})[r.id]) : '') + '</span></li>');
+  const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + rowLead((ST.assigned || {})[r.id]) + '' +
+    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + srcBadge(r.src.length) + '</span>' + rowSub(oEvs(r), '') + '</li>');
   rows.splice(Math.min(3, rows.length), 0, fhtml);
   drafting.slice().reverse().forEach(q => rows.unshift('<li class="item has-av has-side is-drafting" aria-busy="true">' + rowAv('question') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--fromgap">' + (q.gap ? 'From gap' : 'From you') + '</span></span><span class="rside"><span class="spin" style="width:10px;height:10px"></span> Drafting…</span></li>'));
   // questions no source answers: only a person can write these
@@ -6562,6 +6908,18 @@ function renderAddQ() {
     '<form id="oAddF" class="reject" style="display:grid;gap:8px"><label class="seclbl" for="oAddT" style="margin:0">Question</label><textarea class="text" id="oAddT" style="min-height:90px" placeholder="For example: Do you cover dental cleaning?"></textarea></form>' +
     '<div class="acts"><button class="btn btn--primary" type="submit" form="oAddF">Add question</button><button class="btn btn--ghost" type="button" data-oadd="cancel">Cancel</button></div>';
 }
+// Oslo drafts: their steps, for the row time and the timeline
+function oEvs(r) {
+  const n = Math.max(0, DRAFTS.indexOf(r)), h = tsHash(r.id), d = decision(r), E = [];
+  const made = new Date(Date.now() - (n * 41 + 9 + h % 23) * 6e4 - (h % 47) * 1e3);
+  E.push({ k: 'found', t: new Date(made - (25 + h % 140) * 6e4), what: 'Question found', who: 'Question finder', note: 'In your documents' });
+  E.push({ k: 'draft', t: made, what: 'Drafted', who: 'Draft writer', note: tlN((r.src || []).length, 'document') });
+  const who = (ST.assigned || {})[r.id]; if (who) E.push({ k: 'assign', t: new Date(+made + (2 + h % 5) * 6e4), what: 'Assigned to ' + who, who: 'lojo' });
+  if (d.redrafted) E.push({ k: 'rewrite', t: new Date(d.rts || +made + 36e5), what: 'Rewritten', who: 'Draft writer', note: d.reason || '' });
+  if (d.status === 'final') E.push({ k: 'human', t: new Date(d.ts || +made + 2 * 36e5), what: d.own ? 'You chose to write it' : 'Sent to a person', who: d.own ? 'You' : 'lojo', note: d.reason || '' });
+  if (d.status === 'approved') E.push({ k: d.edited ? 'edit' : 'approve', t: new Date(d.ts || +made + (1 + h % 5) * 36e5), what: d.edited ? 'Edited and approved' : 'Approved', who: d.by || 'You' });
+  return E.sort((a, b) => a.t - b.t);
+}
 function renderDetail() {
   $('items').classList.toggle('is-adding', oAdd);
   if (oAdd) return renderAddQ();
@@ -6575,7 +6933,8 @@ function renderDetail() {
   if (!r) { $('detail').innerHTML = '<div class="empty"><b>Nothing to review. The loop is running.</b>Approved answers are in the store; try them in Ask lojot.</div>'; return; }
   const d = decision(r), ans = answerOf(r);
   $('detail').classList.toggle('is-approved', d.status === 'approved');
-  let h = '<div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">' + badges(r) + '</div><h2>' + esc(Q(r)) + (d.status === 'pending' ? ((window.DRAPEWELL_ON || aiArea(Q(r))), prioLine(oPrioNow(r), oPrio(r))) : '') + '</h2>';
+  TL[r.id] = oEvs(r);
+  let h = '<div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">' + badges(r) + tlBtn(r.id) + '</div><h2>' + esc(Q(r)) + (d.status === 'pending' ? ((window.DRAPEWELL_ON || aiArea(Q(r))), prioLine(oPrioNow(r), oPrio(r))) : '') + '</h2>';
   const other = ST.others && ST.others[r.id], gs = gapsOf(r);
   // the answer relies on something the documents never explain: check it before approving
   if (gs.length && d.status !== 'approved') h += '<div class="gapnote">' + gs.map(g => '<div class="g' + (g.id === HL_GAP ? ' is-hl' : '') + '"><div><b>' + (g.id === HL_GAP ? 'From Insights · ' : 'Relies on a gap · ') + esc(g.term) + '.</b>' + esc(g.why) + ' Check this answer doesn’t rely on it.' +
@@ -7406,7 +7765,7 @@ function frameDetail() {
   const cr = DRAFTS.find(x => x.id === sel), live = cr && !fsel && !osel && tab !== 'needs' && decision(cr).status === 'pending' && body.querySelector('[data-osrcn], .acts');
   const mrow = body.querySelector(':scope > .meta');
   if (live) (mrow || d).insertAdjacentHTML('beforeend', '<div class="kcorner' + (mrow ? ' kcorner--row' : '') + '">' + oPrioPicker(cr) + '<span class="kcorner__src"></span>' + oTagPicker(cr) + oAssignPicker(cr) + '</div>');
-  if (sl) (live ? (mrow || d).querySelector('.kcorner__src') : d).insertAdjacentHTML(live ? 'afterend' : 'beforeend', '<button type="button" class="ksrcbtn ksrcbtn--corner" data-osrcs title="Sources: open the list" aria-label="' + n + ' source' + (n === 1 ? '' : 's') + '. Open the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg><span>' + n + '</span></button>');
+  if (sl) (live ? (mrow || d).querySelector('.kcorner__src') : d).insertAdjacentHTML(live ? 'afterend' : 'beforeend', '<button type="button" class="ksrcbtn ksrcbtn--corner" data-osrcs title="Documents: open the list" aria-label="' + n + ' document' + (n === 1 ? '' : 's') + '. Open the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg><span>' + n + '</span></button>');
   d.appendChild(body);
   if (acts.length) { const f = document.createElement('div'); f.className = 'kfoot'; acts.forEach(a => f.appendChild(a)); d.appendChild(f);
     // Link to SOP floats above the action bar instead of opening inside the answer
@@ -7676,7 +8035,7 @@ window.__oBulk = {
   ok: (id) => { const r = DRAFTS.find(x => x.id === id); return !!r && decision(r).status === 'pending'; },
   all: () => DRAFTS.filter(inTab).filter(r => decision(r).status === 'pending').map(r => r.id),
   approve: (ids) => { const today = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
-    ids.forEach(id => { const d = ST.decisions[id] = ST.decisions[id] || { status: 'pending' }; d.status = 'approved'; d.at = today; }); sel = null; save(); render(); },
+    ids.forEach(id => { const d = ST.decisions[id] = ST.decisions[id] || { status: 'pending' }; d.status = 'approved'; d.at = today; d.ts = Date.now(); }); sel = null; save(); render(); },
   redraft: (ids) => { ids.forEach(id => { const d = ST.decisions[id] = ST.decisions[id] || { status: 'pending' }; d.redrafting = true; }); save(); render();
     setTimeout(() => { ids.forEach(id => { const d = ST.decisions[id], r = DRAFTS.find(x => x.id === id); d.redrafting = false; if (r && r.redraft) d.redrafted = true; }); save(); render(); toast(ids.length + ' new draft' + (ids.length === 1 ? '' : 's') + ' ready. Check them before you approve.'); }, 2200); },
 };
@@ -7778,7 +8137,7 @@ function act(a) {
   const r = DRAFTS.find(x => x.id === sel); if (!r) return;
   const d = ST.decisions[r.id] = ST.decisions[r.id] || { status: 'pending' };
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
-  if (a === 'approve') { d.status = 'approved'; d.at = today; toast('Approved'); mode = 'view'; save(); next(); }
+  if (a === 'approve') { d.status = 'approved'; d.at = today; d.ts = Date.now(); toast('Approved'); mode = 'view'; save(); next(); }
   if (a === 'redraft') {   // resubmit to lojo for drafting
     if (d.redrafting) return; d.redrafting = true; save(); renderDetail(); toast('Sent back to lojo to draft again');
     setTimeout(() => { d.redrafting = false; if (r.redraft) d.redrafted = true; save(); if (sel === r.id) renderDetail(); toast('New draft ready. Check it before you approve.'); }, 1800);
@@ -9000,8 +9359,14 @@ const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', mon
 $('tabApi').addEventListener('click', async (e) => {
   const t = e.target;
   const md = t.closest('[data-mode]'); if (md && OWNS && md.dataset.mode !== ST.api.mode) {
-    if (md.dataset.mode === 'public' && !(await askConfirm('Make Oslo’s answers public?', 'Anyone with the address can read every approved answer, without signing in. You can turn it off any time.', 'Make public'))) return;
-    ST.api.mode = md.dataset.mode; save(); renderApi(); toast('MCP connector: ' + MODES[ST.api.mode][0]); return;
+    // every mode change is confirmed; turning it off disconnects every connected app
+    const to = md.dataset.mode, from = ST.api.mode;
+    const ask = to === 'public' ? ['Make the connector public?', 'Anyone with the public address can read the approved answers and ask, without signing in.', 'Make public']
+      : to === 'signin' ? ['Switch the connector to Sign-in?', 'Only people of this workspace who sign in with lojo can connect an assistant.' + (from === 'public' ? ' The public address stops working.' : ''), 'Switch to Sign-in']
+      : ['Turn the connector off?', 'No AI assistant can reach this workspace any more.' + (from === 'signin' ? ' Every connected app is disconnected. To use the connector again, each must sign in again.' : ''), 'Turn off'];
+    if (!(await askConfirm(ask[0], ask[1], ask[2]))) return;
+    ST.api.mode = to; if (to === 'off' && from === 'signin') ST.api.apps = [];
+    save(); renderApi(); toast('MCP connector: ' + MODES[ST.api.mode][0]); return;
   }
   const cp = t.closest('[data-copy]'); if (cp) { try { navigator.clipboard.writeText(cp.dataset.copy); } catch (err) {} toast('Copied'); return; }
   const ra = t.closest('[data-revoke-app]'); if (ra) { const a = ST.api.apps.find(x => x.id === ra.dataset.revokeApp); if (!(await askConfirm('Revoke ' + esc(a.app) + '?', 'It stops reading Oslo’s answers straight away.', 'Revoke'))) return; ST.api.apps = ST.api.apps.filter(x => x !== a); save(); renderApi(); toast(a.app + ' revoked'); return; }
@@ -10226,7 +10591,7 @@ const AGENT_MODELS = {
     'Indexer': [['Search', E], ['Masking', Q], ['Scans', 'tesseract'], ['Calls', 'whisper-large-v3-turbo']],
     'Drafting agent': [['Model', Q], ['Search', E]], 'Rewrite agent': [['Model', Q]], 'SOP builder': [['Model', Q]],
     'Question finder': [['Model', Q]], 'Gap finder': [['Model', Q]], 'Topic grouper': [['Model', Q]], 'Opportunity finder': [['Model', Q]],
-    'Chat agent': [['Model', Q], ['Search', E]],
+    'Chat agent': [['Model', Q], ['Search', E]], 'Translator': [['Model', Q]],
   },
   // ASSUMPTION: the ticket names a third-party model for finding questions, masking, drafting/SOPs, chat, search and calls only.
   // Rewrite follows drafting (Opus); Gap finder, Topic grouper and Opportunity finder follow the question finder (Haiku). check with Eric
@@ -10235,13 +10600,13 @@ const AGENT_MODELS = {
     'Indexer': [['Search', E], ['Masking', Q], ['Scans', 'tesseract'], ['Calls', 'whisper-large-v3-turbo']],
     'Drafting agent': [['Model', 'claude-opus-5-5'], ['Search', E]], 'Rewrite agent': [['Model', 'claude-opus-5-5']], 'SOP builder': [['Model', 'gpt-5.6-terra']],
     'Question finder': [['Model', Q]], 'Gap finder': [['Model', 'gemini-3.8-flash']], 'Topic grouper': [['Model', Q]], 'Opportunity finder': [['Model', 'gemini-4-argon']],
-    'Chat agent': [['Model', 'claude-sonnet-5-5'], ['Search', 'text-embedding-3-small']],
+    'Chat agent': [['Model', 'claude-sonnet-5-5'], ['Search', 'text-embedding-3-small']], 'Translator': [['Model', 'gpt-5.6-terra']],
   },
   vendor: {
     'Indexer': [['Search', 'text-embedding-3-small'], ['Masking', 'claude-haiku-4-5'], ['Scans', 'tesseract'], ['Calls', 'whisper-1']],
     'Drafting agent': [['Model', 'claude-opus-5-5'], ['Search', 'text-embedding-3-small']], 'Rewrite agent': [['Model', 'claude-opus-5-5']], 'SOP builder': [['Model', 'claude-opus-5-5']],
     'Question finder': [['Model', 'claude-haiku-4-5']], 'Gap finder': [['Model', 'claude-haiku-4-5']], 'Topic grouper': [['Model', 'claude-haiku-4-5']], 'Opportunity finder': [['Model', 'claude-haiku-4-5']],
-    'Chat agent': [['Model', 'claude-sonnet-5-5'], ['Search', 'text-embedding-3-small']],
+    'Chat agent': [['Model', 'claude-sonnet-5-5'], ['Search', 'text-embedding-3-small']], 'Translator': [['Model', 'claude-haiku-4-5']],
   },
 };
 // what each model does, in plain words, for the hover card on a model row
@@ -10260,6 +10625,7 @@ const MODEL_JOB = {
   'Topic grouper': 'Groups questions into topics so you can see which are rising.',
   'Opportunity finder': 'Spots questions that point to something to build or sell.',
   'Chat agent': 'Writes the reply to a question, using approved answers only.',
+  'Translator': 'Translates approved answers into the workspace’s languages, for a person to approve.',
 };
 function modelTip(agent, label, model) {
   const j = label === 'Model' ? ['Language model', MODEL_JOB[agent] || 'Reads, writes and answers for this agent.'] : (JOB[label] || [label, '']);
@@ -10413,18 +10779,22 @@ function statsFor(name, c) {
   const failed = Object.keys(ST.draftFailed || {}).filter(k => ST.draftFailed[k] && ST.draftFailed[k] !== 'retrying').length;
   const docFail = (ST.docx || []).filter(d => d.status === 'failed').length;
   const ch = ST.chat || {}, rewritten = DRAFTS.filter(r => decision(r).redrafted).length;
+  const sops = ST.sops || [], gapQs = (ST.extra || []).filter(q => q.gap).length;
+  const newQ = (ST.extra || []).filter(q => q.id && /^qx(\d+)/.test(q.id) && Date.now() - +q.id.slice(2) < 864e5).length;
+  const topics = new Set(DRAFTS.map(r => r.tag || r.cat).filter(Boolean)).size;
   return {
-    'Sync agent': [[c.docs + (ST.docx || []).length, 'Documents synced'], [sourceSummary().sources, 'Sources connected'], [docFail, 'Failed syncs', docFail]],
-    'Indexer': [[c.pages, 'Pages read'], [c.passages, 'Passages indexed'], [0, 'Failed runs']],
-    'Question finder': [[c.questions, 'Questions found'], [4, 'New since yesterday'], [0, 'Failed runs']],
-    'Gap finder': [[c.gaps, 'Open gaps'], [1, 'Contradictions'], [0, 'Failed runs']],
+    'Sync agent': [[c.docs + (ST.docx || []).length, 'Documents synced'], [sourceSummary().sources, 'Apps connected'], [docFail, 'Failed syncs', docFail]],
+    'Indexer': [[c.pages, 'Pages read'], [c.passages, 'Passages indexed'], [docFail, 'Failed documents', docFail]],
+    'Question finder': [[c.questions, 'Questions found'], [newQ, 'New since yesterday'], [0, 'Failed runs']],
+    'Gap finder': [[c.gaps, 'Open gaps'], [gapQs, 'Gaps turned into questions'], [0, 'Failed runs']],
     'Drafting agent': [[c.drafts, 'Drafts written'], [c.pending, 'Waiting for review'], [failed, 'Failed drafts', failed]],
     'Rewrite agent': [[rewritten, 'Drafts rewritten'], [DRAFTS.filter(r => decision(r).redrafted > 1).length, 'Rewritten more than once'], [c.final, 'Left for a human']],
-    'Chat agent': [[(ch.asked || 0) + 14, 'Questions asked'], [(ch.answered || 0) + 11, 'Answered'], [(ch.declined || 0) + 3, 'Declined']],
-    'Publisher': [[0, 'Published'], [0, 'Channels'], ['—', 'Full build']],
-    'SOP builder': [[(ST.sops || []).length, 'SOPs'], [(ST.sops || []).filter(s => s.status === 'review').length, 'In review'], [(ST.sops || []).filter(s => s.status === 'due').length, 'Due for a check']],
-    'Topic grouper': [[c.questions, 'Questions grouped'], [4, 'Channels compared'], [0, 'Failed runs']],
-    'Opportunity finder': [[10, 'Opportunities'], [4, 'Themes'], [0, 'Failed runs']],
+    'Chat agent': [[ch.asked || 0, 'Questions asked'], [ch.answered || 0, 'Answered'], [ch.declined || 0, 'Declined']],
+    'Translator': [[0, 'Translations approved'], [0, 'Waiting for review'], [0, 'Left for a person']],
+    'Publisher': [['Not yet', 'Published'], ['Not yet', 'Channels'], ['Not yet', 'Full build']],
+    'SOP builder': [[sops.filter(x => /^0\./.test(String(x.ver || '')) || x.by === 'lojo').length || sops.length, 'SOPs drafted'], [sops.filter(x => x.status === 'approved' || x.status === 'due').length, 'SOPs in use'], [0, 'Failed runs']],
+    'Topic grouper': [[topics, 'Topics'], [c.questions, 'Questions grouped'], [0, 'Failed runs']],
+    'Opportunity finder': [[10, 'Opportunities'], [3, 'New this week'], [0, 'Failed runs']],
   }[name] || [['—', ''], ['—', ''], ['—', '']];
 }
 const at = (min) => { const d = new Date(Date.now() - min * 60000); return (d.toDateString() === new Date().toDateString() ? 'Today' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
@@ -10485,7 +10855,12 @@ function render() {
   $('agFilters').innerHTML = chips.map(([k, label, n]) => '<button type="button" class="chip" data-agf="' + k + '" aria-pressed="' + (agFilter === k) + '">' + label + ' <em>' + n + '</em></button>').join('');
   const list = AGENTS.filter(a => agFilter === 'all' || a[0] === agFilter), run = list.filter(a => a[2] === 0), rest = list.filter(a => a[2] !== 0);
   const wrapG = (items) => view === 'cards' ? '<div class="agrid">' + items.map(a => card(a, c)).join('') + '</div>' : '<div class="llist">' + items.map(a => line(a, c)).join('') + '</div>';
-  $('alist').innerHTML = '<div class="agrp run">Now running <b>' + run.length + '</b></div>' + (run.length ? wrapG(run) : '<p class="anone">No agents are running right now.</p>') +
+  const att = [];
+  const dF = (ST.docx || []).filter(d => d.status === 'failed').length, drF = Object.keys(ST.draftFailed || {}).filter(k => ST.draftFailed[k] && ST.draftFailed[k] !== 'retrying').length;
+  if (dF) att.push(['Indexer', 'A document could not be read', dF + ' failed · see why on Documents', 'sources.html']);
+  if (drF) att.push(['Drafting agent', 'A draft failed', drF + ' to try again', 'build.html']);
+  const attH = '<div class="agrp">What needs attention <b>' + att.length + '</b></div>' + (att.length ? '<ul class="aatt">' + att.map(([n, t, d, h]) => '<li><b>' + esc(t) + '</b><span>' + esc(n) + ' · ' + esc(d) + '</span><a href="' + h + '">Open →</a></li>').join('') + '</ul>' : '<p class="anone">Nothing needs your attention.</p>');
+  $('alist').innerHTML = attH + '<div class="agrp run">Now running <b>' + run.length + '</b></div>' + (run.length ? wrapG(run) : '<p class="anone">No agents are running right now.</p>') +
     '<div class="agrp">Other agents <b>' + rest.length + '</b></div>' + wrapG(rest);
   $('upd').textContent = 'Updated ' + at(0);
   renderBoundary(); renderPreview();
@@ -10535,18 +10910,30 @@ READOUT = dict(
   body.kview .ktabs{display:none!important}
 
   /* simpler Knowledge: the library is the page */
-  .ksec,.kover,#fSpace,#fType{display:none!important}
+  .ksec,.kover,#fSpace,#fType,.kfil #fTopic{display:none!important}
   .klib{margin-top:0}
 
-  .rocard{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:16px 20px;border-radius:16px;border:1px solid rgba(198,60,84,.3);background:linear-gradient(90deg,#FFF0E8,#FFFFFF);color:var(--ink);text-decoration:none}
-  .rocard:hover{text-decoration:none;box-shadow:0 12px 26px -20px rgba(198,60,84,.6)}
-  .rocard__ic{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;background:#fff;font-size:1.2rem;box-shadow:0 2px 6px -3px rgba(36,26,20,.3)}
+  /* Readout ready: a white card with the numbers that matter, and whether the decision is made */
+  .rocard{position:relative;display:flex;align-items:center;gap:16px;margin:0 0 18px;padding:16px 44px 16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  .rocard::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--rose)}
+  .rocard:hover{text-decoration:none;border-color:rgba(198,60,84,.35);box-shadow:0 12px 26px -20px rgba(198,60,84,.5)}
+  .rocard__ic{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;background:#FFF0E8;color:#8A4B2F}
+  .rocard__ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .rocard__t{flex:1;min-width:0}
   .rocard__t small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
-  .rocard__t b{display:block;font-family:var(--display);font-size:1.05rem}
-  .rocard__t span{font-size:.84rem;color:var(--muted)}
-  .rocard__go{font-weight:700;color:var(--color-text-brand);white-space:nowrap}
-  :root[data-theme="dark"] .rocard{background:linear-gradient(90deg,rgba(198,60,84,.12),transparent)}
+  .rocard__t b{display:block;font-size:1rem;font-weight:700;margin:1px 0}
+  .rocard__t span{font-size:.82rem;color:var(--muted)}
+  .rocard__nums{display:flex;gap:18px;padding:0 18px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .rocard__nums span{display:grid;gap:1px;font-size:.72rem;color:var(--muted);white-space:nowrap}
+  .rocard__nums b{font-size:1.05rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  .rocard__go{flex:none;pointer-events:none}
+  .rocard__x{position:absolute;top:8px;right:8px;width:26px;height:26px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:1.1rem;line-height:1;cursor:pointer}
+  .rocard__x:hover{background:var(--bg-soft);color:var(--ink)}
+  @media (max-width:1100px){.rocard__nums{display:none}}
+  @media (max-width:700px){.rocard{flex-wrap:wrap}.rocard__go{width:100%;justify-content:center}}
+  .nlogo{width:16px;height:16px;flex:none}
+  #kPub{display:inline-flex;align-items:center;gap:7px}
+  .nhead{display:flex;align-items:center;gap:10px}.nhead .nlogo{width:22px;height:22px}
 
   .kstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
   .kstat{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
@@ -10644,6 +11031,17 @@ READOUT = dict(
   .ktools .stools__in{display:none!important;width:280px;margin-left:4px}
   .ktools.is-searching .stools__in{display:flex!important}
   .ktools .stools__in input{height:34px}
+  .kfdrop{position:relative}
+  .kf__n{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--rose);color:#fff;font-size:.6rem;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px var(--panel)}
+  .kfmenu{position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:240px;max-height:420px;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 18px 40px -20px rgba(36,26,20,.45)}
+  .kfmenu__h{margin:8px 8px 4px;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .kfmenu__h:first-child{margin-top:4px}
+  .kfopt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:7px 8px;border:0;border-radius:8px;background:none;font:500 .84rem var(--body);color:var(--ink);text-align:left;cursor:pointer}
+  .kfopt:hover{background:var(--bg-soft)}
+  .kfopt span{visibility:hidden;color:var(--rose);font-weight:700}
+  .kfopt[aria-pressed="true"]{font-weight:600}.kfopt[aria-pressed="true"] span{visibility:visible}
+  .kfclear{display:block;width:100%;margin-top:6px;padding:8px;border:0;border-top:1px solid var(--line);background:none;font:600 .8rem var(--body);color:var(--ink);cursor:pointer}
+  .kfclear:disabled{color:var(--muted);cursor:default}
   .ktopic{position:relative;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 4px 0 10px;border-radius:10px;color:#6A6B6D;cursor:pointer}
   .ktopic:hover{background:#F2F2F2;color:var(--ink)}
   .ktopic svg{width:20px;height:20px;flex:none}
@@ -10833,6 +11231,25 @@ READOUT = dict(
   .kd__note svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9}
   .kover{margin-top:24px}
   .kover__h{margin-bottom:10px}
+  /* Who can read it, translations, edit in place, Notion publishing */
+  .kvis{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:0 0 16px}
+  .kvis > div{flex:1;min-width:0}.kvis b{display:block;font-size:.88rem}.kvis span{font-size:.8rem;color:var(--muted)}
+  .kvis__ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg-soft);flex:none}
+  .kvis__ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .kvis.is-pub .kvis__ic{background:rgba(62,111,166,.1);color:var(--info)}
+  .ktr{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px}
+  .ktr li{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:.86rem}
+  .ktr li b{min-width:64px}.ktr li span{flex:1;color:var(--muted)}
+  .kedit textarea{width:100%;min-height:180px;padding:12px 14px;font:inherit;font-size:.92rem;line-height:1.6;border:1px solid var(--line-2);border-radius:12px;background:var(--panel);color:var(--ink);resize:vertical}
+  .kedit__ai{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px;font-size:.8rem;color:var(--muted)}
+  .kedit__f{display:flex;gap:8px;margin-bottom:20px}
+  .khbtns{display:flex;gap:8px;align-items:center}
+  .npick{list-style:none;margin:12px 0 0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .npick li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:.9rem}
+  .npick li:first-child{border-top:0}.npick li em{margin-left:auto;font-style:normal;font-size:.76rem;color:var(--muted)}
+  .nerr{margin:10px 0 0;color:var(--danger,#B3261E);font-size:.84rem}
+  .npub{display:grid;gap:8px;margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--bg-soft);font-size:.86rem}
+  .npub b{font-size:.9rem}
 """,
   body=r"""
     <div class="head">
@@ -10842,13 +11259,16 @@ READOUT = dict(
         <p>Every approved answer, with where it came from and who approved it. Search it, or pick a topic.</p>
       </div>
       <span class="spacer"></span>
+      <div class="khbtns" id="kHeadBtns"><button class="btn btn--secondary btn--sm" type="button" id="kExport" data-noviewer>Export</button><button class="btn btn--secondary btn--sm" type="button" id="kPub" data-admin-only><svg class="nlogo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg><span>Publish to Notion</span></button></div>
       <button class="btn btn--secondary btn--sm fsbtn" id="fsBtn" type="button" aria-pressed="false" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Full screen</span></button>
     </div>
 
-    <a class="rocard" href="readout.html" data-admin-only>
-      <span class="rocard__ic">📋</span>
-      <span class="rocard__t"><small>Week 4 · Admin only</small><b>Your readout is ready</b><span>What four weeks produced, and your decision to continue.</span></span>
-      <span class="rocard__go">Open readout →</span>
+    <a class="rocard" href="readout.html" data-admin-only id="roCard">
+      <span class="rocard__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+      <span class="rocard__t"><small>Week 4 readout</small><b>Your readout is ready</b><span id="roSub">What four weeks produced, and your decision to continue.</span></span>
+      <span class="rocard__nums" id="roNums"></span>
+      <span class="rocard__go btn btn--primary btn--sm">Open readout →</span>
+      <button class="rocard__x" type="button" id="roX" aria-label="Hide until next visit" title="Hide">×</button>
     </a>
     <section class="ksec" aria-labelledby="kH"><div class="ksec__h"><h2 id="kH">Your knowledge</h2><span>· What Oslo has in lojo right now</span></div><div class="kstats" id="kstats"></div></section>
 
@@ -10901,7 +11321,7 @@ const SPACE = (docId) => ({ d7: 'Security', d8: 'Product', d3: 'Product' })[docI
 const TYPE = (docId) => docId === 'd5' ? 'Call notes' : docById(docId).faq ? 'Help pages' : docById(docId).name.endsWith('.md') ? 'Markdown' : docById(docId).name.split('.').pop().toUpperCase();
 const CONN = (docId) => docById(docId).faq ? 'Website' : 'Upload';
 const DAY = ['Sep 9, 2026', 'Sep 10, 2026', 'Sep 28, 2026', 'Sep 29, 2026', 'Oct 2, 2026', 'Oct 5, 2026'];
-ST.archived = ST.archived || {};
+ST.archived = ST.archived || {}; ST.vis = ST.vis || {}; ST.trs = ST.trs || {}; ST.pub = ST.pub || null;
 function entries() {
   const out = [];
   DRAFTS.forEach((r, i) => {
@@ -10909,7 +11329,8 @@ function entries() {
     const state = s === 'approved' ? 'Published' : (s === 'final' || r.conflict) ? 'Needs review' : 'Draft';
     const doc = r.src[0][0];
     out.push({ id: r.id, kind: 'answer', state, title: q.q, body: answerOf(r), src: r.src, space: SPACE(doc), type: TYPE(doc), conn: CONN(doc),
-      topic: (conceptsOf(q.q)[0] || 'contact'), sens: 'Internal', at: s === 'approved' ? DAY[3 + i % 3] : DAY[i % 2], by: d.by || (s === 'approved' ? 'Eric Ouisse' : '') });
+      topic: (conceptsOf(q.q)[0] || 'contact'), sens: ST.vis[r.id] === 'public' ? 'Public' : 'Internal', at: s === 'approved' ? DAY[3 + i % 3] : DAY[i % 2], by: d.by || (s === 'approved' ? 'Eric Ouisse' : ''),
+      edited: !!d.edited, human: !!d.human, redrafted: !!d.redrafted, ver: 1 + (d.edits || (d.edited ? 1 : 0)) });
   });
   const seen = new Set();
   DRAFTS.concat(GAPS.map(g => ({ src: g.where }))).forEach(r => r.src.forEach(([doc, loc, text], i) => {
@@ -10931,8 +11352,10 @@ const uniq = (arr) => [...new Set(arr)];
 function opts(id, label, vals) { const keep = $(id).value; $(id).innerHTML = '<option value="">' + label + '</option>' + vals.map(v => '<option value="' + esc(v) + '">' + esc(id === 'fTopic' ? TOPICS[v] || v : v) + '</option>').join(''); $(id).value = vals.includes(keep) ? keep : ''; }
 function filtered(all) {
   const q = $('kq').value.trim().toLowerCase();
-  return all.filter(e => (!q || (e.title + ' ' + e.body).toLowerCase().includes(q)) && (!$('fSpace').value || e.space === $('fSpace').value) && (ktab === 'answers' ? e.kind === 'answer' : e.state === ktab) &&
-    (!$('fType').value || e.type === $('fType').value) && (!$('fConn').value || e.conn === $('fConn').value) && (!$('fTopic').value || e.topic === $('fTopic').value));
+  return all.filter(e => (!q || (e.title + ' ' + e.body).toLowerCase().includes(q)) && (!$('fSpace').value || e.space === $('fSpace').value) && (ktab === 'answers' ? e.kind === 'answer' : ktab === 'Draft' ? e.kind === 'answer' && e.state !== 'Published' : e.state === ktab) &&
+    (!$('fType').value || e.type === $('fType').value) && (!$('fConn').value || e.conn === $('fConn').value) && (!$('fTopic').value || e.topic === $('fTopic').value))
+    // All answers: drafts first, then live answers
+    .sort((a, b) => ktab === 'answers' ? (a.state === 'Published') - (b.state === 'Published') : 0);
 }
 function render() {
   const all = entries(), n = (s) => all.filter(e => e.state === s).length;
@@ -10976,18 +11399,41 @@ function render() {
     '<b>' + esc(e.title) + '</b><span class="ex">' + esc(e.body.replace(/[#*_>-]/g, '')) + '</span><span class="ksrc">' + IC.doc + esc(e.type) + ' · ' + esc(docShort(e.src[0][0])) + '</span><span class="ft">' + e.src.length + ' source' + (e.src.length === 1 ? '' : 's') + ' · Updated ' + e.at + '</span></li>').join('')
     : '<li class="kempty">Nothing matches these filters.</li>';
   detail(all.find(e => e.id === sel));
+}// Who can read it: Internal (team, Slack, private keys) or Public (websites and public keys)
+let kEditing = null;
+const IC_LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>', IC_GLOBE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
+function visBlock(e) {
+  const pub = e.sens === 'Public', can = window.LOJO_ROLE !== 'viewer';
+  return '<div class="kvis' + (pub ? ' is-pub' : '') + '"><span class="kvis__ic">' + (pub ? IC_GLOBE : IC_LOCK) + '</span><div><b>' + (pub ? 'Public' : 'Internal') + '</b><span>' + (pub ? 'Websites and public keys can show it.' : 'Your team, Slack and private keys only.') + '</span></div>' +
+    (can ? '<button class="btn btn--secondary btn--sm" type="button" data-kvis="' + e.id + '">' + (pub ? 'Make internal' : 'Make public') + '</button>' : '') + '</div>';
 }
+// translations of an approved answer, one per language set in Settings
+const LANG_NAME = { ar: 'Arabic', fr: 'French' };
+function trBlock(e) {
+  const ls = (ST.langs || []).filter(l => l !== 'en'); if (!ls.length) return '';
+  return '<p class="kd__lbl">Translations</p><ul class="ktr">' + ls.map(l => { const st = ST.trs[e.id + '|' + l] || 'wait';
+    return '<li><b>' + LANG_NAME[l] + '</b><span>' + (st === 'ok' ? 'Approved' : 'Waiting for review') + '</span>' + (st === 'ok' || window.LOJO_ROLE === 'viewer' ? '' : '<button class="btn btn--secondary btn--sm" type="button" data-ktr="' + e.id + '|' + l + '">Approve</button>') + '</li>'; }).join('') + '</ul>';
+}
+// Edit answer opens in the answer's place, with AI help; saving approves it
+function editBlock(e) {
+  return '<div class="kedit"><textarea id="kEditTa" aria-label="Answer">' + esc(e.body) + '</textarea>' +
+    '<div class="kedit__ai">AI help: <button class="chip" type="button" data-kai="more">More detail</button><button class="chip" type="button" data-kai="short">Shorter</button><button class="chip" type="button" data-kai="rewrite">Rewrite</button></div>' +
+    '<div class="kedit__f"><button class="btn btn--primary btn--sm" type="button" data-ksave="' + e.id + '">Save & approve</button><button class="btn btn--ghost btn--sm" type="button" data-kcancel>Cancel</button></div></div>';
+}
+// a change to the approved set updates Notion when publishing is on
+function pubTouch() { if (!ST.pub || !ST.pub.on) return ''; ST.pub.at = 'just now'; return ' Notion is updated.'; }
 function detail(e) {
   if (!e) { $('kdet').innerHTML = '<div class="kempty">Nothing here yet. Try another tab or filter.</div>'; return; }
   const S = {
-    Published: ['ok', 'Live in Ask lojo', 'Approved by ' + (e.by || 'a person') + '. Ask lojo answers from it.', '<a class="btn btn--secondary btn--sm" href="build.html?sel=' + e.id + '&edit=1">Edit answer</a>'],
+    Published: ['ok', 'Live in Ask lojo · v' + e.ver, (e.human ? 'Written by a person' : e.edited ? 'Edited by a person' : 'Approved by a person') + ' · ' + (e.by || 'Eric Ouisse') + ', ' + e.at + '. Ask lojo answers from it.' + (e.redrafted ? ' Redrafted before approval.' : ''), window.LOJO_ROLE === 'viewer' || kEditing === e.id ? '' : '<button class="btn btn--secondary btn--sm" type="button" data-kedit="' + e.id + '">Edit answer</button>'],
     Draft: ['drf', 'Waiting for approval', 'lojo drafted it with sources. It isn’t used anywhere until a person approves it.', '<a class="btn btn--primary btn--sm" href="build.html?sel=' + e.id + '">Review in Build</a>'],
     'Needs review': ['rev', 'Needs review', 'Its sources disagree, or it was rejected. It isn’t company truth until a person resolves it.', '<a class="btn btn--primary btn--sm" href="build.html?sel=' + e.id + '">Resolve in Build</a>'],
     Reference: ['ref', 'Reference passage', 'A passage saved from a source. It backs up answers and is never shown on its own.', ''],
   }[e.state];
   const hist = e.kind === 'answer' ? [['Drafted by lojo', 'from ' + e.src.length + ' source' + (e.src.length === 1 ? '' : 's'), DAY[0]]]
     .concat(e.state === 'Needs review' ? [['Flagged for review', 'sources disagree', e.at]] : [])
-    .concat(e.state === 'Published' ? [['Approved by ' + (e.by || 'Eric Ouisse'), 'now live in Ask lojo', e.at]] : [])
+    .concat(e.state === 'Published' ? [['v1 · Approved by ' + (e.by || 'Eric Ouisse'), 'now live in Ask lojo', e.at]] : [])
+    .concat(e.state === 'Published' && e.ver > 1 ? [['v' + e.ver + ' · Edited by a person', 'Saved & approved', 'today']] : [])
     .concat(e.state === 'Draft' ? [['Waiting for a person', 'in Build', 'now']] : []) : [['Saved from ' + docShort(e.src[0][0]), e.src[0][1], e.at]];
   $('kdet').innerHTML =
     '<div class="kd__top"><div class="chipsrow"><span class="kc sp">' + IC.layers + esc(e.space) + '</span><span class="kc">' + IC.shield + e.sens + '</span><span class="kc">' + esc(TOPICS[e.topic] || e.topic) + '</span></div>' +
@@ -10995,7 +11441,9 @@ function detail(e) {
       '<button class="hbtn" type="button" data-arch="' + e.id + '" title="Archive" aria-label="Archive"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg></button></div>' +
     '<h2>' + esc(e.title) + '</h2>' +
     '<div class="kstatus ' + S[0] + '"><span class="kstatus__dot"></span><div><b>' + S[1] + '</b><span>' + S[2] + '</span></div>' + S[3] + '</div>' +
-    '<p class="kd__lbl">' + (e.kind === 'answer' ? 'Answer' : 'Passage') + '</p><div class="kdet__body">' + md(e.body) + '</div>' +
+    (e.kind === 'answer' && e.state === 'Published' ? visBlock(e) : '') +
+    '<p class="kd__lbl">' + (e.kind === 'answer' ? 'Answer' : 'Passage') + '</p>' + (kEditing === e.id ? editBlock(e) : '<div class="kdet__body">' + md(e.body) + '</div>') +
+    (e.kind === 'answer' && e.state === 'Published' ? trBlock(e) : '') +
     '<p class="kd__lbl">Where it came from</p><div class="ksrcs">' + e.src.map(([d, loc, text]) => '<a class="ksrc2' + (e.state === 'Needs review' && /months? old/.test(loc) ? ' is-warn' : '') + '" href="sources.html?doc=' + d + '&loc=' + encodeURIComponent(loc) + '">' + IC.doc +
       '<span><b>' + esc(docShort(d)) + '</b><em>' + esc(loc) + '</em>' + (text ? '<q>' + esc(text) + '</q>' : '') + '</span><span class="go">↗</span></a>').join('') + '</div>' +
     '<p class="kd__lbl">History</p><ol class="khist">' + hist.map(([a, b, c]) => '<li><b>' + esc(a) + '</b><span>' + esc(b) + '</span><time>' + esc(c) + '</time></li>').join('') + '</ol>' +
@@ -11008,10 +11456,85 @@ document.querySelector('.kgrid').addEventListener('click', (ev) => {
   const o = ev.target.closest('[data-open]'); if (o) { ['kq', 'fSpace', 'fType', 'fTopic'].forEach(id => { $(id).value = ''; }); ktab = 'answers'; sel = o.dataset.open; render(); document.querySelector('.kb').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 });
 $('kdet').addEventListener('click', (ev) => {
+  const v = ev.target.closest('[data-kvis]');
+  if (v) { const id = v.dataset.kvis, to = ST.vis[id] === 'public' ? 'internal' : 'public'; ST.vis[id] = to; const t = pubTouch(); save(); render(); toast((to === 'public' ? 'Public: websites can show this answer' : 'Internal: only your company sees this answer') + '.' + t); return; }
+  const tr = ev.target.closest('[data-ktr]'); if (tr) { ST.trs[tr.dataset.ktr] = 'ok'; save(); render(); toast(LANG_NAME[tr.dataset.ktr.split('|')[1]] + ' translation approved'); return; }
+  const ed = ev.target.closest('[data-kedit]'); if (ed) { kEditing = ed.dataset.kedit; render(); const ta = $('kEditTa'); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } return; }
+  if (ev.target.closest('[data-kcancel]')) { kEditing = null; render(); return; }
+  const ai = ev.target.closest('[data-kai]');
+  if (ai) { const ta = $('kEditTa'), t = ta.value.trim(), k = ai.dataset.kai;
+    ta.value = k === 'short' ? t.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ') : k === 'more' ? t + '\n\nIf anything here is unclear, contact support and we will walk you through it.' : t.replace(/\s+/g, ' ');
+    ta.focus(); toast('Suggestion added to the editor. Save to keep it.'); return; }
+  const sv = ev.target.closest('[data-ksave]');
+  if (sv) { const r = DRAFTS.find(x => x.id === sv.dataset.ksave), text = $('kEditTa').value.trim(); if (!text) { $('kEditTa').focus(); return; }
+    const d = decision(r); let me = 'Eric Ouisse'; try { const u = JSON.parse(sessionStorage.getItem('lojo-user')); if (u && u.name) me = u.name; } catch (err) {}
+    if (text !== answerOf(r)) { ST.decisions[r.id] = { ...d, status: 'approved', answer: text, edited: true, edits: (d.edits || (d.edited ? 1 : 0)) + 1, by: me };
+      Object.keys(ST.trs).forEach(k => { if (k.startsWith(r.id + '|')) delete ST.trs[k]; }); }
+    kEditing = null; const t = pubTouch(); save(); render(); toast('Answer updated.' + t); return; }
   const a = ev.target.closest('[data-arch]'); if (a) { ST.archived[a.dataset.arch] = true; save(); sel = null; render(); toast('Archived. It no longer appears in Knowledge.'); }
   const q = ev.target.closest('[data-askq]'); if (q && window.__askQ) window.__askQ(q.dataset.askq);
 });
 ['kq', 'fSpace', 'fType', 'fTopic'].forEach(id => $(id).addEventListener('input', render));
+// Export: CSV of approved answers
+if (window.LOJO_ROLE === 'viewer') document.querySelectorAll('[data-noviewer]').forEach(x => { x.hidden = true; });
+$('kExport').addEventListener('click', () => {
+  const rows = [['Question', 'Answer', 'Written by', 'Edited', 'Approved by', 'Approved at', 'Sources']].concat(entries().filter(e => e.kind === 'answer' && e.state === 'Published').map(e =>
+    [e.title, e.body, e.human ? 'A person' : 'lojo', e.edited ? 'Yes' : 'No', e.by || 'Eric Ouisse', e.at, e.src.map(([d, l]) => docShort(d) + ' · ' + l).join('; ')]));
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'oslo-approved-answers.csv'; a.click();
+  toast('Exported ' + (rows.length - 1) + ' approved answers');
+});
+// Publish to Notion: connect, pick one page, then two tables (FAQ and SOPs) kept in line with the approved set
+const N_PAGES = [['Support wiki', 'page'], ['Help centre drafts', 'page'], ['Team home', 'page'], ['Customer tracker', 'database']];
+function pubDlg(step, err) {
+  let d = $('pubDlg'); if (!d) { d = document.createElement('dialog'); d.id = 'pubDlg'; d.className = 'dlg'; document.body.appendChild(d); d.addEventListener('click', pubClick); }
+  const P = ST.pub, nAns = entries().filter(e => e.kind === 'answer' && e.state === 'Published').length, nSop = (ST.sops || []).filter(x => x.status === 'approved' || x.status === 'due').length;
+  const body = step === 'intro' ? '<p>lojo keeps two databases in one Notion page, FAQ and SOPs, always matching what is approved here. Drafts never go to Notion. Notion asks you to pick a page; pick none, and lojo makes one in your Private section.</p><p class="sub">Each page says it is published by lojo. Edit answers in lojo: changes made in Notion are replaced at the next update.</p>'
+    : step === 'pick' ? '<p class="label">Notion · lojo publishing</p><p>Pick the page lojo publishes under.</p><ul class="npick">' + N_PAGES.map(([n, k], i) => '<li><input type="checkbox" id="np' + i + '" data-np="' + i + '"><label for="np' + i + '">' + esc(n) + '</label><em>' + (k === 'database' ? 'Database' : 'Page') + '</em></li>').join('') + '</ul>' + (err ? '<p class="nerr" role="alert">' + err + '</p>' : '')
+    : step === 'busy' ? '<p role="status"><span class="spin"></span> ' + (P && P.first ? 'Publishing for the first time…' : 'Publishing to Notion. It takes a minute or two.') + '</p>'
+    : step === 'stop' ? '<p><b>Stop publishing?</b></p><p>The pages stay in Notion as they are, and lojo’s access to Notion is cleared.</p>'
+    : '<div class="npub"><b>Publishing to “' + esc(P.page) + '”</b>' + (P.made ? '<span>lojo made this page in your Private section. You can move it anywhere in Notion; lojo keeps publishing to it.</span>' : '') +
+      '<span>FAQ · ' + nAns + ' approved answers (Question, Last approved, Version, Approved by, Sources, Open in lojo)</span><span>SOPs · ' + nSop + ' SOPs (Title, SOP, Owner, Version, Approved, Next review, Open in lojo)</span>' +
+      '<span>Last update: ' + esc(P.at || 'just now') + '. It updates when an answer is approved or edited, when masking pulls one back, and on any SOP change.</span></div>';
+  const foot = step === 'intro' ? '<button class="btn btn--secondary" type="button" data-pc>Cancel</button><button class="btn btn--primary" type="button" data-pgo="pick">Connect Notion</button>'
+    : step === 'pick' ? '<button class="btn btn--secondary" type="button" data-pc>Cancel</button><button class="btn btn--primary" type="button" data-pgo="allow">Allow access</button>'
+    : step === 'stop' ? '<button class="btn btn--secondary" type="button" data-pgo="back">Keep publishing</button><button class="btn btn--danger" type="button" data-pgo="stopgo">Stop publishing</button>'
+    : step === 'busy' ? '' : '<button class="btn btn--ghost" type="button" data-pgo="stop">Stop publishing</button><span class="spacer"></span><button class="btn btn--secondary" type="button" data-pgo="now">Publish everything now</button><button class="btn btn--primary" type="button" data-pc>Done</button>';
+  d.innerHTML = '<div class="dlg__b"><h3 class="nhead">' + N_LOGO + 'Publish to Notion</h3>' + body + '</div>' + (foot ? '<div class="dlg__f">' + foot + '</div>' : '');
+  if (!d.open) d.showModal();
+}
+function pubBusy(first, then) { ST.pub.first = first; pubDlg('busy'); setTimeout(() => { ST.pub.at = 'just now'; save(); pubDlg('on'); kPubBtn(); if (then) toast(then); }, 1300); }
+function pubClick(e) {
+  const d = $('pubDlg');
+  if (e.target === d || e.target.closest('[data-pc]')) { d.close(); return; }
+  const g = e.target.closest('[data-pgo]'); if (!g) return;
+  const k = g.dataset.pgo;
+  if (k === 'pick') return pubDlg('pick');
+  if (k === 'allow') {
+    const picked = [...d.querySelectorAll('[data-np]:checked')].map(x => N_PAGES[+x.dataset.np]), pages = picked.filter(x => x[1] === 'page');
+    if (pages.length > 1) return pubDlg('pick', 'Pick one page. lojo publishes under a single page, and you picked ' + pages.length + '.');
+    ST.pub = pages.length ? { on: true, page: pages[0][0], made: false } : { on: true, page: 'lojo knowledge', made: true };
+    save(); return pubBusy(true, 'Notion connected. lojo is publishing your approved answers and SOPs.' + (ST.pub.made ? ' You picked no page, so lojo made “lojo knowledge” in your Private section.' : ''));
+  }
+  if (k === 'now') return pubBusy(false, 'Published everything to Notion');
+  if (k === 'stop') return pubDlg('stop');
+  if (k === 'back') return pubDlg('on');
+  if (k === 'stopgo') { ST.pub = null; save(); d.close(); kPubBtn(); toast('Publishing stopped. The pages stay in Notion as they are.'); }
+}
+function kPubBtn() { $('kPub').querySelector('span').textContent = ST.pub && ST.pub.on ? 'Published to Notion ✓' : 'Publish to Notion'; }
+const N_LOGO = '<svg class="nlogo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg>';
+$('kPub').addEventListener('click', () => pubDlg(ST.pub && ST.pub.on ? 'on' : 'intro'));
+// readout card: three numbers, and whether the decision is made yet
+(function roCard() {
+  const c = $('roCard'); if (!c) return;
+  try { if (sessionStorage.getItem('lojo-ro-hide')) { c.hidden = true; return; } } catch (e) {}
+  const k = counts(), docs = k.docs + (ST.docx || []).filter(d => d.status !== 'failed' && d.status !== 'waiting').length;
+  $('roNums').innerHTML = [[k.approved, 'approved answers'], [k.questions, 'questions found'], ['$' + (docs * 1.84).toFixed(2), 'to process']].map(([n, l]) => '<span><b>' + n + '</b>' + l + '</span>').join('');
+  const D = ST.dec || (ST.decision ? { choice: ST.decision } : null);
+  $('roSub').textContent = D ? 'Decided: ' + (D.choice === 'go' ? 'go on to the full build' : 'not now') + (D.by ? ' · ' + D.by : '') : 'Your decision to continue is waiting.';
+  $('roX').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); c.hidden = true; try { sessionStorage.setItem('lojo-ro-hide', '1'); } catch (err) {} toast('Hidden until your next visit. The readout stays in Knowledge.'); });
+})();
+kPubBtn();
 $('ktabs').addEventListener('click', (ev) => { const b = ev.target.closest('[data-tab]'); if (!b) return; ktab = b.dataset.tab; sel = null; render(); });
 render();
 // same as the inbox: search and the topic filter sit next to the title
@@ -11021,7 +11544,30 @@ render();
   const tools = document.createElement('div'); tools.className = 'stools ktools';
   tools.innerHTML = '<button type="button" class="stools__b stools__q" data-tip="Search  /" aria-label="Search" aria-expanded="false"><svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="4.5" stroke="currentColor" stroke-width="1.5"></circle><path d="M14.9697 16.0303C15.2626 16.3232 15.7374 16.3232 16.0303 16.0303C16.3232 15.7374 16.3232 15.2626 16.0303 14.9697L15.5 15.5L14.9697 16.0303ZM12 12L11.4697 12.5303L14.9697 16.0303L15.5 15.5L16.0303 14.9697L12.5303 11.4697L12 12Z" fill="currentColor"></path></svg></button>';
   q.classList.add('stools__in'); tools.append(q);
-  if (topic) { const w = document.createElement('label'); w.className = 'ktopic'; w.innerHTML = '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0625 8.625C13.202 8.625 14.125 7.70203 14.125 6.5625C14.125 5.42297 13.202 4.5 12.0625 4.5C10.923 4.5 10 5.42297 10 6.5625C10 7.70203 10.923 8.625 12.0625 8.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 6.5625H4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15.5 6.5625H14.125" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M8.0625 15.5C9.20203 15.5 10.125 14.577 10.125 13.4375C10.125 12.298 9.20203 11.375 8.0625 11.375C6.92297 11.375 6 12.298 6 13.4375C6 14.577 6.92297 15.5 8.0625 15.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M5.875 13.4375H4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M15.5 13.4375H10.3438" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>'; w.append(topic); tools.append(w); }
+  // Topic and Source live in one Filter menu, like the other pages
+  if (topic) {
+    const w = document.createElement('div'); w.className = 'kfdrop';
+    w.innerHTML = '<button type="button" class="stools__b" id="kFilt" data-tip="Filter" aria-label="Filter" aria-haspopup="true" aria-expanded="false"><svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0625 8.625C13.202 8.625 14.125 7.70203 14.125 6.5625C14.125 5.42297 13.202 4.5 12.0625 4.5C10.923 4.5 10 5.42297 10 6.5625C10 7.70203 10.923 8.625 12.0625 8.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 6.5625H4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15.5 6.5625H14.125" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M8.0625 15.5C9.20203 15.5 10.125 14.577 10.125 13.4375C10.125 12.298 9.20203 11.375 8.0625 11.375C6.92297 11.375 6 12.298 6 13.4375C6 14.577 6.92297 15.5 8.0625 15.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M5.875 13.4375H4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M15.5 13.4375H10.3438" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><span class="kf__n" hidden></span></button><div class="kfmenu" id="kFiltMenu" hidden></div>';
+    tools.append(w);
+    const GROUPS = [['fTopic', 'Topic'], ['fType', 'Source']];
+    const menu = w.querySelector('#kFiltMenu'), btn = w.querySelector('#kFilt'), badge = w.querySelector('.kf__n');
+    const paint = () => {
+      menu.innerHTML = GROUPS.map(([id, label]) => { const sel = $(id); if (!sel) return '';
+        return '<p class="kfmenu__h">' + label + '</p>' + [...sel.options].map(o => '<button type="button" class="kfopt" data-kf="' + id + '" data-v="' + esc(o.value) + '" aria-pressed="' + (sel.value === o.value) + '">' + esc(o.value ? o.textContent : 'All') + '<span>✓</span></button>').join(''); }).join('') +
+        '<button type="button" class="kfclear" data-kfclear' + (GROUPS.some(([id]) => $(id) && $(id).value) ? '' : ' disabled') + '>Clear filters</button>';
+      const n = GROUPS.filter(([id]) => $(id) && $(id).value).length; badge.hidden = !n; badge.textContent = n;
+    };
+    const show = (on) => { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (on) paint(); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); show(menu.hidden); });
+    menu.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const o = e.target.closest('[data-kf]'); if (o) { const sel = $(o.dataset.kf); sel.value = o.dataset.v; sel.dispatchEvent(new Event('input', { bubbles: true })); paint(); return; }
+      if (e.target.closest('[data-kfclear]')) { GROUPS.forEach(([id]) => { if ($(id)) $(id).value = ''; }); $('fTopic').dispatchEvent(new Event('input', { bubbles: true })); paint(); }
+    });
+    document.addEventListener('click', () => show(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { show(false); btn.focus(); } });
+    paint();
+  }
   h1.parentElement.after(tools);
   const input = q.querySelector('input'), qb = tools.querySelector('.stools__q');
   const open = (on) => { tools.classList.toggle('is-searching', on); qb.setAttribute('aria-expanded', String(on)); };
@@ -11250,6 +11796,17 @@ function tabs(el, items, cur, onPick) {
   el.innerHTML = items.map(([k, label, n]) => '<button class="ptab" type="button" role="tab" data-k="' + k + '" aria-selected="' + (k === cur) + '">' + label + ' <span class="n">' + n + '</span></button>').join('');
   el.onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) onPick(b.dataset.k); };
 }
+// the invitation link, shown once after inviting (People and the console)
+function boLink(c, again) {
+  let d = $('lnDlg'); if (!d) { d = document.createElement('dialog'); d.id = 'lnDlg'; d.className = 'dlg dlg--wide'; document.body.appendChild(d); d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }); }
+  const url = 'https://app-poc.lojo.ai/join/' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
+  d.innerHTML = '<div class="dlg__b" style="display:grid;gap:12px"><div><p class="label">' + esc(c.name) + '</p><h3>' + esc(c.admin.split(' ')[0]) + '’s invitation is on its way</h3></div>' +
+    '<p style="margin:0">' + (again ? 'A new link was made and emailed to ' : 'We emailed it to ') + esc(c.email) + '. It works once, for one day.' + (again ? ' The earlier link no longer works.' : '') + '</p>' +
+    '<div class="fld"><label for="lnUrl">Invitation link</label><div style="display:flex;gap:8px"><input class="text" id="lnUrl" readonly value="' + url + '" style="flex:1"><button class="btn btn--secondary" type="button" id="lnCopy">Copy</button></div><span class="fhint">Shown once. Copy it now if you want to send it yourself.</span></div></div>' +
+    '<div class="dlg__f"><button class="btn btn--primary" type="button" data-close>Done</button></div>';
+  d.showModal();
+  $('lnCopy').onclick = () => { try { navigator.clipboard.writeText(url); } catch (e) {} $('lnCopy').textContent = 'Copied'; };
+}
 """
 
 # super admin pages, like the admin's inbox: small title with sort, filter and search icons beside it,
@@ -11367,16 +11924,6 @@ function boTools(o) {
   return o;
 }
 // the invitation link: shown once, and emailed
-function boLink(c, again) {
-  let d = $('lnDlg'); if (!d) { d = document.createElement('dialog'); d.id = 'lnDlg'; d.className = 'dlg dlg--wide'; document.body.appendChild(d); d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }); }
-  const url = 'https://app-poc.lojo.ai/join/' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
-  d.innerHTML = '<div class="dlg__b" style="display:grid;gap:12px"><div><p class="label">' + esc(c.name) + '</p><h3>' + esc(c.admin.split(' ')[0]) + '’s invitation is on its way</h3></div>' +
-    '<p style="margin:0">' + (again ? 'A new link was made and emailed to ' : 'We emailed it to ') + esc(c.email) + '. It works once, for one day.' + (again ? ' The earlier link no longer works.' : '') + '</p>' +
-    '<div class="fld"><label for="lnUrl">Invitation link</label><div style="display:flex;gap:8px"><input class="text" id="lnUrl" readonly value="' + url + '" style="flex:1"><button class="btn btn--secondary" type="button" id="lnCopy">Copy</button></div><span class="fhint">Shown once. Copy it now if you want to send it yourself.</span></div></div>' +
-    '<div class="dlg__f"><button class="btn btn--primary" type="button" data-close>Done</button></div>';
-  d.showModal();
-  $('lnCopy').onclick = () => { try { navigator.clipboard.writeText(url); } catch (e) {} $('lnCopy').textContent = 'Copied'; };
-}
 const staffName = (id) => (ST.staff.find(x => x.id === id) || { name: 'Someone' }).name;
 const boHit = (q, ...xs) => !q || xs.some(x => String(x || '').toLowerCase().includes(q));
 const BO_TI = {
@@ -11445,6 +11992,8 @@ if (!MANAGE) {
   document.title = document.title.replace('Invite and manage people', 'People');
   if (tip) { tip.dataset.tip = 'Who’s in Oslo and what they can do. Only Admins invite people and change access.'; tip.setAttribute('aria-label', tip.dataset.tip); }
 }
+// you don't edit your own access (ask another Admin)
+const ME_ID = ({ admin: 'p1', editor: 'p2', viewer: 'p4' })[window.LOJO_ROLE] || 'p1';
 const chips = (ws) => Object.keys(ws).map(id => '<span class="wsc">' + esc(wsName(id)) + ' <em>· ' + ROLES[ws[id]][0] + '</em></span>').join('');
 function render() {
   const mem = ST.people.filter(x => x.status === 'member'), inv = ST.people.filter(x => x.status === 'invited');
@@ -11456,7 +12005,7 @@ function render() {
     return '<div class="rrow2 prow"><div class="who"><span class="av av--p ' + (pending ? 'is-pending' : tone(x.name)) + '">' + ini(x.name) + '</span><div><b>' + esc(x.name) + (admin ? ' <span class="badge badge--rose">Admin</span>' : '') + (x.guest ? ' <span class="badge badge--muted">Guest</span>' : '') + '</b><span>' + esc(x.email) + '</span></div></div>' +
       '<div class="cell">' + (pending ? '<span>Adds their position when they accept</span>' : '<b>' + esc(x.title || '') + '</b><span>' + esc(x.about || '') + '</span>') + '</div>' +
       '<div class="wsl">' + chips(x.ws) + '</div>' +
-      '<div class="rstat">' + (pending ? '<span class="badge badge--amber">Invited ' + esc(x.sent) + '</span>' + (MANAGE ? '<button class="btn btn--secondary" type="button" data-resend="' + x.id + '">Resend</button><button class="btn btn--ghost" type="button" data-revoke="' + x.id + '">Revoke</button>' : '') : '<button class="btn btn--secondary" type="button" data-access="' + x.id + '">' + (MANAGE ? 'Edit access' : 'View access') + '</button>') + '</div></div>';
+      '<div class="rstat">' + (pending ? '<span class="badge badge--amber">Invited ' + esc(x.sent) + '</span>' + (MANAGE ? '<button class="btn btn--secondary" type="button" data-resend="' + x.id + '">Resend</button><button class="btn btn--ghost" type="button" data-revoke="' + x.id + '">Revoke</button>' : '') : x.id === ME_ID ? '<span class="badge badge--muted">You</span>' : '<button class="btn btn--secondary" type="button" data-access="' + x.id + '">' + (MANAGE ? 'Edit access' : 'View access') + '</button>') + '</div></div>';
   }).join('') : '<div class="empty2"><b>' + (pTab === 'invited' ? 'No open invitations.' : 'No members yet.') + '</b>' + (MANAGE ? 'Invite a teammate to share the work.' : 'An Admin invites people to Oslo.') + '</div>';
 }
 $('pList').addEventListener('click', (e) => {
@@ -11464,7 +12013,7 @@ $('pList').addEventListener('click', (e) => {
   if (!MANAGE) return;
   const r = e.target.closest('[data-resend]'), v = e.target.closest('[data-revoke]');
   if (r) { const x = ST.people.find(p => p.id === r.dataset.resend); x.sent = 'just now'; save(); render(); toast('Invitation resent to ' + x.email + '. The link works for 1 day.'); }
-  if (v) { const i = ST.people.findIndex(p => p.id === v.dataset.revoke), x = ST.people[i]; ST.people.splice(i, 1); save(); render(); toast('Invitation to ' + x.email + ' revoked'); }
+  if (v) { const x = ST.people.find(p => p.id === v.dataset.revoke); confirmDlg('Revoke the invitation for ' + esc(x.name) + '?', 'The link stops working and they leave the list.', 'Revoke', true).then(ok => { if (!ok) return; ST.people.splice(ST.people.indexOf(x), 1); save(); render(); toast('Invitation to ' + x.email + ' revoked'); }); }
 });
 
 // ---------- edit a member's access: a role per workspace, or none
@@ -11548,7 +12097,7 @@ $('invForm').addEventListener('submit', (e) => {
   if (!ok) { (document.querySelector('#invForm .is-bad') || $('invEmail')).focus(); return; }
   ST.people.push({ id: 'p' + Date.now(), name, email: em, ws: { ...pick }, status: 'invited', sent: 'just now', guest: domainOf(em) !== ORG });
   save(); dlg.close(); pTab = 'invited'; history.replaceState(null, '', '#invited'); render();
-  toast('Invitation sent to ' + em);
+  boLink({ name: 'Oslo', admin: name, email: em });
 });
 if (MANAGE && new URLSearchParams(location.search).get('invite')) openInvite();
 render();
@@ -11828,7 +12377,10 @@ const NAVS = [
 // Drapewell: Workspace → Tags. The Review page reads the same saved tags (session storage lojo-drapewell-v4).
 const KWS = (ST.workspaces || []).find(w => w.current);
 const IS_K = !!KWS && KWS.slug === 'drapewell';
-NAVS.push(['WORKSPACE', [['priority', 'Priority']].concat(IS_K ? [['tags', 'Tags']] : [])]);
+// workspace settings are for Admins; Editors and Viewers keep their own Profile and shortcuts
+if (ROLE === 'admin') NAVS.push(['WORKSPACE', [['audience', 'Who uses this knowledge?'], ['priority', 'Priority'], ['languages', 'Translations']].concat(IS_K ? [['tags', 'Tags']] : [])]);
+ST.audience = ST.audience || 'both';
+ST.langs = ST.langs || ['en'];
 const KSK = 'lojo-drapewell-v4', KSEED = { 'Post-installation': 't-post', 'Pre-installation': 't-pre', 'Pre-payment': 't-pay' };
 let KS = null, KDATA = null, kEdit = null, kRm = null;
 const kKeep = () => { try { sessionStorage.setItem(KSK, JSON.stringify(KS)); } catch (e) {} };
@@ -11939,6 +12491,17 @@ PANES.priority = () => {
   });
   document.addEventListener('keydown', (e) => { if (cur === 'priority' && e.key === 'Enter' && e.target.matches && e.target.matches('#prHigh, #prMed')) { const b = pane().querySelector('[data-pr-save]'); if (!b.disabled) b.click(); } });
 }
+// Who uses this knowledge? Applies at once: it decides which found questions are kept
+const AUD = [['customers', 'Customers', 'Keeps the questions a customer would ask. Internal questions are hidden.'], ['team', 'Our team', 'Keeps the questions an employee would ask, customers’ questions included.'], ['both', 'Both', 'Keeps customers’ and the team’s questions. New workspaces start here.']];
+PANES.audience = () => '<h2>Who uses this knowledge?</h2><p>lojo keeps the questions these people would ask. A change applies at once.</p>' +
+  '<div class="audl" role="radiogroup" aria-label="Who uses this knowledge?">' + AUD.map(([k, l, d]) => '<label class="srow" style="cursor:pointer"><div><b>' + l + '</b><span>' + d + '</span></div><input type="radio" name="aud" value="' + k + '"' + (ST.audience === k ? ' checked' : '') + '></label>').join('') + '</div>';
+const LANGS_ALL = [['en', 'English'], ['ar', 'Arabic'], ['fr', 'French']];
+PANES.languages = () => '<h2>Translations</h2><p>Approved answers are translated into these languages. Each translation waits in Review until someone approves it.</p>' +
+  '<div class="langl">' + LANGS_ALL.map(([k, l]) => '<label class="srow" style="cursor:pointer"><div><b>' + l + '</b><span>' + (k === 'en' ? 'The language answers are written in' : ST.langs.includes(k) ? 'Translated' : 'Not translated') + '</span></div><input type="checkbox" data-lang="' + k + '"' + (ST.langs.includes(k) ? ' checked' : '') + (k === 'en' ? ' disabled' : '') + '></label>').join('') + '</div>';
+document.addEventListener('change', (e) => {
+  if (cur === 'audience' && e.target.name === 'aud') { ST.audience = e.target.value; save(); toast('Saved. ' + AUD.find(a => a[0] === ST.audience)[1] + ': applies at once.'); }
+  if (cur === 'languages' && e.target.dataset && e.target.dataset.lang) { const k = e.target.dataset.lang; ST.langs = e.target.checked ? ST.langs.concat(k) : ST.langs.filter(x => x !== k); save(); render(); toast(e.target.checked ? 'Approved answers will be translated into ' + LANGS_ALL.find(x => x[0] === k)[1] : 'No longer translated'); }
+});
 // every keyboard shortcut in the app, in one place
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform), CMD = MAC ? '⌘' : 'Ctrl';
 const KEYS = [
@@ -11954,7 +12517,7 @@ const KEYS = [
 PANES.shortcuts = () => '<h2>Keyboard shortcuts</h2><p>Single-letter keys work when you aren’t typing in a field. Press Esc to leave a field first.</p>' +
   KEYS.map(([g, rows]) => '<div class="kbs"><h3>' + g + '</h3><dl>' + rows.map(([keys, what]) => '<div class="kbs__r"><dt>' + what + '</dt><dd>' + keys.map(k => '<kbd>' + k + '</kbd>').join('<span aria-hidden="true">+</span>') + '</dd></div>').join('') + '</dl></div>').join('');
 function render() {
-  if (!PANES[cur]) cur = 'profile';
+  if (!PANES[cur] || (ROLE !== 'admin' && !['profile', 'shortcuts'].includes(cur))) cur = 'profile';
   nav(); $('spane').innerHTML = PANES[cur]();
   if (cur === 'profile') prov();
 }
@@ -12006,16 +12569,19 @@ PLATFORM = dict(
   .hello h1{font-family:var(--display);font-weight:700;font-size:1.55rem;letter-spacing:-.02em;margin:0;color:#862437}
   .hello p{margin:2px 0 0;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
-  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:22px}
-  @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
-  @media (max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}}
-  .kpi{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:center}
-  .kpi small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .kpi b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.15;margin:6px 0 2px}
-  .kpi span{font-size:.8rem;color:var(--muted)}
+  /* Same pattern as Home: grey section boxes, eyebrow heading, white cards inside */
+  main.wrap .sec{background:#FAFAFA;border:0;box-shadow:none;border-radius:20px;padding:8px;margin-bottom:16px}
+  main.wrap .sec > .sec__head{margin:0;padding:16px 24px 12px}
+  .ptiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .ptile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:150px;padding:24px 14px;border-radius:14px;background:#fff;color:inherit;text-decoration:none}
+  a.ptile:hover{box-shadow:0 16px 30px -24px rgba(36,26,20,.5)}
+  .ptile small{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+  .ptile b{font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:-.02em;line-height:1.05}
+  .ptile span{font-size:.78rem;line-height:1.35;color:var(--muted)}
+  .pcard{background:#fff;border-radius:14px;padding:8px 24px 12px;overflow-x:auto}
+  @media (max-width:1200px){.ptiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:600px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ptile{min-height:0;padding:18px 10px}.pcard{padding:6px 14px 10px}main.wrap .sec > .sec__head{padding:12px 14px 10px}}
   .pgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
-  .sec h2{font-family:var(--display);font-weight:700;font-size:1.1rem;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-  .sec h2 a{margin-left:auto;font-family:var(--body);font-size:.8rem}
   .ctab{width:100%;border-collapse:collapse;font-size:.86rem}
   .ctab th{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 8px 8px}
   .ctab th:first-child,.ctab td:first-child{text-align:left}
@@ -12032,7 +12598,7 @@ PLATFORM = dict(
   .attn div{flex:1;min-width:0}
   .attn b{display:block;font-size:.88rem}
   .attn span{font-size:.78rem;color:var(--muted)}
-  @media (max-width:980px){ .kpis{grid-template-columns:repeat(2,1fr)} .pgrid{grid-template-columns:1fr} }
+  @media (max-width:980px){ .pgrid{grid-template-columns:1fr} }
 """,
   body=r"""
     <div class="head">
@@ -12040,8 +12606,14 @@ PLATFORM = dict(
       <span class="spacer"></span>
       <a class="btn btn--primary" href="superadmin.html?invite=1">+ Invite company admin</a>
     </div>
-    <div class="kpis" id="pKpis"></div>
-    <section class="sec"><h2>Companies <a href="superadmin.html">All companies →</a></h2><table class="ctab" id="pTable"></table></section>
+    <section class="sec" aria-labelledby="pH1">
+      <div class="sec__head"><h2 id="pH1">Across lojo</h2><span>· Every active company, this month</span></div>
+      <div class="ptiles" id="pKpis"></div>
+    </section>
+    <section class="sec" aria-labelledby="pH2">
+      <div class="sec__head"><h2 id="pH2">Companies</h2><span>· Usage this month</span><a href="superadmin.html">All companies →</a></div>
+      <div class="pcard"><table class="ctab" id="pTable"></table></div>
+    </section>
 """,
   js=ADMIN_JS + r"""
 function render() {
@@ -12058,7 +12630,7 @@ function render() {
     ['Approved answers', sum(2), 'reviewed by a person'],
     ['Ask lojo questions', sum(3), 'this month'],
     ['Processing cost', '$' + (sum(0) * 1.84).toFixed(2), '$1.84 per item read'],
-  ].map(([l, n, sub]) => '<div class="kpi"><small>' + l + '</small><b>' + n + '</b><span>' + sub + '</span></div>').join('');
+  ].map(([l, n, sub]) => '<div class="ptile"><small>' + l + '</small><b>' + n + '</b><span>' + sub + '</span></div>').join('');
   $('pTable').innerHTML = '<thead><tr><th>Company</th><th>People</th><th>Documents</th><th>Approved answers</th><th>Ask lojo questions</th><th>Processing cost</th></tr></thead><tbody>' +
     ST.companies.map((c, i) => { const u = CO_USAGE[c.id], p = c.status === 'invited';
       return '<tr class="is-click" data-open="' + c.id + '"><td><div class="who"><span class="av av--org ' + tone(c.name) + '">' + ini(c.name) + '</span><div><b>' + esc(c.name) + '</b><span>' + (p ? 'Invited ' + esc(c.sent) : esc(c.domain)) + '</span></div></div></td>' +
@@ -12309,6 +12881,8 @@ render();
 CROLES = dict(
   active='croles', title='Roles', persona='super',
   css=ADMIN_CSS + BO_CSS + r"""
+  .bobody--pad{padding:22px 24px 40px}
+  @media (max-width:760px){.bobody--pad{padding:16px 0 32px}}
   .rolec{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:18px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);max-width:760px}
   .rolec h2{margin:0 0 4px;font-size:1rem}.rolec p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.5}
   .rolec__ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#FFF0E8;color:#8A4B2F}
@@ -12541,23 +13115,46 @@ RO_PAGE = dict(
     </div>
     <section class="sec"><h2>What we found</h2><div class="rofind" id="roFind"></div><ul class="rolist" id="roList"></ul>
       <p class="rhelp" style="margin-top:10px"><a href="knowledge.html">See it all in Knowledge →</a></p></section>
+    <section class="sec"><h2>What it cost to process</h2><div class="rofind" id="roCost"></div><ul class="rolist" id="roSteps"></ul></section>
     <section class="sec"><h2>Your decision</h2><div class="rodec" id="roDec">
       <button type="button" data-dec="go"><b>Continue to the full build</b><span>Keep the approved answers and go on with lojo.</span></button>
       <button type="button" data-dec="stop"><b>Not now</b><span>Keep an export of everything approved.</span></button>
-    </div><div id="roDone"></div></section>
+    </div><div class="fld" style="margin-top:12px"><label for="roNote">A note on the decision</label><textarea class="text" id="roNote" style="height:auto;min-height:64px;padding:10px 13px" placeholder="Optional"></textarea></div><div id="roDone"></div></section>
 """,
   js=r"""
 if (window.LOJO_ROLE && window.LOJO_ROLE !== 'admin') noAccess(window.LOJO_ROLE, 'readout.html');
 function render() {
   const c = counts(), human = tasks().human, ch = ST.chat || { asked: 0, answered: 0, declined: 0 };
-  $('roFind').innerHTML = [[c.questions, 'questions your documents answer', 1], [c.gaps, 'gaps: referred to, never explained'], [c.approved + ' / ' + c.drafts, 'answers approved'], [ch.answered + ' / ' + ch.asked, 'Ask lojo questions answered']]
+  const docs = c.docs + (ST.docx || []).filter(d => d.status !== 'failed' && d.status !== 'waiting').length;
+  const edited = DRAFTS.filter(r => decision(r).status === 'approved' && decision(r).edited).length;
+  const sentBack = DRAFTS.filter(r => decision(r).redrafted).length;
+  $('roFind').innerHTML = [[docs, 'documents processed'], [c.questions, 'questions found', 1], [c.drafts, 'drafts written'], [c.approved, 'answers approved']]
     .map(([n, l, hi]) => '<div><b' + (hi ? ' class="hi"' : '') + '>' + n + '</b><span>' + l + '</span></div>').join('');
-  $('roList').innerHTML = '<li>Your reviewers approved ' + c.approved + ' drafts.</li><li>Ask lojo was asked ' + ch.asked + ' questions: it answered ' + ch.answered + ' from approved answers and declined ' + ch.declined + ', each recorded as a question.</li>' +
-    '<li>' + human + ' questions have no answer in the sources, or were sent to a person, and wait for someone to write them.</li>';
-  document.querySelectorAll('[data-dec]').forEach(b => b.setAttribute('aria-pressed', ST.decision === b.dataset.dec));
-  $('roDone').innerHTML = ST.decision ? '<div class="rodone">✓ ' + (ST.decision === 'go' ? 'You chose to continue. lojo will be in touch to plan the full build.' : 'You chose not now. Your export of approved answers is ready in Distribute.') + '</div>' : '';
+  $('roList').innerHTML = '<li>Your reviewers approved ' + (c.approved - edited) + ' draft' + (c.approved - edited === 1 ? '' : 's') + ', edited ' + edited + ' before approving, and sent ' + sentBack + ' back to be written again.</li>' +
+    '<li>' + (ch.asked ? 'The chat was asked ' + ch.asked + ' question' + (ch.asked === 1 ? '' : 's') + ': it answered ' + ch.answered + ' from approved answers and declined ' + ch.declined + ', each recorded as a question.' : 'Nobody has asked the chat anything yet.') + '</li>';
+  // processing cost, metered on every model call
+  const total = docs * 1.84, steps = [['Indexing and search', .34], ['Question finding', .16], ['Drafting', .3], ['Rewriting rejected drafts', .08], ['Chat', .12]];
+  const tin = Math.round(docs * 41200 + ch.asked * 2100), tout = Math.round(c.drafts * 820 + ch.asked * 260);
+  $('roCost').innerHTML = [['$' + total.toFixed(2), 'total processing cost · metered on every model call', 1], ['$' + (docs ? (total / docs).toFixed(2) : '0.00'), 'per document'], [tin.toLocaleString('en-GB'), 'model tokens in'], [tout.toLocaleString('en-GB'), 'model tokens out']]
+    .map(([n, l, hi]) => '<div><b' + (hi ? ' class="hi"' : '') + '>' + n + '</b><span>' + l + '</span></div>').join('');
+  $('roSteps').innerHTML = steps.map(([l, f]) => '<li>' + l + ': $' + (total * f).toFixed(2) + '</li>').join('');
+  // the decision: who decided, when, with a note; Change reopens it
+  const D = ST.dec || null, editing = !D || ST.decEdit;
+  document.querySelectorAll('[data-dec]').forEach(b => { b.setAttribute('aria-pressed', !!D && D.choice === b.dataset.dec && !ST.decEdit ? 'true' : String(ST.decPick === b.dataset.dec)); b.disabled = !editing; });
+  $('roNote').closest('.fld').hidden = !editing; if (editing && D && !$('roNote').value) $('roNote').value = D.note || '';
+  $('roDone').innerHTML = D && !editing ? '<div class="rodone">✓ ' + (D.choice === 'go' ? 'Go on to the full build' : 'Not now') + ' · decided by ' + esc(D.by) + ', ' + esc(D.at) + (D.note ? '<br><span style="font-weight:500">“' + esc(D.note) + '”</span>' : '') + ' <button class="btn btn--ghost btn--sm" type="button" id="roChange">Change</button></div>'
+    : '<button class="btn btn--primary" type="button" id="roSave" style="margin-top:12px"' + (ST.decPick ? '' : ' disabled') + '>Save decision</button>';
 }
-$('roDec').addEventListener('click', (e) => { const b = e.target.closest('[data-dec]'); if (!b) return; ST.decision = b.dataset.dec; save(); render(); toast('Decision saved'); });
+if (ST.decision && !ST.dec) ST.dec = { choice: ST.decision, by: 'Eric Ouisse', at: 'earlier', note: '' };
+$('roDec').addEventListener('click', (e) => { const b = e.target.closest('[data-dec]'); if (!b || b.disabled) return; ST.decPick = b.dataset.dec; render(); });
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#roChange')) { ST.decEdit = true; ST.decPick = ST.dec.choice; render(); }
+  if (e.target.closest('#roSave')) {
+    let me = 'Eric Ouisse'; try { const u = JSON.parse(sessionStorage.getItem('lojo-user')); if (u && u.name) me = u.name; } catch (err) {}
+    ST.dec = { choice: ST.decPick, by: me, at: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), note: $('roNote').value.trim() };
+    ST.decision = ST.decPick; ST.decEdit = false; ST.decPick = null; save(); render(); toast('Decision saved');
+  }
+});
 $('roPrint').addEventListener('click', () => print());
 render();
 """)

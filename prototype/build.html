@@ -92,6 +92,7 @@
 :root[data-theme="dark"] .khead .ktagbtn:hover,:root[data-theme="dark"] .khead .ktagbtn[aria-expanded="true"],:root[data-theme="dark"] .ktagsel .ktagbtn:hover,:root[data-theme="dark"] .ktagsel .ktagbtn[aria-expanded="true"]{background:#232427}
 :root[data-theme="dark"] .kvid__bar i{background:#0F1011}
 :root[data-theme="dark"] .khw .khw__go.is-stop::before{background:#0F1011}
+:root[data-theme="dark"] .kcount--nav > span{background:rgba(255,255,255,.04)}
 :root[data-theme="dark"] .bk[aria-checked="true"]::after{border:2px solid #23252A}
 :root[data-theme="dark"] .bktags__box--all::after{border:2px solid #23252A}
 :root[data-theme="dark"] .bktags__box--some::after{background:#0F1011}
@@ -99,6 +100,13 @@
 :root[data-theme="dark"] .list .kjump{background:rgba(255,255,255,.04)}
 :root[data-theme="dark"] .badge.badge--asg{color:var(--color-text-brand,#EE8FA0)}
 :root[data-theme="dark"] .kmm__o[aria-checked="true"]{background:#1C1D1F}
+:root[data-theme="dark"] .item.is-sel .rts{color:#B4BCD0}
+:root[data-theme="dark"] #kItems > .item.is-sel,:root[data-theme="dark"] #items > .item.is-sel,:root[data-theme="dark"] #kItems > .item.is-sel:hover,:root[data-theme="dark"] #items > .item.is-sel:hover{background:#08090A!important}
+:root[data-theme="dark"] #kItems > .item:not(.is-sel):hover,:root[data-theme="dark"] #items > .item:not(.is-sel):hover{background:#161718!important}
+:root[data-theme="dark"] .ktl{background:var(--bg-soft,#1C1D1F)}
+:root[data-theme="dark"] .ktl:hover,:root[data-theme="dark"] .ktl.is-on{background:#232427}
+:root[data-theme="dark"] .tlpop{background:var(--panel,#0F1011)}
+:root[data-theme="dark"] .tlpop li > i{background:var(--panel,#0F1011)}
 @media (min-width:1001px){:root[data-theme="dark"] main.wrap:has(> .kr:not([hidden]) > .rv),:root[data-theme="dark"] main.wrap:has(> .rv:not([hidden])){background:#0F1011}}
 :root[data-theme="dark"] .rvtools .kpill__b,:root[data-theme="dark"] .rvtools__b{color:#B4BCD0!important}
 :root[data-theme="dark"] .rvtools .kpill__b:hover,:root[data-theme="dark"] .rvtools__b:hover,:root[data-theme="dark"] .rvtools .kpill__b[aria-expanded="true"],:root[data-theme="dark"] .rvtools__b[aria-expanded="true"]{background:#1C1D1F!important}
@@ -2453,6 +2461,26 @@
   .list .items > .kcount.is-off{opacity:0}
   .kcount > span{flex:none;line-height:1.3;padding:5px 11px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px -10px rgba(36,26,20,.4);font-size:.74rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
   .kcount b{color:var(--ink);font-weight:600}
+  .kcount--nav > span{display:inline-flex;align-items:center;height:34px;padding:0 3px;gap:0;pointer-events:auto;border-radius:999px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);border:1px solid var(--line);box-shadow:0 8px 24px -12px rgba(36,26,20,.35);font-size:.76rem;color:var(--muted)}
+  :root[data-theme="dark"] .kcount--nav > span{background:rgba(30,30,32,.9)}
+  .kcount__a,.kcount__n{border:0;background:none;font:inherit;color:inherit;cursor:pointer;outline:none}
+  .kcount__a{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+  .kcount__a svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .kcount__a:disabled{color:var(--line-2);cursor:default}
+  .kcount__n{height:28px;padding:0 10px;border-radius:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .kcount__n b{color:var(--ink);font-weight:600}
+  .kcount__a:not(:disabled):hover,.kcount__n:hover{background:var(--bg-soft);color:var(--ink)}
+  .kcount__a:focus-visible,.kcount__n:focus-visible{box-shadow:0 0 0 2px var(--panel),0 0 0 4px rgba(198,60,84,.45)}
+  .kcount__n{position:relative;margin:0 2px}
+  .kcount__n::before,.kcount__n::after{content:"";position:absolute;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .kcount__n::before{left:-2px}.kcount__n::after{right:-2px}
+  .kcount__go{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;white-space:nowrap}
+  .kcount__go input{width:56px;height:24px;padding:0 6px;border:1px solid var(--line-2);border-radius:7px;font:600 .76rem var(--body);color:var(--ink);background:var(--panel);outline:none}
+  .kcount__go input{-moz-appearance:textfield;appearance:textfield;text-align:center}
+  .kcount__go input::-webkit-inner-spin-button,.kcount__go input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  .kcount__go input:focus{border-color:rgba(198,60,84,.6);box-shadow:0 0 0 3px rgba(198,60,84,.12)}
+  .list .items > .kcount.is-end .kcount--nav > span,.kcount.is-end.kcount--nav > span{background:var(--panel);border:1px solid var(--line)}
+  #kItems > li.is-jump{box-shadow:inset 0 0 0 2px rgba(198,60,84,.45);transition:box-shadow .3s ease}
   .list .items > .kcount.is-end{position:static;height:auto;padding:16px 0 20px!important}
   .kcount.is-end > span{background:none;border:0;box-shadow:none}
   @media (max-width:1000px){.ksk__grid{grid-template-columns:1fr}.ksk__det{display:none}}
@@ -2597,6 +2625,10 @@
   .kpm__reset{display:block;width:calc(100% - 12px);margin:6px 6px 0;padding:8px 10px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:.76rem;font-weight:600;color:var(--muted);text-align:left;cursor:pointer}
   .kpm__reset:hover{color:var(--ink)}
   .lfitem .prio{margin-right:-2px}
+  .lfdates{display:grid;gap:8px;padding:6px 10px 8px}
+  .lfdates label{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:8px;font-size:.72rem;font-weight:600;color:var(--muted)}
+  .lfdates input{height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;font:500 .8rem var(--body);color:var(--ink);background:var(--panel);min-width:0}
+  .lfdates input:focus{outline:none;border-color:var(--ink)}
   .ktagsel{position:relative;flex:none;margin:0}
   /* the draft answer is the main thing: document-like type, a measured line length, clear lists */
   .detail .kstick .answer{max-width:70ch;font-size:.95rem;line-height:1.72;color:var(--ink);letter-spacing:.002em}
@@ -2642,6 +2674,8 @@
   /* jump to top / bottom: one frosted pill, neutral, both arrows inside it */
   .list .kjump{right:16px;bottom:16px;gap:0;padding:3px;border:1px solid rgba(36,26,20,.08);border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 8px 24px -14px rgba(36,26,20,.45),0 1px 2px rgba(36,26,20,.06)}
   .list .kjump:not(:has(.kjump__b:not([hidden]))){display:none}
+  /* the count pill at the bottom of the list has ↑ and ↓ now, so the floating jump buttons are not shown */
+  .list .kjump{display:none!important}
   .list .kjump .kjump__b,.list .kjump .kjump__b[data-jump="top"],.list .kjump .kjump__b[data-jump="bottom"]{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--ink);box-shadow:none;transition:background-color .15s ease}
   .list .kjump .kjump__b:hover,.list .kjump .kjump__b[data-jump="top"]:hover,.list .kjump .kjump__b[data-jump="bottom"]:hover{background:rgba(36,26,20,.07);color:var(--ink);border:0}
   .list .kjump .kjump__b svg{width:16px;height:16px;stroke-width:2.2}
@@ -2649,6 +2683,9 @@
   .list .kjump .kjump__b:not([hidden]) + .kjump__b:not([hidden])::before{content:"";position:absolute;top:-1px;left:8px;right:8px;height:1px;background:rgba(36,26,20,.1)}
   :root[data-theme="dark"] .list .kjump{background:rgba(15,16,17,.8);border-color:rgba(255,255,255,.08)}
   :root[data-theme="dark"] .list .kjump .kjump__b{color:#F7F7F7}
+  .list .rav--who{width:34px;height:34px;border-radius:50%;font:800 .72rem/1 var(--body);letter-spacing:.02em}
+  .list .rav--none{background:transparent;border:1.5px dashed var(--line-2);color:var(--muted)}
+  .list .rav--none svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
   .rwho{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 .58rem/1 var(--body);letter-spacing:.02em;box-shadow:0 0 0 2px var(--panel);cursor:default}
   /* assigned: the reviewer's initials and first name, so it reads as a person at a glance */
   .badge.badge--asg{display:inline-flex;align-items:center;gap:5px;padding:0 8px 0 2px;background:#FDECEF;color:var(--color-text-brand,#A82E45);text-transform:none;letter-spacing:0;font-weight:700}
@@ -2810,7 +2847,16 @@
   .ksrcpop li{display:flex;gap:8px;align-items:flex-start;font-size:.8rem;line-height:1.35}
   .ksrcpop li b{display:block;font-weight:600;overflow-wrap:anywhere}
   .ksrcpop li em{display:block;font-style:normal;font-size:.72rem;color:var(--muted)}
-  .ksrcpop__more{margin:8px 0 0;font-size:.74rem;color:var(--muted)}
+  .ksrcpop__more{margin:6px 0 0 30px;font-size:.74rem;color:var(--muted)}
+  .ksrcg2 + .ksrcg2{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .ksrcg2__h{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:.78rem;font-weight:700;color:var(--ink)}
+  .ksrcg2__h em{margin-left:auto;font-style:normal;font-size:.72rem;font-weight:700;color:var(--muted);background:var(--bg-soft);border-radius:999px;padding:2px 8px}
+  .ksrcg2__ic{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--bg-soft);color:var(--ink)}
+  .ksrcg2__ic svg{width:14px;height:14px}
+  .ksrcg2__ic--website{background:rgba(47,116,232,.1);color:#2F74E8}
+  .ksrcg2__ic--uploaded{background:rgba(208,138,28,.12);color:#B4740F}
+  .ksrcg2 ul{list-style:none;margin:0;padding:0 0 0 30px;display:grid;gap:6px}
+  .ksrcg2 li{display:block;font-size:.8rem;font-weight:500;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
   .ksrcpop__go{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;padding:9px 10px;border:0;border-radius:9px;background:var(--bg-soft);font:inherit;font-size:.8rem;font-weight:700;color:var(--ink);cursor:pointer}
   .ksrcpop__go:hover{background:var(--ink);color:#fff}
   .ksrcpop__go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -2901,6 +2947,91 @@
   .krej__n{margin:0;font-size:.78rem;line-height:1.45;color:var(--muted)}
   .badge--out{background:rgba(36,26,20,.07);color:var(--muted);font-weight:600}
   .kpend--out span{display:block;margin-top:4px;color:var(--muted)}
+
+  /* row time (24-hour) and the draft timeline */
+  .rts{display:block;font:400 .8rem/1.2 var(--body);color:#8A8B8E;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:default;letter-spacing:-.005em}
+  .item.is-sel .rts{color:#6A6B6D}
+  .items .item > .rside:has(.rts),.rv > .list.has-tb .items .item > .rside:has(.rts){display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:flex-start;gap:8px;align-self:start!important;padding-top:1px}
+  /* the select box takes the time's corner on hover and while selecting */
+  .list .items .item:hover > .bk ~ .rside .rts,.bulk-on .list .items .item > .bk ~ .rside .rts{visibility:hidden}
+  #kItems .item .meta,#items .item .meta{align-items:center}
+  /* second line: when it was drafted, and its sources */
+  #kItems > .item > .rsub,#items > .item > .rsub{grid-column:2/-1!important;grid-row:2!important;display:flex;align-items:center;gap:0;margin:0;min-width:0;font:400 .78rem/1.3 var(--body);color:#8A8B8E;white-space:nowrap;overflow:hidden}
+  .rsub__i{display:inline-flex;align-items:center;gap:4px}
+  .rsub__i + .rsub__i::before{content:'';width:3px;height:3px;border-radius:50%;background:#C4C5C7;margin:0 8px 0 10px;flex:none}
+  .rsub .srcb{display:inline-flex;align-items:center;gap:3px;padding:0;background:none;color:#8A8B8E;font:inherit}
+  .rsub .srcb .srcic{width:14px;height:14px}
+  .rsub .ksrcb:hover{color:var(--ink)}
+  #kItems > .item > .rside .srcb,#items > .item > .rside .srcb{display:inline-flex;align-items:center;gap:3px;padding:0;background:none;color:#8A8B8E;font:500 .78rem/1 var(--body)}
+  #kItems > .item > .rside .srcb .srcic,#items > .item > .rside .srcb .srcic{width:15px;height:15px}
+  #kItems > .item > .rside .ksrcb:hover{color:var(--ink)}
+  /* the open row */
+  #kItems > .item.is-sel,#items > .item.is-sel,#kItems > .item.is-sel:hover,#items > .item.is-sel:hover{background:#F7F7F7!important;box-shadow:none!important}
+  #kItems > .item:not(.is-sel):hover,#items > .item:not(.is-sel):hover{background:#FAFAFA!important}
+  :root[data-theme="dark"] #kItems > .item.is-sel,:root[data-theme="dark"] #items > .item.is-sel{background:rgba(255,255,255,.12)!important}
+  .ksrcbtn .ksrcbtn__ic{width:17px;height:17px;fill:none;stroke:none}
+  .ksrcbtn .ksrcbtn__ic path{stroke:currentColor}
+  /* one line per row, like Linear: avatar · priority · question … badges · tag dot · sources · time */
+  #kItems > .item,#items > .item{display:grid!important;grid-template-columns:28px minmax(0,1fr) auto auto;grid-auto-rows:auto;min-width:0;max-width:100%;width:auto;box-sizing:border-box;overflow:hidden;align-items:center;column-gap:12px;row-gap:6px;min-height:64px;height:auto!important;padding:16px 16px 16px 14px!important}
+  #kItems > .item > .rav,#items > .item > .rav{grid-column:1!important;grid-row:1/span 2!important;width:28px;height:28px;font-size:.76rem;font-weight:700;align-self:center}
+  /* assignee avatars in the brand colour */
+  #kItems > .item > .rav--who:not(.rav--none),#items > .item > .rav--who:not(.rav--none){background:#FBEAED!important;color:#C63C54!important}
+  :root[data-theme="dark"] #kItems > .item > .rav--who:not(.rav--none),:root[data-theme="dark"] #items > .item > .rav--who:not(.rav--none){background:rgba(198,60,84,.22)!important;color:#F29AAB!important}
+  #kItems > .item > b,#items > .item > b{grid-column:2!important;grid-row:1!important;min-width:0;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;-webkit-line-clamp:unset}
+  #kItems > .item > b .prio,#items > .item > b .prio{vertical-align:-2px}
+  #kItems > .item > .meta,#items > .item > .meta{grid-column:3!important;grid-row:1!important;display:flex!important;flex-wrap:nowrap;align-items:center;gap:4px;margin:0 0 0 6px!important;max-width:45%;overflow:visible}
+  #kItems > .item > .meta > *,#items > .item > .meta > *{margin:0!important}
+  #kItems > .item > .rside,#items > .item > .rside{grid-column:4!important;grid-row:1!important;align-self:center!important;padding:0!important;margin-left:-4px;min-width:0;justify-content:center!important}
+  #kItems > .item .rts,#items > .item .rts{font-size:.76rem}
+  #kItems > .item > .fstate,#items > .item > .fstate{flex:none;margin:0}
+  /* select box: on the left, in place of the avatar (hover, or always while selecting) */
+  #kItems > .item > .bk,#items > .item > .bk{left:19px!important;right:auto!important;top:50%!important;transform:translateY(-50%);width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #A0A2A5}
+  #kItems > .item > .bk:hover,#items > .item > .bk:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  #kItems > .item > .bk[aria-checked="true"],#items > .item > .bk[aria-checked="true"]{box-shadow:none}
+  #kItems > .item:hover > .bk ~ .rav,#items > .item:hover > .bk ~ .rav,.bulk-on #kItems > .item > .bk ~ .rav,.bulk-on #items > .item > .bk ~ .rav,#kItems > .item > .bk[aria-checked="true"] ~ .rav,#items > .item > .bk[aria-checked="true"] ~ .rav{visibility:hidden}
+  #kItems > .item:hover > .bk ~ .rside .rts,#items > .item:hover > .bk ~ .rside .rts,.bulk-on #kItems > .item > .bk ~ .rside .rts,.bulk-on #items > .item > .bk ~ .rside .rts{visibility:visible}
+  /* tags on a list row: just the colour dot; the names show on hover */
+  #kItems .item .meta .badge--tags,#items .item .meta .badge--tags{padding:0 4px;min-width:0;height:18px;background:none!important;box-shadow:none;gap:0;cursor:default}
+  #kItems .item .meta .badge--tags .badge__nm,#items .item .meta .badge--tags .badge__nm{display:none}
+  #kItems .item .meta .badge--tags .tdot,#items .item .meta .badge--tags .tdot{width:10px;height:10px;box-shadow:0 0 0 1.5px var(--rowbg,#fff);position:relative}
+  /* stacked tags: each dot sits a little over the next, cut out by a ring in the row's own colour */
+  #kItems .item .meta .badge--tags .tstack,#items .item .meta .badge--tags .tstack{display:inline-flex;align-items:center;padding-left:2px}
+  #kItems .item .meta .badge--tags .tdot + .tdot,#items .item .meta .badge--tags .tdot + .tdot{margin-left:-1px}
+  #kItems .item .meta .badge--tags .tdot:nth-child(1),#items .item .meta .badge--tags .tdot:nth-child(1){z-index:3}
+  #kItems .item .meta .badge--tags .tdot:nth-child(2),#items .item .meta .badge--tags .tdot:nth-child(2){z-index:2}
+  #kItems .item .meta .badge--tags .tdot:nth-child(3),#items .item .meta .badge--tags .tdot:nth-child(3){z-index:1}
+  #kItems > .item,#items > .item{--rowbg:#fff}
+  #kItems > .item:hover,#items > .item:hover{--rowbg:#FAFAFA}
+  #kItems > .item.is-sel,#items > .item.is-sel{--rowbg:#F7F7F7}
+  #kItems .item .meta .badge--tags:focus-visible,#items .item .meta .badge--tags:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:6px}
+  .tstip{position:fixed;z-index:1000;max-width:280px;padding:8px 11px;border-radius:9px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:500 .74rem/1.45 var(--body);white-space:pre-line;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s;left:-999px;top:-999px}
+  .tstip.is-on{opacity:1;transform:none;transition-delay:.15s}
+  /* same chip as documents / language / priority beside it */
+  .ktl{flex:none;width:32px;height:32px;border-radius:999px;border:1px solid transparent;background:var(--bg-soft,#F2F2F2);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+  .meta > .ktl{margin-left:auto}
+  .ktl:hover,.ktl.is-on{border-color:transparent;background:#EDEAE6;color:var(--ink)}
+  .ktl:focus{outline:none}.ktl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .ktl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .tlpop{position:fixed;z-index:900;width:340px;max-width:calc(100vw - 24px);max-height:min(460px,calc(100vh - 24px));display:flex;flex-direction:column;background:var(--panel,#fff);border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 48px -20px rgba(16,24,40,.35);animation:tlin .14s ease}
+  @keyframes tlin{from{opacity:0;transform:translateY(-4px)}}
+  .tlpop__h{display:flex;align-items:baseline;gap:8px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+  .tlpop__h b{font-size:.92rem}
+  .tlpop__h span{font-size:.74rem;color:var(--muted);flex:1}
+  .tlpop__x{border:0;background:none;font-size:1.2rem;line-height:1;color:var(--muted);cursor:pointer;padding:2px 4px;border-radius:6px}
+  .tlpop__x:hover{color:var(--ink);background:var(--bg-soft)}
+  .tlpop__b{overflow:auto;padding:4px 16px 14px}
+  .tlpop__d{margin:12px 0 6px;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .tlpop ol{list-style:none;margin:0;padding:0;position:relative}
+  .tlpop ol::before{content:'';position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
+  .tlpop li{position:relative;display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:start;padding:6px 0}
+  .tlpop li > i{width:12px;height:12px;border-radius:50%;margin-top:3px;background:var(--panel,#fff);border:2px solid #98A2B3;position:relative;z-index:1}
+  .tlpop li.tl--approve > i,.tlpop li.tl--edit > i{border-color:#12B76A;background:#12B76A}
+  .tlpop li.tl--reject > i{border-color:var(--rose,#D92D50)}
+  .tlpop li.tl--human > i,.tlpop li.tl--out > i{border-color:#F79009}
+  .tlpop li.tl--draft > i,.tlpop li.tl--rewrite > i{border-color:#7A5AF8}
+  .tlpop li b{display:block;font-size:.82rem;font-weight:650;line-height:1.35}
+  .tlpop li span{display:block;font-size:.75rem;color:var(--muted);line-height:1.4;margin-top:1px}
+  .tlpop li time{font:600 .74rem/1.35 var(--body);font-variant-numeric:tabular-nums;color:var(--ink);padding:1px 6px;border-radius:6px;background:var(--bg-soft);cursor:default}
   .khist2{margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}
   .khist2 summary{cursor:pointer;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);list-style:none}
   .khist2 summary::-webkit-details-marker{display:none}
@@ -3603,7 +3734,8 @@ const TAG_GRAY = '#A0A2A5';
 const AI_TAG_IDS = ['t-post', 't-pre', 't-pay'];
 const isAiTag = (t) => !!t && AI_TAG_IDS.includes(t.id);
 const aiMark = (label) => '<span class="aimark" title="Generated by lojo AI from your conversations" aria-label="AI generated"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>' + (label ? '<span>' + label + '</span>' : '') + '</span>';
-const tagColor = (t) => (t && t.color && (TAG_COLORS.find(c => c[0] === t.color) || [])[1]) || TAG_GRAY;
+// a tag with no colour picked gets a steady one from its name, so the dots tell tags apart
+const tagColor = (t) => (t && t.color && (TAG_COLORS.find(c => c[0] === t.color) || [])[1]) || (t && t.name ? TAG_COLORS[[...t.name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % TAG_COLORS.length][1] : TAG_GRAY);
 const tagDot = (t) => '<i class="tdot" style="--tc:' + tagColor(t) + '" aria-hidden="true"></i>';
 // overlapping circles, one per tag (up to 3), like stacked avatars
 const tagStack = (ts) => '<span class="tstack" aria-hidden="true">' + ts.slice(0, 3).map(t => '<i class="tdot" style="--tc:' + tagColor(t) + '"></i>').join('') + '</span>';
@@ -3863,10 +3995,11 @@ const AGENTS = [
   ['bld', 'Drafting agent', 75, 'Drafted 3 answers with sources', 'Drafts each answer with its sources for review'],
   ['bld', 'Rewrite agent', 600, 'Rewrote 2 rejected drafts using your reasons', 'Writes a rejected draft again using your reason'],
   ['bld', 'SOP builder', 120, 'Drafted “Set up SSO with Okta” for review', 'Writes SOPs from approved answers, with a source for every step'],
-  ['ins', 'Question finder', 42, 'Found 4 new questions', 'Finds the questions your sources answer'],
-  ['ins', 'Gap finder', 180, 'Flagged 1 contradiction', 'Detects gaps and contradictions between sources'],
+  ['bld', 'Question finder', 42, 'Found 4 new questions', 'Finds the questions your sources answer'],
+  ['bld', 'Gap finder', 180, 'Flagged a gap: referred to, never explained', 'Detects gaps and contradictions between sources'],
   ['ins', 'Topic grouper', 45, 'Grouped this week’s questions by topic and channel', 'Groups questions into topics and shows which ones are rising'],
   ['ins', 'Opportunity finder', 240, 'Found 10 opportunities in 4 themes', 'Spots questions that point to something to build or sell'],
+  ['dis', 'Translator', null, 'Translates approved answers once languages are set', 'Translates approved answers into the workspace’s languages'],
   ['dis', 'Chat agent', 11, 'Answered “How fast can we call the API?”', 'Answers questions from approved answers only'],
   ['dis', 'Publisher', null, 'Publishing to your help centre comes with the full build', 'Publishes approved answers to your help centre and Slack'],
 ];
@@ -3876,7 +4009,7 @@ const agAgo = (m) => m === null ? '—' : m < 1 ? 'Now' : m < 60 ? m + ' min ago
 const AVA_COL = {
   'Sync agent': ['#F2683C', '#FFC08F'], 'Indexer': ['#E39A12', '#FFD978'], 'Question finder': ['#7B5CF0', '#C4AEFF'], 'Gap finder': ['#2F74E8', '#9CC8FF'],
   'Drafting agent': ['#2E9E5B', '#9BE3B4'], 'Rewrite agent': ['#B8357A', '#F6A3CB'], 'Chat agent': ['#C63C54', '#C63C54'], 'Publisher': ['#5B6B82', '#BAC5D4'],
-  'SOP builder': ['#0E8F99', '#8FE0E6'], 'Topic grouper': ['#5E8C2A', '#C3E39A'], 'Opportunity finder': ['#9A5B34', '#E9B892'],
+  'SOP builder': ['#0E8F99', '#8FE0E6'], 'Topic grouper': ['#5E8C2A', '#C3E39A'], 'Opportunity finder': ['#9A5B34', '#E9B892'], 'Translator': ['#3E5BD8', '#A9B8FF'],
 };
 // the white cloud cut from the lojo logo
 const CLOUD_BIG = '<image href="assets/lojo-cloud.svg" x="6" y="6" width="32" height="32"/>';
@@ -3893,6 +4026,7 @@ const AVA_JOB = {
   'SOP builder': '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',
   'Topic grouper': '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   'Opportunity finder': '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',
+  'Translator': '<path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 4-3 7-6 8"/><path d="m13 21 4-9 4 9M14.5 18h5"/>',
 };
 function ava3d(k, name, min) {
   const [deep, light] = AVA_COL[name] || ['#E0486A', '#FFB199'], id = 'ag' + name.replace(/\W/g, '');
@@ -3967,7 +4101,11 @@ document.addEventListener('click', (e) => {
     return;
   }
   const w = e.target.closest('[data-why]');
-  if (w) { ST.flags = (ST.flags || []).concat([{ why: w.dataset.why, at: Date.now() }]); save(); w.closest('.fb').textContent = 'Thanks. Flagged as “' + w.dataset.why.toLowerCase() + '” for review in Build.'; return; }
+  if (w) {
+    const row = w.closest('.aacts'), cp = row && row.querySelector('[data-copy]'), key = cp ? cp.dataset.copy.slice(0, 120) : '';
+    if (key && (ST.flags || []).some(f => f.key === key)) { w.closest('.fb').textContent = 'This answer was already marked.'; return; }
+    ST.flags = (ST.flags || []).concat([{ why: w.dataset.why, key, at: Date.now() }]); save(); w.closest('.fb').textContent = 'Thanks. Marked “' + w.dataset.why.toLowerCase() + '”: it shows in Insights as a knowledge gap, linked to its approved answer.'; return;
+  }
   const f = e.target.closest('[data-ask]');
   if (f && window.__askQ) { window.__askQ(f.dataset.ask); return; }
   const s = e.target.closest('[data-sendq]');
@@ -4333,13 +4471,16 @@ function roleView(role) {
   const hide = (sel) => document.querySelectorAll(sel).forEach(el => { el.hidden = true; });
   const here = location.pathname.split('/').pop() || 'dashboard.html';
   // everyone sees who's in the workspace; only Admins invite and change access
-  if (role !== 'admin') { hide('[data-admin-only]'); hide('#wsAdd'); document.body.classList.add('not-admin'); const oi = $('orgInvite'); if (oi) oi.textContent = 'People'; }
+  // the bell, Agents at work and Activity are for Admins
+  if (role !== 'admin') { hide('[data-admin-only]'); hide('#wsAdd'); hide('.nwrap'); hide('[data-feature="agents"]'); document.body.classList.add('not-admin'); const oi = $('orgInvite'); if (oi) oi.textContent = 'People'; }
   if (role === 'viewer') {
     document.querySelectorAll('.side nav a.nav-item').forEach(a => { const f = a.getAttribute('href').split('?')[0]; a.hidden = !['chat.html', 'knowledge.html', 'sops.html'].includes(f); a.classList.toggle('is-active', f === here); });
     const br = document.querySelector('.side__brand'); if (br) br.href = 'knowledge.html';
     const nav = document.querySelector('.side nav'), ask = nav.querySelector('[data-only="viewer"]'), kn = nav.querySelector('a[href="knowledge.html"]'); if (ask) nav.prepend(ask); if (kn) nav.prepend(kn);
   }
-  const OPEN = { editor: (f) => !['readout.html'].includes(f), viewer: (f) => ['chat.html', 'knowledge.html', 'sops.html', 'people.html', 'settings.html', 'states.html', 'emails.html'].includes(f) };
+  const OPEN = { editor: (f) => !['readout.html', 'activity.html'].includes(f), viewer: (f) => ['chat.html', 'knowledge.html', 'sops.html', 'people.html', 'settings.html', 'states.html', 'emails.html'].includes(f) };
+  // Admin-only pages leave an Editor's menu too
+  if (role === 'editor') document.querySelectorAll('.side nav a.nav-item').forEach(a => { const f = a.getAttribute('href').split('?')[0]; if (!OPEN.editor(f)) a.hidden = true; });
   if (OPEN[role] && !OPEN[role](here)) setTimeout(() => noAccess(role, here), 0);
   // a link to somewhere this role can't go opens a small pop-up instead of leaving the page
   if (OPEN[role]) document.addEventListener('click', (e) => {
@@ -4356,7 +4497,7 @@ function restrict(role, f, what) {
   d.innerHTML = '<div class="dlg__b"><div class="rs__ic">🔒</div><h3>' + esc(what && what.length < 40 ? what : 'Open ' + (NAMES[f] || 'this')) + ' isn’t available to you</h3>' +
     '<p>' + why + ' You’re a <b>' + (role === 'viewer' ? 'Viewer' : 'Editor') + '</b> in Oslo.</p></div>' +
     '<div class="dlg__f"><button class="btn btn--secondary" type="button" data-rs="0">OK</button><a class="btn btn--primary" href="mailto:' + esc(admin.email) + '?subject=' + encodeURIComponent('Access to ' + (NAMES[f] || 'lojo')) + '" data-rs="1">Ask ' + esc(admin.name.split(' ')[0]) + ' for access</a></div>';
-  d.onclick = (e) => { if (e.target === d || e.target.closest('[data-rs="0"]')) d.close(); if (e.target.closest('[data-rs="1"]')) { d.close(); toast('Request sent to ' + admin.name); } };
+  d.onclick = (e) => { if (e.target === d || e.target.closest('[data-rs="0"]')) d.close(); if (e.target.closest('[data-rs="1"]')) d.close(); };
   d.showModal();
 }
 function noAccess(role, here) {
@@ -4364,7 +4505,7 @@ function noAccess(role, here) {
   const admin = (ST.people.find(p => p.id === 'p1') || { name: 'an Admin', email: '' });
   const viewer = role === 'viewer';
   document.querySelector('main.wrap').innerHTML = '<section class="noacc"><p class="label">Oslo</p><h1>You can’t open ' + esc(NAMES[here] || 'this page') + '</h1>' +
-    '<p>' + (viewer ? 'Viewers ask lojo and read approved answers in Knowledge. Reviewing drafts and adding sources needs Editor access.' : 'Only Admins invite people and change roles.') + ' Ask ' + esc(admin.name) + ', an Admin of Oslo, if you need more.</p>' +
+    '<p>' + (viewer ? 'Viewers ask lojo and read approved answers in Knowledge. Reviewing drafts and adding sources needs Editor access.' : 'Only Admins can open this.') + ' Ask ' + esc(admin.name) + ', an Admin of Oslo, if you need more.</p>' +
     '<div class="noacc__b"><a class="btn btn--primary" href="' + (viewer ? 'knowledge.html' : 'dashboard.html') + '">Go to ' + (viewer ? 'Knowledge' : 'Dashboard') + '</a><a class="btn btn--secondary" href="mailto:' + esc(admin.email) + '">Ask ' + esc(admin.name.split(' ')[0]) + ' for access</a></div></section>';
 }
 function srcChip(docId, loc, warn) {
@@ -4498,18 +4639,23 @@ if (document.body.dataset.persona !== 'super') {
   $('orgBtn').addEventListener('click', () => requestAnimationFrame(wsScroll));
   // a second workspace with the same name is hard to tell apart, so warn and suggest a free name
   const freeName = (v) => { let n = 2; while ((ST.workspaces || []).some(w => norm(w.name) === norm(v + ' ' + n))) n++; return v + ' ' + n; };
+  let wsAnyway = null;
+  const slugOf = (n) => n.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   function wsDupCheck() {
     const v = $('wsNewName').value.trim();
     const dup = v && (ST.workspaces || []).find(w => norm(w.name) === norm(v));
     $('wsNew').classList.toggle('is-dup', !!dup);
-    $('wsCreate').disabled = !!dup;
+    // a name the company already has is allowed after asking; the two are told apart by their URL names
+    const ok = dup && wsAnyway === norm(v);
+    $('wsCreate').disabled = !!dup && !ok;
     $('wsWarn').hidden = !dup;
     if (dup) {
       const alt = freeName(dup.name);
-      $('wsWarn').innerHTML = 'You already have a workspace called <b>' + esc(dup.name) + '</b>' + (dup.current ? ' (the one you’re in)' : '') + '. Use a different name so people can tell them apart.<br><button type="button" id="wsUseAlt">Use “' + esc(alt) + '”</button>';
+      $('wsWarn').innerHTML = '“' + esc(dup.name) + '” already exists in Oslo. Create another one with the same name? Its URL name becomes <b>/' + esc(slugOf(alt)) + '</b>.<br><button type="button" id="wsAnyway">' + (ok ? '✓ Creating anyway' : 'Create anyway') + '</button> <button type="button" id="wsUseAlt">Use “' + esc(alt) + '”</button>';
       $('wsUseAlt').addEventListener('click', () => { $('wsNewName').value = alt; wsDupCheck(); $('wsNewName').focus(); });
+      $('wsAnyway').addEventListener('click', () => { wsAnyway = norm(v); wsDupCheck(); $('wsCreate').focus(); });
     }
-    return !!dup;
+    return !!dup && !ok;
   }
   $('wsNewName').addEventListener('input', wsDupCheck);
   $('wsAdd').addEventListener('click', (e) => { e.stopPropagation(); $('wsNew').hidden = !$('wsNew').hidden; if (!$('wsNew').hidden) { $('wsNewName').focus(); wsDupCheck(); } });
@@ -4538,7 +4684,7 @@ if (document.body.dataset.persona !== 'super') {
     let dlg = $('wsDlg');
     if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'wsDlg'; dlg.className = 'dlg'; document.body.appendChild(dlg); }
     dlg.innerHTML = '<form method="dialog" id="wsDelF"><div class="dlg__b"><h3>Delete ' + esc(w.name) + '?</h3>' +
-      '<p>This deletes its documents, questions, drafts and approved answers for everyone in it. You can’t undo this.</p>' +
+      '<p>The workspace leaves the switcher and nobody can open it. Its data is kept: documents, questions, drafts and approved answers are not deleted.</p>' +
       (w.current ? '<div class="warn">You’re in this workspace now. After deleting it you’ll set up a new one.</div>' : '') +
       '<label for="wsConfirm">Type <code>' + esc(w.slug) + '</code> to confirm. It’s the name in the web address.</label>' +
       '<input class="text" id="wsConfirm" autocomplete="off" spellcheck="false" placeholder="' + esc(w.slug) + '"></div>' +
@@ -4653,9 +4799,15 @@ if (document.body.dataset.persona !== 'super') {
       let best = null, bs = 0;
       store().forEach(x => { const s = score(q, x.q + ' ' + x.a); if (s.c > 0 && s.s > bs) { best = x; bs = s.s; } });
       if (best && bs >= 2) { setTimeout(liftRelated, 0); say('bot', answerHTML(q, best.a, best.q, best.r.src.map(([d, loc]) => srcChip(d, loc)).join(''))); countChat('answered'); mood('happy', 1600); }
+      else if (!store().length) { say('bot am--miss', '<div class="miss"><b>Nothing is approved yet, so I can’t answer anything.</b><p>Approve a draft in Build and ask again.</p></div>'); countChat('declined'); mood('curious', 2400); }
       else {
-        say('bot am--miss', '<div class="miss"><b>Not in approved knowledge yet</b><p>Nothing approved answers this, so I won’t guess. Send it to Insights and it can be answered and approved.</p>' +
-          '<div class="miss__acts"><button type="button" class="btn btn--secondary btn--sm" data-sendq="' + esc(q) + '">Send to Insights</button><button type="button" class="btn btn--ghost btn--sm" data-rephrase="' + esc(q) + '">Rephrase</button></div></div>');
+        // a decline is recorded as a question at once, so it gets drafted like any other
+        let v = q.trim(); if (!v.endsWith('?')) v += '?';
+        let qq = allQuestions().find(x => x.q.toLowerCase() === v.toLowerCase());
+        if (!qq) { qq = { id: 'x' + Date.now(), q: v, origin: 'chat', docs: [] }; ST.extra.push(qq); ST.matters[qq.id] = true; save(); }
+        const canOpen = window.LOJO_ROLE !== 'viewer';
+        say('bot am--miss', '<div class="miss"><b>Not in approved knowledge yet</b><p>Nothing approved answers this, so I won’t guess. <b>Added to your questions</b>: once a draft is written, a reviewer approves it and I can answer.</p>' +
+          '<div class="miss__acts">' + (canOpen ? '<a class="btn btn--secondary btn--sm" href="build.html?q=' + encodeURIComponent(qq.id) + '">Open the draft</a>' : '') + '<button type="button" class="btn btn--ghost btn--sm" data-rephrase="' + esc(q) + '">Rephrase</button></div></div>');
         countChat('declined'); mood('curious', 2400);
       }
     }, 750);
@@ -4945,6 +5097,88 @@ document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !e.target.closest || !e.target.closest('.khw--read .khw__in')) return;
   e.preventDefault(); e.stopImmediatePropagation(); if (e.target.value.trim()) rvHandoff(e.target.closest('.khw'), 'go');
 }, true);
+// ---- timestamps (24-hour) and a draft's timeline ----
+const TMON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], TDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const tlN = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const p2 = (n) => String(n).padStart(2, '0');
+const hhmm = (d) => p2(d.getHours()) + ':' + p2(d.getMinutes());   // 24-hour, "09:05"
+const sameDay = (a, b) => a.toDateString() === b.toDateString();
+// in the last 24 hours the time ("14:08"), older the date ("Dec 2"), older the date ("Dec 2")
+function tsShort(d) { const n = new Date(); return n - d < 864e5 && n - d >= 0 ? hhmm(d) : TMON[d.getMonth()] + ' ' + d.getDate() + (d.getFullYear() !== n.getFullYear() ? ', ' + d.getFullYear() : ''); }
+const tsFull = (d) => TDAY[d.getDay()] + ', ' + TMON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + ' · ' + hhmm(d) + ':' + p2(d.getSeconds());
+function tsAgo(d) { const m = Math.round((Date.now() - d) / 6e4); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; const h = Math.round(m / 60); if (h < 24) return h + ' h ago'; const n = Math.round(h / 24); return n + (n === 1 ? ' day' : ' days') + ' ago'; }
+function tsHash(x) { let h = 7; for (const c of String(x)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+const evTip = (e) => e.what + (e.who ? ' · ' + e.who : '') + '\n' + tsFull(e.t) + ' (' + tsAgo(e.t) + ')' + (e.note ? '\n' + e.note : '');
+// the time on a list row: when the draft last moved; hover for the date, who, and when it was drafted
+const TL = {};
+function rowTime(id, evs) {
+  TL[id] = evs; if (!evs.length) return '';
+  const last = evs[evs.length - 1], first = evs.find(e => e.k === 'draft') || evs[0];
+  const tip = evTip(last) + (first !== last ? '\n\n' + first.what + (first.who ? ' · ' + first.who : '') + ' · ' + tsShort(first.t) : '') + '\n' + tlN(evs.length, 'event') + ' · open the timeline in the draft';
+  return '<time class="rts" datetime="' + last.t.toISOString() + '" data-ts="' + esc(tip) + '">' + tsShort(last.t) + '</time>';
+}
+// "a few seconds ago", "5 minutes ago", "2 hours ago", "6 days ago"
+function relAgo(d) { const sec = Math.round((Date.now() - d) / 1e3); if (sec < 45) return 'a few seconds ago'; const m = Math.round(sec / 60); if (m < 60) return m === 1 ? 'a minute ago' : m + ' minutes ago';
+  const h = Math.round(m / 60); if (h < 24) return h === 1 ? 'an hour ago' : h + ' hours ago'; const n = Math.round(h / 24); if (n < 30) return n === 1 ? 'a day ago' : n + ' days ago'; const mo = Math.round(n / 30); return mo === 1 ? 'a month ago' : mo + ' months ago'; }
+// second line of a row: "• Drafted a few seconds ago  •  [sources] 3"
+function subEv(evs) { const pick = (k) => evs.filter(e => k.includes(e.k)).pop(); return pick(['approve', 'edit']) || pick(['rewrite']) || pick(['draft', 'human']) || evs[0]; }
+// Filter → Date: the same date the row shows ("Drafted 2 days ago")
+const DATE_F = [['any', 'Any time'], ['today', 'Today'], ['yday', 'Yesterday'], ['7', 'Last 7 days'], ['30', 'Last 30 days'], ['older', 'Older than 30 days'], ['custom', 'Custom range']];
+function dateIn(d, f, from, to) {
+  if (!d || f === 'any') return true; const day0 = new Date(); day0.setHours(0, 0, 0, 0);
+  if (f === 'today') return d >= day0; if (f === 'yday') return d >= day0 - 864e5 && d < day0;
+  if (f === '7') return d >= day0 - 6 * 864e5; if (f === '30') return d >= day0 - 29 * 864e5; if (f === 'older') return d < day0 - 29 * 864e5;
+  if (f === 'custom') { const a = from ? new Date(from + 'T00:00') : null, b = to ? new Date(to + 'T23:59:59') : null; return (!a || d >= a) && (!b || d <= b); }
+  return true;
+}
+const dateLbl = (f, from, to) => f === 'custom' ? (from || to ? (from ? TMON[+from.slice(5, 7) - 1] + ' ' + +from.slice(8) : '…') + ' – ' + (to ? TMON[+to.slice(5, 7) - 1] + ' ' + +to.slice(8) : '…') : 'Custom range') : (DATE_F.find(x => x[0] === f) || DATE_F[0])[1];
+function rowSub(evs, src) {
+  const e = subEv(evs);
+  const verb = !e ? '' : e.k === 'approve' ? 'Approved' : e.k === 'edit' ? 'Edited' : e.k === 'rewrite' ? 'Rewritten' : e.k === 'human' ? 'Waiting for an answer since' : e.k === 'draft' ? 'Drafted' : 'Found';
+  return '<span class="rsub">' + (e ? '<span class="rsub__i" data-ts="' + esc(evTip(e)) + '">' + verb + ' ' + relAgo(e.t) + '</span>' : '') + (src ? '<span class="rsub__i">' + src + '</span>' : '') + '</span>';
+}
+// top-right of the draft: opens its timeline
+const tlBtn = (id) => '<button type="button" class="ktl" data-tl="' + esc(id) + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Timeline" data-ts="Timeline · every step, with its time"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></button>';
+const TL_IC = { found: 'search', draft: 'spark', assign: 'user', reject: 'x', rewrite: 'spark', human: 'user', approve: 'check', edit: 'pen', out: 'minus' };
+function tlOpen(btn) {
+  tlClose(); const evs = TL[btn.dataset.tl] || []; if (!evs.length) return;
+  const pop = document.createElement('div'); pop.className = 'tlpop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Timeline');
+  const days = []; evs.slice().reverse().forEach(e => { const k = e.t.toDateString(); let g = days.find(x => x.k === k); if (!g) days.push(g = { k, d: e.t, l: [] }); g.l.push(e); });
+  const dayName = (d) => sameDay(d, new Date()) ? 'Today' : sameDay(d, new Date(Date.now() - 864e5)) ? 'Yesterday' : TDAY[d.getDay()] + ', ' + TMON[d.getMonth()] + ' ' + d.getDate();
+  pop.innerHTML = '<div class="tlpop__h"><b>Timeline</b><span>' + tlN(evs.length, 'event') + '</span><button type="button" class="tlpop__x" aria-label="Close">×</button></div><div class="tlpop__b">' +
+    days.map(g => '<p class="tlpop__d">' + dayName(g.d) + '</p><ol>' + g.l.map(e => '<li class="tl--' + (e.k || 'x') + '"><i></i><div><b>' + esc(e.what) + '</b>' + (e.who || e.note ? '<span>' + esc([e.who, e.note].filter(Boolean).join(' · ')) + '</span>' : '') + '</div><time datetime="' + e.t.toISOString() + '" data-ts="' + esc(evTip(e)) + '">' + hhmm(e.t) + '</time></li>').join('') + '</ol>').join('') + '</div>';
+  document.body.appendChild(pop);
+  const r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.right - w)) + 'px';
+  pop.style.top = (r.bottom + 8 + h > innerHeight - 12 ? Math.max(12, r.top - h - 8) : r.bottom + 8) + 'px';
+  btn.setAttribute('aria-expanded', 'true'); btn.classList.add('is-on'); tlOpen.btn = btn;
+  pop.querySelector('.tlpop__x').focus();
+}
+function tlClose() { const p = document.querySelector('.tlpop'); if (p) p.remove(); const b = tlOpen.btn; if (b) { b.setAttribute('aria-expanded', 'false'); b.classList.remove('is-on'); } tlOpen.btn = null; tsHide(); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tl]'); if (b) { e.preventDefault(); e.stopPropagation(); if (tlOpen.btn === b && document.querySelector('.tlpop')) { tlClose(); return; } tlOpen(b); return; }
+  if (e.target.closest('.tlpop__x') || !e.target.closest('.tlpop')) { if (document.querySelector('.tlpop')) tlClose(); }
+}, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('.tlpop')) { e.stopImmediatePropagation(); const b = tlOpen.btn; tlClose(); if (b && b.isConnected) b.focus(); } }, true);
+document.addEventListener('scroll', (e) => { if (document.querySelector('.tlpop') && !(e.target.closest && e.target.closest('.tlpop'))) tlClose(); tsHide(); }, true);
+// hover details for any [data-ts]: one floating tip, so it is never cut off by a scrolling list
+let tsEl = null;
+function tsHide() { if (tsEl) tsEl.classList.remove('is-on'); }
+function tsShow(t) {
+  if (!tsEl) { tsEl = document.createElement('div'); tsEl.className = 'tstip'; tsEl.setAttribute('role', 'tooltip'); document.body.appendChild(tsEl); }
+  tsEl.textContent = t.dataset.ts; tsEl.classList.add('is-on');
+  const r = t.getBoundingClientRect(), w = tsEl.offsetWidth, h = tsEl.offsetHeight;
+  tsEl.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+  tsEl.style.top = (r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8) + 'px';
+}
+document.addEventListener('mouseover', (e) => { const t = e.target.closest && e.target.closest('[data-ts]'); if (t) tsShow(t); else tsHide(); });
+document.addEventListener('focusin', (e) => { const t = e.target.closest && e.target.closest('[data-ts]'); if (t) tsShow(t); else tsHide(); });
+// the row leads with the assigned person's avatar; unassigned rows show an empty one
+function rowLead(name) {
+  if (!name) return '<span class="rav rav--who rav--none" title="Not assigned" aria-label="Not assigned"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>';
+  const ini = String(name).trim().charAt(0).toUpperCase();
+  return '<span class="rav rav--who ' + tone(name) + '" title="Assigned to ' + esc(name) + '" aria-label="Assigned to ' + esc(name) + '">' + ini + '</span>';
+}
 function rowWho(name) {
   if (!name) return '';
   const ini = String(name).split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 1).toUpperCase();
@@ -5123,7 +5357,50 @@ function prioIc(p, cls) {
     history.replaceState(null, '', u);
   }
   const PAGE = 50;
-  let shown = PAGE, mode = null;   // mode: 'reject' | 'write' | 'doc' while a form is open
+  let shown = PAGE, mode = null, kgoto = false;
+  // the count pill: ↑ top, ↓ the very end (loads the rest), or type a number to jump to it and open it
+  function kJumpTo(n) {
+    const list = window.__kList || []; if (!list.length) return;
+    n = Math.max(1, Math.min(list.length, n)); kgoto = false;
+    if (n > shown) shown = Math.ceil(n / PAGE) * PAGE;
+    ksel = list[n - 1].id; draw();
+    const rows = [...document.querySelectorAll('#kItems > li')].filter(li => !/\b(lgrp|kcount|kmore|empty)\b/.test(li.className));
+    const el = rows[n - 1]; if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('is-jump'); setTimeout(() => el.classList.remove('is-jump'), 1200); }
+  }
+  document.addEventListener('click', (e) => {
+    const j = e.target.closest('[data-kjump]'); if (!j) return;
+    const box = $('kItems'), sc = (x => { while (x && !(x.scrollHeight > x.clientHeight + 5 && /auto|scroll/.test(getComputedStyle(x).overflowY))) x = x.parentElement; return x; })(box);
+    if (j.dataset.kjump === 'top') { const first = box.querySelector(':scope > li'); if (first) first.scrollIntoView({ block: 'start' }); if (sc) sc.scrollTop = 0; }
+    if (j.dataset.kjump === 'end') kJumpTo((window.__kList || []).length);
+    if (j.dataset.kjump === 'num') { kgoto = true; draw(); const g = $('kGoto'); if (g) g.focus({ preventScroll: true }); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.target.id !== 'kGoto') return;
+    if (e.key === 'Enter') { e.preventDefault(); const n = parseInt(e.target.value, 10); if (n) kJumpTo(n); }
+    if (e.key === 'Escape') { e.preventDefault(); kgoto = false; draw(); }
+    e.stopPropagation();
+  }, true);
+  // the pill follows where you are: the rows on screen right now, up or down
+  let kPosRaf = 0;
+  function kPos() {
+    kPosRaf = 0;
+    const box = $('kItems'), pos = box && box.querySelector('.kc__pos'); if (!pos) return;
+    const rows = [...box.children].filter(li => !/\b(lgrp|kcount|kmore|empty)\b/.test(li.className));
+    if (!rows.length) return;
+    let sc = box; while (sc && !(sc.scrollHeight > sc.clientHeight + 5 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+    const vr = sc ? sc.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+    // binary search for the first row whose bottom is below the top edge
+    let lo = 0, hi = rows.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (rows[m].getBoundingClientRect().bottom <= vr.top + 4) lo = m + 1; else hi = m; }
+    let last = lo; while (last + 1 < rows.length && rows[last + 1].getBoundingClientRect().top < vr.bottom - 40) last++;
+    pos.textContent = fmt(lo + 1) + '–' + fmt(last + 1);
+    const all = (window.__kList || []).length, up = box.querySelector('[data-kjump="top"]'), dn = box.querySelector('[data-kjump="end"]');
+    if (up) up.disabled = lo === 0; if (dn) dn.disabled = last + 1 >= all;
+  }
+  document.addEventListener('scroll', (e) => { if (e.target.contains && e.target.contains($('kItems')) && !kPosRaf) kPosRaf = requestAnimationFrame(kPos); }, true);
+  
+  setInterval(() => { if (!kPosRaf && $('kItems') && $('kItems').querySelector('.kc__pos')) kPosRaf = requestAnimationFrame(kPos); }, 700);
+  document.addEventListener('focusout', (e) => { if (e.target.id === 'kGoto' && kgoto) setTimeout(() => { if (kgoto && document.activeElement && document.activeElement.id !== 'kGoto') { kgoto = false; draw(); } }, 150); });   // mode: 'reject' | 'write' | 'doc' while a form is open
   let kq = '';
   const kf = new Set();            // Filter: kinds of row, like Oslo
   let fview = 'main';              // Filter menu: 'main' (kinds + Tags ›) or 'tags' (the tag list, with Back)
@@ -5157,6 +5434,8 @@ function prioIc(p, cls) {
   const ksrc = new Set();
   // priority: lojo's score, unless a reviewer set it (i.prio)
   const kprio = new Set();
+  let kdate = 'any', kdFrom = '', kdTo = '';   // Filter → Date
+  const dateOk = (i) => kdate === 'any' || dateIn((subEv(evsOf(i)) || {}).t, kdate, kdFrom, kdTo);
   const kasn = new Set();   // Filter → Assignee: 'me', 'none' or a person's name
   const asnOk = (i) => !kasn.size || [...kasn].some(k => { const r = reviewerOf(i); return k === 'me' ? r && r === ME_NAME() : k === 'none' ? !r : r === k; });
   let HOT = null;
@@ -5169,7 +5448,7 @@ function prioIc(p, cls) {
   const SRC_KINDS = [['website', 'Website'], ['upload', 'Uploaded'], ['notion', 'Notion']];
   const srcOk = (i) => !ksrc.size || (i.sources || []).some(x => ksrc.has(x.origin));
   const qSrcOk = (q) => !ksrc.size || q.sources.some(x => ksrc.has(({ Uploaded: 'upload', Website: 'website', Notion: 'notion' })[x.origin] || String(x.origin).toLowerCase()));
-  const pass = (i) => (!kq || words(i).includes(kq)) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i);
+  const pass = (i) => (!kq || words(i).includes(kq)) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i) && dateOk(i);
   const SORTS = [['prio', 'Priority'], ['new', 'Newest first'], ['old', 'Oldest first'], ['asked', 'Most asked'], ['most', 'Most sources'], ['fewest', 'Fewest sources'], ['approved', 'Recently approved']];
   const sortsFor = (tab) => SORTS.filter(([k]) => tab === 'approved' ? k !== 'new' && k !== 'old' && k !== 'prio' : tab === 'human' ? ['prio', 'new', 'old', 'asked'].includes(k) : k !== 'approved');
   const defSort = (tab) => tab === 'approved' ? 'approved' : 'prio';
@@ -5257,6 +5536,10 @@ function prioIc(p, cls) {
       } else if (fview === 'prio') {
         const base = inTab.filter(i => match(i, ktag) && kindOk(i) && srcOk(i));
         html = back('Priority') + [3, 2, 1, 0].map(lv => '<label class="lfitem' + (base.some(i => prioOf(i).lv === lv) ? '' : ' is-zero') + '"><input type="checkbox" data-priof="' + lv + '"' + (kprio.has(lv) ? ' checked' : '') + '>' + prioIc({ lv }) + '<span>' + PRIO_NAMES[lv] + '</span><em>' + fmt(base.filter(i => prioOf(i).lv === lv).length) + '</em></label>').join('');
+      } else if (fview === 'date') {
+        const base = inTab.filter(i => match(i, ktag) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i)), ds = base.map(i => (subEv(evsOf(i)) || {}).t);
+        html = back('Date') + DATE_F.map(([k, l]) => box('data-datef="' + k + '"', l, k === 'custom' ? (kdate === 'custom' ? ds.filter(d => dateIn(d, 'custom', kdFrom, kdTo)).length : '') : ds.filter(d => dateIn(d, k)).length, kdate === k, 'radio', 'kDateR').replace(k === 'custom' && kdate !== 'custom' ? /( is-zero)|<em>[^<]*<\/em>/g : /$^/, '')).join('') +
+          (kdate === 'custom' ? '<div class="lfdates"><label>From<input type="date" id="kdFrom" value="' + kdFrom + '"' + (kdTo ? ' max="' + kdTo + '"' : '') + '></label><label>To<input type="date" id="kdTo" value="' + kdTo + '"' + (kdFrom ? ' min="' + kdFrom + '"' : '') + '></label></div>' : '');
       } else if (fview === 'sources') {
         const ORG = { Uploaded: 'upload', Website: 'website', Notion: 'notion' };
         const qv = qMode() ? QS.filter(q => qOk(q, qf) && qSearch(q) && qTagOk(q, ktag)) : null;
@@ -5267,12 +5550,13 @@ function prioIc(p, cls) {
         fview = 'main';
         html = (open ? next('questions', 'Questions', kf.has('question') ? QF.find(x => x[0] === qf)[1] : fmt(qBase.length)) : '') +
           (S.tags.length ? next('tags', 'Tags', ktags.size === 1 ? ([...ktags][0] === 'none' ? 'No tag' : tagOf([...ktags][0]).name) : sel(ktags.size)) : '') +
+          next('date', 'Date', dateLbl(kdate, kdFrom, kdTo)) +
           next('sources', 'Sources', ksrc.size === 1 ? SRC_KINDS.find(x => x[0] === [...ksrc][0])[1] : sel(ksrc.size)) +
           (ktab !== 'approved' && !qMode() ? next('asn', 'Assignee', kasn.size === 1 ? ({ me: 'Mine', none: 'Unassigned' })[[...kasn][0]] || [...kasn][0] : sel(kasn.size)) + next('prio', 'Priority', kprio.size === 1 ? PRIO_NAMES[[...kprio][0]] : sel(kprio.size)) : '');
       }
     }
     const tabKinds = gapTab ? [...kf].filter(k => ['gaps', 'gap', 'conflict'].includes(k)) : [];
-    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size);
+    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size + (kdate !== 'any' ? 1 : 0));
     $('kfMenu').innerHTML = (html || '<p class="lfitem" style="cursor:default;color:var(--muted)">Nothing to filter here.</p>') +
       (active && fview === 'main' ? '<button type="button" class="lfclear" data-kfclear>Clear all</button>' : '');
     $('kfActive').hidden = !active;
@@ -5280,7 +5564,8 @@ function prioIc(p, cls) {
       (isN ? '' : [...ktags].map(id => { const n = id === 'none' ? 'No tag' : tagOf(id).name; return '<span class="lfchip">' + esc(n) + '<button type="button" data-untag="' + id + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
         [...ksrc].map(k => { const n = SRC_KINDS.find(x => x[0] === k)[1]; return '<span class="lfchip">' + n + '<button type="button" data-unsrcf="' + k + '" aria-label="Remove ' + n + '">×</button></span>'; }).join('') +
         [...kasn].map(k => { const n = ({ me: 'Mine', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
-        [...kprio].sort((a, b) => b - a).map(lv => '<span class="lfchip">' + PRIO_NAMES[lv] + '<button type="button" data-unpriof="' + lv + '" aria-label="Remove ' + PRIO_NAMES[lv] + '">×</button></span>').join('')) +
+        [...kprio].sort((a, b) => b - a).map(lv => '<span class="lfchip">' + PRIO_NAMES[lv] + '<button type="button" data-unpriof="' + lv + '" aria-label="Remove ' + PRIO_NAMES[lv] + '">×</button></span>').join('') +
+        (kdate !== 'any' ? '<span class="lfchip">' + esc(dateLbl(kdate, kdFrom, kdTo)) + '<button type="button" data-undatef aria-label="Remove date filter">×</button></span>' : '')) +
       (active > 1 ? '<button type="button" class="lfreset" data-kfclear>Reset</button>' : '');
     $('kfBtn').classList.toggle('is-on', active > 0);
     $('kfBtn').lastChild.textContent = active ? active : ''; $('kfBtn').setAttribute('aria-label', active ? 'Filter, ' + active + ' on' : 'Filter');
@@ -5304,12 +5589,13 @@ function prioIc(p, cls) {
     else if (i.rejects && i.status === 'open') b += '<span class="badge badge--info">Redrafted</span>';
     // more than two tags: the first one and "+N", the rest on hover, so the row stays one line
     // one badge: stacked colour circles, the first tag's name, +N for the rest (names on hover)
-    if (ts.length) b += '<span class="badge badge--tag badge--tags" tabindex="0" aria-label="Tags: ' + esc(ts.map(t => t.name).join(', ')) + '" data-tagtip="' + esc(JSON.stringify(ts.map(t => [t.name, tagColor(t)]))) + '">' + tagStack(ts) + esc(ts[0].name) + (ts.length > 1 ? '<em>+' + (ts.length - 1) + '</em>' : '') + '</span>';
+    if (ts.length) b += '<span class="badge badge--tag badge--tags" tabindex="0" aria-label="Tags: ' + esc(ts.map(t => t.name).join(', ')) + '" data-tagtip="' + esc(JSON.stringify(ts.map(t => [t.name, tagColor(t)]))) + '">' + tagStack(ts) + '<span class="badge__nm">' + esc(ts[0].name) + (ts.length > 1 ? '<em>+' + (ts.length - 1) + '</em>' : '') + '</span></span>';
     return b;
   }
   const sel = (id) => id === ksel ? ' is-sel' : '';
   // source count on a row; hover or focus says what the number is
-  const kSrc = (n, what, id) => { const t = plural(n, 'source') + ': ' + what + '. Open them'; return '<span class="srcb ksrcb" tabindex="0" role="button" data-srcof="' + id + '" aria-label="' + esc(t) + '"><svg class="srcic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>' + n + '</span>'; };
+  const docN = (i) => { const s = i.sources || []; return s.length ? new Set(s.map(x => (ORIGIN[x.origin] || x.origin) + '|' + x.title)).size : i.src; };
+  const kSrc = (n, what, id) => { const t = plural(n, 'document') + ': ' + what + '. Open them'; return '<span class="srcb ksrcb" tabindex="0" role="button" data-srcof="' + id + '" aria-label="' + esc(t) + '"><svg class="srcic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>' + n + '</span>'; };
   // a rejected draft is rewritten with the reviewer's note: spinner on its row and in the detail, then a toast
   function rewrite(ids) {
     ids.forEach(id => { rewIds.add(id); change(BY[id], { redrafting: true, rejecting: true }); });
@@ -5355,11 +5641,32 @@ function prioIc(p, cls) {
     const req = e.target.value === 'Something else'; t.placeholder = req ? 'What’s wrong with it? (required)' : 'What should change? (optional)'; t.setAttribute('aria-required', String(req)); if (!req) t.classList.remove('is-err');
   });
   document.addEventListener('input', (e) => { if (e.target.classList && e.target.classList.contains('is-err') && e.target.value.trim()) e.target.classList.remove('is-err'); });
+  // a draft's steps, oldest first, for the row time and the timeline (seed drafts get stable times; your actions keep theirs)
+  function evsOf(i) {
+    const n = Math.max(0, ITEMS.indexOf(i)), h = tsHash(i.id), E = [], at = i.at ? new Date(i.at) : null;
+    const made = at && !isNaN(at) ? new Date(at - (3 + h % 30) * 36e5 - (h % 59) * 6e4) : new Date(Date.now() - (n * 4 + 6 + h % 17) * 6e4 - (h % 53) * 1e3);
+    const found = new Date(made - (20 + h % 160) * 6e4 - (h % 41) * 1e3);
+    if (i.fromGap) E.push({ k: 'found', t: found, what: 'Added from a gap', who: 'You' });
+    else if (i.fromYou) E.push({ k: 'found', t: found, what: 'Question added', who: 'You' });
+    else E.push({ k: 'found', t: found, what: 'Question found', who: 'Question finder', note: askedOf(i) > 1 ? 'Asked ' + askedOf(i) + ' times' : 'In your documents' });
+    if (i.kind === 'human') E.push({ k: 'human', t: made, what: 'Needs an answer', who: 'lojo', note: 'Nothing in your documents answers it' });
+    else if (i.draft || i.answer) E.push({ k: 'draft', t: made, what: 'Drafted', who: 'Draft writer', note: plural(i.src || 0, 'document') });
+    const rv = reviewerOf(i);
+    if (i.assignedAt) E.push({ k: 'assign', t: new Date(i.assignedAt), what: 'Assigned to ' + i.assigned, who: 'You' });
+    else if (rv && (i.status === 'open' || i.status === 'human')) E.push({ k: 'assign', t: new Date(+made + (1 + h % 4) * 6e4), what: 'Assigned to ' + rv, who: 'lojo', note: 'Suggested reviewer' });
+    (i.whys || []).forEach((why, k) => { const t = new Date((i.whyAt || [])[k] || +made + (k + 1) * 36e5);
+      E.push({ k: 'reject', t, what: 'Rejected', who: 'You', note: why });
+      if (k < 2 && (k < i.whys.length - 1 || i.redrafted)) E.push({ k: 'rewrite', t: new Date(+t + 2 * 6e4 + 14e3), what: 'Rewritten', who: 'Draft writer', note: 'redraft ' + (k + 1) + ' of 2' }); });
+    if ((i.whys || []).length > 2 && i.status === 'human') E.push({ k: 'human', t: new Date(+new Date(i.whyAt[2] || made) + 1e3), what: 'Left for a human answer', who: 'lojo', note: 'Rejected three times' });
+    if (i.status === 'out') E.push({ k: 'out', t: new Date(i.outAt || Date.now()), what: 'Left out', who: 'You', note: i.outNote || '' });
+    if (i.status === 'approved' && at && !isNaN(at)) E.push({ k: i.edited ? 'edit' : 'approve', t: at, what: i.edited ? 'Edited and approved' : 'Approved', who: i.kind === 'approved' ? 'Sadaf Farman' : 'You' });
+    return E.sort((a, b) => a.t - b.t);
+  }
   function rowHtml(i) {
     const side = i.status !== 'human';
-    return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + (i.status === 'out' ? ' is-leftout' : '') + '" data-id="' + i.id + '" tabindex="0">' + rowAv(i.gap ? 'gap' : 'question') +
-      '<b>' + (i.fresh && !i.redrafting ? '<i class="kfresh" title="New draft, not opened yet" aria-label="New draft"></i>' : '') + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + badges(i) + '</span>' +
-      (side ? '<span class="rside">' + (((i.fromGap || i.fromYou) && !i.draft) || i.redrafting ? '<span class="spin" style="width:20px;height:20px"' + (i.redrafting ? ' title="lojo is rewriting it" aria-label="Rewriting"' : '') + '></span>' : kSrc(i.src, 'the documents this draft is based on', i.id)) + rowWho(reviewerOf(i)) + '</span>' : '') + '</li>';
+    return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + (i.status === 'out' ? ' is-leftout' : '') + '" data-id="' + i.id + '" tabindex="0">' + rowLead(reviewerOf(i)) +
+      '<b>' + (i.fresh && !i.redrafting ? '<i class="kfresh" title="New draft, not opened yet" aria-label="New draft"></i>' : '') + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + badges(i) + '</span>' + rowSub(evsOf(i), '') +
+      (side ? '<span class="rside">' + (((i.fromGap || i.fromYou) && !i.draft) || i.redrafting ? '<span class="spin" style="width:16px;height:16px"' + (i.redrafting ? ' title="lojo is rewriting it" aria-label="Rewriting"' : '') + '></span>' : i.src ? kSrc(docN(i), 'the documents this draft is based on', i.id) : '') + '</span>' : '') + '</li>';
   }
   const QST = { 'Draft in review': 'rev', 'Drafting': 'drafting', 'Nothing answers it yet': 'none', 'Failed': 'failed', 'retrying': 'drafting', 'Answered': 'done', 'Left out': 'out' };
   const qStateLabel = (q) => q.state === 'retrying' ? 'Drafting again' : q.state;
@@ -5466,6 +5773,7 @@ function prioIc(p, cls) {
       setTimeout(() => { ids.forEach(id => change(BY[id], { redrafting: false, redrafted: true })); draw(); toast(fmt(ids.length) + ' new draft' + (ids.length === 1 ? '' : 's') + ' ready. Check them before you approve.'); }, 2200); },
   };
   function draw() {
+    if (!kPosRaf) kPosRaf = requestAnimationFrame(kPos);   // the pill shows the rows on screen after every redraw
     [...ktags].forEach(id => { if (id !== 'none' && !tagOf(id)) ktags.delete(id); });
     if (!S.tags.length) ktags.clear();
     syncTag();
@@ -5528,7 +5836,7 @@ function prioIc(p, cls) {
       const groups = [['New questions', fresh.length], ['Questions', ql.length], ['Gaps', gl.length], ['Not written yet', fl.length], [qMode() ? 'Relies on a gap' : ktab === 'human' ? 'Waiting for an answer' : 'Drafts', dl.length]];
       const heads = groups.filter(g => g[1]).length > 1, starts = {};
       groups.reduce((at, [l, n]) => { if (n) starts[at] = [l, n]; return at + n; }, 0);
-      $('kListN').textContent = fmt(list.length) + ' ' + (qMode() && !gl.length && !dl.length ? (list.length === 1 ? 'question' : 'questions') : ktab === 'open' ? (list.length === 1 ? 'item' : 'items') : ktab === 'approved' ? 'approved' : (list.length === 1 ? 'question' : 'questions'));
+      $('kListN').textContent = (list.length > shown ? fmt(shown) + ' of ' : '') + fmt(list.length) + ' ' + (qMode() && !gl.length && !dl.length ? (list.length === 1 ? 'question' : 'questions') : ktab === 'open' ? (list.length === 1 ? 'item' : 'items') : ktab === 'approved' ? 'approved' : (list.length === 1 ? 'question' : 'questions'));
       html = list.slice(0, shown).map((x, n) =>
         (heads && starts[n] ? '<li class="lgrp" aria-hidden="true">' + starts[n][0] + '<em>' + fmt(starts[n][1]) + '</em></li>' : '') +
         (x.g ? needHtml(['gap', x.g]) : x.fq ? needHtml(['failed', x.fq]) : x.qq ? qCard(x.qq) : rowHtml(x))).join('') +
@@ -5537,7 +5845,10 @@ function prioIc(p, cls) {
         // infinite scroll: the next 50 load as you near the end
         // a live count while you scroll, then the loading row with the next range
         // the very end of a long list
-        (list.length > PAGE && list.length <= shown ? '<li class="kcount is-end" aria-hidden="true"><span>All <b>' + fmt(list.length) + '</b> shown</span></li>' : '') +
+        (list.length > PAGE ? '<li class="kcount kcount--nav"><span><button type="button" class="kcount__a" data-kjump="top" aria-label="Go to the top" title="Go to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>' +
+          (kgoto ? '<label class="kcount__go">Go to <input type="number" id="kGoto" min="1" max="' + list.length + '" placeholder="#" aria-label="Go to number, 1 to ' + list.length + '"> of <b>' + fmt(list.length) + '</b></label>'
+            : '<button type="button" class="kcount__n" data-kjump="num" title="Jump to a number">Showing <b class="kc__pos">1–' + fmt(Math.min(shown, list.length)) + '</b> of <b>' + fmt(list.length) + '</b></button>') +
+          '<button type="button" class="kcount__a" data-kjump="end" aria-label="Go to the end" title="Go to the end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></span></li>' : '') +
         (list.length > shown ? '<li class="kmore kmore--auto kbatch" aria-live="polite"><span class="kbatch__ring" aria-hidden="true"></span>Loading ' + fmt(shown + 1) + '–' + fmt(Math.min(shown + PAGE, list.length)) + '</li>' : '');
     }
     // To review: how many are being rewritten, and a way to see just those (and the ones just rewritten)
@@ -5950,9 +6261,9 @@ function prioIc(p, cls) {
     if (i.fresh && !i.redrafting) { change(i, { fresh: false }); const d = document.querySelector('#kItems .item[data-id="' + i.id + '"] .kfresh'); if (d) d.remove(); const l = document.querySelector('#kItems .krew'); if (l) l.outerHTML = rewLine(); }
     // top row: badges on the left, the tag in the right corner
     let h = '<div class="khead"><div class="meta">' + (badges(i, true) || '<span class="badge badge--muted">Question</span>') + '</div>' +
-      ((i.sources || []).length ? '<button type="button" class="ksrcbtn" data-srcs title="Sources: open the list" aria-label="' + plural(i.sources.length, 'source') + '. Open the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg><span>' + i.sources.length + '</span></button>' : '') +
+      ((i.sources || []).length ? '<button type="button" class="ksrcbtn" data-srcs title="Documents: open the list" aria-label="' + plural(docN(i), 'document') + '. Open the list"><svg class="srcic ksrcbtn__ic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>' + docN(i) + '</span></button>' : '') +
       ((i.answer || i.draft) && !isEditing() && mode !== 'writetr' ? langPicker(i, i.status === 'approved' ? i.answer : i.draft) : '') +
-      (i.status !== 'approved' ? prioPicker(i) : '') + tagPicker(i) + (i.status === 'open' || i.status === 'human' ? assignPicker(i) : '') + '</div>' +
+      (i.status !== 'approved' ? prioPicker(i) : '') + tagPicker(i) + (TL[i.id] = evsOf(i), tlBtn(i.id)) + (i.status === 'open' || i.status === 'human' ? assignPicker(i) : '') + '</div>' +
       '<h2>' + esc(i.q) + (i.status !== 'approved' ? (aiArea(i.q), prioLine(prioOf(i), i._p)) : '') + '</h2>' +
       (i.gap && i.status === 'open' ? '<p class="kgap">🧩 The draft says your documents don’t cover part of this question. Add a source, or edit the answer yourself.</p>' : '');
     if (mode === 'writetr' && klang !== 'en') {
@@ -5967,7 +6278,7 @@ function prioIc(p, cls) {
     if (i.status === 'approved') {
       h += (isEditing() ? '<p class="seclbl">Editing the approved answer</p>' + editor(i, i.answer, 'Write the answer customers will get')
           : i.answer ? shownAnswer(i, 'Approved answer' + (i.at ? ' <span class="kwhen">· ' + when(i.at) + '</span>' : ''), i.answer) + attStrip(i.att, i.std, false)
-          : '<p class="seclbl">Approved answer</p><div class="kpend">Draft answer with ' + plural(i.src, 'source') + ' — approved here in the prototype.</div>') +
+          : '<p class="seclbl">Approved answer</p><div class="kpend">Draft answer with ' + plural(i.src, 'document') + ' — approved here in the prototype.</div>') +
         sopLine(i) + sourcesHtml(i, i.answer) + (isEditing() ? '' : histHtml(i)) +
         foot(isEditing() ? editFoot('Update') :
           '<div class="kact kacts"><button class="btn btn--primary btn--sm" data-a="write" type="button" title="Edit answer (E)">Edit answer <kbd>E</kbd></button>' +
@@ -6076,14 +6387,23 @@ function prioIc(p, cls) {
   document.body.appendChild(pop);
   let popFor = null, popT = 0;
   const srcList = (id) => { const i = BY[id]; if (i) return (i.sources || []).map(s => [ORIGIN[s.origin] || s.origin, s.title]); const x = NBY[id]; return x ? x.sources.map(s => [s.origin, s.name]) : []; };
+  const POP_IC = {
+    notion: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 16.5v-9l6 9v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    website: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    uploaded: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>' };
   function showPop(b) {
     clearTimeout(popT);
     const id = b.dataset.srcof, list = srcList(id), failed = !!NBY[id];
     popFor = id;
-    pop.innerHTML = '<p class="ksrcpop__h">' + plural(list.length, 'source') + (failed ? ' lojo tried' : '') + '</p>' +
-      '<ol>' + list.slice(0, 5).map(([o, t], n) => '<li><span class="kn">' + (n + 1) + '</span><span><b>' + esc(t) + '</b><em>' + esc(o) + '</em></span></li>').join('') + '</ol>' +
-      (list.length > 5 ? '<p class="ksrcpop__more">+' + (list.length - 5) + ' more</p>' : '') +
-      '<button type="button" class="ksrcpop__go" data-go="' + id + '">View sources<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';
+    // grouped by where they come from: Notion, Website, Uploaded…
+    const groups = []; list.forEach(([o, t]) => { let g = groups.find(x => x.o === o); if (!g) groups.push(g = { o, l: [] }); if (!g.l.includes(t)) g.l.push(t); });
+    const nd = groups.reduce((a, g) => a + g.l.length, 0);
+    let left = 6;
+    pop.innerHTML = '<p class="ksrcpop__h">' + (failed ? plural(nd, 'document') + ' lojo tried' : docsFrom(nd, groups.map(g => g.o))) + '</p>' +
+      groups.map(g => { const show = g.l.slice(0, Math.max(0, left)); left -= show.length;
+        return '<section class="ksrcg2"><p class="ksrcg2__h"><span class="ksrcg2__ic ksrcg2__ic--' + esc(String(g.o).toLowerCase()) + '">' + (POP_IC[String(g.o).toLowerCase()] || POP_IC.uploaded) + '</span>' + esc(g.o) + '<em>' + g.l.length + '</em></p>' +
+          (show.length ? '<ul>' + show.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') + (g.l.length > show.length ? '<p class="ksrcpop__more">+' + (g.l.length - show.length) + ' more</p>' : '') + '</section>'; }).join('') +
+      '<button type="button" class="ksrcpop__go" data-go="' + id + '">View documents<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';
     pop.hidden = false;
     // to the left of the count, kept inside the window
     const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
@@ -6138,7 +6458,7 @@ function prioIc(p, cls) {
     const N = i.sources.length, docs = new Set(i.sources.map(s => s.title + '|' + s.origin)).size;
     const miss = missingRefs(i, (i.status === 'approved' ? i.answer : i.draft) || '');
     drw.querySelector('.kdrw__p').innerHTML =
-      '<header class="kdrw__h"><b id="kdrwT">Sources</b><span class="kdrw__c">' + plural(N, 'source') + ' · ' + plural(docs, 'document') + '</span><span class="spacer"></span>' +
+      '<header class="kdrw__h"><b id="kdrwT">Sources</b><span class="kdrw__c">' + docsFrom(docs, [...new Set(i.sources.map(s => ORIGIN[s.origin] || s.origin))]) + (N > docs ? ' · ' + N + ' passages' : '') + '</span><span class="spacer"></span>' +
       '<button type="button" class="kdrw__nb" data-drw="close" aria-label="Close">×</button></header>' +
       '<div class="kdrw__b"><p class="seclbl">For the question</p><p class="kdrw__qq" style="margin-bottom:18px">' + esc(i.q) + '</p>' +
       (miss.length ? '<p class="kmiss">The answer also cites source' + (miss.length > 1 ? 's ' + miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : ' ' + miss[0]) + ', which lojo didn’t include.</p>' : '') +
@@ -6220,9 +6540,10 @@ function prioIc(p, cls) {
     const ut = e.target.closest('[data-untag]'); if (ut) { ut.dataset.untag ? ktags.delete(ut.dataset.untag) : ktags.clear(); syncTag(); ksel = null; shown = PAGE; draw(); return; }
     const us = e.target.closest('[data-unsrcf]'); if (us) { ksrc.delete(us.dataset.unsrcf); ksel = null; shown = PAGE; draw(); return; }
     const ua = e.target.closest('[data-unasnf]'); if (ua) { kasn.delete(ua.dataset.unasnf); ksel = null; shown = PAGE; draw(); return; }
+    if (e.target.closest('[data-undatef]')) { kdate = 'any'; kdFrom = kdTo = ''; ksel = null; shown = PAGE; draw(); return; }
     const up = e.target.closest('[data-unpriof]'); if (up) { kprio.delete(+up.dataset.unpriof); ksel = null; shown = PAGE; draw(); return; }
     const un = e.target.closest('[data-unkind]'); if (un) { kf.delete(un.dataset.unkind); if (un.dataset.unkind === 'question') qf = 'all'; ksel = null; shown = PAGE; draw(); return; }
-    if (e.target.closest('[data-kfclear]')) { kf.clear(); if (gapTab) ['gaps', 'gap', 'conflict'].forEach(k => kf.add(k)); ktags.clear(); ksrc.clear(); kprio.clear(); kasn.clear(); syncTag(); qf = 'all'; ksel = null; shown = PAGE; draw(); return; }
+    if (e.target.closest('[data-kfclear]')) { kf.clear(); if (gapTab) ['gaps', 'gap', 'conflict'].forEach(k => kf.add(k)); ktags.clear(); ksrc.clear(); kprio.clear(); kasn.clear(); kdate = 'any'; kdFrom = kdTo = ''; syncTag(); qf = 'all'; ksel = null; shown = PAGE; draw(); return; }
     if (e.target.closest('#kfMenu')) return;
     const sb = e.target.closest('.ksrcb'); if (sb) { goSources(sb.dataset.srcof); return; }
     const so2 = e.target.closest('[data-src]'); if (so2) { openSource(+so2.dataset.src, so2); return; }
@@ -6351,6 +6672,9 @@ function prioIc(p, cls) {
     if (sf) { sf.checked ? ksrc.add(sf.dataset.srcf) : ksrc.delete(sf.dataset.srcf); ksel = null; shown = PAGE; draw(); return; }
     const af = e.target.closest('[data-asnf]');
     if (af) { af.checked ? kasn.add(af.dataset.asnf) : kasn.delete(af.dataset.asnf); ksel = null; shown = PAGE; draw(); return; }
+    const dfr = e.target.closest('[data-datef]');
+    if (dfr) { kdate = dfr.dataset.datef; ksel = null; shown = PAGE; draw(); if (kdate === 'custom') { const f = $('kdFrom'); if (f) f.focus(); } return; }
+    if (e.target.id === 'kdFrom' || e.target.id === 'kdTo') { kdFrom = $('kdFrom').value; kdTo = $('kdTo').value; ksel = null; shown = PAGE; draw(); return; }
     const pf = e.target.closest('[data-priof]');
     if (pf) { pf.checked ? kprio.add(+pf.dataset.priof) : kprio.delete(+pf.dataset.priof); ksel = null; shown = PAGE; draw(); return; }
     const tc = e.target.closest('[data-tagc]');
@@ -6469,7 +6793,7 @@ function prioIc(p, cls) {
       change(i, { sop: name, sopStep: step }); mode = null; draw(); toast('Linked to ' + name + ', step ' + step);
     } else if (e.target.id === 'kLeave') {
       const nx = nextAfter(i);
-      change(i, { status: 'out', outNote: $('kLeaveWhy').value.trim() || undefined });
+      change(i, { status: 'out', outAt: new Date().toISOString(), outNote: $('kLeaveWhy').value.trim() || undefined });
       const lq = questionOf(i); if (lq) qset(lq, { state: 'Left out', outNote: i.outNote });   // listed under Questions → Left out
       ksel = nx; mode = null; draw();
       toastUndo('Left out · find it under Left out', () => { change(i, { status: 'open', outNote: undefined }); if (lq) qset(lq, { state: 'Draft in review', outNote: undefined }); ksel = i.id; draw(); toast('Brought back'); });
@@ -6711,7 +7035,9 @@ function renderOQ() {
     ((q.docs || []).length ? '<p class="seclbl">Found in</p><ul class="kqsrc kqsrc--full">' + q.docs.map(d => '<li>' + esc(docShort(d)) + '</li>').join('') + '</ul>' : '') +
     (act ? '<div class="acts">' + act + '</div>' : '');
 }
-const nsrc = (n) => n === 1 ? '1 source' : n + ' sources';
+const nsrc = (n) => n === 1 ? '1 document' : n + ' documents';
+// a draft is based on documents; a source is where they come from (Notion, Website, Uploaded)
+const docsFrom = (nd, origins) => { const d = nd === 1 ? ' document' : ' documents'; if (origins.length !== 1) return nd + d + ' from ' + origins.length + ' sources'; const o = String(origins[0]); return /^upload/i.test(o) ? nd + ' uploaded' + d : nd + d + ' from ' + o; };
 // a small avatar at the start of each row says what it is
 // questions: the lojo cloud with a ? inside; gaps: the same cloud with a dashed outline (something missing)
 const ROW_ICON = { question: ['<svg class="rav__cl" viewBox="0 -8.57 90.71 90.71" aria-hidden="true"><path d="M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68Z" class="rav__fill"/><text x="45.4" y="51" text-anchor="middle">?</text></svg>', 'Question'], gap: ['<svg class="rav__cl" viewBox="-3 -11.57 96.71 96.71" aria-hidden="true"><path d="M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68Z" class="rav__dash"/><path class="rav__eye" d="M65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.440,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z"/></svg>', 'Gap'], failed: ['⚠️', 'Draft failed'] };
@@ -6728,8 +7054,8 @@ function badges(r, inList) {
   if (ST.sopLinks[r.id]) b += '<span class="badge badge--sop" title="Linked to ' + ST.sopLinks[r.id].sop + '">SOP</span>';
   // tags: up to two, then "+N"
   const tg = inList ? oTagsOf(r).map(oTagName).filter(Boolean) : [];   // the header has its own tag picker
-  if (tg.length > 2) b += '<span class="badge badge--tag">' + esc(tg[0]) + '</span><span class="badge badge--tag badge--more" title="' + esc(tg.slice(1).join(', ')) + '">+' + (tg.length - 1) + '</span>';
-  else tg.forEach(t => { b += '<span class="badge badge--tag">' + esc(t) + '</span>'; });
+  const tgo = inList ? oTagsOf(r).map(id => O_TAGS.find(t => t.id === id)).filter(Boolean).map(t => ({ name: t.name, color: TAG_COLORS[O_TAGS.indexOf(t) % TAG_COLORS.length][0] })) : [];
+  if (tgo.length) b += '<span class="badge badge--tag badge--tags" tabindex="0" aria-label="Tags: ' + esc(tg.join(', ')) + '" data-tagtip="' + esc(JSON.stringify(tgo.map(t => [t.name, tagColor(t)]))) + '">' + tagStack(tgo) + '<span class="badge__nm">' + esc(tg[0]) + (tg.length > 1 ? '<em>+' + (tg.length - 1) + '</em>' : '') + '</span></span>';
   const asg = (ST.assigned || {})[r.id]; if (false) b += '<span class="badge badge--asg" title="Asked ' + esc(asg) + ' to review it"><i aria-hidden="true">' + ((n) => String(n).split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase())(asg) + '</i>' + esc(asg.split(' ')[0]) + '</span>';
   return b;
 }
@@ -6795,8 +7121,8 @@ function renderList() {
   const oq = tab === 'final' ? ownQs() : [];
   if (osel && !oq.some(q => q.id === osel)) { osel = null; owrite = false; }
   if (tab === 'final' && !list.length && !osel && oq.length) osel = oq[0].id;
-  const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + rowAv(isGap(r) ? 'gap' : 'question') + '' +
-    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + srcBadge(r.src.length) + (decision(r).status === 'pending' ? rowWho((ST.assigned || {})[r.id]) : '') + '</span></li>');
+  const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + rowLead((ST.assigned || {})[r.id]) + '' +
+    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + srcBadge(r.src.length) + '</span>' + rowSub(oEvs(r), '') + '</li>');
   rows.splice(Math.min(3, rows.length), 0, fhtml);
   drafting.slice().reverse().forEach(q => rows.unshift('<li class="item has-av has-side is-drafting" aria-busy="true">' + rowAv('question') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--fromgap">' + (q.gap ? 'From gap' : 'From you') + '</span></span><span class="rside"><span class="spin" style="width:10px;height:10px"></span> Drafting…</span></li>'));
   // questions no source answers: only a person can write these
@@ -6924,6 +7250,18 @@ function renderAddQ() {
     '<form id="oAddF" class="reject" style="display:grid;gap:8px"><label class="seclbl" for="oAddT" style="margin:0">Question</label><textarea class="text" id="oAddT" style="min-height:90px" placeholder="For example: Do you cover dental cleaning?"></textarea></form>' +
     '<div class="acts"><button class="btn btn--primary" type="submit" form="oAddF">Add question</button><button class="btn btn--ghost" type="button" data-oadd="cancel">Cancel</button></div>';
 }
+// Oslo drafts: their steps, for the row time and the timeline
+function oEvs(r) {
+  const n = Math.max(0, DRAFTS.indexOf(r)), h = tsHash(r.id), d = decision(r), E = [];
+  const made = new Date(Date.now() - (n * 41 + 9 + h % 23) * 6e4 - (h % 47) * 1e3);
+  E.push({ k: 'found', t: new Date(made - (25 + h % 140) * 6e4), what: 'Question found', who: 'Question finder', note: 'In your documents' });
+  E.push({ k: 'draft', t: made, what: 'Drafted', who: 'Draft writer', note: tlN((r.src || []).length, 'document') });
+  const who = (ST.assigned || {})[r.id]; if (who) E.push({ k: 'assign', t: new Date(+made + (2 + h % 5) * 6e4), what: 'Assigned to ' + who, who: 'lojo' });
+  if (d.redrafted) E.push({ k: 'rewrite', t: new Date(d.rts || +made + 36e5), what: 'Rewritten', who: 'Draft writer', note: d.reason || '' });
+  if (d.status === 'final') E.push({ k: 'human', t: new Date(d.ts || +made + 2 * 36e5), what: d.own ? 'You chose to write it' : 'Sent to a person', who: d.own ? 'You' : 'lojo', note: d.reason || '' });
+  if (d.status === 'approved') E.push({ k: d.edited ? 'edit' : 'approve', t: new Date(d.ts || +made + (1 + h % 5) * 36e5), what: d.edited ? 'Edited and approved' : 'Approved', who: d.by || 'You' });
+  return E.sort((a, b) => a.t - b.t);
+}
 function renderDetail() {
   $('items').classList.toggle('is-adding', oAdd);
   if (oAdd) return renderAddQ();
@@ -6937,7 +7275,8 @@ function renderDetail() {
   if (!r) { $('detail').innerHTML = '<div class="empty"><b>Nothing to review. The loop is running.</b>Approved answers are in the store; try them in Ask lojot.</div>'; return; }
   const d = decision(r), ans = answerOf(r);
   $('detail').classList.toggle('is-approved', d.status === 'approved');
-  let h = '<div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">' + badges(r) + '</div><h2>' + esc(Q(r)) + (d.status === 'pending' ? ((window.DRAPEWELL_ON || aiArea(Q(r))), prioLine(oPrioNow(r), oPrio(r))) : '') + '</h2>';
+  TL[r.id] = oEvs(r);
+  let h = '<div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">' + badges(r) + tlBtn(r.id) + '</div><h2>' + esc(Q(r)) + (d.status === 'pending' ? ((window.DRAPEWELL_ON || aiArea(Q(r))), prioLine(oPrioNow(r), oPrio(r))) : '') + '</h2>';
   const other = ST.others && ST.others[r.id], gs = gapsOf(r);
   // the answer relies on something the documents never explain: check it before approving
   if (gs.length && d.status !== 'approved') h += '<div class="gapnote">' + gs.map(g => '<div class="g' + (g.id === HL_GAP ? ' is-hl' : '') + '"><div><b>' + (g.id === HL_GAP ? 'From Insights · ' : 'Relies on a gap · ') + esc(g.term) + '.</b>' + esc(g.why) + ' Check this answer doesn’t rely on it.' +
@@ -7768,7 +8107,7 @@ function frameDetail() {
   const cr = DRAFTS.find(x => x.id === sel), live = cr && !fsel && !osel && tab !== 'needs' && decision(cr).status === 'pending' && body.querySelector('[data-osrcn], .acts');
   const mrow = body.querySelector(':scope > .meta');
   if (live) (mrow || d).insertAdjacentHTML('beforeend', '<div class="kcorner' + (mrow ? ' kcorner--row' : '') + '">' + oPrioPicker(cr) + '<span class="kcorner__src"></span>' + oTagPicker(cr) + oAssignPicker(cr) + '</div>');
-  if (sl) (live ? (mrow || d).querySelector('.kcorner__src') : d).insertAdjacentHTML(live ? 'afterend' : 'beforeend', '<button type="button" class="ksrcbtn ksrcbtn--corner" data-osrcs title="Sources: open the list" aria-label="' + n + ' source' + (n === 1 ? '' : 's') + '. Open the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg><span>' + n + '</span></button>');
+  if (sl) (live ? (mrow || d).querySelector('.kcorner__src') : d).insertAdjacentHTML(live ? 'afterend' : 'beforeend', '<button type="button" class="ksrcbtn ksrcbtn--corner" data-osrcs title="Documents: open the list" aria-label="' + n + ' document' + (n === 1 ? '' : 's') + '. Open the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg><span>' + n + '</span></button>');
   d.appendChild(body);
   if (acts.length) { const f = document.createElement('div'); f.className = 'kfoot'; acts.forEach(a => f.appendChild(a)); d.appendChild(f);
     // Link to SOP floats above the action bar instead of opening inside the answer
@@ -8038,7 +8377,7 @@ window.__oBulk = {
   ok: (id) => { const r = DRAFTS.find(x => x.id === id); return !!r && decision(r).status === 'pending'; },
   all: () => DRAFTS.filter(inTab).filter(r => decision(r).status === 'pending').map(r => r.id),
   approve: (ids) => { const today = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
-    ids.forEach(id => { const d = ST.decisions[id] = ST.decisions[id] || { status: 'pending' }; d.status = 'approved'; d.at = today; }); sel = null; save(); render(); },
+    ids.forEach(id => { const d = ST.decisions[id] = ST.decisions[id] || { status: 'pending' }; d.status = 'approved'; d.at = today; d.ts = Date.now(); }); sel = null; save(); render(); },
   redraft: (ids) => { ids.forEach(id => { const d = ST.decisions[id] = ST.decisions[id] || { status: 'pending' }; d.redrafting = true; }); save(); render();
     setTimeout(() => { ids.forEach(id => { const d = ST.decisions[id], r = DRAFTS.find(x => x.id === id); d.redrafting = false; if (r && r.redraft) d.redrafted = true; }); save(); render(); toast(ids.length + ' new draft' + (ids.length === 1 ? '' : 's') + ' ready. Check them before you approve.'); }, 2200); },
 };
@@ -8140,7 +8479,7 @@ function act(a) {
   const r = DRAFTS.find(x => x.id === sel); if (!r) return;
   const d = ST.decisions[r.id] = ST.decisions[r.id] || { status: 'pending' };
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
-  if (a === 'approve') { d.status = 'approved'; d.at = today; toast('Approved'); mode = 'view'; save(); next(); }
+  if (a === 'approve') { d.status = 'approved'; d.at = today; d.ts = Date.now(); toast('Approved'); mode = 'view'; save(); next(); }
   if (a === 'redraft') {   // resubmit to lojo for drafting
     if (d.redrafting) return; d.redrafting = true; save(); renderDetail(); toast('Sent back to lojo to draft again');
     setTimeout(() => { d.redrafting = false; if (r.redraft) d.redrafted = true; save(); if (sel === r.id) renderDetail(); toast('New draft ready. Check it before you approve.'); }, 1800);

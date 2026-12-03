@@ -374,7 +374,7 @@
     profile: () => {
       const POSITIONS = ['Head of Support Operations', 'Support Team Lead', 'Support Agent', 'Customer Success Manager', 'Knowledge Manager', 'Operations Manager', 'Product Manager', 'Account Executive', 'Sales Manager', 'Engineer'];
       const ME = { 'eric@oslo.com': ['Head of Support Operations', 'Owns the lojo rollout and approves answers.'], 'lena@oslo.com': ['Support Team Lead', 'Reviews drafts in Build every week.'], 'jonas@oslo.com': ['Account Executive', 'Uses Ask lojo before customer calls.'] }[email] || ['', ''];
-      return { title: 'Your profile', html: icon('user') + '<h2>Tell your team who you are</h2><p class="lead">Your position and a short description show on People and next to answers you approve.</p>' +
+      return { title: 'Your profile', html: icon('user') + '<h2>Tell your team who you are</h2><p class="lead">Your position and a short description show on People and next to answers you approve. Both optional.</p>' +
         '<form id="f" class="stack" novalidate><div class="field" id="fp"><label for="pos">Position</label><div class="input"><select id="pos"><option value="">Choose your position</option>' +
         POSITIONS.map(p => '<option' + (p === ME[0] ? ' selected' : '') + '>' + esc(p) + '</option>').join('') + '<option value="other">Other (type your own)</option></select>' +
         '<input id="posOther" autocomplete="organization-title" placeholder="Your position" aria-label="Your position" hidden></div><span class="err">Choose or type your position to continue.</span></div>' +
@@ -384,7 +384,6 @@
           $('pos').onchange = () => { $('fp').classList.remove('has-error'); $('posOther').hidden = $('pos').value !== 'other'; if (!$('posOther').hidden) $('posOther').focus(); };
           $('posOther').oninput = () => $('fp').classList.remove('has-error');
           $('f').onsubmit = (e) => { e.preventDefault(); const other = $('pos').value === 'other', pos = (other ? $('posOther').value : $('pos').value).trim();
-          if (!pos) { $('fp').classList.add('has-error'); (other ? $('posOther') : $('pos')).focus(); return; }
           try { sessionStorage.setItem('lojo-profile', JSON.stringify({ email, title: pos, about: $('about').value.trim() })); } catch (err) {}
           (e.submitter || $('f').querySelector('button')).classList.add('is-loading');
           setTimeout(() => go('loading', '&next=' + encodeURIComponent(P.get('next') || 'dashboard.html')), 600); }; } };
