@@ -81,7 +81,9 @@ OVERVIEW = dict(
   .dt__gauge b{position:absolute;left:0;right:0;bottom:2px;font-family:var(--display);font-weight:700;font-size:1.3rem;color:#A82E45}
   .dt__go{font-style:normal;font-size:1rem;color:var(--muted);transition:transform .15s ease}
   .dt:hover .dt__go{transform:translateX(3px);color:var(--ink)}
-  .dt:hover{box-shadow:0 14px 28px -22px rgba(36,26,20,.5)}
+  .dt{transition:box-shadow .18s ease}
+  .dt:hover{box-shadow:0 0 0 1px rgba(198,60,84,.32),0 18px 26px -16px rgba(198,60,84,.22)!important}
+  .dt:hover .dt__hd{border-bottom-color:rgba(198,60,84,.32)}
   :root[data-theme="dark"] .dt__val{background:rgba(198,60,84,.16);color:#F0A3B2!important}
   :root[data-theme="dark"] .dt__gauge .g-tr{stroke:rgba(255,255,255,.12)}
   :root[data-theme="dark"] .dt__gauge b{color:#F0A3B2}
@@ -3018,7 +3020,7 @@ REVIEW = dict(
   .lhead__add:hover{background:#3a2e27;border-color:#3a2e27}
   .lhead__add:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .lhead__add svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-  .items.is-adding .item.is-sel{background:#F7F7F7;box-shadow:none}
+  .items.is-adding .item.is-sel{background:#F2F2F2;box-shadow:none}
   :root[data-theme="dark"] .items.is-adding .item.is-sel{background:rgba(255,255,255,.04)}
   .lhead{position:relative}
   .kaddpop{position:absolute;top:calc(100% + 2px);right:10px;z-index:30;width:min(360px,calc(100vw - 32px));padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 24px 50px -22px rgba(36,26,20,.45)}
@@ -3955,6 +3957,7 @@ REVIEW = dict(
   .lfdates input{height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;font:500 .8rem var(--body);color:var(--ink);background:var(--panel);min-width:0}
   .lfdates input:focus{outline:none;border-color:var(--ink)}
   .ktagsel{position:relative;flex:none;margin:0}
+  .ktagbtn__nm{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* the draft answer is the main thing: document-like type, a measured line length, clear lists */
   .detail .kstick .answer{max-width:70ch;font-size:.95rem;line-height:1.72;color:var(--ink);letter-spacing:.002em}
   .detail .kstick .answer > :first-child{margin-top:0}
@@ -4291,7 +4294,7 @@ REVIEW = dict(
   #kItems > .item > .rside .srcb .srcic,#items > .item > .rside .srcb .srcic{width:15px;height:15px}
   #kItems > .item > .rside .ksrcb:hover{color:var(--ink)}
   /* the open row */
-  #kItems > .item.is-sel,#items > .item.is-sel,#kItems > .item.is-sel:hover,#items > .item.is-sel:hover{background:#F7F7F7!important;box-shadow:none!important}
+  #kItems > .item.is-sel,#items > .item.is-sel,#kItems > .item.is-sel:hover,#items > .item.is-sel:hover{background:#F2F2F2!important;box-shadow:none!important}
   #kItems > .item:not(.is-sel):hover,#items > .item:not(.is-sel):hover{background:#FAFAFA!important}
   :root[data-theme="dark"] #kItems > .item.is-sel,:root[data-theme="dark"] #items > .item.is-sel{background:rgba(255,255,255,.12)!important}
   .ksrcbtn .ksrcbtn__ic{width:17px;height:17px;fill:none;stroke:none}
@@ -4304,6 +4307,7 @@ REVIEW = dict(
   :root[data-theme="dark"] #kItems > .item > .rav--who:not(.rav--none),:root[data-theme="dark"] #items > .item > .rav--who:not(.rav--none){background:rgba(198,60,84,.22)!important;color:#F29AAB!important}
   #kItems > .item > b,#items > .item > b{grid-column:2!important;grid-row:1!important;min-width:0;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;-webkit-line-clamp:unset}
   #kItems > .item > b .prio,#items > .item > b .prio{vertical-align:-2px}
+  #kItems > .item > b,#items > .item > b,#kItems > .item.is-approved > b,#items > .item.is-approved > b{color:var(--ink,#1A1A1A)!important;font-weight:600!important}
   #kItems > .item > .meta,#items > .item > .meta{grid-column:3!important;grid-row:1!important;display:flex!important;flex-wrap:nowrap;align-items:center;gap:4px;margin:0 0 0 6px!important;max-width:45%;overflow:visible}
   #kItems > .item > .meta > *,#items > .item > .meta > *{margin:0!important}
   #kItems > .item > .rside,#items > .item > .rside{grid-column:4!important;grid-row:1!important;align-self:center!important;padding:0!important;margin-left:-4px;min-width:0;justify-content:center!important}
@@ -4327,7 +4331,7 @@ REVIEW = dict(
   #kItems .item .meta .badge--tags .tdot:nth-child(3),#items .item .meta .badge--tags .tdot:nth-child(3){z-index:1}
   #kItems > .item,#items > .item{--rowbg:#fff}
   #kItems > .item:hover,#items > .item:hover{--rowbg:#FAFAFA}
-  #kItems > .item.is-sel,#items > .item.is-sel{--rowbg:#F7F7F7}
+  #kItems > .item.is-sel,#items > .item.is-sel{--rowbg:#F2F2F2}
   #kItems .item .meta .badge--tags:focus-visible,#items .item .meta .badge--tags:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:6px}
   .tstip{position:fixed;z-index:1000;max-width:280px;padding:8px 11px;border-radius:9px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:500 .74rem/1.45 var(--body);white-space:pre-line;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s;left:-999px;top:-999px}
   .tstip.is-on{opacity:1;transform:none;transition-delay:.15s}
@@ -4490,7 +4494,7 @@ REVIEW = dict(
   .rv > .list.has-tb .items .item{margin:0 0 4px;padding:16px 16px!important;border:0!important;border-radius:16px;background:transparent;box-shadow:none!important;row-gap:8px}
   .rv > .list.has-tb .items .item::before,.rv > .list.has-tb .items .item::after{content:none!important}
   .rv > .list.has-tb .items .item:hover{background:#FCFCFC}
-  .rv > .list.has-tb .items .item.is-sel:hover{background:#F7F7F7!important}
+  .rv > .list.has-tb .items .item.is-sel:hover{background:#F2F2F2!important}
   .rv > .list.has-tb .items .item.is-sel,.kr .rv > .list.has-tb .items .item.is-sel,.wrap > .rv > .list.has-tb .items .item.is-sel,
   .rv > .list.has-tb .items .item.is-sel.is-approved,.wrap > .rv > .list.has-tb .items .item.is-sel.is-approved{background:#FAFAFA!important;box-shadow:none!important}
   .srcb svg.srcic{width:16px;height:16px;fill:none;stroke:none}
@@ -5627,18 +5631,18 @@ function prioIc(p, cls) {
     m.hidden = !open; b.setAttribute('aria-expanded', open); if (open) (m.querySelector('[aria-checked="true"]') || m.querySelector('.kmm__o')).focus(); };
   function tagPicker(i) {
     const ts = tagsOf(i).map(tagOf), t = ts[0] || null, auto = i.tag_set_by !== 'reviewer';
-    const tname = ts.length ? ts[0].name + (ts.length > 1 ? ' +' + (ts.length - 1) : '') : 'No tag';
+    // compact: one tag shows its name, several show their dots and a count; names on hover
+    const tname = ts.length === 1 ? ts[0].name : ts.length ? ts.length + ' tags' : 'Tag', tnames = ts.map(x => x.name).join('\n');
     // a lojo-styled menu (the native one can't be styled): tag + description, ✓ on the current one,
     // "auto" while lojo's pick stands, and a way to Settings → Tags
     const CHECK = '<svg class="ktm__ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
     const opt = (id, name, desc) => { const on = id ? ts.some(x => x.id === id) : !ts.length, tg = id && tagOf(id);
       if (!id) return ts.length ? '<button type="button" class="ktm__o ktm__clear" role="option" aria-selected="false" data-settag=""><span class="ktm__t"><b>Remove all tags</b></span></button>' : '';
       return '<button type="button" class="ktm__o" role="option" aria-selected="' + on + '" data-settag="' + (id || '') + '"><span class="bktags__box bktags__box--' + (on ? 'all' : 'none') + '" aria-hidden="true"></span>' +
-        '<span class="ktm__t"><b>' + (tg ? tagDot(tg) : '') + esc(name) + (isAiTag(tg) ? aiMark() : '') + (on && auto ? '<em class="ktm__auto">auto</em>' : '') + (desc ? '<i class="htip ktm__info" role="note" aria-label="' + esc(desc) + '" data-tip="' + esc(desc) + '">i</i>' : '') + '</b></span></button>'; };
+        '<span class="ktm__t"><b>' + (tg ? tagDot(tg) : '') + esc(name) + (isAiTag(tg) ? aiMark() : '') + (desc ? '<i class="htip ktm__info" role="note" aria-label="' + esc(desc) + '" data-tip="' + esc(desc) + '">i</i>' : '') + '</b></span></button>'; };
     return '<div class="ktagsel">' +
-      '<button type="button" class="ktagbtn" id="kTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tag: ' + esc(t ? t.name : 'No tag') + (auto ? ', picked by lojo' : '') + '" title="' + (auto ? 'Auto: lojo picked this tag by its description. Change it and lojo leaves it alone.' : 'Set by a reviewer') + '">' +
-      (ts.length ? tagStack(ts) : '<span class="ktagbtn__dot" aria-hidden="true"></span>') + '<span>' + esc(tname) + '</span>' + (auto ? '<em class="ktm__auto">auto</em>' : '') +
-      '<svg class="ktagbtn__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
+      '<button type="button" class="ktagbtn" id="kTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(ts.length ? ts.map(x => x.name).join(', ') : 'none') + '" data-ts="' + esc(ts.length ? tnames : 'Add a tag') + '">' +
+      (ts.length ? tagStack(ts) : '<span class="ktagbtn__dot" aria-hidden="true"></span>') + '<span class="ktagbtn__nm">' + esc(tname) + '</span></button>' +
       '<div class="ktagmenu" id="kTagMenu" role="listbox" aria-label="Tags" aria-multiselectable="true" hidden>' +
       '<p class="ktm__h">Tags <span>Pick one or more</span></p>' +
       S.tags.map(x => opt(x.id, x.name, x.description)).join('') + opt(null, 'No tag', '') +
@@ -7977,12 +7981,11 @@ function oAssignPicker(r) {
 const O_TAG_DESC = { ot1: 'Invoices, refunds, chargebacks and payments.', ot2: 'Plans, tiers, SSO, onboarding and limits.', ot3: 'Where data lives, exports and security.', ot4: 'Vet bills and claims.' };
 function oTagPicker(r) {
   const ts = oTagsOf(r), auto = !(ST.otags || {})[r.id], names = ts.map(oTagName).filter(Boolean);
-  const label = names.length ? names[0] + (names.length > 1 ? ' +' + (names.length - 1) : '') : 'No tag';
-  return '<div class="ktagsel"><button type="button" class="ktagbtn" id="oTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(names.join(', ') || 'No tag') + '"><span class="ktagbtn__dot" aria-hidden="true"></span><span>' + esc(label) + '</span>' + (auto && names.length ? '<em class="ktm__auto">auto</em>' : '') +
-    '<svg class="ktagbtn__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
+  const label = names.length === 1 ? names[0] : names.length ? names.length + ' tags' : 'Tag';
+  return '<div class="ktagsel"><button type="button" class="ktagbtn" id="oTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(names.join(', ') || 'none') + '" data-ts="' + esc(names.join('\n') || 'Add a tag') + '"><span class="ktagbtn__dot" aria-hidden="true"></span><span class="ktagbtn__nm">' + esc(label) + '</span></button>' +
     '<div class="ktagmenu" id="oTagMenu" role="listbox" aria-label="Tags" aria-multiselectable="true" hidden><p class="ktm__h">Tags <span>Pick one or more</span></p>' +
     O_TAGS.map(t => { const on = ts.includes(t.id); return '<button type="button" class="ktm__o" role="option" aria-selected="' + on + '" data-osettag="' + t.id + '"><span class="bktags__box bktags__box--' + (on ? 'all' : 'none') + '" aria-hidden="true"></span>' +
-      '<span class="ktm__t"><b>' + esc(t.name) + (on && auto ? '<em class="ktm__auto">auto</em>' : '') + '<i class="htip ktm__info" role="note" aria-label="' + esc(O_TAG_DESC[t.id]) + '" data-tip="' + esc(O_TAG_DESC[t.id]) + '">i</i></b></span></button>'; }).join('') +
+      '<span class="ktm__t"><b>' + esc(t.name) + '<i class="htip ktm__info" role="note" aria-label="' + esc(O_TAG_DESC[t.id]) + '" data-tip="' + esc(O_TAG_DESC[t.id]) + '">i</i></b></span></button>'; }).join('') +
     (ts.length ? '<button type="button" class="ktm__o ktm__clear" role="option" aria-selected="false" data-osettag=""><span class="ktm__t"><b>Remove all tags</b></span></button>' : '') + '</div></div>';
 }
 function oTagMenu(open) { const m = $('oTagMenu'), b = $('oTagBtn'); if (!m) return; m.hidden = !open; b.setAttribute('aria-expanded', open); if (open) (m.querySelector('.ktm__o') || m).focus(); }
@@ -10985,6 +10988,32 @@ READOUT = dict(
   .klib{margin-top:0}
 
   /* Readout ready: a white card with the numbers that matter, and whether the decision is made */
+  .xpop{position:fixed;z-index:80;width:380px;max-width:calc(100vw - 24px);max-height:calc(100vh - 90px);overflow:auto;padding:16px;border-radius:16px;background:var(--panel,#fff);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 24px 48px -16px rgba(20,14,10,.28)}
+  .xpop[hidden]{display:none}
+  .xpop__hd{display:flex;align-items:center;gap:8px;margin:0 2px 12px}
+  .xpop__hd b{flex:1;font-size:.98rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .xpop__x{width:28px;height:28px;border:0;border-radius:8px;background:none;font-size:1.3rem;line-height:1;color:var(--ink);cursor:pointer}
+  .xpop__x:hover{background:var(--bg-soft)}
+  .xpop__call{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:14px;margin-bottom:10px;border-radius:12px;background:var(--bg-soft,#F2F2F2)}
+  .xpop__cic svg{width:20px;height:20px;color:var(--muted)}
+  .xpop__call b{font-size:.9rem}
+  .xpop__call p{margin:4px 0 0;font-size:.8rem;color:var(--muted);line-height:1.4}
+  .xpop__btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .xpop__b{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:8px;background:rgba(0,0,0,.06);font:600 .8rem var(--body);color:var(--ink);cursor:pointer}
+  .xpop__b svg{width:16px;height:16px}
+  .xpop__b:hover{background:rgba(0,0,0,.1)}
+  .xpop__b--dark{background:var(--ink,#1A1A1A);color:var(--panel,#fff)}
+  .xpop__b--dark:hover{background:#000}
+  .xpop__note{font-size:.74rem!important}
+  .xpop__row{display:grid;grid-template-columns:40px 1fr 22px;align-items:center;gap:12px;width:100%;padding:8px;border:0;border-radius:10px;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+  .xpop__row:hover,.xpop__row:focus-visible{outline:none;background:var(--bg-soft,#F2F2F2)}
+  .xpop__ic{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--panel,#fff);box-shadow:inset 0 0 0 1px var(--line,#E8E8E8)}
+  .xpop__ic svg{width:22px;height:22px}
+  .xpop__t{display:grid;min-width:0}
+  .xpop__t b{font-size:.88rem;font-weight:600}
+  .xpop__t small{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .xpop__go svg{width:18px;height:18px;color:var(--ink)}
+  .xpop__sec{margin:8px 8px 2px;font-size:.76rem;font-weight:600;color:var(--muted)}
   .rocard{position:relative;display:flex;align-items:center;gap:16px;margin:0 0 18px;padding:16px 44px 16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.02)}
   .rocard::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--rose)}
   .rocard:hover{text-decoration:none;border-color:rgba(198,60,84,.35);box-shadow:0 12px 26px -20px rgba(198,60,84,.5)}
@@ -11003,7 +11032,10 @@ READOUT = dict(
   @media (max-width:1100px){.rocard__nums{display:none}}
   @media (max-width:700px){.rocard{flex-wrap:wrap}.rocard__go{width:100%;justify-content:center}}
   .nlogo{width:16px;height:16px;flex:none}
-  #kPub{display:inline-flex;align-items:center;gap:7px}
+  #kPub{display:none!important}
+  #kExport{display:inline-flex;align-items:center;gap:6px}
+  #kExport .xup{width:15px;height:15px}
+  .xpop__on{color:#1E7A5C;font-weight:600}
   .nhead{display:flex;align-items:center;gap:10px}.nhead .nlogo{width:22px;height:22px}
 
   .kstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
@@ -11149,6 +11181,34 @@ READOUT = dict(
   .kb{grid-template-columns:360px minmax(0,1fr);gap:14px}
   .klist__h{padding:10px 14px;font-size:.76rem}
   .kitem{padding:10px 12px;gap:4px}
+  /* Knowledge rows match the Inbox: same height, type, hover and selected colours */
+  #klist > .kitem.kr{display:grid!important;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:6px;min-height:64px;padding:16px 16px 16px 14px!important;border-radius:12px;box-shadow:none!important;background:transparent}
+  #klist > .kitem.kr + .kitem.kr{margin-top:2px}
+  #klist > .kitem.kr:not(.is-sel):hover{background:#FAFAFA!important}
+  #klist > .kitem.kr.is-sel{background:#F2F2F2!important}
+  :root[data-theme="dark"] #klist > .kitem.kr:not(.is-sel):hover{background:rgba(255,255,255,.04)!important}
+  :root[data-theme="dark"] #klist > .kitem.kr.is-sel{background:rgba(255,255,255,.07)!important}
+  .kr__st{grid-column:1;grid-row:1/span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+  .kr__st svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .kr__st--pub{background:rgba(30,122,92,.1);color:#1E7A5C}
+  .kr__st--drf{background:#FBEAED;color:#C63C54}
+  .kr__st--rev{background:rgba(196,144,63,.14);color:#9A6A1E}
+  .kr__st--ref{background:var(--bg-soft);color:var(--muted)}
+  #klist > .kitem.kr > b{grid-column:2;grid-row:1;font-size:.88rem!important;font-weight:600!important;color:var(--ink)!important;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .kr__side{grid-column:3;grid-row:1;display:inline-flex;align-items:center;gap:4px;font-size:.78rem;color:#8A8B8E;font-variant-numeric:tabular-nums}
+  .kr__bk{width:15px;height:15px}
+  .kr__sub{grid-column:2/-1;grid-row:2;min-width:0;font:400 .78rem/1.3 var(--body);color:#8A8B8E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kr__sub i{font-style:normal;margin:0 6px}
+  /* detail header like the Inbox: state on the left, grey round chips and icon buttons on the right, a line under it */
+  #kdet .kd__top{display:flex!important;align-items:center;gap:8px;min-height:48px;margin:-4px 0 20px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+  #kdet .kd__state{font-size:.86rem;font-weight:600;color:var(--ink);white-space:nowrap}
+  #kdet .kd__top .chipsrow{display:flex;gap:8px;flex-wrap:nowrap}
+  #kdet .kd__top .kc{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0!important;border-radius:999px;background:#F2F2F2!important;color:var(--ink)!important;font-size:.8rem!important;font-weight:600!important;text-transform:none;letter-spacing:0}
+  #kdet .kd__top .kc svg{width:14px;height:14px}
+  #kdet .kd__top .hbtn{width:32px;height:32px;border-radius:999px;background:#F2F2F2;border:0}
+  #kdet .kd__top .hbtn:hover{background:#EDEAE6}
+  :root[data-theme="dark"] #kdet .kd__top .kc,:root[data-theme="dark"] #kdet .kd__top .hbtn{background:rgba(255,255,255,.08)!important}
+  #kdet > h2{font-size:.95rem;font-weight:700;line-height:1.4;margin:0 0 16px}
   .kitem b{font-size:.84rem}
   .kitem .ex{font-size:.76rem;-webkit-line-clamp:1}
   .kitem .ksrc{display:none}
@@ -11466,8 +11526,15 @@ function render() {
   const list = filtered(all);
   if (!list.some(e => e.id === sel)) sel = list.length ? list[0].id : null;
   $('kcount').textContent = list.length + (ktab === 'Reference' ? ' passage' : ' answer') + (list.length === 1 ? '' : 's') + (TABS.find(x => x[0] === ktab) && ktab !== 'answers' ? ' · ' + TABS.find(x => x[0] === ktab)[1].toLowerCase() : '');
-  $('klist').innerHTML = list.length ? list.map(e => '<li class="kitem' + (e.id === sel ? ' is-sel' : '') + '" data-id="' + e.id + '"><div class="chipsrow">' + stateChip(e.state) + '<span class="kc sp">' + IC.layers + esc(e.space) + '</span><span class="kc">' + IC.shield + e.sens + '</span></div>' +
-    '<b>' + esc(e.title) + '</b><span class="ex">' + esc(e.body.replace(/[#*_>-]/g, '')) + '</span><span class="ksrc">' + IC.doc + esc(e.type) + ' · ' + esc(docShort(e.src[0][0])) + '</span><span class="ft">' + e.src.length + ' source' + (e.src.length === 1 ? '' : 's') + ' · Updated ' + e.at + '</span></li>').join('')
+  // rows read like the Inbox: state mark, one-line title, documents on the right; state · when on the second line
+  const KR_IC = { pub: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg>', drf: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 8.5V12l2.5 1.5"/></svg>', rev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 16.5v.5"/></svg>', '': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h6l4 4v12H8z"/></svg>' };
+  const KR_BOOK = '<svg class="kr__bk" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.25 7.38C3.25 5.35 5.03 3.78 7.05 4.03 8.74 4.24 10 5.68 10 7.38v6.75c0 .5 0 .75-.05.96a1.75 1.75 0 0 1-1.24 1.24c-.21.05-.46.05-.96.05-1 0-1.5 0-1.92-.1a3.5 3.5 0 0 1-2.48-2.48c-.1-.42-.1-.92-.1-1.92zM10 7.38c0-1.7 1.26-3.14 2.95-3.35 2.02-.25 3.8 1.32 3.8 3.35v4.5c0 1 0 1.5-.1 1.92a3.5 3.5 0 0 1-2.48 2.48c-.42.1-.92.1-1.92.1-.5 0-.75 0-.96-.05a1.75 1.75 0 0 1-1.24-1.24c-.05-.21-.05-.46-.05-.96z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  $('klist').innerHTML = list.length ? list.map(e => { const st = STATE_UI[e.state] || ['', ''];
+    return '<li class="kitem kr' + (e.id === sel ? ' is-sel' : '') + '" data-id="' + e.id + '">' +
+      '<span class="kr__st kr__st--' + (st[1] || 'ref') + '" title="' + esc(st[0]) + '">' + KR_IC[st[1]] + '</span>' +
+      '<b>' + esc(e.title) + '</b>' +
+      '<span class="kr__side" title="' + e.src.length + ' document' + (e.src.length === 1 ? '' : 's') + '">' + KR_BOOK + e.src.length + '</span>' +
+      '<span class="kr__sub">' + esc(st[0]) + '<i>·</i>' + esc(e.space) + '<i>·</i>Updated ' + esc(e.at) + '</span></li>'; }).join('')
     : '<li class="kempty">Nothing matches these filters.</li>';
   detail(all.find(e => e.id === sel));
 }// Who can read it: Internal (team, Slack, private keys) or Public (websites and public keys)
@@ -11507,8 +11574,8 @@ function detail(e) {
     .concat(e.state === 'Published' && e.ver > 1 ? [['v' + e.ver + ' · Edited by a person', 'Saved & approved', 'today']] : [])
     .concat(e.state === 'Draft' ? [['Waiting for a person', 'in Build', 'now']] : []) : [['Saved from ' + docShort(e.src[0][0]), e.src[0][1], e.at]];
   $('kdet').innerHTML =
-    '<div class="kd__top"><div class="chipsrow"><span class="kc sp">' + IC.layers + esc(e.space) + '</span><span class="kc">' + IC.shield + e.sens + '</span><span class="kc">' + esc(TOPICS[e.topic] || e.topic) + '</span></div>' +
-      '<span class="spacer"></span>' + (e.kind === 'answer' ? '<button class="hbtn" type="button" data-askq="' + esc(e.title) + '" title="Ask lojo" aria-label="Ask lojo"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></button>' : '') +
+    '<div class="kd__top"><b class="kd__state">' + esc(S[1].replace(/ · v\d+$/, '')) + '</b><span class="spacer"></span><div class="chipsrow"><span class="kc sp">' + IC.layers + esc(e.space) + '</span><span class="kc">' + IC.shield + e.sens + '</span><span class="kc">' + esc(TOPICS[e.topic] || e.topic) + '</span></div>' +
+      (e.kind === 'answer' ? '<button class="hbtn" type="button" data-askq="' + esc(e.title) + '" title="Ask lojo" aria-label="Ask lojo"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></button>' : '') +
       '<button class="hbtn" type="button" data-arch="' + e.id + '" title="Archive" aria-label="Archive"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg></button></div>' +
     '<h2>' + esc(e.title) + '</h2>' +
     '<div class="kstatus ' + S[0] + '"><span class="kstatus__dot"></span><div><b>' + S[1] + '</b><span>' + S[2] + '</span></div>' + S[3] + '</div>' +
@@ -11548,13 +11615,58 @@ $('kdet').addEventListener('click', (ev) => {
 ['kq', 'fSpace', 'fType', 'fTopic'].forEach(id => $(id).addEventListener('input', render));
 // Export: CSV of approved answers
 if (window.LOJO_ROLE === 'viewer') document.querySelectorAll('[data-noviewer]').forEach(x => { x.hidden = true; });
-$('kExport').addEventListener('click', () => {
-  const rows = [['Question', 'Answer', 'Written by', 'Edited', 'Approved by', 'Approved at', 'Sources']].concat(entries().filter(e => e.kind === 'answer' && e.state === 'Published').map(e =>
-    [e.title, e.body, e.human ? 'A person' : 'lojo', e.edited ? 'Yes' : 'No', e.by || 'Eric Ouisse', e.at, e.src.map(([d, l]) => docShort(d) + ' · ' + l).join('; ')]));
-  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'oslo-approved-answers.csv'; a.click();
-  toast('Exported ' + (rows.length - 1) + ' approved answers');
-});
+// Export: a panel under the button, files to download and apps to send to
+function kExportRows() { return entries().filter(e => e.kind === 'answer' && e.state === 'Published'); }
+function kSave(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); }
+const XP_IC = {
+  csv: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#1F8F55"/><path d="M8 8h8M8 12h8M8 16h8M12 8v8" stroke="#fff" stroke-width="1.6"/></svg>',
+  pdf: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="#D93A35"/><text x="12" y="15" text-anchor="middle" font-family="Arial" font-weight="800" font-size="6.6" fill="#fff">PDF</text></svg>',
+  md: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 15v-6l2.5 3 2.5-3v6M16 9v6m-2.2-2.2L16 15l2.2-2.2"/></svg>',
+  json: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#5B4FC4" stroke-width="1.8" stroke-linecap="round"><path d="M9 4c-2 0-2.5 1-2.5 3v2c0 1.5-1 2.5-2 3 1 .5 2 1.5 2 3v2c0 2 .5 3 2.5 3M15 4c2 0 2.5 1 2.5 3v2c0 1.5 1 2.5 2 3-1 .5-2 1.5-2 3v2c0 2-.5 3-2.5 3"/></svg>',
+  gdoc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5z" fill="#4285F4"/><path d="M14.5 2.5V7H19" fill="#A1C2FA"/><path d="M8.5 12h7M8.5 14.5h7M8.5 17h5" stroke="#fff" stroke-width="1.3"/></svg>',
+  people: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3 3-5 6-5s5.4 2 6 5"/><circle cx="16.5" cy="7.5" r="2.5"/><path d="M17 12.5c2.2.3 3.6 1.9 4 4.5"/></svg>',
+  link: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
+  out: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>' };
+function kExportOpen() {
+  let x = $('kXpop');
+  if (x && !x.hidden) { x.hidden = true; $('kExport').setAttribute('aria-expanded', 'false'); return; }
+  if (!x) { x = document.createElement('div'); x.id = 'kXpop'; x.className = 'xpop'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-label', 'Export'); document.body.appendChild(x); x.addEventListener('click', kExportClick); }
+  const n = kExportRows().length, row = (k, ic, t, sub, act) => '<button type="button" class="xpop__row" data-xp="' + k + '"><span class="xpop__ic">' + ic + '</span><span class="xpop__t"><b>' + t + '</b><small>' + sub + '</small></span><span class="xpop__go">' + act + '</span></button>';
+  x.innerHTML = '<div class="xpop__hd"><b>Export ' + n + ' approved answer' + (n === 1 ? '' : 's') + '</b><button type="button" class="xpop__x" data-xp="close" aria-label="Close">×</button></div>' +
+    row('csv', XP_IC.csv, 'CSV', 'Spreadsheet with sources and approver', XP_IC.dl) +
+    row('pdf', XP_IC.pdf, 'PDF', 'Document for printing and sharing', XP_IC.dl) +
+    row('md', XP_IC.md, 'Markdown', 'Plain-text .md file', XP_IC.dl) +
+    row('json', XP_IC.json, 'JSON', 'For developers and other tools', XP_IC.dl) +
+    '<p class="xpop__sec">Send to</p>' +
+    (row('notion', N_LOGO, 'Notion', ST.pub && ST.pub.on ? '<span class="xpop__on">✓ Published · in sync</span>' : 'FAQ database in Notion, kept in sync', XP_IC.out)) +
+    row('gdoc', XP_IC.gdoc, 'Google Docs', 'Editable copy in your Google Drive', XP_IC.out);
+  x.hidden = false; $('kExport').setAttribute('aria-expanded', 'true');
+  const r = $('kExport').getBoundingClientRect(), w = x.offsetWidth;
+  x.style.top = (r.bottom + 8) + 'px'; x.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.right - w)) + 'px';
+  const f = x.querySelector('.xpop__row'); if (f) f.focus();
+}
+function kExportClose() { const x = $('kXpop'); if (x && !x.hidden) { x.hidden = true; $('kExport').setAttribute('aria-expanded', 'false'); } }
+function kExportClick(ev) {
+  const b = ev.target.closest('[data-xp]'); if (!b) return; const k = b.dataset.xp, rows = kExportRows(), n = rows.length, nm = 'oslo-approved-answers';
+  const srcs = (e) => e.src.map(([d, l]) => docShort(d) + ' · ' + l).join('; ');
+  if (k === 'close') return kExportClose();
+  if (k === 'invite') { location.href = 'users.html'; return; }
+  if (k === 'link') { const u = location.origin + location.pathname; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).catch(() => {}); toast('Link copied. It opens Knowledge for people in this workspace.'); return kExportClose(); }
+  if (k === 'csv') { const t = [['Question', 'Answer', 'Written by', 'Edited', 'Approved by', 'Approved at', 'Sources']].concat(rows.map(e => [e.title, e.body, e.human ? 'A person' : 'lojo', e.edited ? 'Yes' : 'No', e.by || 'Eric Ouisse', e.at, srcs(e)]));
+    kSave(nm + '.csv', t.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n'), 'text/csv'); toast('Exported ' + n + ' approved answers as CSV'); }
+  else if (k === 'md') { kSave(nm + '.md', '# Oslo · approved answers\n\n' + rows.map(e => '## ' + e.title + '\n\n' + e.body + '\n\n_Sources: ' + srcs(e) + '_\n').join('\n'), 'text/markdown'); toast('Exported ' + n + ' approved answers as Markdown'); }
+  else if (k === 'json') { kSave(nm + '.json', JSON.stringify(rows.map(e => ({ question: e.title, answer: e.body, approvedBy: e.by || 'Eric Ouisse', approvedAt: e.at, sources: srcs(e) })), null, 2), 'application/json'); toast('Exported ' + n + ' approved answers as JSON'); }
+  else if (k === 'pdf') { toast('Preparing a PDF of ' + n + ' answers… it downloads in a moment'); }
+  else if (k === 'gdoc') { toast('Copy of ' + n + ' answers created in your Google Drive'); }
+  else if (k === 'notion') { kExportClose(); return pubDlg(ST.pub && ST.pub.on ? 'on' : 'intro'); }
+  kExportClose();
+}
+$('kExport').setAttribute('aria-haspopup', 'dialog'); $('kExport').setAttribute('aria-expanded', 'false');
+$('kExport').addEventListener('click', (e) => { e.stopPropagation(); kExportOpen(); });
+document.addEventListener('click', (e) => { const x = $('kXpop'); if (x && !x.hidden && !x.contains(e.target) && !e.target.closest('#kExport')) kExportClose(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') kExportClose(); });
+window.addEventListener('resize', kExportClose);
 // Publish to Notion: connect, pick one page, then two tables (FAQ and SOPs) kept in line with the approved set
 const N_PAGES = [['Support wiki', 'page'], ['Help centre drafts', 'page'], ['Team home', 'page'], ['Customer tracker', 'database']];
 function pubDlg(step, err) {
@@ -11592,7 +11704,7 @@ function pubClick(e) {
   if (k === 'back') return pubDlg('on');
   if (k === 'stopgo') { ST.pub = null; save(); d.close(); kPubBtn(); toast('Publishing stopped. The pages stay in Notion as they are.'); }
 }
-function kPubBtn() { $('kPub').querySelector('span').textContent = ST.pub && ST.pub.on ? 'Published to Notion ✓' : 'Publish to Notion'; }
+function kPubBtn() { $('kPub').querySelector('span').textContent = ST.pub && ST.pub.on ? 'Published to Notion ✓' : 'Publish to Notion'; const x = $('kExport'); x.innerHTML = '<svg class="xup" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 8.5l5-5 5 5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Export'; x.title = ST.pub && ST.pub.on ? 'Export · published to Notion, in sync' : 'Export'; }
 const N_LOGO = '<svg class="nlogo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg>';
 $('kPub').addEventListener('click', () => pubDlg(ST.pub && ST.pub.on ? 'on' : 'intro'));
 // readout card: three numbers, and whether the decision is made yet

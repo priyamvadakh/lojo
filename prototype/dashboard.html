@@ -1213,7 +1213,9 @@
   .dt__gauge b{position:absolute;left:0;right:0;bottom:2px;font-family:var(--display);font-weight:700;font-size:1.3rem;color:#A82E45}
   .dt__go{font-style:normal;font-size:1rem;color:var(--muted);transition:transform .15s ease}
   .dt:hover .dt__go{transform:translateX(3px);color:var(--ink)}
-  .dt:hover{box-shadow:0 14px 28px -22px rgba(36,26,20,.5)}
+  .dt{transition:box-shadow .18s ease}
+  .dt:hover{box-shadow:0 0 0 1px rgba(198,60,84,.32),0 18px 26px -16px rgba(198,60,84,.22)!important}
+  .dt:hover .dt__hd{border-bottom-color:rgba(198,60,84,.32)}
   :root[data-theme="dark"] .dt__val{background:rgba(198,60,84,.16);color:#F0A3B2!important}
   :root[data-theme="dark"] .dt__gauge .g-tr{stroke:rgba(255,255,255,.12)}
   :root[data-theme="dark"] .dt__gauge b{color:#F0A3B2}

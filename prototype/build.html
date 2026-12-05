@@ -72,7 +72,7 @@
 :root[data-theme="dark"] .kasgbtn.is-on .kasg__av{background:#0F1011;color:var(--color-bg-action,#EE8FA0)}
 :root[data-theme="dark"] .kasg__o--sg small{color:var(--color-text-brand,#EE8FA0)}
 :root[data-theme="dark"] .kasg__o[aria-checked="true"]{background:#1C1D1F}
-:root[data-theme="dark"] .items.is-adding .item.is-sel{background:#08090A}
+:root[data-theme="dark"] .items.is-adding .item.is-sel{background:#1C1D1F}
 :root[data-theme="dark"] .lfsearch .text:hover,:root[data-theme="dark"] .list .lfbtn:hover{background:#232427}
 :root[data-theme="dark"] .list .tab:hover{background:#232427}
 :root[data-theme="dark"] .kqchip:hover{background:#232427}
@@ -103,8 +103,9 @@
 :root[data-theme="dark"] .badge.badge--asg{color:var(--color-text-brand,#EE8FA0)}
 :root[data-theme="dark"] .kmm__o[aria-checked="true"]{background:#1C1D1F}
 :root[data-theme="dark"] .item.is-sel .rts{color:#B4BCD0}
-:root[data-theme="dark"] #kItems > .item.is-sel,:root[data-theme="dark"] #items > .item.is-sel,:root[data-theme="dark"] #kItems > .item.is-sel:hover,:root[data-theme="dark"] #items > .item.is-sel:hover{background:#08090A!important}
+:root[data-theme="dark"] #kItems > .item.is-sel,:root[data-theme="dark"] #items > .item.is-sel,:root[data-theme="dark"] #kItems > .item.is-sel:hover,:root[data-theme="dark"] #items > .item.is-sel:hover{background:#1C1D1F!important}
 :root[data-theme="dark"] #kItems > .item:not(.is-sel):hover,:root[data-theme="dark"] #items > .item:not(.is-sel):hover{background:#161718!important}
+:root[data-theme="dark"] #kItems > .item > b,:root[data-theme="dark"] #items > .item > b,:root[data-theme="dark"] #kItems > .item.is-approved > b,:root[data-theme="dark"] #items > .item.is-approved > b{color:var(--ink,#D0D6E0)!important}
 :root[data-theme="dark"] .ktl{background:var(--bg-soft,#1C1D1F)}
 :root[data-theme="dark"] .ktl:hover,:root[data-theme="dark"] .ktl.is-on{background:#232427}
 :root[data-theme="dark"] .tlpop{background:var(--panel,#0F1011)}
@@ -136,7 +137,7 @@
 :root[data-theme="dark"] .rvf__clear{color:#B4BCD0}
 :root[data-theme="dark"] .rvf__clear:hover{background:#232427}
 :root[data-theme="dark"] .rv > .list.has-tb .items .item:hover{background:#141516}
-:root[data-theme="dark"] .rv > .list.has-tb .items .item.is-sel:hover{background:#08090A!important}
+:root[data-theme="dark"] .rv > .list.has-tb .items .item.is-sel:hover{background:#1C1D1F!important}
 :root[data-theme="dark"] .rv > .list.has-tb .items .item.is-sel,:root[data-theme="dark"] .kr .rv > .list.has-tb .items .item.is-sel,:root[data-theme="dark"] .wrap > .rv > .list.has-tb .items .item.is-sel,:root[data-theme="dark"] .rv > .list.has-tb .items .item.is-sel.is-approved,:root[data-theme="dark"] .wrap > .rv > .list.has-tb .items .item.is-sel.is-approved{background:#161718!important}
 :root[data-theme="dark"] .rvp--rev{background:rgba(228,90,114,.16);color:#EE8FA0}
 :root[data-theme="dark"] .rvp--hum{background:rgba(217,154,43,.16);color:#E3C27A}
@@ -1718,7 +1719,7 @@
   .lhead__add:hover{background:#3a2e27;border-color:#3a2e27}
   .lhead__add:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .lhead__add svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-  .items.is-adding .item.is-sel{background:#F7F7F7;box-shadow:none}
+  .items.is-adding .item.is-sel{background:#F2F2F2;box-shadow:none}
   :root[data-theme="dark"] .items.is-adding .item.is-sel{background:rgba(255,255,255,.04)}
   .lhead{position:relative}
   .kaddpop{position:absolute;top:calc(100% + 2px);right:10px;z-index:30;width:min(360px,calc(100vw - 32px));padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 24px 50px -22px rgba(36,26,20,.45)}
@@ -2655,6 +2656,7 @@
   .lfdates input{height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;font:500 .8rem var(--body);color:var(--ink);background:var(--panel);min-width:0}
   .lfdates input:focus{outline:none;border-color:var(--ink)}
   .ktagsel{position:relative;flex:none;margin:0}
+  .ktagbtn__nm{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* the draft answer is the main thing: document-like type, a measured line length, clear lists */
   .detail .kstick .answer{max-width:70ch;font-size:.95rem;line-height:1.72;color:var(--ink);letter-spacing:.002em}
   .detail .kstick .answer > :first-child{margin-top:0}
@@ -2991,7 +2993,7 @@
   #kItems > .item > .rside .srcb .srcic,#items > .item > .rside .srcb .srcic{width:15px;height:15px}
   #kItems > .item > .rside .ksrcb:hover{color:var(--ink)}
   /* the open row */
-  #kItems > .item.is-sel,#items > .item.is-sel,#kItems > .item.is-sel:hover,#items > .item.is-sel:hover{background:#F7F7F7!important;box-shadow:none!important}
+  #kItems > .item.is-sel,#items > .item.is-sel,#kItems > .item.is-sel:hover,#items > .item.is-sel:hover{background:#F2F2F2!important;box-shadow:none!important}
   #kItems > .item:not(.is-sel):hover,#items > .item:not(.is-sel):hover{background:#FAFAFA!important}
   :root[data-theme="dark"] #kItems > .item.is-sel,:root[data-theme="dark"] #items > .item.is-sel{background:rgba(255,255,255,.12)!important}
   .ksrcbtn .ksrcbtn__ic{width:17px;height:17px;fill:none;stroke:none}
@@ -3004,6 +3006,7 @@
   :root[data-theme="dark"] #kItems > .item > .rav--who:not(.rav--none),:root[data-theme="dark"] #items > .item > .rav--who:not(.rav--none){background:rgba(198,60,84,.22)!important;color:#F29AAB!important}
   #kItems > .item > b,#items > .item > b{grid-column:2!important;grid-row:1!important;min-width:0;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;-webkit-line-clamp:unset}
   #kItems > .item > b .prio,#items > .item > b .prio{vertical-align:-2px}
+  #kItems > .item > b,#items > .item > b,#kItems > .item.is-approved > b,#items > .item.is-approved > b{color:var(--ink,#1A1A1A)!important;font-weight:600!important}
   #kItems > .item > .meta,#items > .item > .meta{grid-column:3!important;grid-row:1!important;display:flex!important;flex-wrap:nowrap;align-items:center;gap:4px;margin:0 0 0 6px!important;max-width:45%;overflow:visible}
   #kItems > .item > .meta > *,#items > .item > .meta > *{margin:0!important}
   #kItems > .item > .rside,#items > .item > .rside{grid-column:4!important;grid-row:1!important;align-self:center!important;padding:0!important;margin-left:-4px;min-width:0;justify-content:center!important}
@@ -3027,7 +3030,7 @@
   #kItems .item .meta .badge--tags .tdot:nth-child(3),#items .item .meta .badge--tags .tdot:nth-child(3){z-index:1}
   #kItems > .item,#items > .item{--rowbg:#fff}
   #kItems > .item:hover,#items > .item:hover{--rowbg:#FAFAFA}
-  #kItems > .item.is-sel,#items > .item.is-sel{--rowbg:#F7F7F7}
+  #kItems > .item.is-sel,#items > .item.is-sel{--rowbg:#F2F2F2}
   #kItems .item .meta .badge--tags:focus-visible,#items .item .meta .badge--tags:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:6px}
   .tstip{position:fixed;z-index:1000;max-width:280px;padding:8px 11px;border-radius:9px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:500 .74rem/1.45 var(--body);white-space:pre-line;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s;left:-999px;top:-999px}
   .tstip.is-on{opacity:1;transform:none;transition-delay:.15s}
@@ -3190,7 +3193,7 @@
   .rv > .list.has-tb .items .item{margin:0 0 4px;padding:16px 16px!important;border:0!important;border-radius:16px;background:transparent;box-shadow:none!important;row-gap:8px}
   .rv > .list.has-tb .items .item::before,.rv > .list.has-tb .items .item::after{content:none!important}
   .rv > .list.has-tb .items .item:hover{background:#FCFCFC}
-  .rv > .list.has-tb .items .item.is-sel:hover{background:#F7F7F7!important}
+  .rv > .list.has-tb .items .item.is-sel:hover{background:#F2F2F2!important}
   .rv > .list.has-tb .items .item.is-sel,.kr .rv > .list.has-tb .items .item.is-sel,.wrap > .rv > .list.has-tb .items .item.is-sel,
   .rv > .list.has-tb .items .item.is-sel.is-approved,.wrap > .rv > .list.has-tb .items .item.is-sel.is-approved{background:#FAFAFA!important;box-shadow:none!important}
   .srcb svg.srcic{width:16px;height:16px;fill:none;stroke:none}
@@ -5946,18 +5949,18 @@ function prioIc(p, cls) {
     m.hidden = !open; b.setAttribute('aria-expanded', open); if (open) (m.querySelector('[aria-checked="true"]') || m.querySelector('.kmm__o')).focus(); };
   function tagPicker(i) {
     const ts = tagsOf(i).map(tagOf), t = ts[0] || null, auto = i.tag_set_by !== 'reviewer';
-    const tname = ts.length ? ts[0].name + (ts.length > 1 ? ' +' + (ts.length - 1) : '') : 'No tag';
+    // compact: one tag shows its name, several show their dots and a count; names on hover
+    const tname = ts.length === 1 ? ts[0].name : ts.length ? ts.length + ' tags' : 'Tag', tnames = ts.map(x => x.name).join('\n');
     // a lojo-styled menu (the native one can't be styled): tag + description, ✓ on the current one,
     // "auto" while lojo's pick stands, and a way to Settings → Tags
     const CHECK = '<svg class="ktm__ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
     const opt = (id, name, desc) => { const on = id ? ts.some(x => x.id === id) : !ts.length, tg = id && tagOf(id);
       if (!id) return ts.length ? '<button type="button" class="ktm__o ktm__clear" role="option" aria-selected="false" data-settag=""><span class="ktm__t"><b>Remove all tags</b></span></button>' : '';
       return '<button type="button" class="ktm__o" role="option" aria-selected="' + on + '" data-settag="' + (id || '') + '"><span class="bktags__box bktags__box--' + (on ? 'all' : 'none') + '" aria-hidden="true"></span>' +
-        '<span class="ktm__t"><b>' + (tg ? tagDot(tg) : '') + esc(name) + (isAiTag(tg) ? aiMark() : '') + (on && auto ? '<em class="ktm__auto">auto</em>' : '') + (desc ? '<i class="htip ktm__info" role="note" aria-label="' + esc(desc) + '" data-tip="' + esc(desc) + '">i</i>' : '') + '</b></span></button>'; };
+        '<span class="ktm__t"><b>' + (tg ? tagDot(tg) : '') + esc(name) + (isAiTag(tg) ? aiMark() : '') + (desc ? '<i class="htip ktm__info" role="note" aria-label="' + esc(desc) + '" data-tip="' + esc(desc) + '">i</i>' : '') + '</b></span></button>'; };
     return '<div class="ktagsel">' +
-      '<button type="button" class="ktagbtn" id="kTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tag: ' + esc(t ? t.name : 'No tag') + (auto ? ', picked by lojo' : '') + '" title="' + (auto ? 'Auto: lojo picked this tag by its description. Change it and lojo leaves it alone.' : 'Set by a reviewer') + '">' +
-      (ts.length ? tagStack(ts) : '<span class="ktagbtn__dot" aria-hidden="true"></span>') + '<span>' + esc(tname) + '</span>' + (auto ? '<em class="ktm__auto">auto</em>' : '') +
-      '<svg class="ktagbtn__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
+      '<button type="button" class="ktagbtn" id="kTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(ts.length ? ts.map(x => x.name).join(', ') : 'none') + '" data-ts="' + esc(ts.length ? tnames : 'Add a tag') + '">' +
+      (ts.length ? tagStack(ts) : '<span class="ktagbtn__dot" aria-hidden="true"></span>') + '<span class="ktagbtn__nm">' + esc(tname) + '</span></button>' +
       '<div class="ktagmenu" id="kTagMenu" role="listbox" aria-label="Tags" aria-multiselectable="true" hidden>' +
       '<p class="ktm__h">Tags <span>Pick one or more</span></p>' +
       S.tags.map(x => opt(x.id, x.name, x.description)).join('') + opt(null, 'No tag', '') +
@@ -8296,12 +8299,11 @@ function oAssignPicker(r) {
 const O_TAG_DESC = { ot1: 'Invoices, refunds, chargebacks and payments.', ot2: 'Plans, tiers, SSO, onboarding and limits.', ot3: 'Where data lives, exports and security.', ot4: 'Vet bills and claims.' };
 function oTagPicker(r) {
   const ts = oTagsOf(r), auto = !(ST.otags || {})[r.id], names = ts.map(oTagName).filter(Boolean);
-  const label = names.length ? names[0] + (names.length > 1 ? ' +' + (names.length - 1) : '') : 'No tag';
-  return '<div class="ktagsel"><button type="button" class="ktagbtn" id="oTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(names.join(', ') || 'No tag') + '"><span class="ktagbtn__dot" aria-hidden="true"></span><span>' + esc(label) + '</span>' + (auto && names.length ? '<em class="ktm__auto">auto</em>' : '') +
-    '<svg class="ktagbtn__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
+  const label = names.length === 1 ? names[0] : names.length ? names.length + ' tags' : 'Tag';
+  return '<div class="ktagsel"><button type="button" class="ktagbtn" id="oTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(names.join(', ') || 'none') + '" data-ts="' + esc(names.join('\n') || 'Add a tag') + '"><span class="ktagbtn__dot" aria-hidden="true"></span><span class="ktagbtn__nm">' + esc(label) + '</span></button>' +
     '<div class="ktagmenu" id="oTagMenu" role="listbox" aria-label="Tags" aria-multiselectable="true" hidden><p class="ktm__h">Tags <span>Pick one or more</span></p>' +
     O_TAGS.map(t => { const on = ts.includes(t.id); return '<button type="button" class="ktm__o" role="option" aria-selected="' + on + '" data-osettag="' + t.id + '"><span class="bktags__box bktags__box--' + (on ? 'all' : 'none') + '" aria-hidden="true"></span>' +
-      '<span class="ktm__t"><b>' + esc(t.name) + (on && auto ? '<em class="ktm__auto">auto</em>' : '') + '<i class="htip ktm__info" role="note" aria-label="' + esc(O_TAG_DESC[t.id]) + '" data-tip="' + esc(O_TAG_DESC[t.id]) + '">i</i></b></span></button>'; }).join('') +
+      '<span class="ktm__t"><b>' + esc(t.name) + '<i class="htip ktm__info" role="note" aria-label="' + esc(O_TAG_DESC[t.id]) + '" data-tip="' + esc(O_TAG_DESC[t.id]) + '">i</i></b></span></button>'; }).join('') +
     (ts.length ? '<button type="button" class="ktm__o ktm__clear" role="option" aria-selected="false" data-osettag=""><span class="ktm__t"><b>Remove all tags</b></span></button>' : '') + '</div></div>';
 }
 function oTagMenu(open) { const m = $('oTagMenu'), b = $('oTagBtn'); if (!m) return; m.hidden = !open; b.setAttribute('aria-expanded', open); if (open) (m.querySelector('.ktm__o') || m).focus(); }
