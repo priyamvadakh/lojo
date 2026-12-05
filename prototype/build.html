@@ -2656,6 +2656,9 @@
   .lfdates input{height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;font:500 .8rem var(--body);color:var(--ink);background:var(--panel);min-width:0}
   .lfdates input:focus{outline:none;border-color:var(--ink)}
   .ktagsel{position:relative;flex:none;margin:0}
+  .tagic{width:14px;height:14px;flex:none;color:var(--muted)}
+  .ktagbtn .tagic{color:var(--muted);margin-left:-3px}
+  #kItems .item .meta .badge--tags .tagic,#items .item .meta .badge--tags .tagic{width:13px;height:13px;margin-left:3px;color:#8A8B8E}
   .ktagbtn__nm{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* the draft answer is the main thing: document-like type, a measured line length, clear lists */
   .detail .kstick .answer{max-width:70ch;font-size:.95rem;line-height:1.72;color:var(--ink);letter-spacing:.002em}
@@ -5218,6 +5221,8 @@ function tsShow(t) {
 document.addEventListener('mouseover', (e) => { const t = e.target.closest && e.target.closest('[data-ts]'); if (t) tsShow(t); else tsHide(); });
 document.addEventListener('focusin', (e) => { const t = e.target.closest && e.target.closest('[data-ts]'); if (t) tsShow(t); else tsHide(); });
 // the row leads with the assigned person's avatar; unassigned rows show an empty one
+// tag icon shown before the colour dots, in rows and in the draft header
+const TAG_IC = '<svg class="tagic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6a2 2 0 0 0-1.4-.6H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></svg>';
 function rowLead(name) {
   if (!name) return '<span class="rav rav--who rav--none" title="Not assigned" aria-label="Not assigned"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>';
   const ini = String(name).trim().charAt(0).toUpperCase();
@@ -5633,7 +5638,7 @@ function prioIc(p, cls) {
     else if (i.rejects && i.status === 'open') b += '<span class="badge badge--info">Redrafted</span>';
     // more than two tags: the first one and "+N", the rest on hover, so the row stays one line
     // one badge: stacked colour circles, the first tag's name, +N for the rest (names on hover)
-    if (ts.length) b += '<span class="badge badge--tag badge--tags" tabindex="0" aria-label="Tags: ' + esc(ts.map(t => t.name).join(', ')) + '" data-tagtip="' + esc(JSON.stringify(ts.map(t => [t.name, tagColor(t)]))) + '">' + tagStack(ts) + '<span class="badge__nm">' + esc(ts[0].name) + (ts.length > 1 ? '<em>+' + (ts.length - 1) + '</em>' : '') + '</span></span>';
+    if (ts.length) b += '<span class="badge badge--tag badge--tags" tabindex="0" aria-label="Tags: ' + esc(ts.map(t => t.name).join(', ')) + '" data-tagtip="' + esc(JSON.stringify(ts.map(t => [t.name, tagColor(t)]))) + '">' + tagStack(ts) + TAG_IC + '<span class="badge__nm">' + esc(ts[0].name) + (ts.length > 1 ? '<em>+' + (ts.length - 1) + '</em>' : '') + '</span></span>';
     return b;
   }
   const sel = (id) => id === ksel ? ' is-sel' : '';
@@ -5960,7 +5965,7 @@ function prioIc(p, cls) {
         '<span class="ktm__t"><b>' + (tg ? tagDot(tg) : '') + esc(name) + (isAiTag(tg) ? aiMark() : '') + (desc ? '<i class="htip ktm__info" role="note" aria-label="' + esc(desc) + '" data-tip="' + esc(desc) + '">i</i>' : '') + '</b></span></button>'; };
     return '<div class="ktagsel">' +
       '<button type="button" class="ktagbtn" id="kTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(ts.length ? ts.map(x => x.name).join(', ') : 'none') + '" data-ts="' + esc(ts.length ? tnames : 'Add a tag') + '">' +
-      (ts.length ? tagStack(ts) : '<span class="ktagbtn__dot" aria-hidden="true"></span>') + '<span class="ktagbtn__nm">' + esc(tname) + '</span></button>' +
+      (ts.length ? tagStack(ts) : '<span class="ktagbtn__dot" aria-hidden="true"></span>') + '<span class="ktagbtn__nm">' + esc(tname) + '</span>' + TAG_IC + '</button>' +
       '<div class="ktagmenu" id="kTagMenu" role="listbox" aria-label="Tags" aria-multiselectable="true" hidden>' +
       '<p class="ktm__h">Tags <span>Pick one or more</span></p>' +
       S.tags.map(x => opt(x.id, x.name, x.description)).join('') + opt(null, 'No tag', '') +
@@ -7106,7 +7111,7 @@ function badges(r, inList) {
   // tags: up to two, then "+N"
   const tg = inList ? oTagsOf(r).map(oTagName).filter(Boolean) : [];   // the header has its own tag picker
   const tgo = inList ? oTagsOf(r).map(id => O_TAGS.find(t => t.id === id)).filter(Boolean).map(t => ({ name: t.name, color: TAG_COLORS[O_TAGS.indexOf(t) % TAG_COLORS.length][0] })) : [];
-  if (tgo.length) b += '<span class="badge badge--tag badge--tags" tabindex="0" aria-label="Tags: ' + esc(tg.join(', ')) + '" data-tagtip="' + esc(JSON.stringify(tgo.map(t => [t.name, tagColor(t)]))) + '">' + tagStack(tgo) + '<span class="badge__nm">' + esc(tg[0]) + (tg.length > 1 ? '<em>+' + (tg.length - 1) + '</em>' : '') + '</span></span>';
+  if (tgo.length) b += '<span class="badge badge--tag badge--tags" tabindex="0" aria-label="Tags: ' + esc(tg.join(', ')) + '" data-tagtip="' + esc(JSON.stringify(tgo.map(t => [t.name, tagColor(t)]))) + '">' + tagStack(tgo) + TAG_IC + '<span class="badge__nm">' + esc(tg[0]) + (tg.length > 1 ? '<em>+' + (tg.length - 1) + '</em>' : '') + '</span></span>';
   const asg = (ST.assigned || {})[r.id]; if (false) b += '<span class="badge badge--asg" title="Asked ' + esc(asg) + ' to review it"><i aria-hidden="true">' + ((n) => String(n).split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase())(asg) + '</i>' + esc(asg.split(' ')[0]) + '</span>';
   return b;
 }
@@ -8300,7 +8305,7 @@ const O_TAG_DESC = { ot1: 'Invoices, refunds, chargebacks and payments.', ot2: '
 function oTagPicker(r) {
   const ts = oTagsOf(r), auto = !(ST.otags || {})[r.id], names = ts.map(oTagName).filter(Boolean);
   const label = names.length === 1 ? names[0] : names.length ? names.length + ' tags' : 'Tag';
-  return '<div class="ktagsel"><button type="button" class="ktagbtn" id="oTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(names.join(', ') || 'none') + '" data-ts="' + esc(names.join('\n') || 'Add a tag') + '"><span class="ktagbtn__dot" aria-hidden="true"></span><span class="ktagbtn__nm">' + esc(label) + '</span></button>' +
+  return '<div class="ktagsel"><button type="button" class="ktagbtn" id="oTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(names.join(', ') || 'none') + '" data-ts="' + esc(names.join('\n') || 'Add a tag') + '"><span class="ktagbtn__dot" aria-hidden="true"></span><span class="ktagbtn__nm">' + esc(label) + '</span>' + TAG_IC + '</button>' +
     '<div class="ktagmenu" id="oTagMenu" role="listbox" aria-label="Tags" aria-multiselectable="true" hidden><p class="ktm__h">Tags <span>Pick one or more</span></p>' +
     O_TAGS.map(t => { const on = ts.includes(t.id); return '<button type="button" class="ktm__o" role="option" aria-selected="' + on + '" data-osettag="' + t.id + '"><span class="bktags__box bktags__box--' + (on ? 'all' : 'none') + '" aria-hidden="true"></span>' +
       '<span class="ktm__t"><b>' + esc(t.name) + '<i class="htip ktm__info" role="note" aria-label="' + esc(O_TAG_DESC[t.id]) + '" data-tip="' + esc(O_TAG_DESC[t.id]) + '">i</i></b></span></button>'; }).join('') +
