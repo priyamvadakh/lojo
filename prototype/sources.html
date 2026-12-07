@@ -66,6 +66,16 @@
 :root[data-theme="dark"] .toast.is-err{background:#1C1D1F}
 :root[data-theme="dark"] .cacct i{color:#EE8FA0}
 :root[data-theme="dark"] .gm-l.is-on{background:#1C1D1F}
+:root[data-theme="dark"] .spopt:hover{border-color:#23252A}
+:root[data-theme="dark"] .spopt.is-on{background:#141516}
+:root[data-theme="dark"] .sprank{background:#08090A}
+:root[data-theme="dark"] .spn{background:#232427;color:#EE8FA0}
+:root[data-theme="dark"] .spm{background:color-mix(in srgb,var(--c) 12%,#0F1011)}
+:root[data-theme="dark"] .spa button:hover:not(:disabled){background:#1C1D1F}
+:root[data-theme="dark"] .sppop__x:hover{background:#1C1D1F}
+:root[data-theme="dark"] .sppop .spn.is-none{background:#1C1D1F}
+:root[data-theme="dark"] .sordbar__ic{background:#232427;color:#EE8FA0}
+:root[data-theme="dark"] .sitem b .strust{background:#232427;color:#EE8FA0}
 :root[data-theme="dark"] .sitem.is-sel{background:#161718}
 :root[data-theme="dark"] .sitem.is-sel:hover{background:#161718}
 :root[data-theme="dark"] .stools__b,:root[data-theme="dark"] .stools .srcbar__f,:root[data-theme="dark"] .stools .srcbar__s{color:#B4BCD0}
@@ -1299,6 +1309,66 @@
   .sitem .sico svg{display:block}
   .sitem .dot{width:9px;height:9px;border-radius:50%;background:var(--success)}
   .sitem .dot.warn{background:#C9A24A}
+  .spmode{display:grid;gap:8px}
+  .spopt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s}
+  .spopt:hover{border-color:#D9D2CD}
+  .spopt.is-on{border-color:rgba(198,60,84,.45);background:#FFFBFC}
+  .spopt input{margin:3px 0 0;accent-color:#A82E45}
+  .spopt b{display:block;font-size:.9rem}
+  .spopt span span{display:block;margin-top:2px;font-size:.82rem;color:var(--muted);line-height:1.45}
+  .sprank{display:grid;gap:10px;padding:16px;border-radius:16px;background:#F7F7F7}
+  .speff{margin:0;padding:10px 12px;border-radius:10px;background:var(--panel);font-size:.84rem;line-height:1.45;color:var(--ink);border-left:3px solid #C63C54}
+  .splbl{margin:6px 0 0;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .splist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+  .sprow{display:grid;grid-template-columns:14px 24px 32px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:54px;padding:8px 8px 8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .sprow.is-rest{grid-template-columns:32px minmax(0,1fr) auto;padding-left:12px;background:transparent;border-style:dashed}
+  .sprow.is-drag{opacity:.4}
+  .sprow.is-over{border-color:rgba(198,60,84,.55);box-shadow:0 0 0 3px rgba(198,60,84,.12)}
+  .spgrip{display:grid;place-items:center;color:#B9B0AA;cursor:grab}
+  .spgrip svg{width:13px;height:13px;fill:currentColor}
+  .spn{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#FBEEF1;color:#A82E45;font-size:.75rem;font-weight:700}
+  .spm{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);font-weight:700;font-size:.85rem}
+  .spt{min-width:0}
+  .spt b{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spt span{display:block;font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spa{display:flex;gap:2px}
+  .spa button{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+  .spa button:hover:not(:disabled){background:#F2F2F2}
+  .spa button:disabled{color:#D6D0CC;cursor:default}
+  .spa svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .spadd{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font:inherit;font-size:.8rem;font-weight:600;color:var(--ink);cursor:pointer}
+  .spadd:hover{border-color:var(--ink)}
+  .sordwrap{position:relative}
+  .sppop{position:fixed;z-index:60;width:min(460px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 220px));overflow:auto;display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 24px 48px -18px rgba(36,26,20,.28)}
+  .sppop[hidden]{display:none}
+  .sppop__h{display:flex;align-items:flex-start;gap:10px}
+  .sppop__h > div{flex:1}
+  .sppop__h b{display:block;font-size:.95rem}
+  .sppop__h p{margin:2px 0 0;font-size:.8rem;color:var(--muted);line-height:1.45}
+  .sppop__x{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:8px;background:none;cursor:pointer;color:var(--muted)}
+  .sppop__x:hover{background:#F2F2F2;color:var(--ink)}
+  .sppop__x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .sppop .spopt{padding:11px 12px;border-radius:12px}
+  .sppop .spopt b{font-size:.85rem}
+  .sppop .spopt span span{font-size:.76rem}
+  .sppop .sprank{padding:10px;border-radius:12px}
+  .sppop .sprow{min-height:48px;gap:8px;grid-template-columns:12px 22px 28px minmax(0,1fr) auto}
+  .sppop .sprow.is-rest{grid-template-columns:28px minmax(0,1fr) auto}
+  .sppop .spn{width:22px;height:22px}
+  .sppop .spm{width:28px;height:28px;font-size:.78rem}
+  .sppop .spa button{width:26px;height:26px}
+  .sppop .sprow{grid-template-columns:12px 22px 28px minmax(0,1fr) auto;min-height:44px}
+  .sppop .spn.is-none{background:#F2F2F2;color:var(--muted)}
+  .sppop__f{display:flex;justify-content:flex-start}
+  .sppop__reset{border:0;background:none;padding:2px 0;font:inherit;font-size:.78rem;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .sppop__reset:hover{color:var(--ink)}
+  .sordbar{display:flex;align-items:center;gap:10px;margin:10px 12px 4px;padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .sordbar__ic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#FBEEF1;color:#A82E45}
+  .sordbar__ic svg{width:15px;height:15px}
+  .sordbar__t{flex:1;min-width:0}
+  .sordbar__t b{display:block;font-size:.8rem;color:var(--ink)}
+  .sordbar__t span{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sitem b .strust{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:#FBEEF1;color:#A82E45;font-style:normal;font-size:.64rem;font-weight:700;vertical-align:1px}
   .sico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line)}
   .sico svg{width:19px;height:19px}
   .sico.doc{background:rgba(198,60,84,.08);color:#C63C54;border-color:transparent}
@@ -1705,6 +1775,7 @@ if(document.readyState==='complete')done();else addEventListener('load',done);})
         <div class="srclist__h"><h2 class="srclist__t"><span class="lhead__n" id="srcN"></span> Connected sources</h2><button class="srcadd srcadd--label" id="srcAddBtn" type="button" data-tip="Add a source" aria-label="Add a source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add source</span></button></div>
         <div class="srclist__s"><div class="srcbar"><div class="srcbar__q"><label class="srcq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="srcQ" placeholder="Search sources…" aria-label="Search sources"></label><div class="srcdrop"><button type="button" class="srcbar__f" id="srcFBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Filter sources" title="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg><span class="srcbar__n" id="srcFN" hidden></span></button><div class="srcmenu" id="srcFMenu" role="menu" hidden></div></div></div><div class="srcdrop"><button type="button" class="srcbar__s" id="srcSBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Sort sources" title="Sort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg></button><div class="srcmenu" id="srcSMenu" role="menu" hidden></div></div></div></div>
         <div class="srctabs"><div class="srctabs__t" role="tablist" id="srcTabs"></div><span class="kjk kjk--tabs" title="J: next source · K: previous source"><span class="kjk__k"><kbd>J</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="kjk__k"><kbd>K</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="vh">J for next, K for previous</span></span></div>
+        <div class="sordwrap"><div class="sordbar" id="srcOrdBar"></div><div class="sppop" id="spPop" role="dialog" aria-label="Source priority" hidden></div></div>
         <div class="srclist__b" id="srcList"></div>
       </aside>
 
@@ -2321,6 +2392,19 @@ const curWsId = () => ((ST.workspaces || []).find(w => w.current) || {}).id || '
 function prioRules(ws) { ST.prioRules = ST.prioRules || {}; const id = ws || curWsId(); if (!ST.prioRules[id]) ST.prioRules[id] = PRIO_DEFAULT(); return ST.prioRules[id]; }
 // High from `high` asks, Medium from `medium` (always below High)
 const prioCuts = () => { const R = prioRules(), H = Math.max(2, +R.high || 10); return { H, M: Math.max(1, Math.min(+R.medium || 3, H - 1)) }; };
+// Source priority (spec B6): 'together' (default) searches every source at once; 'order' drafts from the first ranked source that answers.
+// Sources left unranked are searched after, together. Set in Settings › Source priority; Sources and Review show it read-only.
+const SRC_META = { upload: ['Uploaded files', 'Documents you upload', 'U', '#6B6B6B'], agents: ['Agents’ replies', 'Replies your team already sent customers', 'A', '#7A5AF8'], notion: ['Notion', 'Pages & wikis', 'N', '#1A1A1A'], website: ['Website', 'Public web pages', 'W', '#3E6FA6'], gmail: ['Gmail', 'Email threads', 'G', '#C5221F'], ziwo: ['ZIWO', 'Call recordings', 'Z', '#0E9F6E'], slack: ['Slack', 'Channels & threads', 'S', '#4A154B'], respondio: ['respond.io', 'Customer chats', 'r', '#448AFF'], maqsam: ['Maqsam', 'Call recordings', 'M', '#0B7A75'], aircall: ['Aircall', 'Call recordings', 'A', '#00A67E'] };
+function srcPrioPool() {
+  const kurt = ((ST.workspaces || []).find(w => w.current) || {}).slug === 'drapewell';
+  const apps = kurt ? ['notion', 'website', 'respondio'].concat(Object.keys(ST.kapps || {})) : Object.keys(ST.apps || { notion: 1, website: 1, gmail: 1 }).filter(k => (ST.apps || {})[k] !== false);
+  return [...new Set(['upload', 'agents'].concat(apps))].filter(id => SRC_META[id]).map(id => ({ id, name: SRC_META[id][0], sub: SRC_META[id][1], mono: SRC_META[id][2], color: SRC_META[id][3] }));
+}
+function srcPrio() {
+  const pool = srcPrioPool(), ids = pool.map(x => x.id), order = (ST.srcOrder || []).filter(id => ids.includes(id));
+  const on = ST.srcPrioMode === 'order' && order.length > 0, nm = (id) => (pool.find(x => x.id === id) || { name: id }).name;
+  return { on, order, pool, nm, rest: ids.filter(id => !order.includes(id)) };
+}
 function savePrioRules(r, ws) { ST.prioRules = ST.prioRules || {}; ST.prioRules[ws || curWsId()] = r; save(); }
 // keywords match the start of a word: "refund" finds refunds and refunded
 const prioRe = (words) => { const w = String(words || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
@@ -3705,6 +3789,8 @@ function srcMenus() {
 function renderSources() {
   const all = sources(), q = $('srcQ').value.trim().toLowerCase();
   let list = all.filter(s => (!q || (s.name + ' ' + s.sub).toLowerCase().includes(q)) && (srcStatus === 'all' || kindOf(s) === srcStatus) && (srcType === 'all' || (srcType === 'upload') === (s.id === 'upload')) && (srcDir === 'all' || dirOf(s) === srcDir));
+  const SP = srcPrio(), rk = (id) => SP.on ? SP.order.indexOf(id) : -1;
+  const ordn = (n) => n + ((n % 100 > 10 && n % 100 < 14) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[n % 10] || 'th');
   if (srcSort !== 'attention') list = list.slice().sort((a, b) => a.name.localeCompare(b.name) * (srcSort === 'za' ? -1 : 1));
   srcMenus();
   if (!all.some(s => s.id === srcSel)) srcSel = all[0].id;
@@ -3712,8 +3798,12 @@ function renderSources() {
   const S = sourceSummary();
   $('srcN').textContent = all.length;
   $('srcSum').innerHTML = '<b>' + S.sources + ' connected sources</b> · ' + S.warn + ' need' + (S.warn === 1 ? 's' : '') + ' attention · ' + S.passages.toLocaleString('en-GB') + ' passages';
-  const row = (s) => '<button type="button" class="sitem' + (s.id === srcSel ? ' is-sel' : '') + '" data-src="' + s.id + '">' + s.icon + '<span><b>' + esc(s.name) + '</b><span>' + esc(s.line) + '</span></span><i class="dot' + (s.state === 'warn' ? ' warn' : '') + '"></i></button>';
+  const row = (s) => '<button type="button" class="sitem' + (s.id === srcSel ? ' is-sel' : '') + '" data-src="' + s.id + '">' + s.icon + '<span><b>' + esc(s.name) + (rk(s.id) >= 0 ? '<em class="strust" title="Source priority: ranked ' + ordn(rk(s.id) + 1) + '">' + ordn(rk(s.id) + 1) + '</em>' : '') + '</b><span>' + esc(s.line) + '</span></span><i class="dot' + (s.state === 'warn' ? ' warn' : '') + '"></i></button>';
   const w = list.filter(s => s.state === 'warn'), ok = list.filter(s => s.state !== 'warn');
+  const ADM = (window.LOJO_ROLE || 'admin') === 'admin';
+  $('srcOrdBar').innerHTML = '<span class="sordbar__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="sordbar__t"><b>Source priority</b><span>' +
+    (SP.on ? esc(SP.nm(SP.order[0])) + ' trusted first' + (SP.order.length > 1 ? ', then ' + esc(SP.order.slice(1, 3).map(SP.nm).join(', ')) + (SP.order.length > 3 ? '…' : '') : '') : 'Every source searched together') + '</span></span>' +
+    (ADM ? '<button class="btn btn--secondary btn--sm" type="button" id="spBtn" aria-haspopup="dialog" aria-expanded="' + !$('spPop').hidden + '" aria-controls="spPop">Change</button>' : '');
   if (srcSort !== 'attention') $('srcList').innerHTML = list.length ? list.map(row).join('') : '<p class="empty"><b>Nothing matches.</b>Try other words or another filter.</p>';
   else { const d = list.filter(x => kindOf(x) === 'docs'), cv = list.filter(x => kindOf(x) === 'conv');
     $('srcList').innerHTML = (d.length ? '<p class="sgrp">Documents <span>' + d.length + '</span></p>' + d.map(row).join('') : '') + (cv.length ? '<p class="sgrp">Connectors <span>' + cv.length + '</span></p>' + cv.map(row).join('') : '') || '<p class="empty"><b>Nothing matches.</b>Try other words or another filter.</p>'; }
@@ -3790,6 +3880,42 @@ $('srcDet').addEventListener('click', (e) => {
 });
 // Add source: the same Documents / Connect choice as setup, in a popup
 const dlg = $('addDlg');
+// Source priority dropdown (spec B6): which source lojo trusts when sources disagree. Applies to new drafts at once.
+const SP_UP = '<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>', SP_DN = '<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>', SP_X = '<svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+const SP_GRIP = '<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+const spMono = (x) => '<span class="spm" style="--c:' + x.color + '">' + x.mono + '</span>';
+function spRender() {
+  const P = srcPrio(), by = Object.fromEntries(P.pool.map(x => [x.id, x])), ids = P.on ? P.order.concat(P.rest) : P.pool.map(x => x.id);
+  $('spPop').innerHTML = '<div class="sppop__h"><div><b>Source priority</b><p>' + (P.on ? 'lojo drafts from the first source that answers, then the next. Drag to change.' : 'No order is set: every source is searched together. Drag or move a source to set one.') + '</p></div><button type="button" class="sppop__x" data-spclose aria-label="Close">' + SP_X + '</button></div>' +
+    '<ol class="splist">' + ids.map((id, i) => { const x = by[id]; return '<li class="sprow" draggable="true" data-sp="' + id + '"><span class="spgrip" aria-hidden="true">' + SP_GRIP + '</span><span class="spn' + (P.on ? '' : ' is-none') + '">' + (P.on ? i + 1 : '–') + '</span>' + spMono(x) +
+      '<span class="spt"><b>' + esc(x.name) + '</b></span>' +
+      '<span class="spa"><button type="button" data-spmv="-1" aria-label="Move ' + esc(x.name) + ' up"' + (i ? '' : ' disabled') + '>' + SP_UP + '</button><button type="button" data-spmv="1" aria-label="Move ' + esc(x.name) + ' down"' + (i < ids.length - 1 ? '' : ' disabled') + '>' + SP_DN + '</button></span></li>'; }).join('') + '</ol>' +
+    (P.on ? '<div class="sppop__f"><button type="button" class="sppop__reset" data-spreset>Reset: search every source together</button></div>' : '');
+}
+function spPlace() { const r = $('srcOrdBar').getBoundingClientRect(), P = $('spPop'); P.style.top = (r.bottom + 6) + 'px'; P.style.left = Math.max(16, Math.min(r.left, innerWidth - P.offsetWidth - 16)) + 'px'; P.style.maxHeight = (innerHeight - r.bottom - 22) + 'px'; }
+function spOpen(on) { $('spPop').hidden = !on; if (on) { spRender(); spPlace(); } const b = $('spBtn'); if (b) b.setAttribute('aria-expanded', String(on)); }
+const spKeep = (ids, msg, focus) => { ST.srcOrder = ids; save(); spRender(); renderSources(); if (msg) toast(msg); if (focus) { const f = $('spPop').querySelector(focus); if (f) f.focus(); } };
+let spDrag = null;
+$('srcOrdBar').addEventListener('click', (e) => { if (e.target.closest('#spBtn')) { e.stopPropagation(); spOpen($('spPop').hidden); } });
+const spIds = () => { const P = srcPrio(); return P.on ? P.order.concat(P.rest) : P.pool.map(x => x.id); };
+const spSet = (o, msg, focus) => { ST.srcPrioMode = 'order'; spKeep(o, msg, focus); };
+$('spPop').addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (e.target.closest('[data-spclose]')) { spOpen(false); $('spBtn').focus(); return; }
+  if (e.target.closest('[data-spreset]')) { ST.srcPrioMode = 'together'; spKeep([], 'Order cleared. Every source is searched together.'); return; }
+  const row = e.target.closest('[data-sp]'), mv = e.target.closest('[data-spmv]'); if (!row || !mv) return;
+  const o = spIds(), i = o.indexOf(row.dataset.sp), j = i + +mv.dataset.spmv; [o[i], o[j]] = [o[j], o[i]];
+  spSet(o, '', '[data-sp="' + o[j] + '"] [data-spmv="' + mv.dataset.spmv + '"]:not(:disabled), [data-sp="' + o[j] + '"] [data-spmv]:not(:disabled)');
+});
+$('spPop').addEventListener('dragstart', (e) => { const r = e.target.closest('[data-sp]'); if (!r) return; spDrag = r.dataset.sp; r.classList.add('is-drag'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', spDrag); } catch (err) {} });
+$('spPop').addEventListener('dragover', (e) => { const r = spDrag && e.target.closest('[data-sp]'); if (!r) return; e.preventDefault(); $('spPop').querySelectorAll('.is-over').forEach(x => x.classList.remove('is-over')); if (r.dataset.sp !== spDrag) r.classList.add('is-over'); });
+$('spPop').addEventListener('drop', (e) => { const r = spDrag && e.target.closest('[data-sp]'); if (!r) return; e.preventDefault(); const o = spIds(); o.splice(o.indexOf(r.dataset.sp), 0, o.splice(o.indexOf(spDrag), 1)[0]); spDrag = null; spSet(o, 'Saved. ' + srcPrio().nm(o[0]) + ' is trusted first.'); });
+$('spPop').addEventListener('dragend', () => { spDrag = null; $('spPop').querySelectorAll('.sprow').forEach(x => x.classList.remove('is-drag', 'is-over')); });
+document.addEventListener('click', (e) => { if (!$('spPop').hidden && !e.target.closest('.sordwrap')) spOpen(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('spPop').hidden) { spOpen(false); const b = $('spBtn'); if (b) b.focus(); } });
+if (SP0().get('prio')) setTimeout(() => spOpen(true), 0);
+addEventListener('resize', () => { if (!$('spPop').hidden) spPlace(); });
+document.addEventListener('scroll', (e) => { if (!$('spPop').hidden && !$('spPop').contains(e.target)) spPlace(); }, true);
 const openAdd = (tab) => { show(tab); document.querySelectorAll('#tabConnect .zform').forEach(f => f.hidden = true); $('apps').hidden = false; cAt = null; renderApps(); dlg.showModal(); };
 $('addSrc').addEventListener('click', () => openAdd('docs'));
 $('srcAddBtn').addEventListener('click', () => openAdd('connect'));

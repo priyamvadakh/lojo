@@ -65,6 +65,9 @@
 :root[data-theme="dark"] .ws-item .ws-dot{color:#EE8FA0}
 :root[data-theme="dark"] .toast.is-err{background:#1C1D1F}
 :root[data-theme="dark"] .newkey{background:#232427}
+:root[data-theme="dark"] .apitab .n{background:#1C1D1F}
+:root[data-theme="dark"] .apitab[aria-selected="true"] .n{background:#232427;color:#EE8FA0}
+:root[data-theme="dark"] .tgl::after{background:#0F1011}
 :root[data-theme="dark"] .sech{color:#F3A5B4}
 :root[data-theme="dark"] .wzt__pv{background:#0F1011}
 :root[data-theme="dark"] .wz__pv{background:#0F1011}
@@ -1225,6 +1228,52 @@
   .kchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
   .kchips i{font-style:normal;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg-soft);color:var(--muted)}
   :root[data-theme="dark"] .newkey{background:rgba(63,143,95,.12)}
+  /* API & MCP: four ways in, one tab each (spec C12) */
+  .apitabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 22px;overflow-x:auto;scrollbar-width:none}
+  .apitab{position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:0;background:none;font:inherit;font-size:.9rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .apitab:hover{color:var(--ink)}
+  .apitab[aria-selected="true"]{color:var(--ink)}
+  .apitab[aria-selected="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
+  .apitab .n{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#F2F2F2;color:var(--muted);font-size:.7rem;font-weight:700;display:inline-grid;place-items:center}
+  .apitab[aria-selected="true"] .n{background:#FBEEF1;color:#A82E45}
+  .apitab .dot{width:7px;height:7px;border-radius:50%;background:#C9C2BD}
+  .apitab .dot.is-on{background:#3F8F5F}
+  .apihd{display:flex;align-items:flex-start;gap:16px;margin-bottom:14px}
+  .apihd > div{flex:1;min-width:0}
+  .apihd .apisub{margin:0}
+  .apilbl{margin:4px 0 0;font-size:.78rem;font-weight:700;color:var(--ink)}
+  .apinote{font-size:.8rem;color:var(--muted)}
+  .apinote.is-warn{color:#9A5B13}
+  .howcall{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 16px;border-radius:12px;background:var(--bg-soft);font-size:.8rem;color:var(--muted);margin:-8px 0 22px}
+  .howcall b{color:var(--ink);font-weight:600}
+  .howcall code{font-size:.78rem;color:var(--ink)}
+  .apirow__m{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
+  .apirow__m span{display:inline}
+  .apirow__a{display:flex;gap:6px;align-items:center}
+  .apiadd{width:100%;height:48px;border:1px dashed var(--line-2);border-radius:14px;background:var(--panel);font:inherit;font-weight:600;font-size:.9rem;color:var(--ink);cursor:pointer;margin-bottom:16px}
+  .apiadd:hover{border-color:var(--ink)}
+  .cform{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .cform .full{grid-column:1/-1}
+  .cform label{display:grid;align-content:start;gap:6px;font-size:.8rem;font-weight:600;color:var(--ink)}
+  .cform label > span.apinote{font-weight:400}
+  .cform textarea{min-height:64px;resize:vertical}
+  .cform__f{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;padding-top:4px}
+  .cli{display:grid;gap:14px;padding:18px 20px}
+  .cli + .cli{border-top:1px solid var(--line)}
+  .cli__h{display:flex;align-items:center;gap:12px}
+  .cli__h > div:not(.apirow__a){flex:1;min-width:0}
+  .cli__h b{font-size:.95rem}
+  .cli__h span{display:block;font-size:.8rem;color:var(--muted)}
+  .cli__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .cli__stats div{padding:10px 12px;border-radius:12px;background:var(--bg-soft)}
+  .cli__stats b{display:block;font-size:1.05rem}
+  .cli__stats span{font-size:.75rem;color:var(--muted)}
+  .cli.is-off{opacity:.6}
+  .tgl{position:relative;width:38px;height:22px;border:0;border-radius:999px;background:#D6D0CC;cursor:pointer;flex:none;transition:background .15s}
+  .tgl::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+  .tgl[aria-checked="true"]{background:#3F8F5F}
+  .tgl[aria-checked="true"]::after{transform:translateX(16px)}
+  @media (max-width:640px){.cform{grid-template-columns:1fr}.cli__stats{grid-template-columns:1fr 1fr 1fr}.apihd{flex-direction:column}}
 
   .chan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px}
   .ch{display:grid;grid-template-columns:36px 1fr;gap:4px 12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:inherit}
@@ -2171,17 +2220,8 @@ if(document.readyState==='complete')done();else addEventListener('load',done);})
     </div>
 
     <div id="tabApi" hidden>
-      <h2 class="apih">MCP connector</h2>
-      <p class="apisub">For any AI assistant that supports MCP connectors.</p>
-      <section class="apicard" id="mcpCard"></section>
-      <h2 class="apih">Connected apps</h2>
-      <section class="apicard apilist" id="appsCard"></section>
-      <div id="keysWrap">
-        <h2 class="apih">API keys</h2>
-        <p class="apisub">For your own systems and agents. A key belongs to this workspace and does only what you choose from what your role allows.</p>
-        <section class="apicard" id="keyMake"></section>
-        <section class="apicard apilist" id="keyList"></section>
-      </div>
+      <div class="apitabs" role="tablist" aria-label="Ways in" id="apiTabs"></div>
+      <div id="apiPane"></div>
     </div>
     <div id="tabHc" hidden></div>
     </div>
@@ -2709,6 +2749,19 @@ const curWsId = () => ((ST.workspaces || []).find(w => w.current) || {}).id || '
 function prioRules(ws) { ST.prioRules = ST.prioRules || {}; const id = ws || curWsId(); if (!ST.prioRules[id]) ST.prioRules[id] = PRIO_DEFAULT(); return ST.prioRules[id]; }
 // High from `high` asks, Medium from `medium` (always below High)
 const prioCuts = () => { const R = prioRules(), H = Math.max(2, +R.high || 10); return { H, M: Math.max(1, Math.min(+R.medium || 3, H - 1)) }; };
+// Source priority (spec B6): 'together' (default) searches every source at once; 'order' drafts from the first ranked source that answers.
+// Sources left unranked are searched after, together. Set in Settings › Source priority; Sources and Review show it read-only.
+const SRC_META = { upload: ['Uploaded files', 'Documents you upload', 'U', '#6B6B6B'], agents: ['Agents’ replies', 'Replies your team already sent customers', 'A', '#7A5AF8'], notion: ['Notion', 'Pages & wikis', 'N', '#1A1A1A'], website: ['Website', 'Public web pages', 'W', '#3E6FA6'], gmail: ['Gmail', 'Email threads', 'G', '#C5221F'], ziwo: ['ZIWO', 'Call recordings', 'Z', '#0E9F6E'], slack: ['Slack', 'Channels & threads', 'S', '#4A154B'], respondio: ['respond.io', 'Customer chats', 'r', '#448AFF'], maqsam: ['Maqsam', 'Call recordings', 'M', '#0B7A75'], aircall: ['Aircall', 'Call recordings', 'A', '#00A67E'] };
+function srcPrioPool() {
+  const kurt = ((ST.workspaces || []).find(w => w.current) || {}).slug === 'drapewell';
+  const apps = kurt ? ['notion', 'website', 'respondio'].concat(Object.keys(ST.kapps || {})) : Object.keys(ST.apps || { notion: 1, website: 1, gmail: 1 }).filter(k => (ST.apps || {})[k] !== false);
+  return [...new Set(['upload', 'agents'].concat(apps))].filter(id => SRC_META[id]).map(id => ({ id, name: SRC_META[id][0], sub: SRC_META[id][1], mono: SRC_META[id][2], color: SRC_META[id][3] }));
+}
+function srcPrio() {
+  const pool = srcPrioPool(), ids = pool.map(x => x.id), order = (ST.srcOrder || []).filter(id => ids.includes(id));
+  const on = ST.srcPrioMode === 'order' && order.length > 0, nm = (id) => (pool.find(x => x.id === id) || { name: id }).name;
+  return { on, order, pool, nm, rest: ids.filter(id => !order.includes(id)) };
+}
 function savePrioRules(r, ws) { ST.prioRules = ST.prioRules || {}; ST.prioRules[ws || curWsId()] = r; save(); }
 // keywords match the start of a word: "refund" finds refunds and refunded
 const prioRe = (words) => { const w = String(words || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
@@ -3751,28 +3804,75 @@ ST.api = ST.api || { mode: 'signin', apps: [
 ], keys: [] };
 const APIROLE = window.LOJO_ROLE || 'admin', OWNS = APIROLE === 'admin';
 const ME_ID = ({ admin: 'p1', editor: 'p2', viewer: 'p4' })[APIROLE];
-const SCOPES = [['adddoc', 'Add documents'], ['addq', 'Add questions'], ['ask', 'Ask'], ['read', 'Read approved answers'], ['readq', 'Read questions']];
-let pick = { ask: true, read: true }, fresh = null;
-const MODES = { off: ['Off', 'No AI assistant can connect.'], public: ['Public', 'Anyone with the address can read Oslo’s approved answers, without signing in.'], signin: ['Sign-in', 'People of this workspace sign in with lojo and connect their AI assistant.'] };
-const ADDR = 'https://mcp.poc.lojo.ai';
+const MODES = { off: ['Off', 'No AI assistant can reach this workspace.'], public: ['Public', 'Anyone with the address can read the approved answers and ask, without signing in.'], signin: ['Sign-in', 'People of this workspace sign in with lojo and connect their AI assistant.'] };
+const ADDR = 'https://mcp.poc.lojo.ai', API_ADDR = 'https://api.poc.lojo.ai';
 const who = (pid) => (ST.people.find(p => p.id === pid) || { name: 'Someone' }).name;
+// each key works for one API only; old keys are sorted by what they may do
+const CTRL = [['adddoc', 'Add documents'], ['addq', 'Add questions'], ['readq', 'Read questions']];
+const SCOPES = CTRL.concat([['ask', 'Ask'], ['read', 'Read approved answers']]);
+ST.api.keys.forEach(k => { if (!k.api) k.api = k.scopes.some(x => CTRL.some(c => c[0] === x)) ? 'control' : 'brain'; if (k.api === 'brain' && !k.reads) k.reads = 'all'; });
+ST.api.clients = ST.api.clients || [];
+let apiTab = 'mcp', pick = { adddoc: true }, bReads = 'all', fresh = null, cEdit = null;
+const READS = { all: ['All answers', 'Every approved answer, internal ones too.'], public: ['Public answers only', 'Only answers marked public in Knowledge.'] };
+const CAPTCHA = [['none', 'None'], ['turnstile', 'Turnstile'], ['recaptcha', 'reCAPTCHA'], ['hcaptcha', 'hCaptcha']];
+const empty = (t, s) => '<div class="apiempty"><b>' + t + '</b>' + s + '</div>';
+const howCall = () => '<div class="howcall"><span><b>Environment</b> poc</span><span><b>API address</b> <code>' + API_ADDR + '</code></span><span>Send the key as the header <code>Authorization: Bearer …</code>, with the workspace named in <code>X-Lojo-Workspace</code>.</span></div>';
+const newKey = () => fresh && fresh.api === apiTab ? '<div class="newkey"><b>Copy your key for “' + esc(fresh.name) + '” now. You won’t see it again.</b><div class="addr"><code>' + fresh.secret + '</code><button class="btn btn--secondary btn--sm" type="button" data-copy="' + fresh.secret + '">Copy</button></div></div>' : '';
+const keyRows = (api) => { const K = ST.api.keys.filter(k => k.api === api); return K.length ? K.map(k => '<div class="apirow"><div><b>' + esc(k.name) + '</b><span class="apirow__m"><span>' + (api === 'brain' ? 'It may: Ask, Read approved answers · ' + READS[k.reads || 'all'][0] : 'It may: ' + k.scopes.map(x => (SCOPES.find(s => s[0] === x) || [, x])[1]).join(', ')) + '</span></span><span class="apirow__m"><span>Made by ' + esc(who(k.pid)) + ' on ' + esc(k.on) + '</span><span>' + esc(k.used || 'Not used yet') + '</span><span>' + esc(k.hint) + '</span></span></div><button class="btn btn--secondary btn--sm" type="button" data-revoke-key="' + k.id + '">Revoke</button></div>').join('')
+  : empty('No ' + (api === 'brain' ? 'Brain' : 'Control') + ' API keys yet.', 'Make one above to call lojo from your systems.'); };
+const head = (t, sub, docs) => '<div class="apihd"><div><h2 class="apih">' + t + '</h2><p class="apisub">' + sub + '</p></div>' + (docs ? '<button class="btn btn--secondary" type="button" data-docs="' + docs + '">' + docs + '</button>' : '') + '</div>';
+function cForm(c) {
+  c = c || { name: '', sites: '', captcha: 'none', reads: 60, asks: 10, ans: 'public' };
+  return '<section class="apicard"><form class="cform" id="cForm" novalidate>' +
+    '<label class="full">Name<input class="text" name="name" value="' + esc(c.name) + '" placeholder="Such as Help pages" autocomplete="off"></label>' +
+    '<label class="full">Website addresses<textarea class="text" name="sites" placeholder="https://oslo.pet">' + esc(c.sites) + '</textarea><span class="apinote">Only pages on these addresses may call: https:// and the host, with no path. One per line.</span></label>' +
+    '<label>CAPTCHA<select class="text" name="captcha">' + CAPTCHA.map(([k, l]) => '<option value="' + k + '"' + (c.captcha === k ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label>' +
+    '<label>Answers it reads<select class="text" name="ans">' + Object.keys(READS).map(k => '<option value="' + k + '"' + (c.ans === k ? ' selected' : '') + '>' + READS[k][0] + '</option>').join('') + '</select><span class="apinote' + (c.ans === 'all' ? ' is-warn' : '') + '" id="cAnsN">' + (c.ans === 'all' ? 'Anyone on this client’s websites could read your internal answers too.' : READS.public[1]) + '</span></label>' +
+    '<div class="full cform" id="cKeys"' + (c.captcha === 'none' ? ' hidden' : '') + '><label>Site key<input class="text" name="sk" value="' + esc(c.sk || '') + '"></label><label>Secret key<input class="text" name="ss" type="password" placeholder="' + (c.id ? 'Kept if left empty' : '') + '"></label></div>' +
+    '<label>Reads a minute per visitor<input class="text" name="reads" type="number" min="1" value="' + c.reads + '"></label>' +
+    '<label>Questions a minute per visitor<input class="text" name="asks" type="number" min="1" value="' + c.asks + '"></label>' +
+    '<div class="cform__f"><button class="btn btn--secondary" type="button" data-ccancel>Cancel</button><button class="btn btn--primary" type="submit">' + (c.id ? 'Save client' : 'Add client') + '</button></div></form></section>';
+}
 function renderApi() {
-  const m = ST.api.mode;
-  $('mcpCard').innerHTML = '<div class="modes" role="group" aria-label="MCP connector">' + Object.keys(MODES).map(k => '<button type="button" data-mode="' + k + '" aria-pressed="' + (m === k) + '"' + (OWNS ? '' : ' disabled') + '>' + MODES[k][0] + '</button>').join('') + '</div>' +
-    '<p>' + MODES[m][1] + (OWNS ? '' : ' Only Admins change this.') + '</p>' +
-    (m === 'off' ? '' : '<div class="addr"><code>' + ADDR + '</code><button class="btn btn--secondary btn--sm" type="button" data-copy="' + ADDR + '">Copy</button></div>' +
-      '<p>Add it as a custom connector in your AI assistant, and paste the address.' + (m === 'signin' ? ' You then sign in with lojo and choose this workspace.' : '') + '</p>');
-  const apps = ST.api.apps.filter(a => OWNS || a.pid === ME_ID);
-  $('appsCard').innerHTML = apps.length ? apps.map(a => '<div class="apirow"><div><b>' + esc(a.app) + '</b><span>Connected by ' + esc(who(a.pid)) + ' on ' + esc(a.on) + ' · Last used ' + esc(a.used) + '</span></div><button class="btn btn--secondary btn--sm" type="button" data-revoke-app="' + a.id + '">Revoke</button></div>').join('')
-    : '<div class="apiempty"><b>No connected apps.</b>' + (m === 'off' ? 'Turn the connector on first.' : 'Connect an AI assistant with the address above.') + '</div>';
-  $('keysWrap').hidden = !OWNS;
-  if (!OWNS) return;
-  $('keyMake').innerHTML = '<div class="keyrow"><input class="text" id="keyName" placeholder="Name the key, such as Voicebot" autocomplete="off"><button class="btn btn--primary" type="button" data-make>Make key</button></div>' +
-    '<div class="scopes" role="group" aria-label="What the key can do">' + SCOPES.map(([k, l, warn]) => '<button type="button" data-scope="' + k + '" aria-pressed="' + !!pick[k] + '" title="' + (warn ? 'This key can ' + warn : '') + '">' + l + (warn ? '<em>· ' + warn + '</em>' : '') + '</button>').join('') + '</div>' +
-    '<p>As Admin, you can give a key any of these.</p>' +
-    (fresh ? '<div class="newkey"><b>Copy your key for “' + esc(fresh.name) + '” now. You won’t see it again.</b><div class="addr"><code>' + fresh.secret + '</code><button class="btn btn--secondary btn--sm" type="button" data-copy="' + fresh.secret + '">Copy</button></div></div>' : '');
-  $('keyList').innerHTML = ST.api.keys.length ? ST.api.keys.map(k => '<div class="apirow"><div><b>' + esc(k.name) + '</b><span>Made by ' + esc(who(k.pid)) + ' on ' + esc(k.on) + ' · ' + esc(k.hint) + '</span><div class="kchips">' + k.scopes.map(x => '<i>' + (SCOPES.find(s => s[0] === x) || [, x])[1] + '</i>').join('') + '</div></div><button class="btn btn--secondary btn--sm" type="button" data-revoke-key="' + k.id + '">Revoke</button></div>').join('')
-    : '<div class="apiempty"><b>No keys yet.</b>Make one above to call lojo from your systems.</div>';
+  const m = ST.api.mode, nb = ST.api.keys.filter(k => k.api === 'brain').length, nc = ST.api.keys.filter(k => k.api === 'control').length;
+  const T = [['mcp', 'MCP connector', '<i class="dot' + (m === 'off' ? '' : ' is-on') + '"></i>'], ['brain', 'Brain API', nb], ['control', 'Control API', nc], ['clients', 'Open clients', ST.api.clients.length]].filter(t => OWNS || t[0] === 'mcp');
+  if (!T.some(t => t[0] === apiTab)) apiTab = 'mcp';
+  $('apiTabs').innerHTML = T.map(([k, l, n]) => '<button type="button" role="tab" class="apitab" data-apitab="' + k + '" aria-selected="' + (apiTab === k) + '">' + l + (typeof n === 'string' ? n : n ? '<span class="n">' + n + '</span>' : '') + '</button>').join('');
+  let h = '';
+  if (apiTab === 'mcp') {
+    const apps = ST.api.apps.filter(a => OWNS || a.pid === ME_ID);
+    h = head('MCP connector', 'For any AI assistant that supports MCP connectors.') +
+      '<section class="apicard"><div class="modes" role="group" aria-label="Who can use the connector">' + Object.keys(MODES).map(k => '<button type="button" data-mode="' + k + '" aria-pressed="' + (m === k) + '"' + (OWNS ? '' : ' disabled') + '>' + MODES[k][0] + '</button>').join('') + '</div>' +
+      '<p>' + MODES[m][1] + (OWNS ? '' : ' Only Admins change this.') + '</p>' +
+      (m === 'off' ? '' : '<p class="apilbl">Connector address</p><div class="addr"><code>' + ADDR + '</code><button class="btn btn--secondary btn--sm" type="button" data-copy="' + ADDR + '">Copy</button></div>' +
+        '<p>Add it as a custom connector in your AI assistant, and paste the address.' + (m === 'signin' ? ' You then sign in with lojo and choose this workspace.' : '') + ' It reads every approved answer, internal ones too.</p>') + '</section>' +
+      '<h2 class="apih">Connected apps</h2><p class="apisub">' + (OWNS ? 'Every assistant connected to this workspace.' : 'The assistants you connected.') + '</p><section class="apicard apilist">' +
+      (apps.length ? apps.map(a => '<div class="apirow"><div><b>' + esc(a.app) + '</b><span>Connected by ' + esc(who(a.pid)) + ' on ' + esc(a.on) + ' · Last used ' + esc(a.used) + '</span></div><button class="btn btn--secondary btn--sm" type="button" data-revoke-app="' + a.id + '">Revoke</button></div>').join('')
+        : empty('No connected apps.', m === 'off' ? 'Turn the connector on first.' : 'Connect an AI assistant with the address above.')) + '</section>';
+  } else if (apiTab === 'brain') {
+    h = head('Brain API', 'Ask lojo and read the approved answers from your own systems and agents, as an AI assistant does over MCP.', 'Read the Brain API docs') + howCall() +
+      '<section class="apicard"><div class="keyrow"><input class="text" id="keyName" placeholder="Name the key, such as Voicebot" autocomplete="off"><button class="btn btn--primary" type="button" data-make>Make key</button></div>' +
+      '<p>It may: Ask, Read approved answers.</p><p class="apilbl">Answers it reads</p><div class="modes" role="group" aria-label="Answers it reads">' + Object.keys(READS).map(k => '<button type="button" data-breads="' + k + '" aria-pressed="' + (bReads === k) + '">' + READS[k][0] + '</button>').join('') + '</div><p>' + READS[bReads][1] + '</p>' + newKey() + '</section>' +
+      '<section class="apicard apilist">' + keyRows('brain') + '</section>';
+  } else if (apiTab === 'control') {
+    h = head('Control API', 'Run the workspace’s content from your own systems: add documents and questions, and follow where each question stands.', 'Read the Control API docs') + howCall() +
+      '<section class="apicard"><div class="keyrow"><input class="text" id="keyName" placeholder="Name the key, such as Intranet sync" autocomplete="off"><button class="btn btn--primary" type="button" data-make>Make key</button></div>' +
+      '<p class="apilbl">What the key may do</p><div class="scopes" role="group" aria-label="What the key may do">' + CTRL.map(([k, l]) => '<button type="button" data-scope="' + k + '" aria-pressed="' + !!pick[k] + '">' + l + '</button>').join('') + '</div>' +
+      '<p>As Admin, you can give a key any of these. A key never does more than the person who made it can do.</p>' + newKey() + '</section>' +
+      '<section class="apicard apilist">' + keyRows('control') + '</section>';
+  } else {
+    const C = ST.api.clients;
+    h = head('Open clients', 'From a website, without a key: visitors’ browsers read answers and ask. Each client sends its client ID, is held to its website addresses, and can ask for a CAPTCHA. A server should use a Brain API key instead.', 'Read how to call lojo from a website') +
+      (cEdit === 'new' ? cForm() : '<button class="apiadd" type="button" data-cadd>+ Add client</button>') +
+      '<section class="apicard apilist">' + (C.length ? C.map(c => cEdit === c.id ? '<div class="cli">' + cForm(c) + '</div>' :
+        '<div class="cli' + (c.on ? '' : ' is-off') + '"><div class="cli__h"><button class="tgl" type="button" role="switch" aria-checked="' + c.on + '" aria-label="' + esc(c.name) + ' on or off" data-ctgl="' + c.id + '"></button><div><b>' + esc(c.name) + '</b><span>' + esc(c.sites.split(/\s+/).filter(Boolean).join(' · ')) + '</span></div>' +
+        '<div class="apirow__a"><button class="btn btn--ghost btn--sm" type="button" data-cedit="' + c.id + '">Edit</button><button class="btn btn--secondary btn--sm" type="button" data-crm="' + c.id + '">Remove</button></div></div>' +
+        '<div class="addr"><code>' + c.cid + '</code><button class="btn btn--secondary btn--sm" type="button" data-copy="' + c.cid + '">Copy client ID</button></div>' +
+        '<span class="apinote">' + READS[c.ans][0] + ' · CAPTCHA: ' + CAPTCHA.find(x => x[0] === c.captcha)[1] + ' · ' + c.reads + ' reads and ' + c.asks + ' questions a minute per visitor</span>' +
+        '<div class="cli__stats"><div><b>' + c.stats[0] + '</b><span>Answered today</span></div><div><b>' + c.stats[1] + '</b><span>Refused today</span></div><div><b>' + c.stats[2] + '</b><span>Over the limit today</span></div></div></div>').join('')
+        : empty('No open clients yet.', 'Add a client to let a website’s pages show your public answers.')) + '</section>';
+  }
+  $('apiPane').innerHTML = h;
 }
 function askConfirm(title, body, go) {
   return new Promise((res) => {
@@ -3785,6 +3885,7 @@ function askConfirm(title, body, go) {
 const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 $('tabApi').addEventListener('click', async (e) => {
   const t = e.target;
+  const tb = t.closest('[data-apitab]'); if (tb) { apiTab = tb.dataset.apitab; cEdit = null; renderApi(); document.querySelector('[data-apitab="' + apiTab + '"]').focus(); return; }
   const md = t.closest('[data-mode]'); if (md && OWNS && md.dataset.mode !== ST.api.mode) {
     // every mode change is confirmed; turning it off disconnects every connected app
     const to = md.dataset.mode, from = ST.api.mode;
@@ -3796,19 +3897,43 @@ $('tabApi').addEventListener('click', async (e) => {
     save(); renderApi(); toast('MCP connector: ' + MODES[ST.api.mode][0]); return;
   }
   const cp = t.closest('[data-copy]'); if (cp) { try { navigator.clipboard.writeText(cp.dataset.copy); } catch (err) {} toast('Copied'); return; }
-  const ra = t.closest('[data-revoke-app]'); if (ra) { const a = ST.api.apps.find(x => x.id === ra.dataset.revokeApp); if (!(await askConfirm('Revoke ' + esc(a.app) + '?', 'It stops reading Oslo’s answers straight away.', 'Revoke'))) return; ST.api.apps = ST.api.apps.filter(x => x !== a); save(); renderApi(); toast(a.app + ' revoked'); return; }
-  const sc = t.closest('[data-scope]'); if (sc) { pick[sc.dataset.scope] = !pick[sc.dataset.scope]; const n = $('keyName').value; renderApi(); $('keyName').value = n; return; }
+  const dc = t.closest('[data-docs]'); if (dc) { toast('The docs page opens here in the full build.'); return; }
+  const ra = t.closest('[data-revoke-app]'); if (ra) { const a = ST.api.apps.find(x => x.id === ra.dataset.revokeApp); if (!(await askConfirm('Revoke ' + esc(a.app) + '?', 'It stops reading the answers straight away.', 'Revoke'))) return; ST.api.apps = ST.api.apps.filter(x => x !== a); save(); renderApi(); toast(a.app + ' revoked'); return; }
+  const keep = (fn) => { const n = $('keyName') ? $('keyName').value : ''; fn(); renderApi(); if ($('keyName')) $('keyName').value = n; };
+  const br = t.closest('[data-breads]'); if (br) { keep(() => { bReads = br.dataset.breads; }); return; }
+  const sc = t.closest('[data-scope]'); if (sc) { keep(() => { pick[sc.dataset.scope] = !pick[sc.dataset.scope]; }); return; }
   if (t.closest('[data-make]')) {
-    const name = $('keyName').value.trim(), scopes = SCOPES.map(x => x[0]).filter(k => pick[k]);
+    const name = $('keyName').value.trim(), scopes = apiTab === 'brain' ? ['ask', 'read'] : CTRL.map(x => x[0]).filter(k => pick[k]);
     if (!name) { $('keyName').classList.add('is-bad'); $('keyName').focus(); toastError('Name the key first, so you know what uses it.'); return; }
-    if (!scopes.length) { toastError('Tick at least one thing the key can do.'); return; }
+    if (!scopes.length) { toastError('Tick at least one thing the key may do.'); return; }
     const secret = 'lojo_sk_' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
-    ST.api.keys.unshift({ id: 'k' + Date.now(), name, scopes, pid: ME_ID, on: today(), hint: 'ends in …' + secret.slice(-4) });
-    fresh = { name, secret }; save(); renderApi(); toast('Key made'); return;
+    ST.api.keys.unshift({ id: 'k' + Date.now(), api: apiTab, name, scopes, reads: apiTab === 'brain' ? bReads : undefined, pid: ME_ID, on: today(), hint: 'ends in …' + secret.slice(-4) });
+    fresh = { name, secret, api: apiTab }; save(); renderApi(); toast('Key made'); return;
   }
-  const rk = t.closest('[data-revoke-key]'); if (rk) { const k = ST.api.keys.find(x => x.id === rk.dataset.revokeKey); if (!(await askConfirm('Revoke “' + esc(k.name) + '”?', 'Anything using this key stops working straight away.', 'Revoke'))) return; ST.api.keys = ST.api.keys.filter(x => x !== k); fresh = null; save(); renderApi(); toast('Key revoked'); }
+  const rk = t.closest('[data-revoke-key]'); if (rk) { const k = ST.api.keys.find(x => x.id === rk.dataset.revokeKey); if (!(await askConfirm('Revoke “' + esc(k.name) + '”?', 'It stops working at once; anything using it gets no more answers from lojo.', 'Revoke'))) return; ST.api.keys = ST.api.keys.filter(x => x !== k); fresh = null; save(); renderApi(); toast('Key revoked'); return; }
+  if (t.closest('[data-cadd]')) { cEdit = 'new'; renderApi(); $('cForm').elements.name.focus(); return; }
+  if (t.closest('[data-ccancel]')) { cEdit = null; renderApi(); return; }
+  const ce = t.closest('[data-cedit]'); if (ce) { cEdit = ce.dataset.cedit; renderApi(); return; }
+  const cg = t.closest('[data-ctgl]'); if (cg) { const c = ST.api.clients.find(x => x.id === cg.dataset.ctgl); c.on = !c.on; save(); renderApi(); toast(c.name + (c.on ? ' is on' : ' is off. Its websites get no answers.')); return; }
+  const cr = t.closest('[data-crm]'); if (cr) { const c = ST.api.clients.find(x => x.id === cr.dataset.crm); if (!(await askConfirm('Remove “' + esc(c.name) + '”?', 'Its websites stop getting answers at once.', 'Remove'))) return; ST.api.clients = ST.api.clients.filter(x => x !== c); save(); renderApi(); toast('Client removed'); }
 });
-$('tabApi').addEventListener('input', (e) => { if (e.target.id === 'keyName') e.target.classList.remove('is-bad'); });
+$('tabApi').addEventListener('change', (e) => {
+  const f = e.target.form; if (!f || f.id !== 'cForm') return;
+  if (e.target.name === 'captcha') $('cKeys').hidden = e.target.value === 'none';
+  if (e.target.name === 'ans') { const n = $('cAnsN'), all = e.target.value === 'all'; n.classList.toggle('is-warn', all); n.textContent = all ? 'Anyone on this client’s websites could read your internal answers too.' : READS.public[1]; }
+});
+$('tabApi').addEventListener('submit', (e) => {
+  if (e.target.id !== 'cForm') return; e.preventDefault();
+  const f = e.target.elements, name = f.name.value.trim(), sites = f.sites.value.trim().split(/[\s,]+/).filter(Boolean);
+  if (!name) { f.name.classList.add('is-bad'); f.name.focus(); toastError('Name the client first.'); return; }
+  const bad = sites.find(x => !/^https:\/\/[a-z0-9.-]+(:\d+)?\/?$/i.test(x));
+  if (!sites.length || bad) { f.sites.classList.add('is-bad'); f.sites.focus(); toastError(bad ? '“' + bad + '”: give https:// and the host only, such as https://oslo.pet' : 'Add at least one website address.'); return; }
+  const v = { name, sites: sites.map(x => x.replace(/\/$/, '')).join('\n'), captcha: f.captcha.value, sk: f.sk.value, ans: f.ans.value, reads: +f.reads.value || 60, asks: +f.asks.value || 10 };
+  if (cEdit === 'new') { ST.api.clients.unshift(Object.assign({ id: 'c' + Date.now(), cid: 'oc_' + Math.random().toString(36).slice(2, 12), on: true, stats: [0, 0, 0] }, v)); toast('Client added. Copy its client ID into your website.'); }
+  else { Object.assign(ST.api.clients.find(x => x.id === cEdit), v); toast('Client saved'); }
+  cEdit = null; save(); renderApi();
+});
+$('tabApi').addEventListener('input', (e) => { e.target.classList && e.target.classList.remove('is-bad'); });
 
 // ---------- Help Center: built from the approved answers a person makes public
 const HC0 = { status: 'new', step: 1, pub: {}, seen: {}, addr: 'sub', domain: 'help.oslopet.com', auto: false, dirty: false,

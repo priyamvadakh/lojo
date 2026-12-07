@@ -99,6 +99,9 @@
 :root[data-theme="dark"] .prio__sq{fill:var(--color-bg-action,#EE8FA0)}
 :root[data-theme="dark"] .kcal__sum span{background:var(--bg-soft,#161718)}
 :root[data-theme="dark"] .kcal__d.is-in{background:#232427;color:#EE8FA0}
+:root[data-theme="dark"] .kstar:hover{background:#1C1D1F}
+:root[data-theme="dark"] .kstar--h{background:#1C1D1F}
+:root[data-theme="dark"] .kstar--h:hover{background:#232427}
 :root[data-theme="dark"] .list .kjump{background:rgba(255,255,255,.04)}
 :root[data-theme="dark"] .badge.badge--asg{color:var(--color-text-brand,#EE8FA0)}
 :root[data-theme="dark"] .kmm__o[aria-checked="true"]{background:#1C1D1F}
@@ -2658,7 +2661,28 @@
   .ktagsel{position:relative;flex:none;margin:0}
   .tagic{width:14px;height:14px;flex:none;color:var(--muted)}
   .ktagbtn .tagic{color:var(--muted);margin-left:-3px}
-  #kItems .item .meta .badge--tags .tagic,#items .item .meta .badge--tags .tagic{width:13px;height:13px;margin-left:3px;color:#8A8B8E}
+  #kItems .item :is(.meta,.rside) .badge--tags .tagic,#items .item :is(.meta,.rside) .badge--tags .tagic{width:13px;height:13px;margin-left:3px;color:#8A8B8E}
+  /* star: on hover, on the open row, or once starred */
+  .kstar{width:26px;height:26px;display:inline-grid;place-items:center;flex:none;border:0;border-radius:8px;background:none;color:#A9A3A0;cursor:pointer;opacity:0;transition:opacity .12s,color .12s,background .12s}
+  .kstar svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+  .kstar:hover{background:#F2F2F2;color:var(--ink)}
+  .item:hover .kstar,.item.is-sel .kstar,.item:focus-within .kstar,.kstar:focus-visible,.kstar[aria-pressed="true"],.kstar--h{opacity:1}
+  .kstar[aria-pressed="true"]{color:#E0A325}
+  .kstar[aria-pressed="true"] svg{fill:currentColor}
+  .kstar--h{width:32px;height:32px;border-radius:50%;background:#F2F2F2;margin-right:6px}
+  .kstar--h:hover{background:#E8E8E8}
+  .kstar--h[aria-pressed="true"]{background:#FFF6E0}
+  .rside .kstar{width:20px;height:20px;border-radius:6px;margin:0 -2px}
+  .rside .kstar svg{width:14px;height:14px}
+  /* row end: star · source · tags, evenly spaced; source icon hugs its number; tags in a light chip */
+  .rv > .list.has-tb .items .item > .rside{gap:10px!important}
+  #kItems > .item.item > .rside .srcb,#items > .item.item > .rside .srcb{gap:2px!important}
+  #kItems > .item.item > .rside .srcb svg,#items > .item.item > .rside .srcb svg{margin-right:0}
+  #kItems > .item.item > .rside .badge--tags,#items > .item.item > .rside .badge--tags{--chip:#EFEFEF;--rowbg:var(--chip);height:22px!important;padding:0 7px 0 5px!important;gap:3px!important;border-radius:999px;background:var(--chip)!important}
+  #kItems > .item.item.is-sel > .rside .badge--tags,#items > .item.item.is-sel > .rside .badge--tags,#kItems > .item.item:hover > .rside .badge--tags,#items > .item.item:hover > .rside .badge--tags{--chip:#E6E6E6}
+  #kItems > .item.item > .rside .badge--tags .tagic,#items > .item.item > .rside .badge--tags .tagic{margin-left:1px!important}
+  .lfstar{display:inline-flex;align-items:center;gap:6px}
+  .lfstar svg{width:14px;height:14px;fill:#E0A325;stroke:#E0A325;stroke-width:1.6;stroke-linejoin:round}
   .ktagbtn__nm{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* the draft answer is the main thing: document-like type, a measured line length, clear lists */
   .detail .kstick .answer{max-width:70ch;font-size:.95rem;line-height:1.72;color:var(--ink);letter-spacing:.002em}
@@ -3022,19 +3046,19 @@
   #kItems > .item:hover > .bk ~ .rav,#items > .item:hover > .bk ~ .rav,.bulk-on #kItems > .item > .bk ~ .rav,.bulk-on #items > .item > .bk ~ .rav,#kItems > .item > .bk[aria-checked="true"] ~ .rav,#items > .item > .bk[aria-checked="true"] ~ .rav{visibility:hidden}
   #kItems > .item:hover > .bk ~ .rside .rts,#items > .item:hover > .bk ~ .rside .rts,.bulk-on #kItems > .item > .bk ~ .rside .rts,.bulk-on #items > .item > .bk ~ .rside .rts{visibility:visible}
   /* tags on a list row: just the colour dot; the names show on hover */
-  #kItems .item .meta .badge--tags,#items .item .meta .badge--tags{padding:0 4px;min-width:0;height:18px;background:none!important;box-shadow:none;gap:0;cursor:default}
-  #kItems .item .meta .badge--tags .badge__nm,#items .item .meta .badge--tags .badge__nm{display:none}
-  #kItems .item .meta .badge--tags .tdot,#items .item .meta .badge--tags .tdot{width:10px;height:10px;box-shadow:0 0 0 1.5px var(--rowbg,#fff);position:relative}
+  #kItems .item :is(.meta,.rside) .badge--tags,#items .item :is(.meta,.rside) .badge--tags{padding:0 4px;min-width:0;height:18px;background:none!important;box-shadow:none;gap:0;cursor:default}
+  #kItems .item :is(.meta,.rside) .badge--tags .badge__nm,#items .item :is(.meta,.rside) .badge--tags .badge__nm{display:none}
+  #kItems .item :is(.meta,.rside) .badge--tags .tdot,#items .item :is(.meta,.rside) .badge--tags .tdot{width:10px;height:10px;box-shadow:0 0 0 1.5px var(--rowbg,#fff);position:relative}
   /* stacked tags: each dot sits a little over the next, cut out by a ring in the row's own colour */
-  #kItems .item .meta .badge--tags .tstack,#items .item .meta .badge--tags .tstack{display:inline-flex;align-items:center;padding-left:2px}
-  #kItems .item .meta .badge--tags .tdot + .tdot,#items .item .meta .badge--tags .tdot + .tdot{margin-left:-1px}
-  #kItems .item .meta .badge--tags .tdot:nth-child(1),#items .item .meta .badge--tags .tdot:nth-child(1){z-index:3}
-  #kItems .item .meta .badge--tags .tdot:nth-child(2),#items .item .meta .badge--tags .tdot:nth-child(2){z-index:2}
-  #kItems .item .meta .badge--tags .tdot:nth-child(3),#items .item .meta .badge--tags .tdot:nth-child(3){z-index:1}
+  #kItems .item :is(.meta,.rside) .badge--tags .tstack,#items .item :is(.meta,.rside) .badge--tags .tstack{display:inline-flex;align-items:center;padding-left:2px}
+  #kItems .item :is(.meta,.rside) .badge--tags .tdot + .tdot,#items .item :is(.meta,.rside) .badge--tags .tdot + .tdot{margin-left:-1px}
+  #kItems .item :is(.meta,.rside) .badge--tags .tdot:nth-child(1),#items .item :is(.meta,.rside) .badge--tags .tdot:nth-child(1){z-index:3}
+  #kItems .item :is(.meta,.rside) .badge--tags .tdot:nth-child(2),#items .item :is(.meta,.rside) .badge--tags .tdot:nth-child(2){z-index:2}
+  #kItems .item :is(.meta,.rside) .badge--tags .tdot:nth-child(3),#items .item :is(.meta,.rside) .badge--tags .tdot:nth-child(3){z-index:1}
   #kItems > .item,#items > .item{--rowbg:#fff}
   #kItems > .item:hover,#items > .item:hover{--rowbg:#FAFAFA}
   #kItems > .item.is-sel,#items > .item.is-sel{--rowbg:#F2F2F2}
-  #kItems .item .meta .badge--tags:focus-visible,#items .item .meta .badge--tags:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:6px}
+  #kItems .item :is(.meta,.rside) .badge--tags:focus-visible,#items .item :is(.meta,.rside) .badge--tags:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:6px}
   .tstip{position:fixed;z-index:1000;max-width:280px;padding:8px 11px;border-radius:9px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:500 .74rem/1.45 var(--body);white-space:pre-line;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s;left:-999px;top:-999px}
   .tstip.is-on{opacity:1;transform:none;transition-delay:.15s}
   /* same chip as documents / language / priority beside it */
@@ -3963,6 +3987,19 @@ const curWsId = () => ((ST.workspaces || []).find(w => w.current) || {}).id || '
 function prioRules(ws) { ST.prioRules = ST.prioRules || {}; const id = ws || curWsId(); if (!ST.prioRules[id]) ST.prioRules[id] = PRIO_DEFAULT(); return ST.prioRules[id]; }
 // High from `high` asks, Medium from `medium` (always below High)
 const prioCuts = () => { const R = prioRules(), H = Math.max(2, +R.high || 10); return { H, M: Math.max(1, Math.min(+R.medium || 3, H - 1)) }; };
+// Source priority (spec B6): 'together' (default) searches every source at once; 'order' drafts from the first ranked source that answers.
+// Sources left unranked are searched after, together. Set in Settings › Source priority; Sources and Review show it read-only.
+const SRC_META = { upload: ['Uploaded files', 'Documents you upload', 'U', '#6B6B6B'], agents: ['Agents’ replies', 'Replies your team already sent customers', 'A', '#7A5AF8'], notion: ['Notion', 'Pages & wikis', 'N', '#1A1A1A'], website: ['Website', 'Public web pages', 'W', '#3E6FA6'], gmail: ['Gmail', 'Email threads', 'G', '#C5221F'], ziwo: ['ZIWO', 'Call recordings', 'Z', '#0E9F6E'], slack: ['Slack', 'Channels & threads', 'S', '#4A154B'], respondio: ['respond.io', 'Customer chats', 'r', '#448AFF'], maqsam: ['Maqsam', 'Call recordings', 'M', '#0B7A75'], aircall: ['Aircall', 'Call recordings', 'A', '#00A67E'] };
+function srcPrioPool() {
+  const kurt = ((ST.workspaces || []).find(w => w.current) || {}).slug === 'drapewell';
+  const apps = kurt ? ['notion', 'website', 'respondio'].concat(Object.keys(ST.kapps || {})) : Object.keys(ST.apps || { notion: 1, website: 1, gmail: 1 }).filter(k => (ST.apps || {})[k] !== false);
+  return [...new Set(['upload', 'agents'].concat(apps))].filter(id => SRC_META[id]).map(id => ({ id, name: SRC_META[id][0], sub: SRC_META[id][1], mono: SRC_META[id][2], color: SRC_META[id][3] }));
+}
+function srcPrio() {
+  const pool = srcPrioPool(), ids = pool.map(x => x.id), order = (ST.srcOrder || []).filter(id => ids.includes(id));
+  const on = ST.srcPrioMode === 'order' && order.length > 0, nm = (id) => (pool.find(x => x.id === id) || { name: id }).name;
+  return { on, order, pool, nm, rest: ids.filter(id => !order.includes(id)) };
+}
 function savePrioRules(r, ws) { ST.prioRules = ST.prioRules || {}; ST.prioRules[ws || curWsId()] = r; save(); }
 // keywords match the start of a word: "refund" finds refunds and refunded
 const prioRe = (words) => { const w = String(words || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
@@ -5223,6 +5260,28 @@ document.addEventListener('focusin', (e) => { const t = e.target.closest && e.ta
 // the row leads with the assigned person's avatar; unassigned rows show an empty one
 // tag icon shown before the colour dots, in rows and in the draft header
 const TAG_IC = '<svg class="tagic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6a2 2 0 0 0-1.4-.6H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></svg>';
+// Star: a reviewer's own "find it again". Private, never seen by others or by lojo; it clears once the draft is decided.
+const STAR_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.2 2.7 5.5 6 .9-4.35 4.25 1 6L12 17l-5.35 2.85 1-6L3.3 9.6l6-.9z"/></svg>';
+const STARF = { on: false };
+// a row's tag badge goes to the right, after the star and the source count
+const splitTag = (b) => { const k = b.indexOf('<span class="badge badge--tag badge--tags"'); return k < 0 ? [b, ''] : [b.slice(0, k), b.slice(k)]; };
+const isStar = (id) => !!(ST.stars || {})[id];
+const starOk = (id) => !STARF.on || isStar(id);
+const starBtn = (id, head) => '<button type="button" class="kstar' + (head ? ' kstar--h' : '') + '" data-star="' + id + '" aria-pressed="' + isStar(id) + '" aria-label="' + (isStar(id) ? 'Starred. Remove the star' : 'Star it, to find it again') + '" data-ts="' + (isStar(id) ? 'Starred · only you see it (S)' : 'Star to find it again. Only you see stars (S)') + '">' + STAR_IC + '</button>';
+const starUnset = (id) => { if (ST.stars && ST.stars[id]) { delete ST.stars[id]; save(); } };
+const starRedraw = () => { [window.__starD, window.__starO].forEach(f => { if (f) try { f(); } catch (e) {} }); };
+function starToggle(id) {
+  ST.stars = ST.stars || {}; const on = !ST.stars[id]; if (on) ST.stars[id] = 1; else delete ST.stars[id]; save();
+  document.querySelectorAll('[data-star="' + id + '"]').forEach(b => { b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Starred. Remove the star' : 'Star it, to find it again'); b.dataset.ts = on ? 'Starred · only you see it (S)' : 'Star to find it again. Only you see stars (S)'; });
+  if (STARF.on || document.querySelector('[data-starf]')) starRedraw();
+  toast(on ? 'Starred. Find it again with Filter › Starred.' : 'Star removed');
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-star]'); if (b) { e.preventDefault(); e.stopPropagation(); starToggle(b.dataset.star); return; }
+  if (e.target.closest && e.target.closest('[data-unstarf]')) { e.stopPropagation(); STARF.on = false; starRedraw(); return; }
+  if (e.target.closest && e.target.closest('[data-reset],[data-kfclear]')) STARF.on = false;
+}, true);
+document.addEventListener('change', (e) => { if (e.target.matches && e.target.matches('[data-starf]')) { e.stopPropagation(); STARF.on = e.target.checked; starRedraw(); } }, true);
 function rowLead(name) {
   if (!name) return '<span class="rav rav--who rav--none" title="Not assigned" aria-label="Not assigned"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>';
   const ini = String(name).trim().charAt(0).toUpperCase();
@@ -5497,7 +5556,8 @@ function prioIc(p, cls) {
   const SRC_KINDS = [['website', 'Website'], ['upload', 'Uploaded'], ['notion', 'Notion']];
   const srcOk = (i) => !ksrc.size || (i.sources || []).some(x => ksrc.has(x.origin));
   const qSrcOk = (q) => !ksrc.size || q.sources.some(x => ksrc.has(({ Uploaded: 'upload', Website: 'website', Notion: 'notion' })[x.origin] || String(x.origin).toLowerCase()));
-  const pass = (i) => (!kq || words(i).includes(kq)) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i) && dateOk(i);
+  const pass = (i) => (!kq || words(i).includes(kq)) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i) && dateOk(i) && starOk(i.id);
+  window.__starD = () => { draw(); drawFilter(); };
   const SORTS = [['prio', 'Priority'], ['new', 'Newest first'], ['old', 'Oldest first'], ['asked', 'Most asked'], ['most', 'Most sources'], ['fewest', 'Fewest sources'], ['approved', 'Recently approved']];
   const sortsFor = (tab) => SORTS.filter(([k]) => tab === 'approved' ? k !== 'new' && k !== 'old' && k !== 'prio' : tab === 'human' ? ['prio', 'new', 'old', 'asked'].includes(k) : k !== 'approved');
   const defSort = (tab) => tab === 'approved' ? 'approved' : 'prio';
@@ -5597,7 +5657,7 @@ function prioIc(p, cls) {
         html = back('Sources') + box('data-srcall', 'All sources', sn(null), !ksrc.size) + SRC_KINDS.map(([k, l]) => box('data-srcf="' + k + '"', l, sn(k), ksrc.has(k))).join('');
       } else {
         fview = 'main';
-        html = (open ? next('questions', 'Questions', kf.has('question') ? QF.find(x => x[0] === qf)[1] : fmt(qBase.length)) : '') +
+        html = (qMode() ? '' : box('data-starf', 'Starred', inTab.filter(i => isStar(i.id)).length, STARF.on).replace('<span>Starred', '<span class="lfstar">' + STAR_IC + 'Starred')) + (open ? next('questions', 'Questions', kf.has('question') ? QF.find(x => x[0] === qf)[1] : fmt(qBase.length)) : '') +
           (S.tags.length ? next('tags', 'Tags', ktags.size === 1 ? ([...ktags][0] === 'none' ? 'No tag' : tagOf([...ktags][0]).name) : sel(ktags.size)) : '') +
           next('date', 'Date', dateLbl(kdate, kdFrom, kdTo)) +
           next('sources', 'Sources', ksrc.size === 1 ? SRC_KINDS.find(x => x[0] === [...ksrc][0])[1] : sel(ksrc.size)) +
@@ -5605,11 +5665,11 @@ function prioIc(p, cls) {
       }
     }
     const tabKinds = gapTab ? [...kf].filter(k => ['gaps', 'gap', 'conflict'].includes(k)) : [];
-    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size + (kdate !== 'any' ? 1 : 0));
+    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size + (kdate !== 'any' ? 1 : 0) + (STARF.on ? 1 : 0));
     $('kfMenu').innerHTML = (html || '<p class="lfitem" style="cursor:default;color:var(--muted)">Nothing to filter here.</p>') +
       (active && fview === 'main' ? '<button type="button" class="lfclear" data-kfclear>Clear all</button>' : '');
     $('kfActive').hidden = !active;
-    $('kfActive').innerHTML = [...kf].filter(k => !tabKinds.includes(k)).map(k => '<span class="lfchip">' + esc(label(k)) + '<button type="button" data-unkind="' + k + '" aria-label="Remove ' + esc(label(k)) + '">×</button></span>').join('') +
+    $('kfActive').innerHTML = (STARF.on && !isN ? '<span class="lfchip">Starred<button type="button" data-unstarf aria-label="Remove Starred">×</button></span>' : '') + [...kf].filter(k => !tabKinds.includes(k)).map(k => '<span class="lfchip">' + esc(label(k)) + '<button type="button" data-unkind="' + k + '" aria-label="Remove ' + esc(label(k)) + '">×</button></span>').join('') +
       (isN ? '' : [...ktags].map(id => { const n = id === 'none' ? 'No tag' : tagOf(id).name; return '<span class="lfchip">' + esc(n) + '<button type="button" data-untag="' + id + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
         [...ksrc].map(k => { const n = SRC_KINDS.find(x => x[0] === k)[1]; return '<span class="lfchip">' + n + '<button type="button" data-unsrcf="' + k + '" aria-label="Remove ' + n + '">×</button></span>'; }).join('') +
         [...kasn].map(k => { const n = ({ me: 'Mine', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
@@ -5712,10 +5772,12 @@ function prioIc(p, cls) {
     return E.sort((a, b) => a.t - b.t);
   }
   function rowHtml(i) {
-    const side = i.status !== 'human';
+    const side = i.status !== 'human', und = i.status === 'open' || i.status === 'human';
+    if (!und) starUnset(i.id);
+    const [bm, bt] = splitTag(badges(i));
     return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + (i.status === 'out' ? ' is-leftout' : '') + '" data-id="' + i.id + '" tabindex="0">' + rowLead(reviewerOf(i)) +
-      '<b>' + (i.fresh && !i.redrafting ? '<i class="kfresh" title="New draft, not opened yet" aria-label="New draft"></i>' : '') + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + badges(i) + '</span>' + rowSub(evsOf(i), '') +
-      (side ? '<span class="rside">' + (((i.fromGap || i.fromYou) && !i.draft) || i.redrafting ? '<span class="spin" style="width:16px;height:16px"' + (i.redrafting ? ' title="lojo is rewriting it" aria-label="Rewriting"' : '') + '></span>' : i.src ? kSrc(docN(i), 'the documents this draft is based on', i.id) : '') + '</span>' : '') + '</li>';
+      '<b>' + (i.fresh && !i.redrafting ? '<i class="kfresh" title="New draft, not opened yet" aria-label="New draft"></i>' : '') + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + bm + '</span>' + rowSub(evsOf(i), '') +
+      (side ? '<span class="rside">' + (und ? starBtn(i.id) : '') + (((i.fromGap || i.fromYou) && !i.draft) || i.redrafting ? '<span class="spin" style="width:16px;height:16px"' + (i.redrafting ? ' title="lojo is rewriting it" aria-label="Rewriting"' : '') + '></span>' : i.src ? kSrc(docN(i), 'the documents this draft is based on', i.id) : '') + bt + '</span>' : '') + '</li>';
   }
   const QST = { 'Draft in review': 'rev', 'Drafting': 'drafting', 'Nothing answers it yet': 'none', 'Failed': 'failed', 'retrying': 'drafting', 'Answered': 'done', 'Left out': 'out' };
   const qStateLabel = (q) => q.state === 'retrying' ? 'Drafting again' : q.state;
@@ -5963,7 +6025,7 @@ function prioIc(p, cls) {
       if (!id) return ts.length ? '<button type="button" class="ktm__o ktm__clear" role="option" aria-selected="false" data-settag=""><span class="ktm__t"><b>Remove all tags</b></span></button>' : '';
       return '<button type="button" class="ktm__o" role="option" aria-selected="' + on + '" data-settag="' + (id || '') + '"><span class="bktags__box bktags__box--' + (on ? 'all' : 'none') + '" aria-hidden="true"></span>' +
         '<span class="ktm__t"><b>' + (tg ? tagDot(tg) : '') + esc(name) + (isAiTag(tg) ? aiMark() : '') + (desc ? '<i class="htip ktm__info" role="note" aria-label="' + esc(desc) + '" data-tip="' + esc(desc) + '">i</i>' : '') + '</b></span></button>'; };
-    return '<div class="ktagsel">' +
+    return ((i.status === 'open' || i.status === 'human') ? starBtn(i.id, true) : '') + '<div class="ktagsel">' +
       '<button type="button" class="ktagbtn" id="kTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(ts.length ? ts.map(x => x.name).join(', ') : 'none') + '" data-ts="' + esc(ts.length ? tnames : 'Add a tag') + '">' +
       (ts.length ? tagStack(ts) : '<span class="ktagbtn__dot" aria-hidden="true"></span>') + '<span class="ktagbtn__nm">' + esc(tname) + '</span>' + TAG_IC + '</button>' +
       '<div class="ktagmenu" id="kTagMenu" role="listbox" aria-label="Tags" aria-multiselectable="true" hidden>' +
@@ -6497,7 +6559,8 @@ function prioIc(p, cls) {
     });
   }
   const otherHtml = (i) => { const o = otherSays(i); if (!o.length) return '';
-    return '<div class="kother"><p class="seclbl">What other sources say</p>' + o.map(x => '<div class="kother__i' + (x.c ? '' : ' is-silent') + '"><span class="ksrc__o ksrc__o--' + esc(x.origin) + '">' + esc(ORIGIN[x.origin] || x.origin) + '</span>' +
+    const SPr = srcPrio();
+    return '<div class="kother"><p class="seclbl">What other sources say</p>' + (SPr.on ? '<p class="kqnote kprio">Source priority: ' + esc(SPr.nm(SPr.order[0])) + ' is trusted first' + (SPr.order.length > 1 ? ', then ' + esc(SPr.order.slice(1).map(SPr.nm).join(', ')) : '') + '. <a href="sources.html?prio=1">Change</a></p>' : '') + o.map(x => '<div class="kother__i' + (x.c ? '' : ' is-silent') + '"><span class="ksrc__o ksrc__o--' + esc(x.origin) + '">' + esc(ORIGIN[x.origin] || x.origin) + '</span>' +
       (x.c ? '<b>' + esc(x.c.title) + (x.c.heading ? ' · ' + esc(x.c.heading) : '') + '</b><q>' + inl(x.c.quote) + '</q>' : '<span> Says nothing about it.</span>') + '</div>').join('') +
       '<p class="kqnote">The closest passage from each source this draft didn’t quote. If one says something else, edit the answer or reject it with a reason.</p></div>'; };
   // all of the item's sources, grouped by document; a chip opens its details
@@ -6714,6 +6777,7 @@ function prioIc(p, cls) {
     const i = BY[ksel]; if (!i || mode || i.status !== ktab) return;
     if (k === 'p' && i.status !== 'approved' && $('kPrioBtn')) { e.preventDefault(); prioMenu(true); return; }
     if (k === 't' && $('kTagBtn')) { e.preventDefault(); tagMenu(true); return; }
+    if (k === 's' && (i.status === 'open' || i.status === 'human')) { e.preventDefault(); starToggle(i.id); return; }
     if (k === 'i' && $('kAsgBtn')) { e.preventDefault(); asgMenu(true); return; }
     if (i.status === 'open' && i.draft && ({ a: 1, e: 1, r: 1, l: 1 })[k]) { e.preventDefault(); act({ a: 'approve', e: 'write', r: 'reject', l: 'sop' }[k]); }
     else if (i.status === 'approved' && (k === 'e' || k === 'l')) { e.preventDefault(); act(k === 'e' ? 'write' : 'sop'); }
@@ -7053,15 +7117,15 @@ function renderTagsQ() {
     html = back('Sources') + box('data-osrcall', 'All sources', base.length, !osrc.size) + docs.map(d => box('data-osrc-f="' + d + '"', docShort(d), base.filter(r => r.src.some(x => x[0] === d)).length, osrc.has(d))).join('');
   } else {
     oview = 'main';
-    html = (tab === 'pending' ? next('questions', 'Questions', oqf ? OQF.find(x => x[0] === oqf)[1] : all.length) : '') +
+    html = (oqf ? '' : box('data-starf', 'Starred', base.filter(r => isStar(r.id)).length, STARF.on).replace('<span>Starred', '<span class="lfstar">' + STAR_IC + 'Starred')) + (tab === 'pending' ? next('questions', 'Questions', oqf ? OQF.find(x => x[0] === oqf)[1] : all.length) : '') +
       next('sources', 'Sources', osrc.size === 1 ? docShort([...osrc][0]) : sel(osrc.size)) +
       (oqf ? '' : next('oasn', 'Assignee', oasn.size === 1 ? ({ me: 'Mine', none: 'Unassigned' })[[...oasn][0]] || [...oasn][0] : sel(oasn.size)) + next('otags', 'Tags', otagf.size === 1 ? oTagName([...otagf][0]) : sel(otagf.size)) + next('prio', 'Priority', oprio.size === 1 ? PRIO_NAMES[[...oprio][0]] : sel(oprio.size)));
   }
   const tabTags = typeof ogapTab !== 'undefined' && ogapTab ? [...ltags].filter(k => k === 'gap' || k === 'conflict') : [];
-  const active = ltags.size - tabTags.length + (oqf ? 1 : 0) + osrc.size + oprio.size + otagf.size + oasn.size;
+  const active = ltags.size - tabTags.length + (oqf ? 1 : 0) + osrc.size + oprio.size + otagf.size + oasn.size + (STARF.on ? 1 : 0);
   $('ltags').innerHTML = html + (active && oview === 'main' ? '<button type="button" class="lfclear" data-reset>Clear all</button>' : '');
   $('lfActive').hidden = !active;
-  $('lfActive').innerHTML = (oqf ? '<span class="lfchip">Questions: ' + OQF.find(x => x[0] === oqf)[1] + '<button type="button" data-unoq aria-label="Remove the questions filter">×</button></span>' : '') +
+  $('lfActive').innerHTML = (STARF.on ? '<span class="lfchip">Starred<button type="button" data-unstarf aria-label="Remove Starred">×</button></span>' : '') + (oqf ? '<span class="lfchip">Questions: ' + OQF.find(x => x[0] === oqf)[1] + '<button type="button" data-unoq aria-label="Remove the questions filter">×</button></span>' : '') +
     [...ltags].filter(k => !tabTags.includes(k)).map(k => '<span class="lfchip">' + TAGS.find(t => t[0] === k)[1] + '<button type="button" data-untag="' + k + '" aria-label="Remove ' + TAGS.find(t => t[0] === k)[1] + '">×</button></span>').join('') +
     [...osrc].map(d => '<span class="lfchip">' + esc(docShort(d)) + '<button type="button" data-unosrc="' + d + '" aria-label="Remove ' + esc(docShort(d)) + '">×</button></span>').join('') +
     [...oasn].map(k => { const n = ({ me: 'Mine', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unoasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
@@ -7166,7 +7230,7 @@ function renderList() {
   }
   const fl = showFailed() ? failedQs() : [];
   const drafting = tab === 'pending' ? ST.extra.filter(q => q.drafting) : [];
-  const list = (ltags.size === 1 && ltags.has('failed')) ? [] : DRAFTS.filter(inTab).filter(r => (tab !== 'pending' || ogapTab || !(isGap(r) || r.conflict)) && tagOk(r) && (!osrc.size || r.src.some(x => osrc.has(x[0]))) && (!oprio.size || oprio.has(oPrioNow(r).lv)) && (!otagf.size || oTagsOf(r).some(t => otagf.has(t))) && oAsnOk(r) && (!lq || (Q(r) + ' ' + answerOf(r)).toLowerCase().includes(lq)));
+  const list = (ltags.size === 1 && ltags.has('failed')) ? [] : DRAFTS.filter(inTab).filter(r => (tab !== 'pending' || ogapTab || !(isGap(r) || r.conflict)) && tagOk(r) && (!osrc.size || r.src.some(x => osrc.has(x[0]))) && (!oprio.size || oprio.has(oPrioNow(r).lv)) && (!otagf.size || oTagsOf(r).some(t => otagf.has(t))) && oAsnOk(r) && starOk(r.id) && (!lq || (Q(r) + ' ' + answerOf(r)).toLowerCase().includes(lq)));
   if (tab !== 'approved') list.sort((a, b) => oPrioNow(b).lv - oPrioNow(a).lv);
   if (fsel && !fl.some(q => q.id === fsel)) fsel = null;
   if (!list.length && !fsel && fl.length) fsel = fl[0].id;
@@ -7178,7 +7242,7 @@ function renderList() {
   if (osel && !oq.some(q => q.id === osel)) { osel = null; owrite = false; }
   if (tab === 'final' && !list.length && !osel && oq.length) osel = oq[0].id;
   const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + rowLead((ST.assigned || {})[r.id]) + '' +
-    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + srcBadge(r.src.length) + '</span>' + rowSub(oEvs(r), '') + '</li>');
+    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + splitTag(badges(r, true))[0] + '</span><span class="rside">' + (['pending', 'final'].includes(decision(r).status) ? starBtn(r.id) : (starUnset(r.id), '')) + srcBadge(r.src.length) + splitTag(badges(r, true))[1] + '</span>' + rowSub(oEvs(r), '') + '</li>');
   rows.splice(Math.min(3, rows.length), 0, fhtml);
   drafting.slice().reverse().forEach(q => rows.unshift('<li class="item has-av has-side is-drafting" aria-busy="true">' + rowAv('question') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--fromgap">' + (q.gap ? 'From gap' : 'From you') + '</span></span><span class="rside"><span class="spin" style="width:10px;height:10px"></span> Drafting…</span></li>'));
   // questions no source answers: only a person can write these
@@ -8305,7 +8369,7 @@ const O_TAG_DESC = { ot1: 'Invoices, refunds, chargebacks and payments.', ot2: '
 function oTagPicker(r) {
   const ts = oTagsOf(r), auto = !(ST.otags || {})[r.id], names = ts.map(oTagName).filter(Boolean);
   const label = names.length === 1 ? names[0] : names.length ? names.length + ' tags' : 'Tag';
-  return '<div class="ktagsel"><button type="button" class="ktagbtn" id="oTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(names.join(', ') || 'none') + '" data-ts="' + esc(names.join('\n') || 'Add a tag') + '"><span class="ktagbtn__dot" aria-hidden="true"></span><span class="ktagbtn__nm">' + esc(label) + '</span>' + TAG_IC + '</button>' +
+  return (['pending', 'final'].includes(decision(r).status) ? starBtn(r.id, true) : '') + '<div class="ktagsel"><button type="button" class="ktagbtn" id="oTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(names.join(', ') || 'none') + '" data-ts="' + esc(names.join('\n') || 'Add a tag') + '"><span class="ktagbtn__dot" aria-hidden="true"></span><span class="ktagbtn__nm">' + esc(label) + '</span>' + TAG_IC + '</button>' +
     '<div class="ktagmenu" id="oTagMenu" role="listbox" aria-label="Tags" aria-multiselectable="true" hidden><p class="ktm__h">Tags <span>Pick one or more</span></p>' +
     O_TAGS.map(t => { const on = ts.includes(t.id); return '<button type="button" class="ktm__o" role="option" aria-selected="' + on + '" data-osettag="' + t.id + '"><span class="bktags__box bktags__box--' + (on ? 'all' : 'none') + '" aria-hidden="true"></span>' +
       '<span class="ktm__t"><b>' + esc(t.name) + '<i class="htip ktm__info" role="note" aria-label="' + esc(O_TAG_DESC[t.id]) + '" data-tip="' + esc(O_TAG_DESC[t.id]) + '">i</i></b></span></button>'; }).join('') +
@@ -8660,6 +8724,7 @@ $('items').addEventListener('click', (e) => {
 const todayStr = () => new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
 $('lq').addEventListener('input', (e) => { lq = e.target.value.trim().toLowerCase(); sel = null; render(); });
 const refilter = () => { sel = null; fsel = null; nsel = null; fwrite = false; render(); };
+window.__starO = () => { refilter(); if (typeof renderTagsQ === 'function') renderTagsQ(); };
 $('lfBtn').addEventListener('click', (e) => { e.stopPropagation(); const m = $('ltags'); oview = 'main'; renderTags(); m.hidden = !m.hidden; $('lfBtn').setAttribute('aria-expanded', !m.hidden); });
 $('ltags').addEventListener('change', (e) => {
   const qr = e.target.closest('[data-oqf]'); if (qr) { oqf = qr.dataset.oqf; oqSel = null; refilter(); return; }
@@ -8721,6 +8786,7 @@ document.addEventListener('keydown', (e) => {
     if (n) { mode = 'view'; n.click(); const s2 = document.querySelector('#items .item.is-sel'); if (s2) s2.scrollIntoView({ block: 'nearest' }); }
     return;
   }
+  if (k === 's' && r && mode === 'view' && ['pending', 'final'].includes(decision(r).status)) { e.preventDefault(); starToggle(r.id); return; }
   const onDraft = r && !(tab === 'needs') && !(tab === 'final' && osel) && !needsPick(r);
   if (onDraft && decision(r).status === 'pending' && mode === 'view') {
     if (k === 'a') act('approve'); if (k === 'e') act('edit'); if (k === 'r') act('reject');

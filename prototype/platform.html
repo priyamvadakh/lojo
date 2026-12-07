@@ -1902,6 +1902,19 @@ const curWsId = () => ((ST.workspaces || []).find(w => w.current) || {}).id || '
 function prioRules(ws) { ST.prioRules = ST.prioRules || {}; const id = ws || curWsId(); if (!ST.prioRules[id]) ST.prioRules[id] = PRIO_DEFAULT(); return ST.prioRules[id]; }
 // High from `high` asks, Medium from `medium` (always below High)
 const prioCuts = () => { const R = prioRules(), H = Math.max(2, +R.high || 10); return { H, M: Math.max(1, Math.min(+R.medium || 3, H - 1)) }; };
+// Source priority (spec B6): 'together' (default) searches every source at once; 'order' drafts from the first ranked source that answers.
+// Sources left unranked are searched after, together. Set in Settings › Source priority; Sources and Review show it read-only.
+const SRC_META = { upload: ['Uploaded files', 'Documents you upload', 'U', '#6B6B6B'], agents: ['Agents’ replies', 'Replies your team already sent customers', 'A', '#7A5AF8'], notion: ['Notion', 'Pages & wikis', 'N', '#1A1A1A'], website: ['Website', 'Public web pages', 'W', '#3E6FA6'], gmail: ['Gmail', 'Email threads', 'G', '#C5221F'], ziwo: ['ZIWO', 'Call recordings', 'Z', '#0E9F6E'], slack: ['Slack', 'Channels & threads', 'S', '#4A154B'], respondio: ['respond.io', 'Customer chats', 'r', '#448AFF'], maqsam: ['Maqsam', 'Call recordings', 'M', '#0B7A75'], aircall: ['Aircall', 'Call recordings', 'A', '#00A67E'] };
+function srcPrioPool() {
+  const kurt = ((ST.workspaces || []).find(w => w.current) || {}).slug === 'drapewell';
+  const apps = kurt ? ['notion', 'website', 'respondio'].concat(Object.keys(ST.kapps || {})) : Object.keys(ST.apps || { notion: 1, website: 1, gmail: 1 }).filter(k => (ST.apps || {})[k] !== false);
+  return [...new Set(['upload', 'agents'].concat(apps))].filter(id => SRC_META[id]).map(id => ({ id, name: SRC_META[id][0], sub: SRC_META[id][1], mono: SRC_META[id][2], color: SRC_META[id][3] }));
+}
+function srcPrio() {
+  const pool = srcPrioPool(), ids = pool.map(x => x.id), order = (ST.srcOrder || []).filter(id => ids.includes(id));
+  const on = ST.srcPrioMode === 'order' && order.length > 0, nm = (id) => (pool.find(x => x.id === id) || { name: id }).name;
+  return { on, order, pool, nm, rest: ids.filter(id => !order.includes(id)) };
+}
 function savePrioRules(r, ws) { ST.prioRules = ST.prioRules || {}; ST.prioRules[ws || curWsId()] = r; save(); }
 // keywords match the start of a word: "refund" finds refunds and refunded
 const prioRe = (words) => { const w = String(words || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));

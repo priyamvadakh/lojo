@@ -801,6 +801,66 @@ DOCUMENTS = dict(
   .sitem .sico svg{display:block}
   .sitem .dot{width:9px;height:9px;border-radius:50%;background:var(--success)}
   .sitem .dot.warn{background:#C9A24A}
+  .spmode{display:grid;gap:8px}
+  .spopt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s}
+  .spopt:hover{border-color:#D9D2CD}
+  .spopt.is-on{border-color:rgba(198,60,84,.45);background:#FFFBFC}
+  .spopt input{margin:3px 0 0;accent-color:#A82E45}
+  .spopt b{display:block;font-size:.9rem}
+  .spopt span span{display:block;margin-top:2px;font-size:.82rem;color:var(--muted);line-height:1.45}
+  .sprank{display:grid;gap:10px;padding:16px;border-radius:16px;background:#F7F7F7}
+  .speff{margin:0;padding:10px 12px;border-radius:10px;background:var(--panel);font-size:.84rem;line-height:1.45;color:var(--ink);border-left:3px solid #C63C54}
+  .splbl{margin:6px 0 0;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .splist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+  .sprow{display:grid;grid-template-columns:14px 24px 32px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:54px;padding:8px 8px 8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .sprow.is-rest{grid-template-columns:32px minmax(0,1fr) auto;padding-left:12px;background:transparent;border-style:dashed}
+  .sprow.is-drag{opacity:.4}
+  .sprow.is-over{border-color:rgba(198,60,84,.55);box-shadow:0 0 0 3px rgba(198,60,84,.12)}
+  .spgrip{display:grid;place-items:center;color:#B9B0AA;cursor:grab}
+  .spgrip svg{width:13px;height:13px;fill:currentColor}
+  .spn{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#FBEEF1;color:#A82E45;font-size:.75rem;font-weight:700}
+  .spm{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);font-weight:700;font-size:.85rem}
+  .spt{min-width:0}
+  .spt b{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spt span{display:block;font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spa{display:flex;gap:2px}
+  .spa button{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+  .spa button:hover:not(:disabled){background:#F2F2F2}
+  .spa button:disabled{color:#D6D0CC;cursor:default}
+  .spa svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .spadd{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font:inherit;font-size:.8rem;font-weight:600;color:var(--ink);cursor:pointer}
+  .spadd:hover{border-color:var(--ink)}
+  .sordwrap{position:relative}
+  .sppop{position:fixed;z-index:60;width:min(460px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 220px));overflow:auto;display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 24px 48px -18px rgba(36,26,20,.28)}
+  .sppop[hidden]{display:none}
+  .sppop__h{display:flex;align-items:flex-start;gap:10px}
+  .sppop__h > div{flex:1}
+  .sppop__h b{display:block;font-size:.95rem}
+  .sppop__h p{margin:2px 0 0;font-size:.8rem;color:var(--muted);line-height:1.45}
+  .sppop__x{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:8px;background:none;cursor:pointer;color:var(--muted)}
+  .sppop__x:hover{background:#F2F2F2;color:var(--ink)}
+  .sppop__x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .sppop .spopt{padding:11px 12px;border-radius:12px}
+  .sppop .spopt b{font-size:.85rem}
+  .sppop .spopt span span{font-size:.76rem}
+  .sppop .sprank{padding:10px;border-radius:12px}
+  .sppop .sprow{min-height:48px;gap:8px;grid-template-columns:12px 22px 28px minmax(0,1fr) auto}
+  .sppop .sprow.is-rest{grid-template-columns:28px minmax(0,1fr) auto}
+  .sppop .spn{width:22px;height:22px}
+  .sppop .spm{width:28px;height:28px;font-size:.78rem}
+  .sppop .spa button{width:26px;height:26px}
+  .sppop .sprow{grid-template-columns:12px 22px 28px minmax(0,1fr) auto;min-height:44px}
+  .sppop .spn.is-none{background:#F2F2F2;color:var(--muted)}
+  .sppop__f{display:flex;justify-content:flex-start}
+  .sppop__reset{border:0;background:none;padding:2px 0;font:inherit;font-size:.78rem;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .sppop__reset:hover{color:var(--ink)}
+  .sordbar{display:flex;align-items:center;gap:10px;margin:10px 12px 4px;padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .sordbar__ic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#FBEEF1;color:#A82E45}
+  .sordbar__ic svg{width:15px;height:15px}
+  .sordbar__t{flex:1;min-width:0}
+  .sordbar__t b{display:block;font-size:.8rem;color:var(--ink)}
+  .sordbar__t span{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sitem b .strust{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:#FBEEF1;color:#A82E45;font-style:normal;font-size:.64rem;font-weight:700;vertical-align:1px}
   .sico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line)}
   .sico svg{width:19px;height:19px}
   .sico.doc{background:rgba(198,60,84,.08);color:#C63C54;border-color:transparent}
@@ -1064,6 +1124,7 @@ DOCUMENTS = dict(
         <div class="srclist__h"><h2 class="srclist__t"><span class="lhead__n" id="srcN"></span> Connected sources</h2><button class="srcadd srcadd--label" id="srcAddBtn" type="button" data-tip="Add a source" aria-label="Add a source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add source</span></button></div>
         <div class="srclist__s"><div class="srcbar"><div class="srcbar__q"><label class="srcq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="srcQ" placeholder="Search sources…" aria-label="Search sources"></label><div class="srcdrop"><button type="button" class="srcbar__f" id="srcFBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Filter sources" title="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg><span class="srcbar__n" id="srcFN" hidden></span></button><div class="srcmenu" id="srcFMenu" role="menu" hidden></div></div></div><div class="srcdrop"><button type="button" class="srcbar__s" id="srcSBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Sort sources" title="Sort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg></button><div class="srcmenu" id="srcSMenu" role="menu" hidden></div></div></div></div>
         <div class="srctabs"><div class="srctabs__t" role="tablist" id="srcTabs"></div><span class="kjk kjk--tabs" title="J: next source · K: previous source"><span class="kjk__k"><kbd>J</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="kjk__k"><kbd>K</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="vh">J for next, K for previous</span></span></div>
+        <div class="sordwrap"><div class="sordbar" id="srcOrdBar"></div><div class="sppop" id="spPop" role="dialog" aria-label="Source priority" hidden></div></div>
         <div class="srclist__b" id="srcList"></div>
       </aside>
 
@@ -1589,6 +1650,8 @@ function srcMenus() {
 function renderSources() {
   const all = sources(), q = $('srcQ').value.trim().toLowerCase();
   let list = all.filter(s => (!q || (s.name + ' ' + s.sub).toLowerCase().includes(q)) && (srcStatus === 'all' || kindOf(s) === srcStatus) && (srcType === 'all' || (srcType === 'upload') === (s.id === 'upload')) && (srcDir === 'all' || dirOf(s) === srcDir));
+  const SP = srcPrio(), rk = (id) => SP.on ? SP.order.indexOf(id) : -1;
+  const ordn = (n) => n + ((n % 100 > 10 && n % 100 < 14) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[n % 10] || 'th');
   if (srcSort !== 'attention') list = list.slice().sort((a, b) => a.name.localeCompare(b.name) * (srcSort === 'za' ? -1 : 1));
   srcMenus();
   if (!all.some(s => s.id === srcSel)) srcSel = all[0].id;
@@ -1596,8 +1659,12 @@ function renderSources() {
   const S = sourceSummary();
   $('srcN').textContent = all.length;
   $('srcSum').innerHTML = '<b>' + S.sources + ' connected sources</b> · ' + S.warn + ' need' + (S.warn === 1 ? 's' : '') + ' attention · ' + S.passages.toLocaleString('en-GB') + ' passages';
-  const row = (s) => '<button type="button" class="sitem' + (s.id === srcSel ? ' is-sel' : '') + '" data-src="' + s.id + '">' + s.icon + '<span><b>' + esc(s.name) + '</b><span>' + esc(s.line) + '</span></span><i class="dot' + (s.state === 'warn' ? ' warn' : '') + '"></i></button>';
+  const row = (s) => '<button type="button" class="sitem' + (s.id === srcSel ? ' is-sel' : '') + '" data-src="' + s.id + '">' + s.icon + '<span><b>' + esc(s.name) + (rk(s.id) >= 0 ? '<em class="strust" title="Source priority: ranked ' + ordn(rk(s.id) + 1) + '">' + ordn(rk(s.id) + 1) + '</em>' : '') + '</b><span>' + esc(s.line) + '</span></span><i class="dot' + (s.state === 'warn' ? ' warn' : '') + '"></i></button>';
   const w = list.filter(s => s.state === 'warn'), ok = list.filter(s => s.state !== 'warn');
+  const ADM = (window.LOJO_ROLE || 'admin') === 'admin';
+  $('srcOrdBar').innerHTML = '<span class="sordbar__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="sordbar__t"><b>Source priority</b><span>' +
+    (SP.on ? esc(SP.nm(SP.order[0])) + ' trusted first' + (SP.order.length > 1 ? ', then ' + esc(SP.order.slice(1, 3).map(SP.nm).join(', ')) + (SP.order.length > 3 ? '…' : '') : '') : 'Every source searched together') + '</span></span>' +
+    (ADM ? '<button class="btn btn--secondary btn--sm" type="button" id="spBtn" aria-haspopup="dialog" aria-expanded="' + !$('spPop').hidden + '" aria-controls="spPop">Change</button>' : '');
   if (srcSort !== 'attention') $('srcList').innerHTML = list.length ? list.map(row).join('') : '<p class="empty"><b>Nothing matches.</b>Try other words or another filter.</p>';
   else { const d = list.filter(x => kindOf(x) === 'docs'), cv = list.filter(x => kindOf(x) === 'conv');
     $('srcList').innerHTML = (d.length ? '<p class="sgrp">Documents <span>' + d.length + '</span></p>' + d.map(row).join('') : '') + (cv.length ? '<p class="sgrp">Connectors <span>' + cv.length + '</span></p>' + cv.map(row).join('') : '') || '<p class="empty"><b>Nothing matches.</b>Try other words or another filter.</p>'; }
@@ -1674,6 +1741,42 @@ $('srcDet').addEventListener('click', (e) => {
 });
 // Add source: the same Documents / Connect choice as setup, in a popup
 const dlg = $('addDlg');
+// Source priority dropdown (spec B6): which source lojo trusts when sources disagree. Applies to new drafts at once.
+const SP_UP = '<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>', SP_DN = '<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>', SP_X = '<svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+const SP_GRIP = '<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+const spMono = (x) => '<span class="spm" style="--c:' + x.color + '">' + x.mono + '</span>';
+function spRender() {
+  const P = srcPrio(), by = Object.fromEntries(P.pool.map(x => [x.id, x])), ids = P.on ? P.order.concat(P.rest) : P.pool.map(x => x.id);
+  $('spPop').innerHTML = '<div class="sppop__h"><div><b>Source priority</b><p>' + (P.on ? 'lojo drafts from the first source that answers, then the next. Drag to change.' : 'No order is set: every source is searched together. Drag or move a source to set one.') + '</p></div><button type="button" class="sppop__x" data-spclose aria-label="Close">' + SP_X + '</button></div>' +
+    '<ol class="splist">' + ids.map((id, i) => { const x = by[id]; return '<li class="sprow" draggable="true" data-sp="' + id + '"><span class="spgrip" aria-hidden="true">' + SP_GRIP + '</span><span class="spn' + (P.on ? '' : ' is-none') + '">' + (P.on ? i + 1 : '–') + '</span>' + spMono(x) +
+      '<span class="spt"><b>' + esc(x.name) + '</b></span>' +
+      '<span class="spa"><button type="button" data-spmv="-1" aria-label="Move ' + esc(x.name) + ' up"' + (i ? '' : ' disabled') + '>' + SP_UP + '</button><button type="button" data-spmv="1" aria-label="Move ' + esc(x.name) + ' down"' + (i < ids.length - 1 ? '' : ' disabled') + '>' + SP_DN + '</button></span></li>'; }).join('') + '</ol>' +
+    (P.on ? '<div class="sppop__f"><button type="button" class="sppop__reset" data-spreset>Reset: search every source together</button></div>' : '');
+}
+function spPlace() { const r = $('srcOrdBar').getBoundingClientRect(), P = $('spPop'); P.style.top = (r.bottom + 6) + 'px'; P.style.left = Math.max(16, Math.min(r.left, innerWidth - P.offsetWidth - 16)) + 'px'; P.style.maxHeight = (innerHeight - r.bottom - 22) + 'px'; }
+function spOpen(on) { $('spPop').hidden = !on; if (on) { spRender(); spPlace(); } const b = $('spBtn'); if (b) b.setAttribute('aria-expanded', String(on)); }
+const spKeep = (ids, msg, focus) => { ST.srcOrder = ids; save(); spRender(); renderSources(); if (msg) toast(msg); if (focus) { const f = $('spPop').querySelector(focus); if (f) f.focus(); } };
+let spDrag = null;
+$('srcOrdBar').addEventListener('click', (e) => { if (e.target.closest('#spBtn')) { e.stopPropagation(); spOpen($('spPop').hidden); } });
+const spIds = () => { const P = srcPrio(); return P.on ? P.order.concat(P.rest) : P.pool.map(x => x.id); };
+const spSet = (o, msg, focus) => { ST.srcPrioMode = 'order'; spKeep(o, msg, focus); };
+$('spPop').addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (e.target.closest('[data-spclose]')) { spOpen(false); $('spBtn').focus(); return; }
+  if (e.target.closest('[data-spreset]')) { ST.srcPrioMode = 'together'; spKeep([], 'Order cleared. Every source is searched together.'); return; }
+  const row = e.target.closest('[data-sp]'), mv = e.target.closest('[data-spmv]'); if (!row || !mv) return;
+  const o = spIds(), i = o.indexOf(row.dataset.sp), j = i + +mv.dataset.spmv; [o[i], o[j]] = [o[j], o[i]];
+  spSet(o, '', '[data-sp="' + o[j] + '"] [data-spmv="' + mv.dataset.spmv + '"]:not(:disabled), [data-sp="' + o[j] + '"] [data-spmv]:not(:disabled)');
+});
+$('spPop').addEventListener('dragstart', (e) => { const r = e.target.closest('[data-sp]'); if (!r) return; spDrag = r.dataset.sp; r.classList.add('is-drag'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', spDrag); } catch (err) {} });
+$('spPop').addEventListener('dragover', (e) => { const r = spDrag && e.target.closest('[data-sp]'); if (!r) return; e.preventDefault(); $('spPop').querySelectorAll('.is-over').forEach(x => x.classList.remove('is-over')); if (r.dataset.sp !== spDrag) r.classList.add('is-over'); });
+$('spPop').addEventListener('drop', (e) => { const r = spDrag && e.target.closest('[data-sp]'); if (!r) return; e.preventDefault(); const o = spIds(); o.splice(o.indexOf(r.dataset.sp), 0, o.splice(o.indexOf(spDrag), 1)[0]); spDrag = null; spSet(o, 'Saved. ' + srcPrio().nm(o[0]) + ' is trusted first.'); });
+$('spPop').addEventListener('dragend', () => { spDrag = null; $('spPop').querySelectorAll('.sprow').forEach(x => x.classList.remove('is-drag', 'is-over')); });
+document.addEventListener('click', (e) => { if (!$('spPop').hidden && !e.target.closest('.sordwrap')) spOpen(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('spPop').hidden) { spOpen(false); const b = $('spBtn'); if (b) b.focus(); } });
+if (SP0().get('prio')) setTimeout(() => spOpen(true), 0);
+addEventListener('resize', () => { if (!$('spPop').hidden) spPlace(); });
+document.addEventListener('scroll', (e) => { if (!$('spPop').hidden && !$('spPop').contains(e.target)) spPlace(); }, true);
 const openAdd = (tab) => { show(tab); document.querySelectorAll('#tabConnect .zform').forEach(f => f.hidden = true); $('apps').hidden = false; cAt = null; renderApps(); dlg.showModal(); };
 $('addSrc').addEventListener('click', () => openAdd('docs'));
 $('srcAddBtn').addEventListener('click', () => openAdd('connect'));
@@ -3959,7 +4062,28 @@ REVIEW = dict(
   .ktagsel{position:relative;flex:none;margin:0}
   .tagic{width:14px;height:14px;flex:none;color:var(--muted)}
   .ktagbtn .tagic{color:var(--muted);margin-left:-3px}
-  #kItems .item .meta .badge--tags .tagic,#items .item .meta .badge--tags .tagic{width:13px;height:13px;margin-left:3px;color:#8A8B8E}
+  #kItems .item :is(.meta,.rside) .badge--tags .tagic,#items .item :is(.meta,.rside) .badge--tags .tagic{width:13px;height:13px;margin-left:3px;color:#8A8B8E}
+  /* star: on hover, on the open row, or once starred */
+  .kstar{width:26px;height:26px;display:inline-grid;place-items:center;flex:none;border:0;border-radius:8px;background:none;color:#A9A3A0;cursor:pointer;opacity:0;transition:opacity .12s,color .12s,background .12s}
+  .kstar svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+  .kstar:hover{background:#F2F2F2;color:var(--ink)}
+  .item:hover .kstar,.item.is-sel .kstar,.item:focus-within .kstar,.kstar:focus-visible,.kstar[aria-pressed="true"],.kstar--h{opacity:1}
+  .kstar[aria-pressed="true"]{color:#E0A325}
+  .kstar[aria-pressed="true"] svg{fill:currentColor}
+  .kstar--h{width:32px;height:32px;border-radius:50%;background:#F2F2F2;margin-right:6px}
+  .kstar--h:hover{background:#E8E8E8}
+  .kstar--h[aria-pressed="true"]{background:#FFF6E0}
+  .rside .kstar{width:20px;height:20px;border-radius:6px;margin:0 -2px}
+  .rside .kstar svg{width:14px;height:14px}
+  /* row end: star · source · tags, evenly spaced; source icon hugs its number; tags in a light chip */
+  .rv > .list.has-tb .items .item > .rside{gap:10px!important}
+  #kItems > .item.item > .rside .srcb,#items > .item.item > .rside .srcb{gap:2px!important}
+  #kItems > .item.item > .rside .srcb svg,#items > .item.item > .rside .srcb svg{margin-right:0}
+  #kItems > .item.item > .rside .badge--tags,#items > .item.item > .rside .badge--tags{--chip:#EFEFEF;--rowbg:var(--chip);height:22px!important;padding:0 7px 0 5px!important;gap:3px!important;border-radius:999px;background:var(--chip)!important}
+  #kItems > .item.item.is-sel > .rside .badge--tags,#items > .item.item.is-sel > .rside .badge--tags,#kItems > .item.item:hover > .rside .badge--tags,#items > .item.item:hover > .rside .badge--tags{--chip:#E6E6E6}
+  #kItems > .item.item > .rside .badge--tags .tagic,#items > .item.item > .rside .badge--tags .tagic{margin-left:1px!important}
+  .lfstar{display:inline-flex;align-items:center;gap:6px}
+  .lfstar svg{width:14px;height:14px;fill:#E0A325;stroke:#E0A325;stroke-width:1.6;stroke-linejoin:round}
   .ktagbtn__nm{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* the draft answer is the main thing: document-like type, a measured line length, clear lists */
   .detail .kstick .answer{max-width:70ch;font-size:.95rem;line-height:1.72;color:var(--ink);letter-spacing:.002em}
@@ -4323,19 +4447,19 @@ REVIEW = dict(
   #kItems > .item:hover > .bk ~ .rav,#items > .item:hover > .bk ~ .rav,.bulk-on #kItems > .item > .bk ~ .rav,.bulk-on #items > .item > .bk ~ .rav,#kItems > .item > .bk[aria-checked="true"] ~ .rav,#items > .item > .bk[aria-checked="true"] ~ .rav{visibility:hidden}
   #kItems > .item:hover > .bk ~ .rside .rts,#items > .item:hover > .bk ~ .rside .rts,.bulk-on #kItems > .item > .bk ~ .rside .rts,.bulk-on #items > .item > .bk ~ .rside .rts{visibility:visible}
   /* tags on a list row: just the colour dot; the names show on hover */
-  #kItems .item .meta .badge--tags,#items .item .meta .badge--tags{padding:0 4px;min-width:0;height:18px;background:none!important;box-shadow:none;gap:0;cursor:default}
-  #kItems .item .meta .badge--tags .badge__nm,#items .item .meta .badge--tags .badge__nm{display:none}
-  #kItems .item .meta .badge--tags .tdot,#items .item .meta .badge--tags .tdot{width:10px;height:10px;box-shadow:0 0 0 1.5px var(--rowbg,#fff);position:relative}
+  #kItems .item :is(.meta,.rside) .badge--tags,#items .item :is(.meta,.rside) .badge--tags{padding:0 4px;min-width:0;height:18px;background:none!important;box-shadow:none;gap:0;cursor:default}
+  #kItems .item :is(.meta,.rside) .badge--tags .badge__nm,#items .item :is(.meta,.rside) .badge--tags .badge__nm{display:none}
+  #kItems .item :is(.meta,.rside) .badge--tags .tdot,#items .item :is(.meta,.rside) .badge--tags .tdot{width:10px;height:10px;box-shadow:0 0 0 1.5px var(--rowbg,#fff);position:relative}
   /* stacked tags: each dot sits a little over the next, cut out by a ring in the row's own colour */
-  #kItems .item .meta .badge--tags .tstack,#items .item .meta .badge--tags .tstack{display:inline-flex;align-items:center;padding-left:2px}
-  #kItems .item .meta .badge--tags .tdot + .tdot,#items .item .meta .badge--tags .tdot + .tdot{margin-left:-1px}
-  #kItems .item .meta .badge--tags .tdot:nth-child(1),#items .item .meta .badge--tags .tdot:nth-child(1){z-index:3}
-  #kItems .item .meta .badge--tags .tdot:nth-child(2),#items .item .meta .badge--tags .tdot:nth-child(2){z-index:2}
-  #kItems .item .meta .badge--tags .tdot:nth-child(3),#items .item .meta .badge--tags .tdot:nth-child(3){z-index:1}
+  #kItems .item :is(.meta,.rside) .badge--tags .tstack,#items .item :is(.meta,.rside) .badge--tags .tstack{display:inline-flex;align-items:center;padding-left:2px}
+  #kItems .item :is(.meta,.rside) .badge--tags .tdot + .tdot,#items .item :is(.meta,.rside) .badge--tags .tdot + .tdot{margin-left:-1px}
+  #kItems .item :is(.meta,.rside) .badge--tags .tdot:nth-child(1),#items .item :is(.meta,.rside) .badge--tags .tdot:nth-child(1){z-index:3}
+  #kItems .item :is(.meta,.rside) .badge--tags .tdot:nth-child(2),#items .item :is(.meta,.rside) .badge--tags .tdot:nth-child(2){z-index:2}
+  #kItems .item :is(.meta,.rside) .badge--tags .tdot:nth-child(3),#items .item :is(.meta,.rside) .badge--tags .tdot:nth-child(3){z-index:1}
   #kItems > .item,#items > .item{--rowbg:#fff}
   #kItems > .item:hover,#items > .item:hover{--rowbg:#FAFAFA}
   #kItems > .item.is-sel,#items > .item.is-sel{--rowbg:#F2F2F2}
-  #kItems .item .meta .badge--tags:focus-visible,#items .item .meta .badge--tags:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:6px}
+  #kItems .item :is(.meta,.rside) .badge--tags:focus-visible,#items .item :is(.meta,.rside) .badge--tags:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:6px}
   .tstip{position:fixed;z-index:1000;max-width:280px;padding:8px 11px;border-radius:9px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:500 .74rem/1.45 var(--body);white-space:pre-line;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s;left:-999px;top:-999px}
   .tstip.is-on{opacity:1;transform:none;transition-delay:.15s}
   /* same chip as documents / language / priority beside it */
@@ -4905,6 +5029,28 @@ document.addEventListener('focusin', (e) => { const t = e.target.closest && e.ta
 // the row leads with the assigned person's avatar; unassigned rows show an empty one
 // tag icon shown before the colour dots, in rows and in the draft header
 const TAG_IC = '<svg class="tagic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6a2 2 0 0 0-1.4-.6H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></svg>';
+// Star: a reviewer's own "find it again". Private, never seen by others or by lojo; it clears once the draft is decided.
+const STAR_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.2 2.7 5.5 6 .9-4.35 4.25 1 6L12 17l-5.35 2.85 1-6L3.3 9.6l6-.9z"/></svg>';
+const STARF = { on: false };
+// a row's tag badge goes to the right, after the star and the source count
+const splitTag = (b) => { const k = b.indexOf('<span class="badge badge--tag badge--tags"'); return k < 0 ? [b, ''] : [b.slice(0, k), b.slice(k)]; };
+const isStar = (id) => !!(ST.stars || {})[id];
+const starOk = (id) => !STARF.on || isStar(id);
+const starBtn = (id, head) => '<button type="button" class="kstar' + (head ? ' kstar--h' : '') + '" data-star="' + id + '" aria-pressed="' + isStar(id) + '" aria-label="' + (isStar(id) ? 'Starred. Remove the star' : 'Star it, to find it again') + '" data-ts="' + (isStar(id) ? 'Starred · only you see it (S)' : 'Star to find it again. Only you see stars (S)') + '">' + STAR_IC + '</button>';
+const starUnset = (id) => { if (ST.stars && ST.stars[id]) { delete ST.stars[id]; save(); } };
+const starRedraw = () => { [window.__starD, window.__starO].forEach(f => { if (f) try { f(); } catch (e) {} }); };
+function starToggle(id) {
+  ST.stars = ST.stars || {}; const on = !ST.stars[id]; if (on) ST.stars[id] = 1; else delete ST.stars[id]; save();
+  document.querySelectorAll('[data-star="' + id + '"]').forEach(b => { b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Starred. Remove the star' : 'Star it, to find it again'); b.dataset.ts = on ? 'Starred · only you see it (S)' : 'Star to find it again. Only you see stars (S)'; });
+  if (STARF.on || document.querySelector('[data-starf]')) starRedraw();
+  toast(on ? 'Starred. Find it again with Filter › Starred.' : 'Star removed');
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-star]'); if (b) { e.preventDefault(); e.stopPropagation(); starToggle(b.dataset.star); return; }
+  if (e.target.closest && e.target.closest('[data-unstarf]')) { e.stopPropagation(); STARF.on = false; starRedraw(); return; }
+  if (e.target.closest && e.target.closest('[data-reset],[data-kfclear]')) STARF.on = false;
+}, true);
+document.addEventListener('change', (e) => { if (e.target.matches && e.target.matches('[data-starf]')) { e.stopPropagation(); STARF.on = e.target.checked; starRedraw(); } }, true);
 function rowLead(name) {
   if (!name) return '<span class="rav rav--who rav--none" title="Not assigned" aria-label="Not assigned"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>';
   const ini = String(name).trim().charAt(0).toUpperCase();
@@ -5179,7 +5325,8 @@ function prioIc(p, cls) {
   const SRC_KINDS = [['website', 'Website'], ['upload', 'Uploaded'], ['notion', 'Notion']];
   const srcOk = (i) => !ksrc.size || (i.sources || []).some(x => ksrc.has(x.origin));
   const qSrcOk = (q) => !ksrc.size || q.sources.some(x => ksrc.has(({ Uploaded: 'upload', Website: 'website', Notion: 'notion' })[x.origin] || String(x.origin).toLowerCase()));
-  const pass = (i) => (!kq || words(i).includes(kq)) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i) && dateOk(i);
+  const pass = (i) => (!kq || words(i).includes(kq)) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i) && dateOk(i) && starOk(i.id);
+  window.__starD = () => { draw(); drawFilter(); };
   const SORTS = [['prio', 'Priority'], ['new', 'Newest first'], ['old', 'Oldest first'], ['asked', 'Most asked'], ['most', 'Most sources'], ['fewest', 'Fewest sources'], ['approved', 'Recently approved']];
   const sortsFor = (tab) => SORTS.filter(([k]) => tab === 'approved' ? k !== 'new' && k !== 'old' && k !== 'prio' : tab === 'human' ? ['prio', 'new', 'old', 'asked'].includes(k) : k !== 'approved');
   const defSort = (tab) => tab === 'approved' ? 'approved' : 'prio';
@@ -5279,7 +5426,7 @@ function prioIc(p, cls) {
         html = back('Sources') + box('data-srcall', 'All sources', sn(null), !ksrc.size) + SRC_KINDS.map(([k, l]) => box('data-srcf="' + k + '"', l, sn(k), ksrc.has(k))).join('');
       } else {
         fview = 'main';
-        html = (open ? next('questions', 'Questions', kf.has('question') ? QF.find(x => x[0] === qf)[1] : fmt(qBase.length)) : '') +
+        html = (qMode() ? '' : box('data-starf', 'Starred', inTab.filter(i => isStar(i.id)).length, STARF.on).replace('<span>Starred', '<span class="lfstar">' + STAR_IC + 'Starred')) + (open ? next('questions', 'Questions', kf.has('question') ? QF.find(x => x[0] === qf)[1] : fmt(qBase.length)) : '') +
           (S.tags.length ? next('tags', 'Tags', ktags.size === 1 ? ([...ktags][0] === 'none' ? 'No tag' : tagOf([...ktags][0]).name) : sel(ktags.size)) : '') +
           next('date', 'Date', dateLbl(kdate, kdFrom, kdTo)) +
           next('sources', 'Sources', ksrc.size === 1 ? SRC_KINDS.find(x => x[0] === [...ksrc][0])[1] : sel(ksrc.size)) +
@@ -5287,11 +5434,11 @@ function prioIc(p, cls) {
       }
     }
     const tabKinds = gapTab ? [...kf].filter(k => ['gaps', 'gap', 'conflict'].includes(k)) : [];
-    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size + (kdate !== 'any' ? 1 : 0));
+    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size + (kdate !== 'any' ? 1 : 0) + (STARF.on ? 1 : 0));
     $('kfMenu').innerHTML = (html || '<p class="lfitem" style="cursor:default;color:var(--muted)">Nothing to filter here.</p>') +
       (active && fview === 'main' ? '<button type="button" class="lfclear" data-kfclear>Clear all</button>' : '');
     $('kfActive').hidden = !active;
-    $('kfActive').innerHTML = [...kf].filter(k => !tabKinds.includes(k)).map(k => '<span class="lfchip">' + esc(label(k)) + '<button type="button" data-unkind="' + k + '" aria-label="Remove ' + esc(label(k)) + '">×</button></span>').join('') +
+    $('kfActive').innerHTML = (STARF.on && !isN ? '<span class="lfchip">Starred<button type="button" data-unstarf aria-label="Remove Starred">×</button></span>' : '') + [...kf].filter(k => !tabKinds.includes(k)).map(k => '<span class="lfchip">' + esc(label(k)) + '<button type="button" data-unkind="' + k + '" aria-label="Remove ' + esc(label(k)) + '">×</button></span>').join('') +
       (isN ? '' : [...ktags].map(id => { const n = id === 'none' ? 'No tag' : tagOf(id).name; return '<span class="lfchip">' + esc(n) + '<button type="button" data-untag="' + id + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
         [...ksrc].map(k => { const n = SRC_KINDS.find(x => x[0] === k)[1]; return '<span class="lfchip">' + n + '<button type="button" data-unsrcf="' + k + '" aria-label="Remove ' + n + '">×</button></span>'; }).join('') +
         [...kasn].map(k => { const n = ({ me: 'Mine', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
@@ -5394,10 +5541,12 @@ function prioIc(p, cls) {
     return E.sort((a, b) => a.t - b.t);
   }
   function rowHtml(i) {
-    const side = i.status !== 'human';
+    const side = i.status !== 'human', und = i.status === 'open' || i.status === 'human';
+    if (!und) starUnset(i.id);
+    const [bm, bt] = splitTag(badges(i));
     return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + (i.status === 'out' ? ' is-leftout' : '') + '" data-id="' + i.id + '" tabindex="0">' + rowLead(reviewerOf(i)) +
-      '<b>' + (i.fresh && !i.redrafting ? '<i class="kfresh" title="New draft, not opened yet" aria-label="New draft"></i>' : '') + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + badges(i) + '</span>' + rowSub(evsOf(i), '') +
-      (side ? '<span class="rside">' + (((i.fromGap || i.fromYou) && !i.draft) || i.redrafting ? '<span class="spin" style="width:16px;height:16px"' + (i.redrafting ? ' title="lojo is rewriting it" aria-label="Rewriting"' : '') + '></span>' : i.src ? kSrc(docN(i), 'the documents this draft is based on', i.id) : '') + '</span>' : '') + '</li>';
+      '<b>' + (i.fresh && !i.redrafting ? '<i class="kfresh" title="New draft, not opened yet" aria-label="New draft"></i>' : '') + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + bm + '</span>' + rowSub(evsOf(i), '') +
+      (side ? '<span class="rside">' + (und ? starBtn(i.id) : '') + (((i.fromGap || i.fromYou) && !i.draft) || i.redrafting ? '<span class="spin" style="width:16px;height:16px"' + (i.redrafting ? ' title="lojo is rewriting it" aria-label="Rewriting"' : '') + '></span>' : i.src ? kSrc(docN(i), 'the documents this draft is based on', i.id) : '') + bt + '</span>' : '') + '</li>';
   }
   const QST = { 'Draft in review': 'rev', 'Drafting': 'drafting', 'Nothing answers it yet': 'none', 'Failed': 'failed', 'retrying': 'drafting', 'Answered': 'done', 'Left out': 'out' };
   const qStateLabel = (q) => q.state === 'retrying' ? 'Drafting again' : q.state;
@@ -5645,7 +5794,7 @@ function prioIc(p, cls) {
       if (!id) return ts.length ? '<button type="button" class="ktm__o ktm__clear" role="option" aria-selected="false" data-settag=""><span class="ktm__t"><b>Remove all tags</b></span></button>' : '';
       return '<button type="button" class="ktm__o" role="option" aria-selected="' + on + '" data-settag="' + (id || '') + '"><span class="bktags__box bktags__box--' + (on ? 'all' : 'none') + '" aria-hidden="true"></span>' +
         '<span class="ktm__t"><b>' + (tg ? tagDot(tg) : '') + esc(name) + (isAiTag(tg) ? aiMark() : '') + (desc ? '<i class="htip ktm__info" role="note" aria-label="' + esc(desc) + '" data-tip="' + esc(desc) + '">i</i>' : '') + '</b></span></button>'; };
-    return '<div class="ktagsel">' +
+    return ((i.status === 'open' || i.status === 'human') ? starBtn(i.id, true) : '') + '<div class="ktagsel">' +
       '<button type="button" class="ktagbtn" id="kTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(ts.length ? ts.map(x => x.name).join(', ') : 'none') + '" data-ts="' + esc(ts.length ? tnames : 'Add a tag') + '">' +
       (ts.length ? tagStack(ts) : '<span class="ktagbtn__dot" aria-hidden="true"></span>') + '<span class="ktagbtn__nm">' + esc(tname) + '</span>' + TAG_IC + '</button>' +
       '<div class="ktagmenu" id="kTagMenu" role="listbox" aria-label="Tags" aria-multiselectable="true" hidden>' +
@@ -6179,7 +6328,8 @@ function prioIc(p, cls) {
     });
   }
   const otherHtml = (i) => { const o = otherSays(i); if (!o.length) return '';
-    return '<div class="kother"><p class="seclbl">What other sources say</p>' + o.map(x => '<div class="kother__i' + (x.c ? '' : ' is-silent') + '"><span class="ksrc__o ksrc__o--' + esc(x.origin) + '">' + esc(ORIGIN[x.origin] || x.origin) + '</span>' +
+    const SPr = srcPrio();
+    return '<div class="kother"><p class="seclbl">What other sources say</p>' + (SPr.on ? '<p class="kqnote kprio">Source priority: ' + esc(SPr.nm(SPr.order[0])) + ' is trusted first' + (SPr.order.length > 1 ? ', then ' + esc(SPr.order.slice(1).map(SPr.nm).join(', ')) : '') + '. <a href="sources.html?prio=1">Change</a></p>' : '') + o.map(x => '<div class="kother__i' + (x.c ? '' : ' is-silent') + '"><span class="ksrc__o ksrc__o--' + esc(x.origin) + '">' + esc(ORIGIN[x.origin] || x.origin) + '</span>' +
       (x.c ? '<b>' + esc(x.c.title) + (x.c.heading ? ' · ' + esc(x.c.heading) : '') + '</b><q>' + inl(x.c.quote) + '</q>' : '<span> Says nothing about it.</span>') + '</div>').join('') +
       '<p class="kqnote">The closest passage from each source this draft didn’t quote. If one says something else, edit the answer or reject it with a reason.</p></div>'; };
   // all of the item's sources, grouped by document; a chip opens its details
@@ -6396,6 +6546,7 @@ function prioIc(p, cls) {
     const i = BY[ksel]; if (!i || mode || i.status !== ktab) return;
     if (k === 'p' && i.status !== 'approved' && $('kPrioBtn')) { e.preventDefault(); prioMenu(true); return; }
     if (k === 't' && $('kTagBtn')) { e.preventDefault(); tagMenu(true); return; }
+    if (k === 's' && (i.status === 'open' || i.status === 'human')) { e.preventDefault(); starToggle(i.id); return; }
     if (k === 'i' && $('kAsgBtn')) { e.preventDefault(); asgMenu(true); return; }
     if (i.status === 'open' && i.draft && ({ a: 1, e: 1, r: 1, l: 1 })[k]) { e.preventDefault(); act({ a: 'approve', e: 'write', r: 'reject', l: 'sop' }[k]); }
     else if (i.status === 'approved' && (k === 'e' || k === 'l')) { e.preventDefault(); act(k === 'e' ? 'write' : 'sop'); }
@@ -6735,15 +6886,15 @@ function renderTagsQ() {
     html = back('Sources') + box('data-osrcall', 'All sources', base.length, !osrc.size) + docs.map(d => box('data-osrc-f="' + d + '"', docShort(d), base.filter(r => r.src.some(x => x[0] === d)).length, osrc.has(d))).join('');
   } else {
     oview = 'main';
-    html = (tab === 'pending' ? next('questions', 'Questions', oqf ? OQF.find(x => x[0] === oqf)[1] : all.length) : '') +
+    html = (oqf ? '' : box('data-starf', 'Starred', base.filter(r => isStar(r.id)).length, STARF.on).replace('<span>Starred', '<span class="lfstar">' + STAR_IC + 'Starred')) + (tab === 'pending' ? next('questions', 'Questions', oqf ? OQF.find(x => x[0] === oqf)[1] : all.length) : '') +
       next('sources', 'Sources', osrc.size === 1 ? docShort([...osrc][0]) : sel(osrc.size)) +
       (oqf ? '' : next('oasn', 'Assignee', oasn.size === 1 ? ({ me: 'Mine', none: 'Unassigned' })[[...oasn][0]] || [...oasn][0] : sel(oasn.size)) + next('otags', 'Tags', otagf.size === 1 ? oTagName([...otagf][0]) : sel(otagf.size)) + next('prio', 'Priority', oprio.size === 1 ? PRIO_NAMES[[...oprio][0]] : sel(oprio.size)));
   }
   const tabTags = typeof ogapTab !== 'undefined' && ogapTab ? [...ltags].filter(k => k === 'gap' || k === 'conflict') : [];
-  const active = ltags.size - tabTags.length + (oqf ? 1 : 0) + osrc.size + oprio.size + otagf.size + oasn.size;
+  const active = ltags.size - tabTags.length + (oqf ? 1 : 0) + osrc.size + oprio.size + otagf.size + oasn.size + (STARF.on ? 1 : 0);
   $('ltags').innerHTML = html + (active && oview === 'main' ? '<button type="button" class="lfclear" data-reset>Clear all</button>' : '');
   $('lfActive').hidden = !active;
-  $('lfActive').innerHTML = (oqf ? '<span class="lfchip">Questions: ' + OQF.find(x => x[0] === oqf)[1] + '<button type="button" data-unoq aria-label="Remove the questions filter">×</button></span>' : '') +
+  $('lfActive').innerHTML = (STARF.on ? '<span class="lfchip">Starred<button type="button" data-unstarf aria-label="Remove Starred">×</button></span>' : '') + (oqf ? '<span class="lfchip">Questions: ' + OQF.find(x => x[0] === oqf)[1] + '<button type="button" data-unoq aria-label="Remove the questions filter">×</button></span>' : '') +
     [...ltags].filter(k => !tabTags.includes(k)).map(k => '<span class="lfchip">' + TAGS.find(t => t[0] === k)[1] + '<button type="button" data-untag="' + k + '" aria-label="Remove ' + TAGS.find(t => t[0] === k)[1] + '">×</button></span>').join('') +
     [...osrc].map(d => '<span class="lfchip">' + esc(docShort(d)) + '<button type="button" data-unosrc="' + d + '" aria-label="Remove ' + esc(docShort(d)) + '">×</button></span>').join('') +
     [...oasn].map(k => { const n = ({ me: 'Mine', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unoasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
@@ -6848,7 +6999,7 @@ function renderList() {
   }
   const fl = showFailed() ? failedQs() : [];
   const drafting = tab === 'pending' ? ST.extra.filter(q => q.drafting) : [];
-  const list = (ltags.size === 1 && ltags.has('failed')) ? [] : DRAFTS.filter(inTab).filter(r => (tab !== 'pending' || ogapTab || !(isGap(r) || r.conflict)) && tagOk(r) && (!osrc.size || r.src.some(x => osrc.has(x[0]))) && (!oprio.size || oprio.has(oPrioNow(r).lv)) && (!otagf.size || oTagsOf(r).some(t => otagf.has(t))) && oAsnOk(r) && (!lq || (Q(r) + ' ' + answerOf(r)).toLowerCase().includes(lq)));
+  const list = (ltags.size === 1 && ltags.has('failed')) ? [] : DRAFTS.filter(inTab).filter(r => (tab !== 'pending' || ogapTab || !(isGap(r) || r.conflict)) && tagOk(r) && (!osrc.size || r.src.some(x => osrc.has(x[0]))) && (!oprio.size || oprio.has(oPrioNow(r).lv)) && (!otagf.size || oTagsOf(r).some(t => otagf.has(t))) && oAsnOk(r) && starOk(r.id) && (!lq || (Q(r) + ' ' + answerOf(r)).toLowerCase().includes(lq)));
   if (tab !== 'approved') list.sort((a, b) => oPrioNow(b).lv - oPrioNow(a).lv);
   if (fsel && !fl.some(q => q.id === fsel)) fsel = null;
   if (!list.length && !fsel && fl.length) fsel = fl[0].id;
@@ -6860,7 +7011,7 @@ function renderList() {
   if (osel && !oq.some(q => q.id === osel)) { osel = null; owrite = false; }
   if (tab === 'final' && !list.length && !osel && oq.length) osel = oq[0].id;
   const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + rowLead((ST.assigned || {})[r.id]) + '' +
-    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + badges(r, true) + '</span><span class="rside">' + srcBadge(r.src.length) + '</span>' + rowSub(oEvs(r), '') + '</li>');
+    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + splitTag(badges(r, true))[0] + '</span><span class="rside">' + (['pending', 'final'].includes(decision(r).status) ? starBtn(r.id) : (starUnset(r.id), '')) + srcBadge(r.src.length) + splitTag(badges(r, true))[1] + '</span>' + rowSub(oEvs(r), '') + '</li>');
   rows.splice(Math.min(3, rows.length), 0, fhtml);
   drafting.slice().reverse().forEach(q => rows.unshift('<li class="item has-av has-side is-drafting" aria-busy="true">' + rowAv('question') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--fromgap">' + (q.gap ? 'From gap' : 'From you') + '</span></span><span class="rside"><span class="spin" style="width:10px;height:10px"></span> Drafting…</span></li>'));
   // questions no source answers: only a person can write these
@@ -7987,7 +8138,7 @@ const O_TAG_DESC = { ot1: 'Invoices, refunds, chargebacks and payments.', ot2: '
 function oTagPicker(r) {
   const ts = oTagsOf(r), auto = !(ST.otags || {})[r.id], names = ts.map(oTagName).filter(Boolean);
   const label = names.length === 1 ? names[0] : names.length ? names.length + ' tags' : 'Tag';
-  return '<div class="ktagsel"><button type="button" class="ktagbtn" id="oTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(names.join(', ') || 'none') + '" data-ts="' + esc(names.join('\n') || 'Add a tag') + '"><span class="ktagbtn__dot" aria-hidden="true"></span><span class="ktagbtn__nm">' + esc(label) + '</span>' + TAG_IC + '</button>' +
+  return (['pending', 'final'].includes(decision(r).status) ? starBtn(r.id, true) : '') + '<div class="ktagsel"><button type="button" class="ktagbtn" id="oTagBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Tags: ' + esc(names.join(', ') || 'none') + '" data-ts="' + esc(names.join('\n') || 'Add a tag') + '"><span class="ktagbtn__dot" aria-hidden="true"></span><span class="ktagbtn__nm">' + esc(label) + '</span>' + TAG_IC + '</button>' +
     '<div class="ktagmenu" id="oTagMenu" role="listbox" aria-label="Tags" aria-multiselectable="true" hidden><p class="ktm__h">Tags <span>Pick one or more</span></p>' +
     O_TAGS.map(t => { const on = ts.includes(t.id); return '<button type="button" class="ktm__o" role="option" aria-selected="' + on + '" data-osettag="' + t.id + '"><span class="bktags__box bktags__box--' + (on ? 'all' : 'none') + '" aria-hidden="true"></span>' +
       '<span class="ktm__t"><b>' + esc(t.name) + '<i class="htip ktm__info" role="note" aria-label="' + esc(O_TAG_DESC[t.id]) + '" data-tip="' + esc(O_TAG_DESC[t.id]) + '">i</i></b></span></button>'; }).join('') +
@@ -8342,6 +8493,7 @@ $('items').addEventListener('click', (e) => {
 const todayStr = () => new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
 $('lq').addEventListener('input', (e) => { lq = e.target.value.trim().toLowerCase(); sel = null; render(); });
 const refilter = () => { sel = null; fsel = null; nsel = null; fwrite = false; render(); };
+window.__starO = () => { refilter(); if (typeof renderTagsQ === 'function') renderTagsQ(); };
 $('lfBtn').addEventListener('click', (e) => { e.stopPropagation(); const m = $('ltags'); oview = 'main'; renderTags(); m.hidden = !m.hidden; $('lfBtn').setAttribute('aria-expanded', !m.hidden); });
 $('ltags').addEventListener('change', (e) => {
   const qr = e.target.closest('[data-oqf]'); if (qr) { oqf = qr.dataset.oqf; oqSel = null; refilter(); return; }
@@ -8403,6 +8555,7 @@ document.addEventListener('keydown', (e) => {
     if (n) { mode = 'view'; n.click(); const s2 = document.querySelector('#items .item.is-sel'); if (s2) s2.scrollIntoView({ block: 'nearest' }); }
     return;
   }
+  if (k === 's' && r && mode === 'view' && ['pending', 'final'].includes(decision(r).status)) { e.preventDefault(); starToggle(r.id); return; }
   const onDraft = r && !(tab === 'needs') && !(tab === 'final' && osel) && !needsPick(r);
   if (onDraft && decision(r).status === 'pending' && mode === 'view') {
     if (k === 'a') act('approve'); if (k === 'e') act('edit'); if (k === 'r') act('reject');
@@ -8495,6 +8648,52 @@ APPROVED = dict(
   .kchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
   .kchips i{font-style:normal;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg-soft);color:var(--muted)}
   :root[data-theme="dark"] .newkey{background:rgba(63,143,95,.12)}
+  /* API & MCP: four ways in, one tab each (spec C12) */
+  .apitabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 22px;overflow-x:auto;scrollbar-width:none}
+  .apitab{position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:0;background:none;font:inherit;font-size:.9rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .apitab:hover{color:var(--ink)}
+  .apitab[aria-selected="true"]{color:var(--ink)}
+  .apitab[aria-selected="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
+  .apitab .n{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#F2F2F2;color:var(--muted);font-size:.7rem;font-weight:700;display:inline-grid;place-items:center}
+  .apitab[aria-selected="true"] .n{background:#FBEEF1;color:#A82E45}
+  .apitab .dot{width:7px;height:7px;border-radius:50%;background:#C9C2BD}
+  .apitab .dot.is-on{background:#3F8F5F}
+  .apihd{display:flex;align-items:flex-start;gap:16px;margin-bottom:14px}
+  .apihd > div{flex:1;min-width:0}
+  .apihd .apisub{margin:0}
+  .apilbl{margin:4px 0 0;font-size:.78rem;font-weight:700;color:var(--ink)}
+  .apinote{font-size:.8rem;color:var(--muted)}
+  .apinote.is-warn{color:#9A5B13}
+  .howcall{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 16px;border-radius:12px;background:var(--bg-soft);font-size:.8rem;color:var(--muted);margin:-8px 0 22px}
+  .howcall b{color:var(--ink);font-weight:600}
+  .howcall code{font-size:.78rem;color:var(--ink)}
+  .apirow__m{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
+  .apirow__m span{display:inline}
+  .apirow__a{display:flex;gap:6px;align-items:center}
+  .apiadd{width:100%;height:48px;border:1px dashed var(--line-2);border-radius:14px;background:var(--panel);font:inherit;font-weight:600;font-size:.9rem;color:var(--ink);cursor:pointer;margin-bottom:16px}
+  .apiadd:hover{border-color:var(--ink)}
+  .cform{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .cform .full{grid-column:1/-1}
+  .cform label{display:grid;align-content:start;gap:6px;font-size:.8rem;font-weight:600;color:var(--ink)}
+  .cform label > span.apinote{font-weight:400}
+  .cform textarea{min-height:64px;resize:vertical}
+  .cform__f{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;padding-top:4px}
+  .cli{display:grid;gap:14px;padding:18px 20px}
+  .cli + .cli{border-top:1px solid var(--line)}
+  .cli__h{display:flex;align-items:center;gap:12px}
+  .cli__h > div:not(.apirow__a){flex:1;min-width:0}
+  .cli__h b{font-size:.95rem}
+  .cli__h span{display:block;font-size:.8rem;color:var(--muted)}
+  .cli__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .cli__stats div{padding:10px 12px;border-radius:12px;background:var(--bg-soft)}
+  .cli__stats b{display:block;font-size:1.05rem}
+  .cli__stats span{font-size:.75rem;color:var(--muted)}
+  .cli.is-off{opacity:.6}
+  .tgl{position:relative;width:38px;height:22px;border:0;border-radius:999px;background:#D6D0CC;cursor:pointer;flex:none;transition:background .15s}
+  .tgl::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+  .tgl[aria-checked="true"]{background:#3F8F5F}
+  .tgl[aria-checked="true"]::after{transform:translateX(16px)}
+  @media (max-width:640px){.cform{grid-template-columns:1fr}.cli__stats{grid-template-columns:1fr 1fr 1fr}.apihd{flex-direction:column}}
 
   .chan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px}
   .ch{display:grid;grid-template-columns:36px 1fr;gap:4px 12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:inherit}
@@ -9298,17 +9497,8 @@ APPROVED = dict(
     </div>
 
     <div id="tabApi" hidden>
-      <h2 class="apih">MCP connector</h2>
-      <p class="apisub">For any AI assistant that supports MCP connectors.</p>
-      <section class="apicard" id="mcpCard"></section>
-      <h2 class="apih">Connected apps</h2>
-      <section class="apicard apilist" id="appsCard"></section>
-      <div id="keysWrap">
-        <h2 class="apih">API keys</h2>
-        <p class="apisub">For your own systems and agents. A key belongs to this workspace and does only what you choose from what your role allows.</p>
-        <section class="apicard" id="keyMake"></section>
-        <section class="apicard apilist" id="keyList"></section>
-      </div>
+      <div class="apitabs" role="tablist" aria-label="Ways in" id="apiTabs"></div>
+      <div id="apiPane"></div>
     </div>
     <div id="tabHc" hidden></div>
     </div>
@@ -9403,28 +9593,75 @@ ST.api = ST.api || { mode: 'signin', apps: [
 ], keys: [] };
 const APIROLE = window.LOJO_ROLE || 'admin', OWNS = APIROLE === 'admin';
 const ME_ID = ({ admin: 'p1', editor: 'p2', viewer: 'p4' })[APIROLE];
-const SCOPES = [['adddoc', 'Add documents'], ['addq', 'Add questions'], ['ask', 'Ask'], ['read', 'Read approved answers'], ['readq', 'Read questions']];
-let pick = { ask: true, read: true }, fresh = null;
-const MODES = { off: ['Off', 'No AI assistant can connect.'], public: ['Public', 'Anyone with the address can read Oslo’s approved answers, without signing in.'], signin: ['Sign-in', 'People of this workspace sign in with lojo and connect their AI assistant.'] };
-const ADDR = 'https://mcp.poc.lojo.ai';
+const MODES = { off: ['Off', 'No AI assistant can reach this workspace.'], public: ['Public', 'Anyone with the address can read the approved answers and ask, without signing in.'], signin: ['Sign-in', 'People of this workspace sign in with lojo and connect their AI assistant.'] };
+const ADDR = 'https://mcp.poc.lojo.ai', API_ADDR = 'https://api.poc.lojo.ai';
 const who = (pid) => (ST.people.find(p => p.id === pid) || { name: 'Someone' }).name;
+// each key works for one API only; old keys are sorted by what they may do
+const CTRL = [['adddoc', 'Add documents'], ['addq', 'Add questions'], ['readq', 'Read questions']];
+const SCOPES = CTRL.concat([['ask', 'Ask'], ['read', 'Read approved answers']]);
+ST.api.keys.forEach(k => { if (!k.api) k.api = k.scopes.some(x => CTRL.some(c => c[0] === x)) ? 'control' : 'brain'; if (k.api === 'brain' && !k.reads) k.reads = 'all'; });
+ST.api.clients = ST.api.clients || [];
+let apiTab = 'mcp', pick = { adddoc: true }, bReads = 'all', fresh = null, cEdit = null;
+const READS = { all: ['All answers', 'Every approved answer, internal ones too.'], public: ['Public answers only', 'Only answers marked public in Knowledge.'] };
+const CAPTCHA = [['none', 'None'], ['turnstile', 'Turnstile'], ['recaptcha', 'reCAPTCHA'], ['hcaptcha', 'hCaptcha']];
+const empty = (t, s) => '<div class="apiempty"><b>' + t + '</b>' + s + '</div>';
+const howCall = () => '<div class="howcall"><span><b>Environment</b> poc</span><span><b>API address</b> <code>' + API_ADDR + '</code></span><span>Send the key as the header <code>Authorization: Bearer …</code>, with the workspace named in <code>X-Lojo-Workspace</code>.</span></div>';
+const newKey = () => fresh && fresh.api === apiTab ? '<div class="newkey"><b>Copy your key for “' + esc(fresh.name) + '” now. You won’t see it again.</b><div class="addr"><code>' + fresh.secret + '</code><button class="btn btn--secondary btn--sm" type="button" data-copy="' + fresh.secret + '">Copy</button></div></div>' : '';
+const keyRows = (api) => { const K = ST.api.keys.filter(k => k.api === api); return K.length ? K.map(k => '<div class="apirow"><div><b>' + esc(k.name) + '</b><span class="apirow__m"><span>' + (api === 'brain' ? 'It may: Ask, Read approved answers · ' + READS[k.reads || 'all'][0] : 'It may: ' + k.scopes.map(x => (SCOPES.find(s => s[0] === x) || [, x])[1]).join(', ')) + '</span></span><span class="apirow__m"><span>Made by ' + esc(who(k.pid)) + ' on ' + esc(k.on) + '</span><span>' + esc(k.used || 'Not used yet') + '</span><span>' + esc(k.hint) + '</span></span></div><button class="btn btn--secondary btn--sm" type="button" data-revoke-key="' + k.id + '">Revoke</button></div>').join('')
+  : empty('No ' + (api === 'brain' ? 'Brain' : 'Control') + ' API keys yet.', 'Make one above to call lojo from your systems.'); };
+const head = (t, sub, docs) => '<div class="apihd"><div><h2 class="apih">' + t + '</h2><p class="apisub">' + sub + '</p></div>' + (docs ? '<button class="btn btn--secondary" type="button" data-docs="' + docs + '">' + docs + '</button>' : '') + '</div>';
+function cForm(c) {
+  c = c || { name: '', sites: '', captcha: 'none', reads: 60, asks: 10, ans: 'public' };
+  return '<section class="apicard"><form class="cform" id="cForm" novalidate>' +
+    '<label class="full">Name<input class="text" name="name" value="' + esc(c.name) + '" placeholder="Such as Help pages" autocomplete="off"></label>' +
+    '<label class="full">Website addresses<textarea class="text" name="sites" placeholder="https://oslo.pet">' + esc(c.sites) + '</textarea><span class="apinote">Only pages on these addresses may call: https:// and the host, with no path. One per line.</span></label>' +
+    '<label>CAPTCHA<select class="text" name="captcha">' + CAPTCHA.map(([k, l]) => '<option value="' + k + '"' + (c.captcha === k ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label>' +
+    '<label>Answers it reads<select class="text" name="ans">' + Object.keys(READS).map(k => '<option value="' + k + '"' + (c.ans === k ? ' selected' : '') + '>' + READS[k][0] + '</option>').join('') + '</select><span class="apinote' + (c.ans === 'all' ? ' is-warn' : '') + '" id="cAnsN">' + (c.ans === 'all' ? 'Anyone on this client’s websites could read your internal answers too.' : READS.public[1]) + '</span></label>' +
+    '<div class="full cform" id="cKeys"' + (c.captcha === 'none' ? ' hidden' : '') + '><label>Site key<input class="text" name="sk" value="' + esc(c.sk || '') + '"></label><label>Secret key<input class="text" name="ss" type="password" placeholder="' + (c.id ? 'Kept if left empty' : '') + '"></label></div>' +
+    '<label>Reads a minute per visitor<input class="text" name="reads" type="number" min="1" value="' + c.reads + '"></label>' +
+    '<label>Questions a minute per visitor<input class="text" name="asks" type="number" min="1" value="' + c.asks + '"></label>' +
+    '<div class="cform__f"><button class="btn btn--secondary" type="button" data-ccancel>Cancel</button><button class="btn btn--primary" type="submit">' + (c.id ? 'Save client' : 'Add client') + '</button></div></form></section>';
+}
 function renderApi() {
-  const m = ST.api.mode;
-  $('mcpCard').innerHTML = '<div class="modes" role="group" aria-label="MCP connector">' + Object.keys(MODES).map(k => '<button type="button" data-mode="' + k + '" aria-pressed="' + (m === k) + '"' + (OWNS ? '' : ' disabled') + '>' + MODES[k][0] + '</button>').join('') + '</div>' +
-    '<p>' + MODES[m][1] + (OWNS ? '' : ' Only Admins change this.') + '</p>' +
-    (m === 'off' ? '' : '<div class="addr"><code>' + ADDR + '</code><button class="btn btn--secondary btn--sm" type="button" data-copy="' + ADDR + '">Copy</button></div>' +
-      '<p>Add it as a custom connector in your AI assistant, and paste the address.' + (m === 'signin' ? ' You then sign in with lojo and choose this workspace.' : '') + '</p>');
-  const apps = ST.api.apps.filter(a => OWNS || a.pid === ME_ID);
-  $('appsCard').innerHTML = apps.length ? apps.map(a => '<div class="apirow"><div><b>' + esc(a.app) + '</b><span>Connected by ' + esc(who(a.pid)) + ' on ' + esc(a.on) + ' · Last used ' + esc(a.used) + '</span></div><button class="btn btn--secondary btn--sm" type="button" data-revoke-app="' + a.id + '">Revoke</button></div>').join('')
-    : '<div class="apiempty"><b>No connected apps.</b>' + (m === 'off' ? 'Turn the connector on first.' : 'Connect an AI assistant with the address above.') + '</div>';
-  $('keysWrap').hidden = !OWNS;
-  if (!OWNS) return;
-  $('keyMake').innerHTML = '<div class="keyrow"><input class="text" id="keyName" placeholder="Name the key, such as Voicebot" autocomplete="off"><button class="btn btn--primary" type="button" data-make>Make key</button></div>' +
-    '<div class="scopes" role="group" aria-label="What the key can do">' + SCOPES.map(([k, l, warn]) => '<button type="button" data-scope="' + k + '" aria-pressed="' + !!pick[k] + '" title="' + (warn ? 'This key can ' + warn : '') + '">' + l + (warn ? '<em>· ' + warn + '</em>' : '') + '</button>').join('') + '</div>' +
-    '<p>As Admin, you can give a key any of these.</p>' +
-    (fresh ? '<div class="newkey"><b>Copy your key for “' + esc(fresh.name) + '” now. You won’t see it again.</b><div class="addr"><code>' + fresh.secret + '</code><button class="btn btn--secondary btn--sm" type="button" data-copy="' + fresh.secret + '">Copy</button></div></div>' : '');
-  $('keyList').innerHTML = ST.api.keys.length ? ST.api.keys.map(k => '<div class="apirow"><div><b>' + esc(k.name) + '</b><span>Made by ' + esc(who(k.pid)) + ' on ' + esc(k.on) + ' · ' + esc(k.hint) + '</span><div class="kchips">' + k.scopes.map(x => '<i>' + (SCOPES.find(s => s[0] === x) || [, x])[1] + '</i>').join('') + '</div></div><button class="btn btn--secondary btn--sm" type="button" data-revoke-key="' + k.id + '">Revoke</button></div>').join('')
-    : '<div class="apiempty"><b>No keys yet.</b>Make one above to call lojo from your systems.</div>';
+  const m = ST.api.mode, nb = ST.api.keys.filter(k => k.api === 'brain').length, nc = ST.api.keys.filter(k => k.api === 'control').length;
+  const T = [['mcp', 'MCP connector', '<i class="dot' + (m === 'off' ? '' : ' is-on') + '"></i>'], ['brain', 'Brain API', nb], ['control', 'Control API', nc], ['clients', 'Open clients', ST.api.clients.length]].filter(t => OWNS || t[0] === 'mcp');
+  if (!T.some(t => t[0] === apiTab)) apiTab = 'mcp';
+  $('apiTabs').innerHTML = T.map(([k, l, n]) => '<button type="button" role="tab" class="apitab" data-apitab="' + k + '" aria-selected="' + (apiTab === k) + '">' + l + (typeof n === 'string' ? n : n ? '<span class="n">' + n + '</span>' : '') + '</button>').join('');
+  let h = '';
+  if (apiTab === 'mcp') {
+    const apps = ST.api.apps.filter(a => OWNS || a.pid === ME_ID);
+    h = head('MCP connector', 'For any AI assistant that supports MCP connectors.') +
+      '<section class="apicard"><div class="modes" role="group" aria-label="Who can use the connector">' + Object.keys(MODES).map(k => '<button type="button" data-mode="' + k + '" aria-pressed="' + (m === k) + '"' + (OWNS ? '' : ' disabled') + '>' + MODES[k][0] + '</button>').join('') + '</div>' +
+      '<p>' + MODES[m][1] + (OWNS ? '' : ' Only Admins change this.') + '</p>' +
+      (m === 'off' ? '' : '<p class="apilbl">Connector address</p><div class="addr"><code>' + ADDR + '</code><button class="btn btn--secondary btn--sm" type="button" data-copy="' + ADDR + '">Copy</button></div>' +
+        '<p>Add it as a custom connector in your AI assistant, and paste the address.' + (m === 'signin' ? ' You then sign in with lojo and choose this workspace.' : '') + ' It reads every approved answer, internal ones too.</p>') + '</section>' +
+      '<h2 class="apih">Connected apps</h2><p class="apisub">' + (OWNS ? 'Every assistant connected to this workspace.' : 'The assistants you connected.') + '</p><section class="apicard apilist">' +
+      (apps.length ? apps.map(a => '<div class="apirow"><div><b>' + esc(a.app) + '</b><span>Connected by ' + esc(who(a.pid)) + ' on ' + esc(a.on) + ' · Last used ' + esc(a.used) + '</span></div><button class="btn btn--secondary btn--sm" type="button" data-revoke-app="' + a.id + '">Revoke</button></div>').join('')
+        : empty('No connected apps.', m === 'off' ? 'Turn the connector on first.' : 'Connect an AI assistant with the address above.')) + '</section>';
+  } else if (apiTab === 'brain') {
+    h = head('Brain API', 'Ask lojo and read the approved answers from your own systems and agents, as an AI assistant does over MCP.', 'Read the Brain API docs') + howCall() +
+      '<section class="apicard"><div class="keyrow"><input class="text" id="keyName" placeholder="Name the key, such as Voicebot" autocomplete="off"><button class="btn btn--primary" type="button" data-make>Make key</button></div>' +
+      '<p>It may: Ask, Read approved answers.</p><p class="apilbl">Answers it reads</p><div class="modes" role="group" aria-label="Answers it reads">' + Object.keys(READS).map(k => '<button type="button" data-breads="' + k + '" aria-pressed="' + (bReads === k) + '">' + READS[k][0] + '</button>').join('') + '</div><p>' + READS[bReads][1] + '</p>' + newKey() + '</section>' +
+      '<section class="apicard apilist">' + keyRows('brain') + '</section>';
+  } else if (apiTab === 'control') {
+    h = head('Control API', 'Run the workspace’s content from your own systems: add documents and questions, and follow where each question stands.', 'Read the Control API docs') + howCall() +
+      '<section class="apicard"><div class="keyrow"><input class="text" id="keyName" placeholder="Name the key, such as Intranet sync" autocomplete="off"><button class="btn btn--primary" type="button" data-make>Make key</button></div>' +
+      '<p class="apilbl">What the key may do</p><div class="scopes" role="group" aria-label="What the key may do">' + CTRL.map(([k, l]) => '<button type="button" data-scope="' + k + '" aria-pressed="' + !!pick[k] + '">' + l + '</button>').join('') + '</div>' +
+      '<p>As Admin, you can give a key any of these. A key never does more than the person who made it can do.</p>' + newKey() + '</section>' +
+      '<section class="apicard apilist">' + keyRows('control') + '</section>';
+  } else {
+    const C = ST.api.clients;
+    h = head('Open clients', 'From a website, without a key: visitors’ browsers read answers and ask. Each client sends its client ID, is held to its website addresses, and can ask for a CAPTCHA. A server should use a Brain API key instead.', 'Read how to call lojo from a website') +
+      (cEdit === 'new' ? cForm() : '<button class="apiadd" type="button" data-cadd>+ Add client</button>') +
+      '<section class="apicard apilist">' + (C.length ? C.map(c => cEdit === c.id ? '<div class="cli">' + cForm(c) + '</div>' :
+        '<div class="cli' + (c.on ? '' : ' is-off') + '"><div class="cli__h"><button class="tgl" type="button" role="switch" aria-checked="' + c.on + '" aria-label="' + esc(c.name) + ' on or off" data-ctgl="' + c.id + '"></button><div><b>' + esc(c.name) + '</b><span>' + esc(c.sites.split(/\s+/).filter(Boolean).join(' · ')) + '</span></div>' +
+        '<div class="apirow__a"><button class="btn btn--ghost btn--sm" type="button" data-cedit="' + c.id + '">Edit</button><button class="btn btn--secondary btn--sm" type="button" data-crm="' + c.id + '">Remove</button></div></div>' +
+        '<div class="addr"><code>' + c.cid + '</code><button class="btn btn--secondary btn--sm" type="button" data-copy="' + c.cid + '">Copy client ID</button></div>' +
+        '<span class="apinote">' + READS[c.ans][0] + ' · CAPTCHA: ' + CAPTCHA.find(x => x[0] === c.captcha)[1] + ' · ' + c.reads + ' reads and ' + c.asks + ' questions a minute per visitor</span>' +
+        '<div class="cli__stats"><div><b>' + c.stats[0] + '</b><span>Answered today</span></div><div><b>' + c.stats[1] + '</b><span>Refused today</span></div><div><b>' + c.stats[2] + '</b><span>Over the limit today</span></div></div></div>').join('')
+        : empty('No open clients yet.', 'Add a client to let a website’s pages show your public answers.')) + '</section>';
+  }
+  $('apiPane').innerHTML = h;
 }
 function askConfirm(title, body, go) {
   return new Promise((res) => {
@@ -9437,6 +9674,7 @@ function askConfirm(title, body, go) {
 const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 $('tabApi').addEventListener('click', async (e) => {
   const t = e.target;
+  const tb = t.closest('[data-apitab]'); if (tb) { apiTab = tb.dataset.apitab; cEdit = null; renderApi(); document.querySelector('[data-apitab="' + apiTab + '"]').focus(); return; }
   const md = t.closest('[data-mode]'); if (md && OWNS && md.dataset.mode !== ST.api.mode) {
     // every mode change is confirmed; turning it off disconnects every connected app
     const to = md.dataset.mode, from = ST.api.mode;
@@ -9448,19 +9686,43 @@ $('tabApi').addEventListener('click', async (e) => {
     save(); renderApi(); toast('MCP connector: ' + MODES[ST.api.mode][0]); return;
   }
   const cp = t.closest('[data-copy]'); if (cp) { try { navigator.clipboard.writeText(cp.dataset.copy); } catch (err) {} toast('Copied'); return; }
-  const ra = t.closest('[data-revoke-app]'); if (ra) { const a = ST.api.apps.find(x => x.id === ra.dataset.revokeApp); if (!(await askConfirm('Revoke ' + esc(a.app) + '?', 'It stops reading Oslo’s answers straight away.', 'Revoke'))) return; ST.api.apps = ST.api.apps.filter(x => x !== a); save(); renderApi(); toast(a.app + ' revoked'); return; }
-  const sc = t.closest('[data-scope]'); if (sc) { pick[sc.dataset.scope] = !pick[sc.dataset.scope]; const n = $('keyName').value; renderApi(); $('keyName').value = n; return; }
+  const dc = t.closest('[data-docs]'); if (dc) { toast('The docs page opens here in the full build.'); return; }
+  const ra = t.closest('[data-revoke-app]'); if (ra) { const a = ST.api.apps.find(x => x.id === ra.dataset.revokeApp); if (!(await askConfirm('Revoke ' + esc(a.app) + '?', 'It stops reading the answers straight away.', 'Revoke'))) return; ST.api.apps = ST.api.apps.filter(x => x !== a); save(); renderApi(); toast(a.app + ' revoked'); return; }
+  const keep = (fn) => { const n = $('keyName') ? $('keyName').value : ''; fn(); renderApi(); if ($('keyName')) $('keyName').value = n; };
+  const br = t.closest('[data-breads]'); if (br) { keep(() => { bReads = br.dataset.breads; }); return; }
+  const sc = t.closest('[data-scope]'); if (sc) { keep(() => { pick[sc.dataset.scope] = !pick[sc.dataset.scope]; }); return; }
   if (t.closest('[data-make]')) {
-    const name = $('keyName').value.trim(), scopes = SCOPES.map(x => x[0]).filter(k => pick[k]);
+    const name = $('keyName').value.trim(), scopes = apiTab === 'brain' ? ['ask', 'read'] : CTRL.map(x => x[0]).filter(k => pick[k]);
     if (!name) { $('keyName').classList.add('is-bad'); $('keyName').focus(); toastError('Name the key first, so you know what uses it.'); return; }
-    if (!scopes.length) { toastError('Tick at least one thing the key can do.'); return; }
+    if (!scopes.length) { toastError('Tick at least one thing the key may do.'); return; }
     const secret = 'lojo_sk_' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
-    ST.api.keys.unshift({ id: 'k' + Date.now(), name, scopes, pid: ME_ID, on: today(), hint: 'ends in …' + secret.slice(-4) });
-    fresh = { name, secret }; save(); renderApi(); toast('Key made'); return;
+    ST.api.keys.unshift({ id: 'k' + Date.now(), api: apiTab, name, scopes, reads: apiTab === 'brain' ? bReads : undefined, pid: ME_ID, on: today(), hint: 'ends in …' + secret.slice(-4) });
+    fresh = { name, secret, api: apiTab }; save(); renderApi(); toast('Key made'); return;
   }
-  const rk = t.closest('[data-revoke-key]'); if (rk) { const k = ST.api.keys.find(x => x.id === rk.dataset.revokeKey); if (!(await askConfirm('Revoke “' + esc(k.name) + '”?', 'Anything using this key stops working straight away.', 'Revoke'))) return; ST.api.keys = ST.api.keys.filter(x => x !== k); fresh = null; save(); renderApi(); toast('Key revoked'); }
+  const rk = t.closest('[data-revoke-key]'); if (rk) { const k = ST.api.keys.find(x => x.id === rk.dataset.revokeKey); if (!(await askConfirm('Revoke “' + esc(k.name) + '”?', 'It stops working at once; anything using it gets no more answers from lojo.', 'Revoke'))) return; ST.api.keys = ST.api.keys.filter(x => x !== k); fresh = null; save(); renderApi(); toast('Key revoked'); return; }
+  if (t.closest('[data-cadd]')) { cEdit = 'new'; renderApi(); $('cForm').elements.name.focus(); return; }
+  if (t.closest('[data-ccancel]')) { cEdit = null; renderApi(); return; }
+  const ce = t.closest('[data-cedit]'); if (ce) { cEdit = ce.dataset.cedit; renderApi(); return; }
+  const cg = t.closest('[data-ctgl]'); if (cg) { const c = ST.api.clients.find(x => x.id === cg.dataset.ctgl); c.on = !c.on; save(); renderApi(); toast(c.name + (c.on ? ' is on' : ' is off. Its websites get no answers.')); return; }
+  const cr = t.closest('[data-crm]'); if (cr) { const c = ST.api.clients.find(x => x.id === cr.dataset.crm); if (!(await askConfirm('Remove “' + esc(c.name) + '”?', 'Its websites stop getting answers at once.', 'Remove'))) return; ST.api.clients = ST.api.clients.filter(x => x !== c); save(); renderApi(); toast('Client removed'); }
 });
-$('tabApi').addEventListener('input', (e) => { if (e.target.id === 'keyName') e.target.classList.remove('is-bad'); });
+$('tabApi').addEventListener('change', (e) => {
+  const f = e.target.form; if (!f || f.id !== 'cForm') return;
+  if (e.target.name === 'captcha') $('cKeys').hidden = e.target.value === 'none';
+  if (e.target.name === 'ans') { const n = $('cAnsN'), all = e.target.value === 'all'; n.classList.toggle('is-warn', all); n.textContent = all ? 'Anyone on this client’s websites could read your internal answers too.' : READS.public[1]; }
+});
+$('tabApi').addEventListener('submit', (e) => {
+  if (e.target.id !== 'cForm') return; e.preventDefault();
+  const f = e.target.elements, name = f.name.value.trim(), sites = f.sites.value.trim().split(/[\s,]+/).filter(Boolean);
+  if (!name) { f.name.classList.add('is-bad'); f.name.focus(); toastError('Name the client first.'); return; }
+  const bad = sites.find(x => !/^https:\/\/[a-z0-9.-]+(:\d+)?\/?$/i.test(x));
+  if (!sites.length || bad) { f.sites.classList.add('is-bad'); f.sites.focus(); toastError(bad ? '“' + bad + '”: give https:// and the host only, such as https://oslo.pet' : 'Add at least one website address.'); return; }
+  const v = { name, sites: sites.map(x => x.replace(/\/$/, '')).join('\n'), captcha: f.captcha.value, sk: f.sk.value, ans: f.ans.value, reads: +f.reads.value || 60, asks: +f.asks.value || 10 };
+  if (cEdit === 'new') { ST.api.clients.unshift(Object.assign({ id: 'c' + Date.now(), cid: 'oc_' + Math.random().toString(36).slice(2, 12), on: true, stats: [0, 0, 0] }, v)); toast('Client added. Copy its client ID into your website.'); }
+  else { Object.assign(ST.api.clients.find(x => x.id === cEdit), v); toast('Client saved'); }
+  cEdit = null; save(); renderApi();
+});
+$('tabApi').addEventListener('input', (e) => { e.target.classList && e.target.classList.remove('is-bad'); });
 
 // ---------- Help Center: built from the approved answers a person makes public
 const HC0 = { status: 'new', step: 1, pub: {}, seen: {}, addr: 'sub', domain: 'help.oslopet.com', auto: false, dirty: false,
@@ -10974,6 +11236,95 @@ CHAT = dict(
 READOUT = dict(
   active='readout', title='Knowledge',
   css=r"""
+  /* Knowledge › Wiki (LOJ-170, simplified): one Publish bar, a page tree, sections reviewed in place */
+  .kview{display:inline-flex;padding:3px;border-radius:999px;background:#F2F2F2;margin-right:8px}
+  .kview button{height:30px;padding:0 14px;border:0;border-radius:999px;background:none;font:inherit;font-size:.84rem;font-weight:600;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .kview button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(36,26,20,.14)}
+  .kview em{font-style:normal;font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#A82E45}
+  body.is-wiki .ksec,body.is-wiki .klib,body.is-wiki .kover,body.is-wiki .rocard,body.is-wiki #kHeadBtns,body.is-wiki .stools{display:none!important}
+  body:not(.is-wiki) #kwiki{display:none}
+  .kw{display:grid;gap:16px}
+  .kw__bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+  .kw__bar.has-next{border-color:rgba(63,111,166,.35);background:#F5F9FD}
+  .kw__live{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted)}
+  .kw__live b{color:var(--ink)}
+  .kw__live i{width:8px;height:8px;border-radius:50%;background:#3F8F5F}
+  .kw__bar .spacer{flex:1}
+  .kw__n{font-size:.86rem;font-weight:600;color:var(--ink)}
+  .kw__hist{position:relative}
+  .kw__hpop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:min(360px,calc(100vw - 32px));padding:14px;display:grid;gap:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 24px 48px -18px rgba(36,26,20,.28)}
+  .kw__hpop[hidden]{display:none}
+  .kw__hv b{display:block;font-size:.86rem}
+  .kw__hv span{display:block;font-size:.74rem;color:var(--muted)}
+  .kw__hv ul{margin:4px 0 0;padding-left:16px;font-size:.8rem;color:var(--ink)}
+  .kw__grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
+  .kw__tree{position:sticky;top:90px;padding:12px;display:grid;gap:1px;max-height:calc(100vh - 120px);overflow:auto}
+  .kw__q{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;margin-bottom:6px;border:1px solid var(--line);border-radius:10px;color:var(--muted)}
+  .kw__q svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
+  .kw__q input{border:0;outline:0;background:none;font:inherit;font-size:.84rem;color:var(--ink);width:100%}
+  .kw__g{margin:12px 8px 4px;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .kw__t{display:flex;align-items:center;gap:8px;width:100%;min-height:34px;padding:6px 10px;border:0;border-radius:9px;background:none;font:inherit;font-size:.86rem;color:var(--ink);text-align:left;cursor:pointer}
+  .kw__t:hover{background:#FAFAFA}
+  .kw__t[aria-current="page"]{background:#F2F2F2;font-weight:700}
+  .kw__t.l2{padding-left:24px;color:var(--muted)}
+  .kw__t.l2[aria-current="page"]{color:var(--ink)}
+  .kw__t span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kw__t em{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:999px;display:grid;place-items:center;font-size:.66rem;font-weight:700}
+  .kw__t em.rev{background:#F4EAD3;color:#8A6212}
+  .kw__t em.gap{border:1px dashed #B9B0AA;color:var(--muted)}
+  .kw__page{padding:24px 28px 28px;display:grid;gap:14px;min-width:0}
+  .kw__crumb{font-size:.76rem;color:var(--muted)}
+  .kw__page h2{margin:0;font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+  .kw__sum{margin:0;color:var(--muted);font-size:.92rem;max-width:66ch}
+  .kw__meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+  .kw__prog{width:120px;height:6px;border-radius:999px;background:#F2F2F2;overflow:hidden}
+  .kw__prog i{display:block;height:100%;background:#3F8F5F;border-radius:999px}
+  .kw__sec{position:relative;display:grid;gap:8px;padding:14px 16px 14px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  .kw__sec::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:#3F8F5F}
+  .kw__sec.is-next::before{background:#3E6FA6}
+  .kw__sec.is-rev::before{background:#D99A2B}
+  .kw__sec.is-rev{background:#FFFCF5}
+  .kw__sec.is-gap{border-style:dashed;background:transparent}
+  .kw__sec.is-gap::before{background:transparent;border-left:2px dashed #C9C2BD;width:0}
+  .kw__sh{display:flex;align-items:center;gap:8px}
+  .kw__sh h3{margin:0;flex:1;font-size:1rem;font-weight:700}
+  .kw__st{font-size:.72rem;font-weight:700;color:var(--muted);white-space:nowrap}
+  .kw__st.next{color:#3E6FA6}.kw__st.rev{color:#8A6212}
+  .kw__lock{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:#B9B0AA;cursor:pointer}
+  .kw__lock:hover{background:#F2F2F2;color:var(--ink)}
+  .kw__lock[aria-pressed="true"]{color:#A82E45;background:#FBEEF1}
+  .kw__lock svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .kw__sec p{margin:0;font-size:.92rem;line-height:1.6;max-width:70ch}
+  .kw__sec .wl{color:#A82E45;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+  .kw__gapt{color:var(--muted)}
+  .kw__ft{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .kw__srcb{border:0;background:none;padding:0;font:inherit;font-size:.78rem;font-weight:600;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+  .kw__srcb:hover{color:var(--ink)}
+  .kw__srcb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;transition:transform .15s}
+  .kw__srcb[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .kw__asked{font-size:.78rem;color:var(--muted)}
+  .kw__ft .spacer{flex:1}
+  .kw__srcs{display:grid;gap:6px}
+  .kw__src{display:grid;gap:2px;padding:8px 12px;border-radius:10px;background:#F7F7F7;font-size:.8rem}
+  .kw__src b{font-size:.8rem}
+  .kw__src span{color:var(--muted)}
+  .kw__rv{display:grid;gap:10px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+  .kw__rv h4{margin:0;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .kw__rv del{background:rgba(198,69,69,.1);color:#B23B3B;border-radius:4px;padding:0 3px}
+  .kw__rv ins{background:rgba(63,143,95,.14);color:#2E7A4D;text-decoration:none;border-radius:4px;padding:0 3px}
+  .kw__rv q{display:block;padding:2px 0 2px 12px;border-left:3px solid #E3DCD7;color:var(--muted);font-size:.86rem;quotes:none}
+  .kw__acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .kw__rsn{display:flex;gap:6px;flex-wrap:wrap}
+  .kw__rsn button{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+  .kw__rsn button:hover{border-color:#B23B3B;color:#B23B3B}
+  .kw__ed{width:100%;min-height:96px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.92rem;line-height:1.55;resize:vertical}
+  .kw__link{border:0;background:none;padding:0;font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .kw__foot{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;padding-top:12px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+  .kw__foot button{border:0;background:none;padding:0;font:inherit;font-size:.82rem;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:#D6D0CC;text-underline-offset:3px}
+  .kw__foot .spacer{flex:1}
+  .kw__foot a{font-weight:600;color:#A82E45}
+  @media (max-width:900px){.kw__grid{grid-template-columns:1fr}.kw__tree{position:static;max-height:none}.kview{margin:0}}
+
   .head .fsbtn{gap:6px;margin-right:6px}
   .fsbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   body.is-fs .side,body.is-fs .mnav,body.is-fs .fab{display:none!important}
@@ -11395,6 +11746,7 @@ READOUT = dict(
         <p>Every approved answer, with where it came from and who approved it. Search it, or pick a topic.</p>
       </div>
       <span class="spacer"></span>
+      <div class="kview" role="tablist" aria-label="View"><button type="button" role="tab" data-kview="answers" aria-selected="true">Answers</button><button type="button" role="tab" data-kview="wiki" aria-selected="false">Wiki <em>New</em></button></div>
       <div class="khbtns" id="kHeadBtns"><button class="btn btn--secondary btn--sm" type="button" id="kExport" data-noviewer>Export</button><button class="btn btn--secondary btn--sm" type="button" id="kPub" data-admin-only><svg class="nlogo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg><span>Publish to Notion</span></button></div>
       <button class="btn btn--secondary btn--sm fsbtn" id="fsBtn" type="button" aria-pressed="false" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Full screen</span></button>
     </div>
@@ -11428,6 +11780,13 @@ READOUT = dict(
       <section class="kbox"><h3><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Where it comes from</h3><div id="ktypes"></div><p class="sub2">Sensitivity</p><div id="ksens"></div></section>
       <section class="kbox"><h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Recently updated</h3><p>Newest first.</p><div id="kspark" hidden></div><ul class="recent" id="krecent"></ul></section>
     </div>
+    </section>
+    <section class="kw" id="kwiki" aria-label="Wiki">
+      <div class="kw__bar" id="kwBar"></div>
+      <div class="kw__grid">
+        <nav class="card kw__tree" id="kwTree" aria-label="Wiki pages"></nav>
+        <article class="card kw__page" id="kwPage"></article>
+      </div>
     </section>
 """,
   js=r"""
@@ -11763,6 +12122,157 @@ render();
   input.addEventListener('focus', () => open(true));
   input.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== input && !input.value.trim()) open(false); }, 150));
 })();
+const WK_PAGES0 = [
+  {id:'pricing', group:'Before you pay', title:'Pricing and quotes', sum:'How Drapewell prices curtains and blinds, and how a quote is made.', demand:612, links:['measure','deposit','curtains'], sections:[
+    {id:'p1', title:'How prices are worked out', state:'ok', text:'Prices depend on the window size, the fabric and the track. A quote is given after the <a class="wl" data-page="measure">measurement visit</a>, so it matches the real windows.', src:['Price list 2026','Sales SOP v3'], asked:288},
+    {id:'p2', title:'Getting a quote', state:'ok', text:'The specialist sends the quote by WhatsApp within one working day of the visit. It stays valid for 30 days.', src:['Sales SOP v3','Agent replies, Oct'], asked:201},
+    {id:'p3', title:'Discounts', state:'ok', text:'Orders for a whole villa get a project discount. Seasonal offers are announced on the website.', src:['Website › Offers'], asked:123}
+  ]},
+  {id:'measure', group:'Before you pay', title:'Measurement visit', sum:'What happens when a Drapewell specialist comes to measure, how to book it, and what it costs.', demand:505, links:['pricing','booking','fabrics'], sections:[
+    {id:'m1', title:'Booking a visit', state:'ok', text:'Customers book a visit by chat or phone. The team offers a slot within two working days. The specialist brings fabric samples, so customers can choose at home. See <a class="wl" data-page="fabrics">Fabrics</a>.', src:['Sales SOP v3','Website › Book a visit'], media:[{kind:'Video',title:'What happens on a measurement visit (1 min)'}], asked:214},
+    {id:'m2', title:'Is the visit free?', state:'rev', reason:'Source changed', text:'The visit is free inside the city. Outside the city a visit fee applies, and it is taken off the order if the customer goes ahead. See <a class="wl" data-page="deposit">Payment and deposit</a>.', old:'The visit is free <del>everywhere</del><ins>inside the city. Outside the city a visit fee applies, and it is taken off the order if the customer goes ahead</ins>.', src:['Pricing sheet Nov','Agent replies, Nov'], quote:'Visits outside city limits: visit fee, deducted from the order on confirmation.', voices:['do you charge for coming to measure? I\'m in the outskirts','is the measurement free or paid'], asked:187},
+    {id:'m3', title:'How long it takes', state:'ok', text:'About 30 minutes for a flat and about an hour for a villa.', src:['Sales SOP v3'], media:[{kind:'PDF',title:'Visit checklist'}], asked:41},
+    {id:'m4', title:'Can I reschedule?', state:'gap', text:'', asked:63, voices:['can we move the measurement to next week','the guy is coming tomorrow but I won\'t be home']}
+  ]},
+  {id:'deposit', group:'Before you pay', title:'Payment and deposit', sum:'What customers pay, when, and how refunds work.', demand:430, links:['pricing','booking'], sections:[
+    {id:'d1', title:'Deposit to start production', state:'ok', text:'Production starts once a 50% deposit is paid. The rest is paid on the day of installation.', src:['Payment policy v2','Sales SOP v3'], asked:244, fixed:true},
+    {id:'d2', title:'Ways to pay', state:'ok', text:'Card, bank transfer or a payment link sent by WhatsApp.', src:['Payment policy v2'], asked:98},
+    {id:'d3', title:'Deposit refund', state:'rev', reason:'Sources disagree', text:'The deposit is refunded in full if the order is cancelled before production starts. After that, it covers the fabric already cut.', old:'The deposit is refunded in full if the order is cancelled <ins>before production starts. After that, it covers the fabric already cut</ins><del>within 7 days</del>.', src:['Payment policy v2','Agent replies, Nov'], quote:'Cancellations before production: full refund of deposit.', voices:['I paid the deposit, can I cancel?','refund deposit please'], asked:88}
+  ]},
+  {id:'curtains', group:'Products', title:'Curtains', sum:'Curtain styles Drapewell makes and how to choose between them.', demand:356, links:['fabrics','blackout','motor'], sections:[
+    {id:'c1', title:'Styles', state:'ok', text:'Wave, pinch pleat and eyelet. Wave is the most popular for living rooms.', src:['Product catalogue'], asked:140},
+    {id:'c2', title:'Lining', state:'ok', text:'Every curtain can be lined. For bedrooms, see <a class="wl" data-page="blackout">Blackout</a>.', src:['Product catalogue'], asked:96}
+  ]},
+  {id:'fabrics', group:'Products', parent:'curtains', title:'Fabrics', sum:'The fabric ranges and how they behave.', demand:202, links:['curtains','care'], sections:[
+    {id:'f1', title:'Ranges', state:'ok', text:'Linen look, velvet and sheer. Samples come to the <a class="wl" data-page="measure">measurement visit</a>.', src:['Product catalogue'], asked:120},
+    {id:'f2', title:'Fabric shrinkage', state:'rev', reason:'New', text:'Linen-look fabrics can shrink up to 2% after the first wash. Drapewell adds this to the length when making them.', src:['Supplier sheet'], quote:'Up to 2% shrinkage on first wash for linen blends.', voices:['will the curtains shrink if I wash them'], asked:12}
+  ]},
+  {id:'blackout', group:'Products', parent:'curtains', title:'Blackout', sum:'Blocking light in bedrooms.', demand:96, links:['curtains','motor'], sections:[
+    {id:'b1', title:'How dark it gets', state:'ok', text:'Blackout lining blocks almost all light. A little light shows at the edges unless the track is ceiling-fixed.', src:['Product catalogue'], asked:58},
+    {id:'b2', title:'Blackout in kids\' rooms', state:'rev', reason:'New', text:'For children\'s rooms Drapewell suggests blackout lining with a cordless track, so there are no cords within reach.', src:['Safety note','Agent replies, Nov'], quote:'Kids rooms: cordless only.', voices:['best option for baby room, it needs to be dark'], asked:96}
+  ]},
+  {id:'motor', group:'Products', title:'Motorised tracks', sum:'Motorised curtains and blinds, remotes and smart home.', demand:188, links:['warranty','blackout'], sections:[
+    {id:'mo1', title:'What can be motorised', state:'ok', text:'Curtains on wave tracks and most roller blinds.', src:['Motor guide'], asked:46},
+    {id:'mo2', title:'Motor warranty length', state:'rev', reason:'New', text:'Motors have a 5-year warranty, separate from the fabric warranty. See <a class="wl" data-page="warranty">Warranty</a>.', src:['Motor guide','Warranty terms'], quote:'Motor: 5 years. Fabric and stitching: 1 year.', voices:['how long is the warranty on the motor'], asked:142}
+  ]},
+  {id:'booking', group:'Installation', title:'Booking a date', sum:'When installation happens after an order.', demand:274, links:['deposit','onday'], sections:[
+    {id:'k1', title:'Lead time', state:'ok', text:'Installation is a separate visit, booked once the curtains are made, usually 10 to 14 days after the deposit.', src:['Operations SOP'], asked:274}
+  ]},
+  {id:'onday', group:'Installation', title:'On the day', sum:'What to expect during installation.', demand:77, links:['booking'], sections:[
+    {id:'o1', title:'What to prepare', state:'gap', text:'', asked:77, voices:['do I need to move the furniture','how long will installation take']}
+  ]},
+  {id:'warranty', group:'After installation', title:'Warranty', sum:'What is covered and for how long.', demand:242, links:['motor','care'], sections:[
+    {id:'w1', title:'What is covered', state:'ok', text:'Fabric and stitching for 1 year, motors for 5 years. Damage from misuse is not covered.', src:['Warranty terms'], asked:180, fixed:true},
+    {id:'w2', title:'Making a claim', state:'ok', text:'Send a photo and the order number by WhatsApp. A technician visits within a week.', src:['After-sales SOP'], asked:62}
+  ]},
+  {id:'care', group:'After installation', title:'Care and cleaning', sum:'Keeping curtains and blinds clean.', demand:91, links:['fabrics'], sections:[
+    {id:'cc1', title:'Washing', state:'ok', text:'Most fabrics can be dry-cleaned. Linen look can be washed cold. See <a class="wl" data-page="fabrics">Fabrics</a> for shrinkage.', src:['Care guide'], asked:91}
+  ]}
+];
+const WK_SRC = {
+  'Price list 2026':{kind:'Document · PDF',when:'Uploaded 3 Jan',ex:'Prices per running metre by fabric range and track type. Final price confirmed after measurement.'},
+  'Sales SOP v3':{kind:'Notion page',when:'Synced 22 Nov',ex:'Offer a measurement slot within 2 working days. Specialist brings the sample book. Quote sent on WhatsApp within 1 working day.'},
+  'Agent replies, Oct':{kind:'respond.io chats',when:'312 agent replies',ex:'"Your quote will reach you on WhatsApp by tomorrow, it is valid for 30 days."'},
+  'Agent replies, Nov':{kind:'respond.io chats',when:'287 agent replies',ex:'"For areas outside the city there is a small visit fee, we deduct it from your order."'},
+  'Website › Offers':{kind:'Website',when:'Crawled 20 Nov',ex:'Villa projects: ask about our project discount.'},
+  'Website › Book a visit':{kind:'Website',when:'Crawled 20 Nov',ex:'Book a free measurement visit by chat or phone.'},
+  'Pricing sheet Nov':{kind:'Document · Sheet',when:'New version 18 Nov',ex:'Visits outside city limits: visit fee, deducted from the order on confirmation.'},
+  'Payment policy v2':{kind:'Document · PDF',when:'Uploaded 2 Oct',ex:'Production starts on receipt of a 50% deposit. Balance due on installation day. Cancellations before production: full refund of deposit.'},
+  'Product catalogue':{kind:'Document · PDF',when:'Uploaded 12 Sep',ex:'Wave, pinch pleat, eyelet. Linen look, velvet and sheer ranges. All curtains available lined or blackout-lined.'},
+  'Supplier sheet':{kind:'Document · PDF',when:'Uploaded 9 Nov',ex:'Up to 2% shrinkage on first wash for linen blends.'},
+  'Safety note':{kind:'Notion page',when:'Synced 22 Nov',ex:'Kids rooms: cordless only.'},
+  'Motor guide':{kind:'Document · PDF',when:'Uploaded 1 Oct',ex:'Compatible with wave tracks and roller blinds. One remote included. Motor: 5 years.'},
+  'Warranty terms':{kind:'Document · PDF',when:'Uploaded 1 Oct',ex:'Motor: 5 years. Fabric and stitching: 1 year. Misuse not covered.'},
+  'Operations SOP':{kind:'Notion page',when:'Synced 22 Nov',ex:'Installation booked once production completes, typically 10–14 days from deposit.'},
+  'After-sales SOP':{kind:'Notion page',when:'Synced 22 Nov',ex:'Claims: photo + order number on WhatsApp. Technician visit within 7 days.'},
+  'Care guide':{kind:'Document · PDF',when:'Uploaded 12 Sep',ex:'Dry-clean recommended. Linen look: cold wash, gentle cycle.'}
+};
+
+// ---------- Knowledge › Wiki (LOJ-170, simplified): sections are approved in place, then published together
+ST.wiki = ST.wiki || { v: 4, pages: JSON.parse(JSON.stringify(WK_PAGES0)), hist: [{ v: 4, date: '20 Nov', by: 'Sadaf Farman', notes: ['Warranty: motor warranty separated from fabric', 'Care and cleaning: new page', 'Pricing and quotes: discounts for whole villas'] }, { v: 3, date: '12 Nov', by: 'Sadaf Farman', notes: ['First pages: Pricing, Measurement visit, Curtains, Booking a date'] }] };
+const WK = ST.wiki;
+let wkCur = 'measure', wkOpen = {}, wkMode = {}, wkQ = '';
+const wkAll = () => WK.pages.flatMap(p => p.sections.map(x => Object.assign({ page: p }, x)));
+const wkSec = (id) => { for (const p of WK.pages) { const x = p.sections.find(y => y.id === id); if (x) return x; } };
+const WK_LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>', WK_CHEV = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+function kView(v) {
+  document.body.classList.toggle('is-wiki', v === 'wiki');
+  document.querySelectorAll('[data-kview]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.kview === v)));
+  ST.kView = v; save(); if (v === 'wiki') wkRender();
+}
+function wkBar() {
+  const next = wkAll().filter(x => x.state === 'next');
+  const h = WK.hist[0];
+  $('kwBar').className = 'kw__bar' + (next.length ? ' has-next' : '');
+  $('kwBar').innerHTML = '<span class="kw__live"><i></i><span><b>Version ' + WK.v + ' is live</b> · published ' + esc(h.date) + ' by ' + esc(h.by) + '. Ask lojo, Slack and the Help Center answer from it.</span></span><span class="spacer"></span>' +
+    (next.length ? '<span class="kw__n">' + next.length + ' approved change' + (next.length === 1 ? '' : 's') + ' ready</span><button class="btn btn--primary btn--sm" type="button" data-wkpub>Publish</button>' : '<span class="kw__n" style="color:var(--muted);font-weight:500">Approved changes wait here until you publish</span>') +
+    '<span class="kw__hist"><button class="btn btn--ghost btn--sm" type="button" data-wkhist aria-expanded="false">History</button><div class="kw__hpop" id="kwHist" hidden>' +
+    WK.hist.map((x, i) => '<div class="kw__hv"><b>Version ' + x.v + (i === 0 ? ' · live' : '') + '</b><span>' + esc(x.date) + ' · ' + esc(x.by) + '</span><ul>' + x.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul></div>').join('') + '</div></span>';
+}
+function wkTree() {
+  const q = wkQ.toLowerCase(); let h = '<label class="kw__q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="kwQ" placeholder="Search the wiki" aria-label="Search the wiki" value="' + esc(wkQ) + '"></label>', last = '';
+  WK.pages.forEach(p => {
+    if (q && !(p.title + ' ' + p.sections.map(x => x.title + ' ' + x.text).join(' ')).toLowerCase().includes(q)) return;
+    if (p.group !== last) { h += '<p class="kw__g">' + esc(p.group) + '</p>'; last = p.group; }
+    const r = p.sections.filter(x => x.state === 'rev').length, g = p.sections.filter(x => x.state === 'gap').length;
+    h += '<button type="button" class="kw__t' + (p.parent ? ' l2' : '') + '" data-wkp="' + p.id + '"' + (p.id === wkCur ? ' aria-current="page"' : '') + '><span>' + esc(p.title) + '</span>' +
+      (r ? '<em class="rev" title="' + r + ' to review">' + r + '</em>' : '') + (g ? '<em class="gap" title="' + g + ' with no source yet">' + g + '</em>' : '') + '</button>';
+  });
+  $('kwTree').innerHTML = h;
+}
+function wkSecHtml(x) {
+  const st = { ok: ['', 'Live'], next: ['next', 'Approved · goes live when you publish'], rev: ['rev', x.reason === 'Writing it again' ? 'Writing it again…' : 'To review · ' + (x.reason || 'changed')], gap: ['', 'Gap · no source answers it'] }[x.state];
+  const mode = wkMode[x.id], srcs = x.src || [];
+  let body = x.state === 'gap' ? '<p class="kw__gapt">Customers ask this and no source answers it.</p>' : '<p>' + x.text + '</p>';
+  if (mode === 'review') body += '<div class="kw__rv">' + (x.old ? '<h4>What changed</h4><p>' + x.old + '</p>' : '<h4>New section</h4>') +
+      (x.quote ? '<h4>Why</h4><q>' + esc(x.quote) + '</q><span class="kw__asked">' + esc(srcs[0] || '') + '</span>' : '') +
+      ((x.voices || []).length ? '<h4>Customers asking</h4>' + x.voices.map(v => '<q>' + esc(v) + '</q>').join('') : '') +
+      '<div class="kw__acts"><button class="btn btn--primary btn--sm" type="button" data-wkok="' + x.id + '">Approve</button><button class="btn btn--secondary btn--sm" type="button" data-wked="' + x.id + '">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-wkrej="' + x.id + '">Reject…</button></div></div>';
+  if (mode === 'reject') body += '<div class="kw__rv"><h4>Why reject it?</h4><div class="kw__rsn">' + ['Wrong answer', 'Outdated source', 'Missing detail'].map(r => '<button type="button" data-wkrsn="' + x.id + '" data-r="' + r + '">' + r + '</button>').join('') + '</div><button class="kw__link" type="button" data-wkcancel="' + x.id + '">Cancel</button></div>';
+  if (mode === 'edit') body = '<textarea class="kw__ed" id="kwEd-' + x.id + '" aria-label="' + esc(x.title) + '" placeholder="Write what customers should be told">' + esc(String(x.text || '').replace(/<[^>]+>/g, '')) + '</textarea><div class="kw__acts"><button class="btn btn--primary btn--sm" type="button" data-wksave="' + x.id + '">Save & approve</button><button class="btn btn--ghost btn--sm" type="button" data-wkcancel="' + x.id + '">Cancel</button>' + (x.state === 'gap' ? '<span class="kw__asked">or</span><button class="kw__link" type="button" data-wkask="' + x.id + '">ask someone who knows</button>' : '') + '</div>';
+  const main = x.state === 'rev' && x.reason !== 'Writing it again' && !mode ? '<button class="btn btn--primary btn--sm" type="button" data-wkrev="' + x.id + '">Review</button>'
+    : x.state === 'gap' && !mode ? '<button class="btn btn--primary btn--sm" type="button" data-wked="' + x.id + '">Write it</button>' : '';
+  return '<section class="kw__sec' + (x.state === 'ok' ? '' : ' is-' + x.state) + '" id="wk-' + x.id + '"><div class="kw__sh"><h3>' + esc(x.title) + '</h3><span class="kw__st ' + st[0] + '">' + st[1] + '</span>' +
+    (x.state !== 'gap' ? '<button type="button" class="kw__lock" data-wklock="' + x.id + '" aria-pressed="' + !!x.fixed + '" title="' + (x.fixed ? 'Quoted exactly: the chat uses these words as they are' : 'Quote exactly: make the chat use these words as they are') + '" aria-label="Quote exactly">' + WK_LOCK + '</button>' : '') + '</div>' + body +
+    (mode === 'edit' ? '' : '<div class="kw__ft">' + (srcs.length ? '<button type="button" class="kw__srcb" data-wksrc="' + x.id + '" aria-expanded="' + !!wkOpen[x.id] + '">' + srcs.length + ' source' + (srcs.length === 1 ? '' : 's') + WK_CHEV + '</button>' : '') +
+      '<span class="kw__asked">Asked ' + x.asked + ' times</span><span class="spacer"></span>' + main + '</div>' +
+      (wkOpen[x.id] ? '<div class="kw__srcs">' + srcs.map(n => { const S = WK_SRC[n] || {}; return '<div class="kw__src"><b>' + esc(n) + '</b><span>' + esc([S.kind, S.when].filter(Boolean).join(' · ')) + '</span>' + (S.ex ? '<span>“' + esc(S.ex) + '”</span>' : '') + '</div>'; }).join('') + '</div>' : '')) + '</section>';
+}
+function wkPage() {
+  const p = WK.pages.find(x => x.id === wkCur), S = p.sections, done = S.filter(x => x.state === 'ok' || x.state === 'next').length;
+  const par = p.parent ? WK.pages.find(x => x.id === p.parent) : null;
+  const links = WK.pages.filter(x => x.links.includes(p.id));
+  $('kwPage').innerHTML = '<span class="kw__crumb">' + esc(p.group) + (par ? ' › ' + esc(par.title) : '') + '</span><h2>' + esc(p.title) + '</h2><p class="kw__sum">' + esc(p.sum) + '</p>' +
+    '<div class="kw__meta"><span class="kw__prog" aria-hidden="true"><i style="width:' + Math.round(done / S.length * 100) + '%"></i></span><span><b style="color:var(--ink)">' + done + ' of ' + S.length + '</b> sections approved · asked ' + p.demand + ' times in 90 days</span></div>' +
+    S.map(x => wkSecHtml(Object.assign({}, x))).join('') +
+    '<div class="kw__foot">' + (links.length ? '<span>Linked from</span>' + links.map(x => '<button type="button" data-wkp="' + x.id + '">' + esc(x.title) + '</button>').join('') : '') + '<span class="spacer"></span><a href="distribute.html#hc">Preview as customers see it →</a></div>';
+}
+function wkRender() { wkBar(); wkTree(); wkPage(); }
+function wkGo(id) { wkCur = id; wkMode = {}; wkRender(); $('kwPage').scrollIntoView({ block: 'nearest' }); }
+document.querySelectorAll('[data-kview]').forEach(b => b.addEventListener('click', () => kView(b.dataset.kview)));
+$('kwiki').addEventListener('input', (e) => { if (e.target.id === 'kwQ') { wkQ = e.target.value; wkTree(); const i = $('kwQ'); i.focus(); i.setSelectionRange(wkQ.length, wkQ.length); } });
+$('kwiki').addEventListener('click', (e) => {
+  const t = e.target, d = (k) => { const el = t.closest('[data-' + k + ']'); return el ? el.getAttribute('data-' + k) : null; };
+  const pg = t.closest('[data-wkp]') || t.closest('a.wl[data-page]'); if (pg) { wkGo(pg.dataset.wkp || pg.dataset.page); return; }
+  if (t.closest('[data-wkhist]')) { const h = $('kwHist'); h.hidden = !h.hidden; t.closest('[data-wkhist]').setAttribute('aria-expanded', String(!h.hidden)); return; }
+  if (t.closest('[data-wkpub]')) { const next = wkAll().filter(x => x.state === 'next');
+    WK.v++; WK.hist.unshift({ v: WK.v, date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), by: 'you', notes: next.map(x => x.page.title + ': ' + x.title) });
+    next.forEach(x => { wkSec(x.id).state = 'ok'; }); save(); wkRender(); toast('Version ' + WK.v + ' is live. Ask lojo and the Help Center now use it.'); return; }
+  let id;
+  if ((id = d('wksrc'))) { wkOpen[id] = !wkOpen[id]; wkPage(); return; }
+  if ((id = d('wklock'))) { const x = wkSec(id); x.fixed = !x.fixed; save(); wkPage(); toast(x.fixed ? 'Quoted exactly. The chat uses these words as they are.' : 'The chat can word this in its own way again.'); return; }
+  if ((id = d('wkrev'))) { wkMode = { [id]: 'review' }; wkPage(); return; }
+  if ((id = d('wkcancel'))) { delete wkMode[id]; wkPage(); return; }
+  if ((id = d('wkrej'))) { wkMode = { [id]: 'reject' }; wkPage(); return; }
+  if ((id = d('wked'))) { wkMode = { [id]: 'edit' }; wkPage(); const ta = $('kwEd-' + id); if (ta) ta.focus(); return; }
+  if ((id = d('wkok'))) { const x = wkSec(id); x.state = 'next'; delete x.old; delete wkMode[id]; save(); wkRender(); toast('Approved. It goes live when you publish.'); return; }
+  if ((id = d('wkrsn'))) { const x = wkSec(id); x.reason = 'Writing it again'; delete wkMode[id]; save(); wkRender(); toast('Rejected: ' + t.closest('[data-wkrsn]').dataset.r.toLowerCase() + '. lojo writes it again.'); return; }
+  if ((id = d('wkask'))) { toast('Asked the person best placed to answer. It comes back here.'); return; }
+  if ((id = d('wksave'))) { const v = $('kwEd-' + id).value.trim(); if (!v) { toastError('Write the answer first.'); return; }
+    const x = wkSec(id); x.text = esc(v); x.state = 'next'; x.src = x.src && x.src.length ? x.src : []; delete x.old; delete wkMode[id]; save(); wkRender(); toast('Saved and approved. It goes live when you publish.'); }
+});
+document.addEventListener('click', (e) => { const h = $('kwHist'); if (h && !h.hidden && !e.target.closest('.kw__hist')) { h.hidden = true; } });
+kView(location.hash === '#wiki' ? 'wiki' : (ST.kView || 'answers'));
 """)
 
 
@@ -12697,7 +13207,7 @@ const KEYS = [
   ['Review inbox', [
     [['Esc'], 'Leave search, so the keys below work'], [['J'], 'Next item'], [['K'], 'Previous item'],
     [['N'], 'Add a question from you'], [['F'], 'Full screen on or off'], [['Esc'], 'Exit full screen']]],
-  ['On a draft answer', [[['A'], 'Approve'], [['E'], 'Edit'], [['R'], 'Reject'], [['L'], 'Link to an SOP'], [['P'], 'Change priority (then 1 High, 2 Medium, 3 Low, 0 lojo’s pick)'], [['T'], 'Tags'], [['I'], 'Assign someone'], [['Esc'], 'Close the open panel or form']]],
+  ['On a draft answer', [[['A'], 'Approve'], [['E'], 'Edit'], [['R'], 'Reject'], [['L'], 'Link to an SOP'], [['P'], 'Change priority (then 1 High, 2 Medium, 3 Low, 0 lojo’s pick)'], [['T'], 'Tags'], [['S'], 'Star it, to find it again (only you see stars)'], [['I'], 'Assign someone'], [['Esc'], 'Close the open panel or form']]],
   ['Selecting several', [[['X'], 'Select the open draft'], [['⇧', 'J'], 'Select and move down'], [['⇧', 'K'], 'Select and move up'], [['Esc'], 'Clear the selection']]],
   ['While editing an answer', [[[CMD, '↵'], 'Save & approve'], [[CMD, 'S'], 'Save without approving'], [['Esc'], 'Cancel'], [[CMD, 'Z'], 'Undo, including a lojo rewrite']]],
   ['Describe your answer', [[['↵'], 'Send it to lojo'], [['⇧', '↵'], 'New line']]],
