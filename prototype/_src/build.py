@@ -796,11 +796,74 @@ DOCUMENTS = dict(
   .sitem:hover{background:var(--bg-soft)}
   .sitem.is-sel{border-color:rgba(198,60,84,.4);background:linear-gradient(90deg,rgba(198,60,84,.06),transparent);box-shadow:inset 3px 0 0 var(--rose)}
   .sitem b{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sitem span{display:block;font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sitem > span > span{display:block;font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sitem .sico{display:grid;place-items:center;white-space:normal;overflow:visible}
   .sitem .sico svg{display:block}
   .sitem .dot{width:9px;height:9px;border-radius:50%;background:var(--success)}
   .sitem .dot.warn{background:#C9A24A}
+  .sitem{grid-template-columns:38px minmax(0,1fr) auto}
+  .sitem .sst{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 7px;border-radius:999px;background:#EAF5EE;color:#2E7D4F;font-size:.68rem;font-weight:600;white-space:nowrap}
+  .sitem .sst::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .sitem .sst.is-warn{background:#FBF3E2;color:#9A6B12}
+  .sitem .sst.is-off{background:#F0F0F0;color:#6B6B6B}
+  .sitem.is-off .sico{opacity:.45}
+  .sitem.is-off b{color:var(--muted)}
+  .sitem .suse{color:var(--ink);font-weight:600}
+  .sordbar__why{display:block;font-size:.7rem;color:var(--muted)}
+  .sordbar__t b{display:flex!important;align-items:center;gap:4px}
+  .sordbar__i{display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);cursor:help}
+  .sordbar__i:hover,.sordbar__i:focus-visible{background:#F2F2F2;color:var(--ink)}
+  .sordbar__i svg{width:14px;height:14px}
+  .spinfo{position:fixed;z-index:61;width:min(380px,calc(100vw - 32px));border-radius:14px;box-shadow:0 20px 40px -16px rgba(36,26,20,.3)}
+  .spinfo[hidden]{display:none}
+  .spinfo .spwhy{background:var(--panel);border:1px solid var(--line);padding:14px}
+  .spmore{display:grid;gap:8px}
+  .spmore > summary{display:inline-flex;align-items:center;gap:6px;width:max-content;font-size:.78rem;font-weight:600;color:var(--ink);cursor:pointer;list-style:none}
+  .spmore > summary::-webkit-details-marker{display:none}
+  .spmore > summary::before{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+  .spmore[open] > summary::before{transform:rotate(45deg)}
+  .spmore[open]{gap:8px}
+  .spmore > .spex{margin-top:8px}
+  .spwhy .spmore > ul{margin:10px 0 0}
+  .spwhy{display:grid;gap:8px;padding:12px;border-radius:12px;background:#F7F7F7;font-size:.78rem;line-height:1.45;color:var(--ink)}
+  .spwhy b{font-size:.8rem}
+  .spwhy p{margin:0;color:var(--muted)}
+  .spwhy .spex{display:grid;gap:4px;padding:8px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+  .spwhy .spex span{display:block}
+  .spwhy .spex em{font-style:normal;font-weight:600;color:#A82E45}
+  .spwhy ul{margin:0;padding-left:18px;color:var(--muted)}
+  .srout{display:grid;gap:14px;margin:0 0 22px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  .srout__h{display:flex;align-items:flex-start;gap:12px}
+  .srout__h > div{flex:1}
+  .srout__h b{font-size:.95rem}
+  .srout__h p{margin:2px 0 0;font-size:.8rem;color:var(--muted)}
+  .srout .sub{color:var(--muted);font-size:.78rem}
+  .srout__grid{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px 16px;align-items:center;padding-top:14px;border-top:1px solid var(--color-border-list,#EEE)}
+  .srout__l{font-size:.78rem;font-weight:600;color:var(--muted)}
+  .srout__c{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.84rem;min-height:32px}
+  .srout__c b{font-weight:600}
+  .srout__c select{font:inherit;font-size:.84rem;padding:6px 28px 6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+  .rtseg{display:inline-flex;padding:3px;border-radius:10px;background:#F2F2F2}
+  .rtseg button{border:0;background:none;padding:5px 12px;border-radius:8px;font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer}
+  .rtseg button[aria-checked="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .rtdays{display:inline-flex;gap:4px}
+  .rtdays button{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:var(--panel);font:inherit;font-size:.76rem;font-weight:600;color:var(--muted);cursor:pointer}
+  .rtdays button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .srout i.rtok,.srout i.rtwarn,.srout i.rtbad{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-style:normal;font-size:.66rem;font-weight:800;flex:none}
+  .rtok{background:#EAF5EE;color:#2E7D4F}.rtwarn{background:#FBF3E2;color:#9A6B12}.rtbad{background:#FBEAEA;color:#B23A3A}
+  .srout__hist > summary{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;cursor:pointer;list-style:none}
+  .srout__hist > summary::-webkit-details-marker{display:none}
+  .srout__hist > summary::before{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+  .srout__hist[open] > summary::before{transform:rotate(45deg)}
+  .srout__hist ol{list-style:none;margin:10px 0 0;padding:0;display:grid}
+  .srout__hist li{display:grid;grid-template-columns:18px 110px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--color-border-list,#EEE);font-size:.8rem}
+  .srout__hist .rtw{color:var(--muted)}
+  .srout__off{margin:0;padding:10px 12px;border-radius:10px;background:#F4F4F4;color:#555;font-size:.8rem}
+  .srsw{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;font-size:.8rem;font-weight:600;color:var(--ink);cursor:pointer}
+  .srsw i{position:relative;width:34px;height:20px;border-radius:999px;background:#CFCFCF;transition:background .15s}
+  .srsw i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+  .srsw[aria-checked="true"] i{background:#2E9E5B}
+  .srsw[aria-checked="true"] i::after{transform:translateX(14px)}
   .spmode{display:grid;gap:8px}
   .spopt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s}
   .spopt:hover{border-color:#D9D2CD}
@@ -890,7 +953,9 @@ DOCUMENTS = dict(
   .kcon__t span{font-size:.82rem;color:var(--muted)}
   .kcon__a{display:flex;align-items:center;gap:6px;flex:none}
   .sitem .dot{display:none}
-  .sitem{grid-template-columns:38px minmax(0,1fr)}
+  .sitem{grid-template-columns:38px minmax(0,1fr) auto}
+  .sitem .sst{font-style:normal;align-self:center}
+  .sordbar__t > span{white-space:normal!important;line-height:1.35}
   .srclist .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (min-width:1101px){.srcwrap{grid-template-columns:400px minmax(0,1fr)}}
   .srclist__s{border-bottom:0;padding-bottom:0}
@@ -1124,7 +1189,7 @@ DOCUMENTS = dict(
         <div class="srclist__h"><h2 class="srclist__t"><span class="lhead__n" id="srcN"></span> Connected sources</h2><button class="srcadd srcadd--label" id="srcAddBtn" type="button" data-tip="Add a source" aria-label="Add a source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add source</span></button></div>
         <div class="srclist__s"><div class="srcbar"><div class="srcbar__q"><label class="srcq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="srcQ" placeholder="Search sources…" aria-label="Search sources"></label><div class="srcdrop"><button type="button" class="srcbar__f" id="srcFBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Filter sources" title="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg><span class="srcbar__n" id="srcFN" hidden></span></button><div class="srcmenu" id="srcFMenu" role="menu" hidden></div></div></div><div class="srcdrop"><button type="button" class="srcbar__s" id="srcSBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Sort sources" title="Sort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg></button><div class="srcmenu" id="srcSMenu" role="menu" hidden></div></div></div></div>
         <div class="srctabs"><div class="srctabs__t" role="tablist" id="srcTabs"></div><span class="kjk kjk--tabs" title="J: next source · K: previous source"><span class="kjk__k"><kbd>J</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="kjk__k"><kbd>K</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="vh">J for next, K for previous</span></span></div>
-        <div class="sordwrap"><div class="sordbar" id="srcOrdBar"></div><div class="sppop" id="spPop" role="dialog" aria-label="Source priority" hidden></div></div>
+        <div class="sordwrap"><div class="sordbar" id="srcOrdBar"></div><div class="sppop" id="spPop" role="dialog" aria-label="Source priority" hidden></div><div class="spinfo" id="spInfo" role="tooltip" hidden></div></div>
         <div class="srclist__b" id="srcList"></div>
       </aside>
 
@@ -1624,46 +1689,102 @@ const ABOUT = (s) => {
     ziwo: ['ZIWO', 'Support line calls, inbound and outbound, with transcripts', 'Automatic · after each call'],
     slack: ['Slack', 'Public channels: #support, #sales-questions, #billing. Never DMs or private channels.', 'Automatic · every 15 minutes'],
     aircall: ['Aircall', 'Support line and Sales line, with transcripts', 'Automatic · after each call'] }[s.id] || [s.name, 'Everything the account can read', 'Automatic · every hour'];
-  return [['Source type', app[0]], ['Configured scope', app[1]], ['Sync mode', app[2]], ['Connected by', s.id === 'upload' ? 'Anyone who uploads' : 'Eric Ouisse · eric@oslo.com'], ['Access', 'Read only. lojo never edits your files.']];
+  return [['Source type', app[0]], ['Configured scope', app[1]], ['Sync mode', s.id === 'upload' ? app[2] : ST.srcPaused[s.id] ? 'Paused' : routLbl(s.id)], ['Connected by', s.id === 'upload' ? 'Anyone who uploads' : 'Eric Ouisse · eric@oslo.com'], ['Access', 'Read only. lojo never edits your files.']];
 };
 document.addEventListener('click', (e) => { if (!e.target.closest('.about')) document.querySelectorAll('.about.is-open').forEach(w => { w.classList.remove('is-open'); w.querySelector('[data-about]').setAttribute('aria-expanded', 'false'); }); });
 // list filter + sort (same pattern as the Review inbox)
-let srcStatus = 'all', srcType = 'all', srcDir = 'all', srcSort = 'attention';
+let srcStatus = 'all', srcType = 'all', srcDir = 'all', srcSort = 'attention', srcAct = 'all';
 // kind of connection: documents & wikis, or conversations
 const SRC_CONV = ['gmail', 'ziwo', 'slack', 'respondio', 'maqsam', 'aircall'];
 const kindOf = (s) => s.id === 'upload' ? 'docs' : 'conv';  // documents you upload vs connectors (apps and websites)
 // direction of the conversations a source brings in (knowledge sources like uploads, website and Notion have none)
 const SRC_DIR = { gmail: 'in', ziwo: 'in', slack: 'in', respondio: 'in', maqsam: 'in' };
 const dirOf = (s) => SRC_DIR[s.id] || null;
-const SRC_SORTS = [['attention', 'By kind'], ['az', 'Name A–Z'], ['za', 'Name Z–A']];
+const SRC_SORTS = [['attention', 'By kind'], ['use', 'Most used'], ['az', 'Name A–Z'], ['za', 'Name Z–A']];
+// share of last-30-day answers that quoted each source: who the top connectors are
+const SRC_USE = { notion: 46, website: 31, respondio: 23, upload: 38, gmail: 22, slack: 14, ziwo: 11, aircall: 8, maqsam: 5 };
+const useOf = (s) => SRC_USE[s.id] || 0;
+ST.srcPaused = ST.srcPaused || {}; ST.srcRoutine = ST.srcRoutine || {};
+const stOf = (s) => ST.srcPaused[s.id] ? 'off' : s.state === 'warn' ? 'warn' : 'on';
+const ST_LBL = { on: 'Active', warn: 'Needs attention', off: 'Paused' };
+// Routine: how often lojo checks a connector for changes
+// A routine is a schedule: interval, daily or weekly, in the viewer's time zone.
+const RT_EVERY = [[15, '15 minutes'], [30, '30 minutes'], [60, 'hour'], [120, '2 hours'], [360, '6 hours'], [720, '12 hours']];
+const RT_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const RT_TIMES = ['00:00', '02:00', '04:00', '06:00', '08:00', '12:00', '18:00', '22:00'];
+const RT_DEF = { website: { f: 'daily', at: '02:00' }, notion: { f: 'interval', every: 60 }, gmail: { f: 'interval', every: 15 }, slack: { f: 'interval', every: 15 }, respondio: { f: 'interval', every: 15 }, ziwo: { f: 'interval', every: 30 }, aircall: { f: 'interval', every: 30 }, maqsam: { f: 'interval', every: 30 } };
+const RT_TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, ' '); } catch (e) { return 'your time zone'; } })();
+function routOf(id) { const r = ST.srcRoutine[id]; return Object.assign({ f: 'interval', every: 60, at: '02:00', days: [0] }, RT_DEF[id] || {}, r && typeof r === 'object' ? r : {}); }
+function routLbl(id) { const r = routOf(id);
+  return r.f === 'manual' ? 'Manual · only when someone presses Sync now' : r.f === 'daily' ? 'Every day at ' + r.at : r.f === 'weekly' ? 'Every ' + (r.days.length === 7 ? 'day' : r.days.map(d => RT_DAYS[d]).join(', ')) + ' at ' + r.at : 'Every ' + RT_EVERY.find(x => x[0] === r.every)[1]; }
+function routNext(id) {
+  const r = routOf(id), now = new Date(); if (r.f === 'manual') return null;
+  let t;
+  if (r.f === 'interval') { t = new Date(now); const m = t.getHours() * 60 + t.getMinutes(), n = Math.ceil((m + 1) / r.every) * r.every; t.setHours(0, n, 0, 0); }
+  else { const [h, mi] = r.at.split(':').map(Number); for (let k = 0; k < 8; k++) { const c = new Date(now); c.setDate(c.getDate() + k); c.setHours(h, mi, 0, 0); const wd = (c.getDay() + 6) % 7; if (c > now && (r.f === 'daily' || r.days.includes(wd))) { t = c; break; } } }
+  const hm = t.toTimeString().slice(0, 5), d0 = new Date(now); d0.setHours(0, 0, 0, 0); const dd = Math.round((new Date(t).setHours(0, 0, 0, 0) - d0) / 864e5);
+  return (dd === 0 ? 'Today' : dd === 1 ? 'Tomorrow' : t.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })) + ', ' + hm;
+}
+// recent runs, newest first: [when, result, ok, duration]
+const RT_RUNS = {
+  website: [['10 Nov, 23:36', '55 pages checked · 3 changed', 1, '48 s'], ['10 Nov, 02:00', '55 pages checked · no changes', 1, '41 s'], ['9 Nov, 02:00', 'drapewell.co didn’t respond · retried at 02:10 and worked', 2, '1 m 52 s'], ['8 Nov, 02:00', '52 pages checked · 52 new (first sync)', 1, '3 m 05 s']],
+  notion: [['13 Nov, 17:09', '103 pages checked · 4 changed', 1, '22 s'], ['13 Nov, 16:09', '103 pages checked · no changes', 1, '18 s'], ['13 Nov, 15:09', '103 pages checked · 1 changed', 1, '19 s'], ['13 Nov, 14:09', 'Notion rate limit · retried after 60 s and worked', 2, '1 m 24 s']],
+  respondio: [['24 Nov, 16:00', '38 conversations · 10 new questions', 1, '35 s'], ['24 Nov, 15:45', '12 conversations · 2 new questions', 1, '14 s'], ['24 Nov, 15:30', 'Access token rejected · paused until it was replaced', 0, '2 s'], ['24 Nov, 15:15', '20 conversations · 4 new questions', 1, '17 s']],
+};
+const RT_RUNS_DEF = [['Today, 09:00', 'Checked · 2 changed', 1, '12 s'], ['Today, 08:00', 'Checked · no changes', 1, '9 s'], ['Today, 07:00', 'Checked · 1 changed', 1, '11 s']];
+function routineHtml(s) {
+  if (!s || s.id === 'upload') return '';
+  const id = s.id, off = !!ST.srcPaused[id], r = routOf(id), runs = RT_RUNS[id] || RT_RUNS_DEF, last = runs[0], nx = routNext(id);
+  const seg = [['interval', 'Interval'], ['daily', 'Daily'], ['weekly', 'Weekly'], ['manual', 'Manual']].map(([k, l]) => '<button type="button" role="radio" aria-checked="' + (r.f === k) + '" data-rtf="' + k + '">' + l + '</button>').join('');
+  const sel = (key, opts, val) => '<select data-rtk="' + key + '" aria-label="' + key + '">' + opts.map(([v, l]) => '<option value="' + v + '"' + (String(v) === String(val) ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
+  const detail = r.f === 'interval' ? '<span>Every</span>' + sel('every', RT_EVERY, r.every)
+    : r.f === 'daily' ? '<span>At</span>' + sel('at', RT_TIMES.map(t => [t, t]), r.at)
+    : r.f === 'weekly' ? '<span>On</span><span class="rtdays">' + RT_DAYS.map((d, k) => '<button type="button" aria-label="' + d + '" title="' + d + '" aria-pressed="' + r.days.includes(k) + '" data-rtd="' + k + '">' + d[0] + '</button>').join('') + '</span><span>at</span>' + sel('at', RT_TIMES.map(t => [t, t]), r.at)
+    : '<span class="sub">lojo only checks when someone presses <b>Sync now</b>.</span>';
+  const ic = (ok) => ok === 1 ? '<i class="rtok">✓</i>' : ok === 2 ? '<i class="rtwarn">!</i>' : '<i class="rtbad">✕</i>';
+  return '<section class="srout' + (off ? ' is-off' : '') + '" data-rtid="' + id + '">' +
+    '<header class="srout__h"><div><b>Routine</b><p>The schedule lojo follows to check ' + esc(s.name) + ' for changes.</p></div>' +
+    '<button type="button" class="srsw" role="switch" aria-checked="' + !off + '" data-spause="' + id + '"><i></i>' + (off ? 'Paused' : 'Active') + '</button></header>' +
+    (off ? '<p class="srout__off">Paused since today. lojo isn’t reading ' + esc(s.name) + '; answers still use what it already gave. Turn it back on and lojo catches up on everything it missed.</p>' :
+    '<div class="srout__grid">' +
+      '<span class="srout__l">Repeat</span><div class="srout__c"><span class="rtseg" role="radiogroup" aria-label="Repeat">' + seg + '</span></div>' +
+      '<span class="srout__l">' + (r.f === 'manual' ? 'How' : 'When') + '</span><div class="srout__c">' + detail + '</div>' +
+      (nx ? '<span class="srout__l">Next run</span><div class="srout__c"><b>' + nx + '</b><span class="sub">' + esc(RT_TZ) + '</span></div>' : '') +
+      '<span class="srout__l">Last run</span><div class="srout__c">' + ic(last[2]) + '<span>' + esc(last[0]) + ' · ' + esc(last[1]) + '</span><span class="sub">' + last[3] + '</span></div>' +
+    '</div>' +
+    '<details class="srout__hist"><summary>Run history <span class="sub">· last ' + runs.length + '</span></summary><ol>' + runs.map(x => '<li>' + ic(x[2]) + '<span class="rtw">' + esc(x[0]) + '</span><span class="rtr">' + esc(x[1]) + '</span><span class="sub">' + x[3] + '</span></li>').join('') + '</ol></details>') +
+    '</section>';
+}
 function srcMenus() {
   const radio = (grp, k, l, on) => '<button type="button" role="menuitemradio" aria-checked="' + on + '" data-' + grp + '="' + k + '">' + l + '</button>';
   $('srcTabs').innerHTML = [['all', 'All'], ['docs', 'Documents'], ['conv', 'Connectors']].map(([k, l]) => '<button type="button" role="tab" class="srctab" data-fst="' + k + '" aria-selected="' + (srcStatus === k) + '">' + l + '</button>').join('');
   const SL = sources();
-  $('srcFMenu').innerHTML = '<p class="srcmenu__h">Conversations</p>' + [['all', 'All'], ['in', 'Inbound'], ['out', 'Outbound'], ['api', 'Assistants & APIs']].map(([k, l]) => {
+  $('srcFMenu').innerHTML = '<p class="srcmenu__h">Status</p>' + [['all', 'All'], ['on', 'Active'], ['warn', 'Needs attention'], ['off', 'Paused']].map(([k, l]) =>
+      '<button type="button" role="menuitemradio" aria-checked="' + (srcAct === k) + '" data-fac="' + k + '">' + l + '<em class="srcmenu__c">' + (k === 'all' ? SL.length : SL.filter(x => stOf(x) === k).length) + '</em></button>').join('') +
+    '<p class="srcmenu__h">Conversations</p>' + [['all', 'All'], ['in', 'Inbound'], ['out', 'Outbound'], ['api', 'Assistants & APIs']].map(([k, l]) => {
       const c = k === 'all' ? SL.filter(dirOf).length : SL.filter(x => dirOf(x) === k).length;
       return '<button type="button" role="menuitemradio" aria-checked="' + (srcDir === k) + '" data-fdi="' + k + '">' + l + '<em class="srcmenu__c">' + c + '</em></button>'; }).join('');
   $('srcSMenu').innerHTML = '<p class="srcmenu__h">Sort by</p>' + SRC_SORTS.map(([k, l]) => radio('fso', k, l, srcSort === k)).join('');
-  const n = (srcType !== 'all') + (srcDir !== 'all');
+  const n = (srcType !== 'all') + (srcDir !== 'all') + (srcAct !== 'all');
   $('srcFN').hidden = !n; $('srcFN').textContent = n; $('srcFBtn').classList.toggle('is-on', !!n); $('srcSBtn').classList.toggle('is-on', srcSort !== 'attention');
 }
 function renderSources() {
   const all = sources(), q = $('srcQ').value.trim().toLowerCase();
-  let list = all.filter(s => (!q || (s.name + ' ' + s.sub).toLowerCase().includes(q)) && (srcStatus === 'all' || kindOf(s) === srcStatus) && (srcType === 'all' || (srcType === 'upload') === (s.id === 'upload')) && (srcDir === 'all' || dirOf(s) === srcDir));
+  let list = all.filter(s => (!q || (s.name + ' ' + s.sub).toLowerCase().includes(q)) && (srcStatus === 'all' || kindOf(s) === srcStatus) && (srcType === 'all' || (srcType === 'upload') === (s.id === 'upload')) && (srcDir === 'all' || dirOf(s) === srcDir) && (srcAct === 'all' || stOf(s) === srcAct));
   const SP = srcPrio(), rk = (id) => SP.on ? SP.order.indexOf(id) : -1;
   const ordn = (n) => n + ((n % 100 > 10 && n % 100 < 14) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[n % 10] || 'th');
-  if (srcSort !== 'attention') list = list.slice().sort((a, b) => a.name.localeCompare(b.name) * (srcSort === 'za' ? -1 : 1));
+  list = list.slice().sort((a, b) => srcSort === 'az' || srcSort === 'za' ? a.name.localeCompare(b.name) * (srcSort === 'za' ? -1 : 1) : useOf(b) - useOf(a));
   srcMenus();
   if (!all.some(s => s.id === srcSel)) srcSel = all[0].id;
   // the same numbers as the Dashboard Sources card and Activity
   const S = sourceSummary();
   $('srcN').textContent = all.length;
   $('srcSum').innerHTML = '<b>' + S.sources + ' connected sources</b> · ' + S.warn + ' need' + (S.warn === 1 ? 's' : '') + ' attention · ' + S.passages.toLocaleString('en-GB') + ' passages';
-  const row = (s) => '<button type="button" class="sitem' + (s.id === srcSel ? ' is-sel' : '') + '" data-src="' + s.id + '">' + s.icon + '<span><b>' + esc(s.name) + (rk(s.id) >= 0 ? '<em class="strust" title="Source priority: ranked ' + ordn(rk(s.id) + 1) + '">' + ordn(rk(s.id) + 1) + '</em>' : '') + '</b><span>' + esc(s.line) + '</span></span><i class="dot' + (s.state === 'warn' ? ' warn' : '') + '"></i></button>';
+  const row = (s) => '<button type="button" class="sitem' + (s.id === srcSel ? ' is-sel' : '') + (stOf(s) === 'off' ? ' is-off' : '') + '" data-src="' + s.id + '">' + s.icon + '<span><b>' + esc(s.name) + (rk(s.id) >= 0 ? '<em class="strust" title="Source priority: ranked ' + ordn(rk(s.id) + 1) + '">' + ordn(rk(s.id) + 1) + '</em>' : '') + '</b><span><span class="suse" title="Share of answers in the last 30 days that used ' + esc(s.name) + '">' + useOf(s) + '% of answers</span> · ' + esc(s.line) + '</span></span><em class="sst' + (stOf(s) === 'on' ? '' : ' is-' + stOf(s)) + '">' + ST_LBL[stOf(s)] + '</em></button>';
   const w = list.filter(s => s.state === 'warn'), ok = list.filter(s => s.state !== 'warn');
   const ADM = (window.LOJO_ROLE || 'admin') === 'admin';
-  $('srcOrdBar').innerHTML = '<span class="sordbar__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="sordbar__t"><b>Source priority</b><span>' +
-    (SP.on ? esc(SP.nm(SP.order[0])) + ' trusted first' + (SP.order.length > 1 ? ', then ' + esc(SP.order.slice(1, 3).map(SP.nm).join(', ')) + (SP.order.length > 3 ? '…' : '') : '') : 'Every source searched together') + '</span></span>' +
+  $('srcOrdBar').innerHTML = '<span class="sordbar__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="sordbar__t"><b>Source priority<button type="button" class="sordbar__i" id="spInfoBtn" aria-label="Why source priority matters" aria-describedby="spInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></b><span>' +
+    (SP.on ? esc(SP.nm(SP.order[0])) + ' wins when sources disagree' + (SP.order.length > 1 ? ', then ' + esc(SP.order.slice(1, 3).map(SP.nm).join(', ')) + (SP.order.length > 3 ? '…' : '') : '') : 'Not set: when sources disagree, lojo can’t pick a winner') + '</span></span>' +
     (ADM ? '<button class="btn btn--secondary btn--sm" type="button" id="spBtn" aria-haspopup="dialog" aria-expanded="' + !$('spPop').hidden + '" aria-controls="spPop">Change</button>' : '');
   if (srcSort !== 'attention') $('srcList').innerHTML = list.length ? list.map(row).join('') : '<p class="empty"><b>Nothing matches.</b>Try other words or another filter.</p>';
   else { const d = list.filter(x => kindOf(x) === 'docs'), cv = list.filter(x => kindOf(x) === 'conv');
@@ -1676,14 +1797,14 @@ function renderSources() {
   $('uploadBody').hidden = s.id !== 'upload'; $('appBody').hidden = s.id === 'upload';
   if (s.id === 'gmail' && !isKurt()) { renderGmail(); return; }
   if (s.conns) {
-    $('appBody').innerHTML = '<div class="kcon__h"><h3>' + esc(s.id === 'website' ? 'Websites' : s.name) + '</h3><button class="btn btn--secondary btn--sm" type="button" data-kcon-add="' + esc(s.add) + '">+ ' + esc(s.add) + '</button></div>' +
+    $('appBody').innerHTML = routineHtml(s) + '<div class="kcon__h"><h3>' + esc(s.id === 'website' ? 'Websites' : s.name) + '</h3><button class="btn btn--secondary btn--sm" type="button" data-kcon-add="' + esc(s.add) + '">+ ' + esc(s.add) + '</button></div>' +
       s.conns.map(c => '<div class="kcon">' + s.icon + '<div class="kcon__t"><b>' + (c.href ? '<a href="' + esc(c.href) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>' : esc(c.name)) + '</b>' +
         c.meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</div><div class="kcon__a">' +
         c.acts.map(a => '<button class="btn btn--secondary btn--sm" type="button" data-kcon-act="' + esc(a) + '" data-kcon-n="' + esc(c.name) + '">' + esc(a) + '</button>').join('') +
         '<button class="btn btn--ghost btn--sm" type="button" data-kcon-act="Disconnect" data-kcon-n="' + esc(c.name) + '">Disconnect</button></div></div>').join('');
     return;
   }
-  if (s.id !== 'upload') $('appBody').innerHTML = '<h3>What’s synced<span class="spacer"></span><button class="btn btn--ghost btn--sm" type="button" data-off="' + s.id + '">Disconnect</button></h3>' +
+  if (s.id !== 'upload') $('appBody').innerHTML = routineHtml(s) + '<h3>What’s synced<span class="spacer"></span><button class="btn btn--ghost btn--sm" type="button" data-off="' + s.id + '">Disconnect</button></h3>' +
     s.items.map(([n, st]) => '<div class="sirow"><span>' + esc(n) + '</span><em>' + esc(st) + '</em><span class="pstage ' + (/couldn|changed/.test(st) ? 'is-fail' : /awaiting|running|ready/.test(st) ? 'is-wait' : 'is-done') + '">' + (/couldn|changed/.test(st) ? 'Needs attention' : /awaiting|running/.test(st) ? 'Waiting' : /ready/.test(st) ? 'Ready' : 'Synced') + '</span></div>').join('');
 }
 // ---------- Gmail: one card per address; pick labels, then lojo reads them
@@ -1692,7 +1813,7 @@ ST.gmail = ST.gmail || { open: true, accounts: [{ id: 'g1', email: 'support@oslo
 let gRead = null; // { id, done: [] } while labels are being read
 function renderGmail() {
   const G = ST.gmail;
-  $('appBody').innerHTML = '<div class="gm-h"><h3>Gmail</h3><button class="btn btn--secondary btn--sm" type="button" data-gm="add">+ Add another address</button></div>' +
+  $('appBody').innerHTML = routineHtml(sources().find(x => x.id === 'gmail')) + '<div class="gm-h"><h3>Gmail</h3><button class="btn btn--secondary btn--sm" type="button" data-gm="add">+ Add another address</button></div>' +
     G.accounts.map(a => {
       const reading = gRead && gRead.id === a.id, open = G.open === a.id || G.open === true;
       const on = a.labels.filter(l => l[1]), total = on.reduce((n, l) => n + l[2], 0), done = reading ? gRead.done.length : 0;
@@ -1711,10 +1832,15 @@ function renderGmail() {
     }).join('');
 }
 $('appBody').addEventListener('change', (e) => {
+  const k = e.target.closest('[data-rtk]'); if (k) { const id = k.closest('[data-rtid]').dataset.rtid, r = routOf(id); r[k.dataset.rtk] = k.dataset.rtk === 'every' ? +k.value : k.value; ST.srcRoutine[id] = r; save(); renderSources(); toast('Saved. ' + routLbl(id) + '.'); return; }
   const c = e.target.closest('[data-gl]'); if (!c) return;
   const a = ST.gmail.accounts.find(x => x.id === c.dataset.a); a.labels[+c.dataset.gl][1] = c.checked ? 1 : 0; save(); renderGmail();
 });
 $('appBody').addEventListener('click', (e) => {
+  const rf = e.target.closest('[data-rtf],[data-rtd]'); if (rf) { const id = rf.closest('[data-rtid]').dataset.rtid, r = routOf(id);
+    if (rf.dataset.rtf) r.f = rf.dataset.rtf; else { const d = +rf.dataset.rtd; r.days = r.days.includes(d) ? (r.days.length > 1 ? r.days.filter(x => x !== d) : r.days) : r.days.concat(d).sort(); }
+    ST.srcRoutine[id] = r; save(); renderSources(); if (rf.dataset.rtf) toast(r.f === 'manual' ? 'lojo now checks only when someone presses Sync now.' : 'Saved. ' + routLbl(id) + '.'); return; }
+  const ps = e.target.closest('[data-spause]'); if (ps) { const id = ps.dataset.spause, on = !ST.srcPaused[id]; if (on) ST.srcPaused[id] = 1; else delete ST.srcPaused[id]; save(); renderSources(); toast(on ? 'Paused. lojo stops reading it; what it already gave stays.' : 'Active again. lojo is catching up now.'); return; }
   const b = e.target.closest('[data-gm]'); if (!b) return;
   const G = ST.gmail, a = G.accounts.find(x => x.id === b.dataset.a), k = b.dataset.gm;
   if (k === 'labels') { G.open = G.open === a.id || G.open === true ? null : a.id; save(); renderGmail(); }
@@ -1745,6 +1871,10 @@ const dlg = $('addDlg');
 const SP_UP = '<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>', SP_DN = '<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>', SP_X = '<svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 const SP_GRIP = '<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
 const spMono = (x) => '<span class="spm" style="--c:' + x.color + '">' + x.mono + '</span>';
+function spWhy() { const P = srcPrio(), by = Object.fromEntries(P.pool.map(x => [x.id, x])); const a = (P.on ? by[P.order[0]] : null) || P.pool.find(x => x.id === 'notion') || P.pool[0], b2 = P.pool.find(x => x !== a && x.id === 'website') || P.pool.find(x => x !== a) || a;
+      return '<div class="spwhy"><b>Why it matters</b><p>Your sources don’t always agree. An old web page and a fresh wiki can give two answers to one question. Source priority tells lojo which one to believe.</p>' +
+        '<details class="spmore"' + (ST.spMore ? ' open' : '') + '><summary>See an example</summary><div class="spex"><span>' + esc(a.name) + ': “Refunds within <em>30 days</em>.”</span><span>' + esc(b2.name) + ': “Refunds within <em>14 days</em>.”</span><span>→ With ' + esc(a.name) + ' first, the draft says 30 days and flags the ' + esc(b2.name) + ' page as out of date.</span></div>' +
+        '<ul><li>Fewer drafts that mix two answers</li><li>Old pages stop overruling new ones</li><li>Every clash shows up in Review, so someone fixes the source</li></ul></details></div>'; }
 function spRender() {
   const P = srcPrio(), by = Object.fromEntries(P.pool.map(x => [x.id, x])), ids = P.on ? P.order.concat(P.rest) : P.pool.map(x => x.id);
   $('spPop').innerHTML = '<div class="sppop__h"><div><b>Source priority</b><p>' + (P.on ? 'lojo drafts from the first source that answers, then the next. Drag to change.' : 'No order is set: every source is searched together. Drag or move a source to set one.') + '</p></div><button type="button" class="sppop__x" data-spclose aria-label="Close">' + SP_X + '</button></div>' +
@@ -1775,6 +1905,19 @@ $('spPop').addEventListener('dragend', () => { spDrag = null; $('spPop').querySe
 document.addEventListener('click', (e) => { if (!$('spPop').hidden && !e.target.closest('.sordwrap')) spOpen(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('spPop').hidden) { spOpen(false); const b = $('spBtn'); if (b) b.focus(); } });
 if (SP0().get('prio')) setTimeout(() => spOpen(true), 0);
+// info icon: why source priority matters
+function spInfo(on) { const I = $('spInfo'); I.hidden = !on; if (!on) return; I.innerHTML = spWhy(); const r = $('spInfoBtn').getBoundingClientRect();
+  I.style.top = (r.bottom + 8) + 'px'; I.style.left = Math.max(16, Math.min(r.left - 20, innerWidth - I.offsetWidth - 16)) + 'px'; }
+$('srcOrdBar').addEventListener('mouseover', (e) => { if (e.target.closest('#spInfoBtn')) spInfo(true); });
+$('srcOrdBar').addEventListener('mouseout', (e) => { if (e.target.closest('#spInfoBtn') && !$('spInfo').dataset.pin && !$('spInfo').contains(e.relatedTarget)) spInfo(false); });
+$('spInfo').addEventListener('mouseleave', (e) => { if (!$('spInfo').dataset.pin && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('#spInfoBtn'))) spInfo(false); });
+$('spInfo').addEventListener('click', (e) => e.stopPropagation());
+$('spInfo').addEventListener('toggle', (e) => { ST.spMore = e.target.open; save(); }, true);
+$('srcOrdBar').addEventListener('focusin', (e) => { if (e.target.closest('#spInfoBtn')) spInfo(true); });
+$('srcOrdBar').addEventListener('focusout', (e) => { if (e.target.closest('#spInfoBtn') && !$('spInfo').contains(e.relatedTarget) && !$('spInfo').dataset.pin) spInfo(false); });
+$('srcOrdBar').addEventListener('click', (e) => { if (e.target.closest('#spInfoBtn')) { e.stopPropagation(); const I = $('spInfo'); if (I.dataset.pin) { delete I.dataset.pin; spInfo(false); } else { I.dataset.pin = 1; spInfo(true); } } });
+document.addEventListener('click', () => { const I = $('spInfo'); if (I && I.dataset.pin) { delete I.dataset.pin; spInfo(false); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('spInfo').hidden) { delete $('spInfo').dataset.pin; spInfo(false); } });
 addEventListener('resize', () => { if (!$('spPop').hidden) spPlace(); });
 document.addEventListener('scroll', (e) => { if (!$('spPop').hidden && !$('spPop').contains(e.target)) spPlace(); }, true);
 const openAdd = (tab) => { show(tab); document.querySelectorAll('#tabConnect .zform').forEach(f => f.hidden = true); $('apps').hidden = false; cAt = null; renderApps(); dlg.showModal(); };
@@ -1789,8 +1932,8 @@ const srcMenu = (which, on) => { const m = $(which === 'f' ? 'srcFMenu' : 'srcSM
 $('srcFBtn').addEventListener('click', (e) => { e.stopPropagation(); srcMenu('s', false); srcMenu('f', $('srcFMenu').hidden); });
 $('srcSBtn').addEventListener('click', (e) => { e.stopPropagation(); srcMenu('f', false); srcMenu('s', $('srcSMenu').hidden); });
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-fst],[data-fty],[data-fso],[data-fdi]');
-  if (b) { e.stopPropagation(); if (b.dataset.fst) srcStatus = b.dataset.fst; if (b.dataset.fty) srcType = b.dataset.fty; if (b.dataset.fdi) srcDir = b.dataset.fdi; if (b.dataset.fso) { srcSort = b.dataset.fso; srcMenu('s', false); } renderSources(); return; }
+  const b = e.target.closest('[data-fst],[data-fty],[data-fso],[data-fdi],[data-fac]');
+  if (b) { e.stopPropagation(); if (b.dataset.fst) srcStatus = b.dataset.fst; if (b.dataset.fty) srcType = b.dataset.fty; if (b.dataset.fdi) srcDir = b.dataset.fdi; if (b.dataset.fac) srcAct = b.dataset.fac; if (b.dataset.fso) { srcSort = b.dataset.fso; srcMenu('s', false); } renderSources(); return; }
   if (!e.target.closest('.srcdrop')) { srcMenu('f', false); srcMenu('s', false); }
 });
 document.addEventListener('keydown', (e) => {
