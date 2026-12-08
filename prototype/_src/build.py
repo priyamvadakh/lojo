@@ -3007,6 +3007,19 @@ REVIEW = dict(
   .sopfmt .chip small{font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--success)}
   .sopfmt .chip[aria-pressed="true"] small{color:#9ED8B0}
   .sopwhy{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+  .ksopload{display:grid;gap:14px;padding:4px 2px}
+  .ksopload__h{display:flex;align-items:center;gap:12px}
+  .ksopload__h b{display:block;font-size:.92rem}
+  .ksopload__h .sub{display:block;font-size:.8rem;color:var(--muted)}
+  .ksopload__bar{height:6px;border-radius:999px;background:#EFEFEF;overflow:hidden}
+  .ksopload__bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#C63C54,#E87A5D);transition:width .5s ease}
+  .ksopload__l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ksopload__l li{display:flex;align-items:center;gap:10px;font-size:.84rem;color:var(--muted)}
+  .ksopload__l li i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#F2F2F2;font-style:normal;font-size:.66rem;font-weight:800;flex:none}
+  .ksopload__l li.is-done{color:var(--ink)}
+  .ksopload__l li.is-done i{background:#EAF5EE;color:#2E7D4F}
+  .ksopload__l li.is-now{color:var(--ink);font-weight:600}
+  .ksopload__l li.is-now i{background:none;border:2px solid #F2D3D9;border-top-color:#C63C54;animation:spin .8s linear infinite}
   .soprel{list-style:none;margin:0;padding:0;display:grid;gap:6px}
   .soprel label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--bg-soft);font-size:.84rem;font-weight:500}
   .soprel input{width:16px;height:16px;accent-color:var(--rose);flex:none}
@@ -3922,6 +3935,13 @@ REVIEW = dict(
   /* answer language */
   .klang .kpriobtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .klangmenu{width:290px}
+  .kstick.kstick--lang{position:relative!important}
+  .kstick--lang > .klang--read{position:absolute;top:5px;right:14px;z-index:5}
+  .klang--read .kpriobtn{height:28px;padding:0 10px;gap:6px;background:transparent;border:1px solid var(--line);font-size:.76rem;text-transform:none;letter-spacing:0}
+  .klang--read .kpriobtn:hover,.klang--read .kpriobtn[aria-expanded="true"]{background:var(--panel)}
+  .klang--read .kpriobtn svg{width:14px;height:14px}
+  .klang--read .klang__chev{width:12px!important;height:12px!important;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
+  .klang__add button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   .klang__h{margin:0;padding:12px 14px 2px;font-size:.72rem;font-weight:600;color:var(--muted)}
   .klangmenu .kpm__o.klang__o{height:auto;padding:7px 10px}
   .kpm__o.klang__o > span.klang__c{flex:none;display:grid;place-items:center;width:30px;height:22px;border-radius:6px;background:var(--color-bg-subtle);font-size:.66rem;font-weight:700;color:var(--color-text-secondary)}
@@ -4771,6 +4791,10 @@ REVIEW = dict(
   .rv > .list.has-tb .items .item.has-av > b{grid-column:2 / -1!important;padding-right:28px}
   .rv > .list.has-tb .items .item.has-av{grid-template-columns:32px minmax(0,1fr) auto!important;column-gap:12px}
   .rv > .list.has-tb .items .item.has-av > .rav{grid-column:1!important;grid-row:1 / span 2!important;align-self:start}
+  /* waiting-to-retry rows: title left; document count and retry time flush right */
+  .rv > .list.has-tb .items .item.is-wait > b{grid-column:2!important;grid-row:1!important;padding-right:0}
+  .rv > .list.has-tb .items .item.is-wait > .meta{grid-column:3!important;grid-row:1!important;justify-self:end!important;justify-content:flex-end;margin:0!important;white-space:nowrap;flex-wrap:nowrap}
+  .rv > .list.has-tb .items .item.is-wait > .fstate{grid-column:2 / -1!important;grid-row:2!important;justify-self:stretch!important;justify-content:flex-end;text-align:right;contain:inline-size;min-width:0}
   .rv > .list.has-tb .items .item > .rav,.bulk-on .rv > .list.has-tb .items .item > .rav{visibility:visible!important}
   .rv > .list.has-tb .items .item.has-av > b{grid-row:1!important;align-self:center;min-height:0;display:flex;align-items:center;line-height:1.35}
   .rv > .list.has-tb .items .item{row-gap:6px!important;padding:12px 14px!important}
@@ -5982,7 +6006,54 @@ function prioIc(p, cls) {
     '<div class="kact"><button class="btn btn--primary btn--sm" type="submit">Link</button><button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel</button></div></form>';
   // Link to SOP floats above the action bar, anchored to its button
   // Link to SOP, Oslo's design: A · add to an existing SOP / B · build a new one (from approved answers only)
-  let ksopTab = null;
+  let ksopTab = null, ksopFmt = null, ksopRel = null, ksopBusy = false, ksopStage = 0, ksopTitleV = '';
+  // build a new SOP from this approved answer and the related ones, like Oslo's builder
+  const KSW = new Set('what when where which does have with your from that this there their they will would could should about into much many more than then also only just like make made need does doing done take takes long time curtain curtains drapewell'.split(' '));
+  const kWords = (t) => new Set((t || '').toLowerCase().match(/[a-z]{4,}/g) || []);
+  function kSopRelated(i) {
+    const w = [...kWords(i.q)].filter(x => !KSW.has(x)), ww = new Set(w.map(x => x.slice(0, 6)));
+    return ITEMS.filter(x => x.id !== i.id && (x.status === 'approved' || x.status === 'open') && (x.answer || x.draft) && [...kWords(x.q)].some(y => !KSW.has(y) && ww.has(y.slice(0, 6)))).slice(0, 4);
+  }
+  const kAns = (x) => (x.status === 'approved' ? x.answer : x.draft) || '';
+  function kSopSuggest(rs) {
+    const n = rs.reduce((a, x) => a + Math.min(2, kAns(x).split(/(?<=\.)\s+|\n+/).filter(t => t.trim().length > 12).length), 0);
+    const listy = rs.some(x => /(^|\s)(1\.|-)\s/m.test(kAns(x)));
+    return listy || n > 3 ? ['steps', n + ' linear steps, one actor, no branches'] : ['check', n + ' short check' + (n === 1 ? '' : 's') + ', done in any order'];
+  }
+  const kSopStages = (n) => ['Reading ' + n + ' answer' + (n === 1 ? '' : 's') + ' and their sources', 'Pulling out the steps', 'Checking each step has a source', 'Arranging it as ' + (SOP_FORMATS[ksopFmt] || 'Step-by-step').toLowerCase(), 'Opening the SOP builder'];
+  function kSopNewHtml(i) {
+    const rel = kSopRelated(i); if (ksopRel === null) ksopRel = new Set(rel.map(x => x.id));
+    const on = [i].concat(rel.filter(x => ksopRel.has(x.id))), sug = kSopSuggest(on); if (!ksopFmt) ksopFmt = sug[0];
+    const n = on.length;
+    if (ksopBusy) { const st = kSopStages(n), pct = Math.round((ksopStage + 1) / st.length * 100);
+      return '<div class="ksopload" role="status" aria-live="polite"><div class="ksopload__h"><span class="lojo-load__c"><span class="spin"></span></span><div><b>Preparing “' + esc(ksopTitleV || i.q.replace(/\?$/, '')) + '”</b><span class="sub">' + esc(st[ksopStage]) + '…</span></div></div>' +
+        '<div class="ksopload__bar"><i style="width:' + pct + '%"></i></div><ol class="ksopload__l">' +
+        st.map((t, k) => '<li class="' + (k < ksopStage ? 'is-done' : k === ksopStage ? 'is-now' : '') + '"><i>' + (k < ksopStage ? '✓' : '') + '</i>' + esc(t) + '</li>').join('') + '</ol></div>'; }
+    return '<div class="sopnew"><div class="fld"><label class="seclbl" for="kSopT" style="margin:0">Title</label><input class="text" id="kSopT" value="' + esc(i.q.replace(/\?$/, '')) + '"' + (ksopBusy ? ' disabled' : '') + '></div>' +
+      '<div><p class="seclbl">Format</p><div class="sopfmt">' + Object.keys(SOP_FORMATS).map(f => '<button class="chip" type="button" data-kfmt="' + f + '" aria-pressed="' + (ksopFmt === f) + '"' + (ksopBusy ? ' disabled' : '') + '>' + SOP_FORMATS[f] + (f === sug[0] ? '<small>Suggested</small>' : '') + '</button>').join('') + '</div><p class="sopwhy">' + esc(sug[1]) + '. You can switch views later.</p></div>' +
+      '<div><p class="seclbl">From these answers</p><ul class="soprel"><li><label><span>' + esc(i.q) + '</span><span class="badge badge--muted">This one</span></label></li>' +
+      rel.map(x => '<li><label><input type="checkbox" data-ksoprel="' + x.id + '"' + (ksopRel.has(x.id) ? ' checked' : '') + (ksopBusy ? ' disabled' : '') + '><span>' + esc(x.q) + '</span>' + (x.status === 'approved' ? '' : '<span class="badge badge--amber">In review</span>') + '</label></li>').join('') + '</ul></div>' +
+      '<div class="sopgo"><button class="btn btn--grad" type="button" data-ksopnew' + (ksopBusy ? ' disabled' : '') + '>' + (ksopBusy ? '<span class="spin" style="width:12px;height:12px"></span> Drafting the SOP…' : 'Draft SOP from ' + n + ' related answer' + (n === 1 ? '' : 's')) + '</button><span class="sub">lojo fills the 10-section template and cites every step. It goes to review like any draft.</span></div></div>';
+  }
+  function kSopBuild(i) {
+    const t = ($('kSopT').value || '').trim(); if (!t) { $('kSopT').focus(); return; }
+    const rs = [i].concat(kSopRelated(i).filter(x => ksopRel.has(x.id)));
+    const steps = [];
+    rs.forEach(x => kAns(x).replace(/^#+ .*$/gm, '').replace(/\*\*/g, '').replace(/^\s*(\d+\.|-)\s*/gm, '').split(/(?<=\.)\s+|\n+/).map(y => y.trim()).filter(y => y.length > 12).slice(0, 2)
+      .forEach(y => steps.push({ t: y, who: 'Agent', src: ['answer', x.q.replace(/\?$/, '')] })));
+    const tv = $('kSopT').value; ksopTitleV = tv; ksopBusy = true; ksopStage = 0; detail(); if ($('kSopT')) $('kSopT').value = tv;
+    const stN = kSopStages(rs.length).length, tick = 650;
+    for (let k = 1; k < stN; k++) setTimeout(() => { if (!ksopBusy) return; ksopStage = k; detail(); }, k * tick);
+    setTimeout(() => { if (!ksopBusy) return;
+      const me = (ST.people || []).find(p => p.id === ROLE_PERSON[window.LOJO_ROLE || 'admin']);
+      const sop = draftSop({ title: t, rids: [], fmt: ksopFmt, from: 'answers', by: me ? me.name : 'You', steps: steps.slice(0, 8),
+        sec: { purpose: 'Answer “' + i.q + '” the same way every time.', scope: 'Drapewell customers who ask about this. Anything else goes to a person.', prereq: 'Access to the Drapewell booking calendar and the customer’s order.', refs: 'Approved answers: ' + rs.map(x => x.q).join(' · ') } });
+      sop.nAns = rs.length; sop.hist = [['0.1', 'Today', 'lojo', 'Drafted from ' + rs.length + ' answer' + (rs.length === 1 ? '' : 's')]];
+      if (!S.sops.includes(sop.title)) S.sops.push(sop.title);
+      rs.forEach((x, k) => change(x, { sop: sop.title, sopStep: k + 1 }));
+      save(); location.href = 'sops.html?id=' + sop.id + '&new=1';
+    }, stN * tick);
+  }
   function kSopPanel(i) {
     if (!ksopTab) ksopTab = S.sops.length ? 'map' : 'new';
     let b;
@@ -5993,8 +6064,7 @@ function prioIc(p, cls) {
       : '<div class="empty" style="padding:18px"><b>No SOP in Drapewell yet.</b>Build the first one around this answer.<div style="margin-top:12px"><button class="btn btn--primary btn--sm" type="button" data-ksopt="new">Build a new SOP</button></div></div>';
     else b = i.status !== 'approved'
       ? '<p class="sub" style="margin:0">Approve this answer first: an SOP is built from approved answers only, so every step has a source.</p>'
-      : '<div class="sopnew"><div class="fld"><label class="seclbl" for="kSopT" style="margin:0">Title</label><input class="text" id="kSopT" value="' + esc(i.q.replace(/\?$/, '')) + '"></div>' +
-        '<div class="sopgo"><button class="btn btn--grad" type="button" data-ksopnew>Build SOP from this answer</button><span class="sub">This answer becomes step 1, with its sources.</span></div></div>';
+      : kSopNewHtml(i);
     return '<div class="sopp" role="region" aria-label="Link to SOP"><div class="sopp__h">' + SOPIC + '<div><b>Link to SOP</b><span class="sub">This answer becomes a step. Its rule stays in the answer and isn’t copied.</span></div><button class="dx" type="button" data-a="cancel" aria-label="Close">×</button></div>' +
       '<div class="sopp__tabs" role="tablist"><button type="button" role="tab" data-ksopt="map" aria-selected="' + (ksopTab === 'map') + '"><b>A</b>Add to an existing SOP<em>' + (S.sops.length || 'none') + '</em></button>' +
       '<button type="button" role="tab" data-ksopt="new" aria-selected="' + (ksopTab === 'new') + '"><b>B</b>Build a new SOP</button></div>' +
@@ -6081,7 +6151,7 @@ function prioIc(p, cls) {
   // ---- attachments, standards and languages on an answer ----
   S.stds = S.stds || [];
   S.langs = S.langs || ['fr', 'de'];
-  let eAtt = null, eStd = null, eFor = null, klang = 'en';
+  let eAtt = null, eStd = null, eFor = null, klang = (() => { try { return localStorage.getItem('lojo.readLang') || 'en'; } catch (e) { return 'en'; } })();
   const LANGS = { en: 'English', fr: 'Français', de: 'Deutsch', nl: 'Nederlands', es: 'Español', it: 'Italiano', pt: 'Português', pl: 'Polski', ar: 'العربية', hi: 'हिन्दी', zh: '中文', ja: '日本語' };
   const AT_IC = {
     link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
@@ -6248,10 +6318,10 @@ function prioIc(p, cls) {
       return '<button type="button" class="kpm__o klang__o" role="option" aria-selected="' + (l === klang) + '" data-lang="' + l + '"><span class="klang__c">' + l.toUpperCase() + '</span><span>' + LANGS[l] + '<small>' + st + '</small></span>' + (l === klang ? '<svg class="kpm__ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>' : '') + '</button>';
     };
     const more = Object.keys(LANGS).filter(l => l !== 'en' && !S.langs.includes(l));
-    return '<div class="kprio klang"><button type="button" class="kpriobtn" id="kLangBtn" aria-haspopup="true" aria-expanded="false" title="Answer language" aria-label="Answer language: ' + LANGS[klang] + '">' + AT_IC.globe + '<span>' + klang.toUpperCase() + '</span></button>' +
-      '<div class="kpriomenu klangmenu" id="kLangMenu" role="dialog" aria-label="Answer language" hidden><p class="klang__h">Answer language</p><div class="kpm__list" role="listbox">' + ['en'].concat(S.langs).map(row).join('') + '</div>' +
-      (more.length ? '<details class="klang__more"><summary>Add a language</summary><div class="klang__add">' + more.map(l => '<button type="button" data-addlang="' + l + '">' + LANGS[l] + '</button>').join('') + '</div></details>' : '') +
-      '<p class="klang__note">Customers get the answer in their own language. lojo translates every answer and updates the translations when the English one changes.</p></div></div>';
+    return '<div class="kprio klang klang--read"><button type="button" class="kpriobtn" id="kLangBtn" aria-haspopup="true" aria-expanded="false" title="Read this answer in another language" aria-label="Read in: ' + LANGS[klang] + '">' + AT_IC.globe + '<span>' + (klang === 'en' ? 'Translate' : LANGS[klang]) + '</span><svg class="klang__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
+      '<div class="kpriomenu klangmenu" id="kLangMenu" role="dialog" aria-label="Read in" hidden><p class="klang__h">Read this answer in</p><div class="kpm__list" role="listbox">' + ['en'].concat(S.langs).map(row).join('') + '</div>' +
+      (more.length ? '<details class="klang__more"><summary>Other languages</summary><div class="klang__add">' + more.map(l => '<button type="button" data-lang="' + l + '"' + (l === klang ? ' aria-pressed="true"' : '') + '>' + LANGS[l] + '</button>').join('') + '</div></details>' : '') +
+      '<p class="klang__note">Only changes what you read. Customers get answers in the languages set in Settings.</p></div></div>';
   }
   async function trOne(i, l, text) {
     const fk = i.id + '|' + l; if (trBusy[fk]) return; trBusy[fk] = true;
@@ -6265,6 +6335,10 @@ function prioIc(p, cls) {
     '<button class="ktextbtn" type="button" data-a="tren">Show English</button></div>';
   // the answer as shown: English, or its translation
   function shownAnswer(i, label, text) {
+    const h0 = shownAnswer0(i, label, text);
+    return text && !isEditing() && mode !== 'writetr' ? h0.replace('<div class="kstick">', '<div class="kstick kstick--lang" style="position:relative!important;top:auto!important">' + langPicker(i, text)) : h0;
+  }
+  function shownAnswer0(i, label, text) {
     if (klang === 'en' || !text) return stuck(label, answerHtml(i, text));
     const L = ' <span class="kwhen">· ' + LANGS[klang] + '</span>', t = trOf(i, klang, text), fk = i.id + '|' + klang;
     if (t && t.fresh) return stuck(label + L, answerHtml(i, t.text)) + trBar(t);
@@ -6285,7 +6359,6 @@ function prioIc(p, cls) {
     // top row: badges on the left, the tag in the right corner
     let h = '<div class="khead"><div class="meta">' + (badges(i, true) || '<span class="badge badge--muted">Question</span>') + '</div>' +
       ((i.sources || []).length ? '<button type="button" class="ksrcbtn" data-srcs title="Documents: open the list" aria-label="' + plural(docN(i), 'document') + '. Open the list"><svg class="srcic ksrcbtn__ic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>' + docN(i) + '</span></button>' : '') +
-      ((i.answer || i.draft) && !isEditing() && mode !== 'writetr' ? langPicker(i, i.status === 'approved' ? i.answer : i.draft) : '') +
       (i.status !== 'approved' ? prioPicker(i) : '') + tagPicker(i) + (TL[i.id] = evsOf(i), tlBtn(i.id)) + (i.status === 'open' || i.status === 'human' ? assignPicker(i) : '') + '</div>' +
       '<h2>' + esc(i.q) + (i.status !== 'approved' ? (aiArea(i.q), prioLine(prioOf(i), i._p)) : '') + '</h2>' +
       (i.gap && i.status === 'open' ? '<p class="kgap">🧩 The draft says your documents don’t cover part of this question. Add a source, or edit the answer yourself.</p>' : '');
@@ -6602,7 +6675,7 @@ function prioIc(p, cls) {
     if (e.target.closest('[data-stdx]')) { eStd = null; attRedraw(); return; }
     const vp = e.target.closest('[data-vid]'); if (vp) { const it = BY[ksel]; if (!it) return; const ed = isEditing() && eAtt, a = (ed ? eAtt : it.att || [])[+vp.dataset.vid]; if (a) vidPlay(a, ed ? $('kAns').value : (it.status === 'approved' ? it.answer : it.draft)); return; }
     if (e.target.closest('#kLangBtn')) { langMenu($('kLangMenu').hidden); return; }
-    const lg = e.target.closest('[data-lang]'); if (lg) { klang = lg.dataset.lang; mode = null; detail(); const b = $('kLangBtn'); if (b) b.focus(); return; }
+    const lg = e.target.closest('[data-lang]'); if (lg) { klang = lg.dataset.lang; try { localStorage.setItem('lojo.readLang', klang); } catch (err) {} mode = null; detail(); const b = $('kLangBtn'); if (b) b.focus(); return; }
     const la = e.target.closest('[data-addlang]'); if (la) { S.langs.push(la.dataset.addlang); keep(); klang = la.dataset.addlang; mode = null; detail(); toast(LANGS[klang] + ' added. lojo translates every answer into it.'); return; }
     if (e.target.closest('.klangmenu')) return;
     if (e.target.closest('#kPrioBtn')) { prioMenu($('kPrioMenu').hidden); return; }
@@ -6615,11 +6688,13 @@ function prioIc(p, cls) {
     if (e.target.closest('[data-failall]')) { retryFailed(failNow().filter(q => q.state === 'Failed')); return; }
     { const b = e.target.closest('[data-failone]'); if (b) { e.stopPropagation(); const q = NBY[b.dataset.failone]; if (q) retryFailed([q]); return; } }
     if (e.target.closest('[data-krew]')) { krew = !krew; shown = PAGE; ksel = null; mode = null; draw(); return; }
-    const li = e.target.closest('.item[data-id]'); if (li) { ksel = li.dataset.id; mode = null; draw(); return; }
+    const li = e.target.closest('.item[data-id]'); if (li) { ksel = li.dataset.id; mode = null; ksopFmt = null; ksopRel = null; ksopBusy = false; draw(); return; }
     const g = e.target.closest('[data-g]'); if (g) { gapAction(g.dataset.g); return; }
     const kt = e.target.closest('[data-ksopt]'); if (kt) { e.preventDefault(); ksopTab = kt.dataset.ksopt; detail(); const f = root.querySelector('.ksoppop [data-ksopt="' + ksopTab + '"]'); if (f) f.focus(); return; }
     const kl = e.target.closest('[data-ksopl]'); if (kl) { const it = BY[ksel]; if (it) linkSop(it, kl.dataset.ksopl); return; }
-    if (e.target.closest('[data-ksopnew]')) { const it = BY[ksel], t = ($('kSopT').value || '').trim(); if (!t) { $('kSopT').focus(); return; } if (it) linkSop(it, t); return; }
+    if (e.target.closest('[data-ksopnew]')) { const it = BY[ksel]; if (it && !ksopBusy) kSopBuild(it); return; }
+    const kfm = e.target.closest('[data-kfmt]'); if (kfm) { ksopFmt = kfm.dataset.kfmt; const v = $('kSopT') && $('kSopT').value; detail(); if (v != null && $('kSopT')) $('kSopT').value = v; return; }
+    const kr = e.target.closest('[data-ksoprel]'); if (kr) { if (kr.checked) ksopRel.add(kr.dataset.ksoprel); else ksopRel.delete(kr.dataset.ksoprel); const v = $('kSopT') && $('kSopT').value; detail(); if (v != null && $('kSopT')) $('kSopT').value = v; return; }
     const a = e.target.closest('[data-a]'); if (a) act(a.dataset.a);
   });
   // after a decision, go to the next item in the list, not back to the top
@@ -6629,10 +6704,10 @@ function prioIc(p, cls) {
     const i = BY[ksel]; if (!i) return;
     if (name === 'preview') { preview(i); return; }
     if (name === 'tredit') { mode = 'writetr'; detail(); return; }
-    if (name === 'tren') { klang = 'en'; detail(); return; }
+    if (name === 'tren') { klang = 'en'; try { localStorage.setItem('lojo.readLang', 'en'); } catch (err) {} detail(); return; }
     if (name === 'trok') { const t = (i.tr || {})[klang]; if (!t) return; change(i, { tr: Object.assign({}, i.tr, { [klang]: Object.assign({}, t, { ok: true }) }) }); detail(); toast('Marked as checked'); return; }
     if (name === 'write') eAtt = null;
-    if (name === 'approve') { const nx = nextAfter(i); change(i, { status: 'approved', answer: i.answer || i.draft, at: new Date().toISOString() }); ksel = nx; mode = null; draw(); toast('Approved'); }
+    if (name === 'approve') { const nx = nextAfter(i); change(i, { status: 'approved', answer: i.answer || i.draft, at: new Date().toISOString() }); ksel = nx; mode = null; draw(); toast('Approved'); celebrate(); }
     else if (name === 'undo') { change(i, { status: i.kind === 'human' ? 'human' : 'open', answer: i.kind === 'approved' ? i.answer : undefined, at: undefined }); ksel = null; mode = null; draw(); toast('Moved back'); }
     else if (name === 'bringback') { const lq = questionOf(i), nx = nextAfter(i); change(i, { status: 'open', outNote: undefined }); if (lq) qset(lq, { state: 'Draft in review', outNote: undefined }); ksel = nx; mode = null; draw();
       toastUndo('Brought back to To review', () => { change(i, { status: 'out' }); if (lq) qset(lq, { state: 'Left out' }); ksel = i.id; draw(); toast('Undone'); }); }
@@ -6643,7 +6718,7 @@ function prioIc(p, cls) {
       setTimeout(() => { change(i, { redrafting: false, redrafted: true }); if (ksel === i.id) detail(); toast('New draft ready. Check it before you approve.'); }, 1800);
     }
     else if (name === 'write') { mode = 'write'; detail(); const t = $('kAns'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
-    else if (name === 'sop') { mode = 'sop'; ksopTab = null; detail(); const f = root.querySelector('.ksoppop [aria-selected="true"]'); if (f) f.focus(); }
+    else if (name === 'sop') { mode = 'sop'; ksopTab = null; ksopFmt = null; ksopRel = null; ksopBusy = false; ksopStage = 0; detail(); const f = root.querySelector('.ksoppop [aria-selected="true"]'); if (f) f.focus(); }
     else if (name === 'leave') { mode = 'leave'; detail(); $('kLeaveWhy').focus(); }
     else if (name === 'savedraft') {
       const t = $('kAns'), v = t ? t.value.trim() : '';
@@ -6816,7 +6891,7 @@ function prioIc(p, cls) {
       if (i.status === 'approved') { change(i, { answer: v, edited: true }); mode = null; draw(); toast('Updated. The new answer is live in Ask lojo.'); return; }
       const nx = nextAfter(i);
       change(i, { status: 'approved', answer: v, edited: !!i.draft && v !== i.draft.trim(), at: new Date().toISOString() });
-      mode = null; ksel = i.status === 'approved' && ktab !== 'approved' ? nx : null; draw(); toast('Answer saved and approved');
+      mode = null; ksel = i.status === 'approved' && ktab !== 'approved' ? nx : null; draw(); toast('Answer saved and approved'); if (i.status === 'approved') celebrate();
     } else if (e.target.id === 'kSop') {
       const name = (($('kSopSel') && $('kSopSel').value) || $('kSopNew').value).trim();
       if (!name) { $('kSopNew').hidden = false; $('kSopNew').focus(); return; }
@@ -8024,7 +8099,7 @@ document.addEventListener('keydown', (e) => {
   // every bulk change can be undone from its toast for a few seconds
   const undoable = (a, l, msg) => { const snap = a.snapshot ? a.snapshot(l) : null; return () => { if (!snap) return false; toastUndo(msg, () => { a.restore(snap); toast('Undone'); }); return true; }; };
   function approve() { const a = api(), list2 = ids(); if (!list2.length) return; const done = undoable(a, list2, fmtN(list2.length) + ' answer' + (list2.length === 1 ? '' : 's') + ' approved · live in Ask lojo');
-    clear(); a.approve(list2); done() || toast(fmtN(list2.length) + ' answer' + (list2.length === 1 ? '' : 's') + ' approved · live in Ask lojo'); }
+    clear(); a.approve(list2); celebrate(list2.length); done() || toast(fmtN(list2.length) + ' answer' + (list2.length === 1 ? '' : 's') + ' approved · live in Ask lojo'); }
   document.addEventListener('click', (e) => {
     const c = e.target.closest('.list .items .bk'); if (c) { e.preventDefault(); e.stopPropagation(); toggle(c.closest('.item').dataset.id); return; }
     if (!e.target.closest('.bkbar')) { if (menu && !e.target.closest('.list .items')) { menu = null; bar(); } return; }
@@ -8510,7 +8585,7 @@ function act(a) {
   const r = DRAFTS.find(x => x.id === sel); if (!r) return;
   const d = ST.decisions[r.id] = ST.decisions[r.id] || { status: 'pending' };
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
-  if (a === 'approve') { d.status = 'approved'; d.at = today; d.ts = Date.now(); toast('Approved'); mode = 'view'; save(); next(); }
+  if (a === 'approve') { d.status = 'approved'; d.at = today; d.ts = Date.now(); toast('Approved'); celebrate(); mode = 'view'; save(); next(); }
   if (a === 'redraft') {   // resubmit to lojo for drafting
     if (d.redrafting) return; d.redrafting = true; save(); renderDetail(); toast('Sent back to lojo to draft again');
     setTimeout(() => { d.redrafting = false; if (r.redraft) d.redrafted = true; save(); if (sel === r.id) renderDetail(); toast('New draft ready. Check it before you approve.'); }, 1800);
@@ -8552,7 +8627,7 @@ function act(a) {
   if (a === 'save') {
     const v = $('editBox').value.trim(); if (!v) return;
     d.edited = v !== answerOf(r) || d.edited; d.answer = v; d.status = 'approved'; d.at = today; d.refs = refs.slice(); mode = 'view';
-    toast(d.own ? 'Your answer is approved' : 'Edited and approved'); save(); next();
+    toast(d.own ? 'Your answer is approved' : 'Edited and approved'); celebrate(); save(); next();
   }
   if (a === 'confirm') {
     const reason = $('why').value + ($('note').value.trim() ? ': ' + $('note').value.trim() : '');
@@ -8576,7 +8651,7 @@ $('detail').addEventListener('click', (e) => {
     const id = fsel, act2 = fa.dataset.fa; ST.draftFailed = ST.draftFailed || {};
     if (act2 === 'write') { fwrite = true; renderDetail(); }
     if (act2 === 'cancel') { fwrite = false; renderDetail(); }
-    if (act2 === 'save') { const v = $('fBox').value.trim(); if (!v) { $('fBox').focus(); return; } ST.answered = ST.answered || {}; ST.answered[id] = v; delete ST.draftFailed[id]; fwrite = false; fsel = null; save(); toast('Your answer is approved'); render(); }
+    if (act2 === 'save') { const v = $('fBox').value.trim(); if (!v) { $('fBox').focus(); return; } ST.answered = ST.answered || {}; ST.answered[id] = v; delete ST.draftFailed[id]; fwrite = false; fsel = null; save(); toast('Your answer is approved'); celebrate(); render(); }
     if (act2 === 'leave') { delete ST.draftFailed[id]; ST.matters = ST.matters || {}; ST.matters[id] = false; fsel = null; save(); toast('Dismissed. It won’t be drafted.'); render(); }
     if (act2 === 'retry') {
       ST.draftFailed[id] = 'retrying'; save(); render();
@@ -8595,7 +8670,7 @@ $('detail').addEventListener('click', (e) => {
     if (k2 === 'write') { owrite = true; renderDetail(); }
     if (k2 === 'cancel') { owrite = false; renderDetail(); }
     if (k2 === 'upload') location.href = 'sources.html?src=upload';
-    if (k2 === 'save') { const v = $('oBox').value.trim(); if (!v) { $('oBox').focus(); return; } ST.answered = ST.answered || {}; ST.answered[osel] = v; owrite = false; osel = null; save(); toast('Your answer is approved'); render(); }
+    if (k2 === 'save') { const v = $('oBox').value.trim(); if (!v) { $('oBox').focus(); return; } ST.answered = ST.answered || {}; ST.answered[osel] = v; owrite = false; osel = null; save(); toast('Your answer is approved'); celebrate(); render(); }
     if (k2 === 'leave') { ST.matters[osel] = false; owrite = false; osel = null; save(); toast('Left out. It won’t be answered.'); render(); }
     return;
   }
@@ -14594,7 +14669,7 @@ $('starts').addEventListener('click', () => snewOpen(false));
 $('sopEmpty').addEventListener('click', (e) => { const b = e.target.closest('[data-empty-start]'); if (b) ({ ask: askLojo, ext: openExt })[b.dataset.emptyStart](); });
 updImpHint();
 view = P.get('id');
-if (view && P.get('new')) { const s = sopById(view); history.replaceState({ id: view }, '', 'sops.html?id=' + view); if (s) drafting(s, 'Drafting ' + s.title + ' from ' + linkedAnswers(s).length + ' related answers'); else render(); }
+if (view && P.get('new')) { const s = sopById(view); history.replaceState({ id: view }, '', 'sops.html?id=' + view); if (s) drafting(s, 'Drafting ' + s.title + ' from ' + (s.nAns || linkedAnswers(s).length) + ' related answers'); else render(); }
 else render();
 """)
 

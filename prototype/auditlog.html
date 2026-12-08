@@ -488,6 +488,8 @@
   }
   .spin{display:inline-block;flex:none;width:14px;height:14px;border:0!important;border-radius:0;background:var(--color-bg-brand,#C63C54);vertical-align:-2px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.57 90.71 90.71'%3E%3Cpath fill-rule='evenodd' d='M82.71,23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36,0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5,1.09-2.73.13-8.58-6.54-19.89-2.45-22.07,7.63-.27,1.23-1.09,1.64-2.72,1.5-7.36-.27-13.63,6.68-11.31,14.17.81,2.59.41,3.14-1.77,4.77-7.77,6.54-5.73,16.22,3.67,21.12,2.05.95,2.32.82,2.87,3.41,1.49,7.63,9.4,16.08,15.53,16.35,3.27.27,5.31-2.05,7.36-5.32,3.54-5.58,8.58-7.35,13.62-4.49,8.04,4.77,14.58,1.63,16.49-5.45.27-1.37.54-1.5,1.63-.82,7.22,5.18,15.67.41,16.76-7.77.27-2.59-.68-3.95,1.5-5.31,8.31-4.91,8.72-12.94.82-18.39C83.26,24.77,82.58,24.5,82.71,23.68ZM65.47,37.78c-.06-1.26,1-2.28,1.81-2.52s2.36.26,2.75,1.66c1.08,5.03-2.17,10.03-7.13,11.79-4.56,1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92,1.06-2.75,1.44-2.94s1.57-.79,2.84,1.18c1.53,2.74,4.44,3.88,7.24,2.92C63.94,43.19,65.56,40.62,65.47,37.78Z'/%3E%3C/svg%3E") center/contain no-repeat;transform-origin:50% 100%;animation:lojoBounce .9s cubic-bezier(.4,0,.6,1) infinite}
   @keyframes lojoBounce{0%,100%{transform:translateY(0) scale(1.08,.9)}12%{transform:translateY(0) scale(1)}50%{transform:translateY(-38%) scale(.96,1.04)}88%{transform:translateY(0) scale(1)}}
+  @keyframes cheer{0%{transform:scale(1)}30%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(142,123,224,.18)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(142,123,224,0)}}
+  .is-cheer{animation:cheer .8s cubic-bezier(.3,1.6,.5,1);position:relative;z-index:2}
   @keyframes spin{to{transform:rotate(360deg)}}
   /* page loader: on every load (refresh) and while switching workspace */
   .pgload{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .3s ease}
@@ -2329,6 +2331,49 @@ const $ = (id) => document.getElementById(id);
 // same name, same colour, on every page
 const tone = (n) => 'avt' + ([...String(n || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 4 + 1);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// a small celebration when an answer is approved: confetti from the Approve button (or the bottom of the screen)
+let CELEB_AT = null;
+document.addEventListener('pointerdown', (e) => { const b = e.target.closest && e.target.closest('[data-a="approve"],[data-a="save"],[data-bulk="approve"],.btn--approve'); if (b) { const r = b.getBoundingClientRect(); CELEB_AT = [r.left + r.width / 2, r.top + r.height / 2, Date.now(), celebBox()]; } }, true);
+// the answer being approved: the particles rise out of it
+function celebBox() { const a = [...document.querySelectorAll('.kstick .answer, .detail .answer, #editBox, .kedit__box')].find(e => e.offsetParent && e.getBoundingClientRect().height > 20);
+  if (!a) return null; const r = a.getBoundingClientRect(), kids = (() => { const out = [], w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (!n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); out.push(...[...rg.getClientRects()].filter(k => k.height && k.width)); } return out; })();
+  const l = kids.length ? Math.min(...kids.map(k => k.left)) : r.left, rt = kids.length ? Math.max(...kids.map(k => k.right)) : r.right, b = kids.length ? Math.max(...kids.map(k => k.bottom)) : r.bottom;
+  return { l, t: r.top, w: rt - l, h: Math.max(20, Math.min(b, innerHeight - 20) - r.top) }; }
+// the burst leaves the Approve button and lands on the Approved tab, which then pulses
+function celebTarget() {
+  const els = [...document.querySelectorAll('[role="tab"], .tab, .ktab, .srctab')].filter(e => e.offsetParent && !e.closest('.toast, [role="status"], [role="alert"]') && /^\s*Approved(?![a-z])/.test(e.textContent) && e.getBoundingClientRect().top < innerHeight / 2)
+    .sort((x, y) => x.getBoundingClientRect().top - y.getBoundingClientRect().top);
+  const t = els[0]; if (!t) return null; const r = t.getBoundingClientRect(); return { el: t, x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+function celebrate(n) {
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const T = celebTarget(); if (T) { T.el.classList.add('is-cheer'); setTimeout(() => T.el.classList.remove('is-cheer'), 900); } return; } } catch (e) {}
+  const fresh = CELEB_AT && Date.now() - CELEB_AT[2] < 4000, x0 = fresh ? CELEB_AT[0] : innerWidth / 2, y0 = fresh ? CELEB_AT[1] : innerHeight - 80;
+  const B = (fresh && CELEB_AT[3]) || celebBox(); CELEB_AT = null;
+  const T = celebTarget() || { x: x0, y: y0 - 300 };
+  const c = document.createElement('canvas'); c.className = 'celebrate'; c.setAttribute('aria-hidden', 'true');
+  const dpr = devicePixelRatio || 1; c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+  c.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999';
+  document.body.appendChild(c); const g = c.getContext('2d'); g.scale(dpr, dpr);
+  const COL = ['#8E7BE0', '#5B9BF0', '#6CCB7A', '#F5C451', '#F08DB8', '#B49BEA'], N = Math.min(140, 70 + (n || 1) * 6);
+  const ps = Array.from({ length: N }, (_, k) => { const a = Math.random() * 6.283, v = 3 + Math.random() * 9;
+    // from the top of the answer, the dots rise straight up to the Approved tab
+    const sx = B ? B.l + Math.random() * Math.min(B.w, 700) : x0, sy = B ? B.t - 70 + Math.random() * Math.min(90, B.h) : y0;
+    const ta = Math.atan2(T.y - sy, T.x - sx) + (Math.random() - .5) * .9, tv = 5 + Math.random() * 7;
+    return { x: sx, y: sy, px: sx, py: sy, vx: B ? Math.cos(ta) * tv : Math.cos(a) * v, vy: B ? Math.sin(ta) * tv : Math.sin(a) * v - 2, s: 1.5 + Math.random() * 3.2, c: COL[k % COL.length], d: 18 + Math.random() * 26, done: false, a: 1 }; });
+  const t0 = performance.now(); let landed = false;
+  (function f(t) {
+    const el = t - t0; g.clearRect(0, 0, innerWidth, innerHeight); let live = 0;
+    ps.forEach((p) => { if (p.a <= 0) return; live++;
+      p.px = p.x; p.py = p.y;
+      if (el > (B ? 40 : 260)) { const dx = T.x - p.x, dy = T.y - p.y, dist = Math.hypot(dx, dy) || 1, pull = Math.min(1.6, .12 + (el - (B ? 40 : 260)) / 420);
+        p.vx += dx / dist * pull; p.vy += dy / dist * pull; p.vx *= .9; p.vy *= .9; if (dist < p.d) p.done = true; }
+      else { p.vx *= .94; p.vy *= .94; }
+      p.x += p.vx; p.y += p.vy; if (p.done) p.a -= .12;
+      g.globalAlpha = Math.max(0, p.a) * .9; g.strokeStyle = p.c; g.lineCap = 'round'; g.lineWidth = p.s * 2;
+      g.beginPath(); g.moveTo(p.px - p.vx * .8, p.py - p.vy * .8); g.lineTo(p.x, p.y); g.stroke(); });
+    if (!landed && ps.filter(p => p.done).length > N * .5 && T.el) { landed = true; T.el.classList.add('is-cheer'); setTimeout(() => T.el.classList.remove('is-cheer'), 900); }
+    if (live && el < 2600) requestAnimationFrame(f); else { c.remove(); if (!landed && T.el) { T.el.classList.add('is-cheer'); setTimeout(() => T.el.classList.remove('is-cheer'), 900); } } })(t0);
+}
 function toast(msg) {
   const t = $('toast');
   t.classList.remove('is-err');
