@@ -1,0 +1,23 @@
+{
+  "name": "lojo-design-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "tokens": "python3 tools/design-system/build_storybook.py design-system.config.json .",
+    "site": "python3 tools/design-system/build.py design-system.config.json site",
+    "icons": "node tools/design-system/export-icons.mjs src/tokens/figma-variables.json src/tokens/icons"
+  },
+  "devDependencies": {
+    "storybook": "^11.0.3",
+    "@storybook/html-vite": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/addon-a11y": "^11.0.3",
+    "vite": "^7.0.0"
+  },
+  "dependencies": {
+    "lucide": "^1.89.0"
+  }
+}

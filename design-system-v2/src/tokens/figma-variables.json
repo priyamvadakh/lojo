@@ -1,0 +1,1809 @@
+{
+  "system": {
+    "name": "lojo Design System",
+    "version": "1.0.0",
+    "prefix": "lojo",
+    "rtl": true,
+    "style_preset": "pill"
+  },
+  "collections": [
+    {
+      "name": "Primitives",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "primary/50",
+          "type": "COLOR",
+          "value": "#FFF4F4",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "primary/100",
+          "type": "COLOR",
+          "value": "#FEE6E7",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "primary/200",
+          "type": "COLOR",
+          "value": "#FECCCF",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "primary/300",
+          "type": "COLOR",
+          "value": "#FCA8AE",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "primary/400",
+          "type": "COLOR",
+          "value": "#F07885",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "primary/500",
+          "type": "COLOR",
+          "value": "#DC5166",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "primary/600",
+          "type": "COLOR",
+          "value": "#C63C54",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "primary/700",
+          "type": "COLOR",
+          "value": "#9B1E39",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "primary/800",
+          "type": "COLOR",
+          "value": "#7D122B",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "primary/900",
+          "type": "COLOR",
+          "value": "#5F071E",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "primary/950",
+          "type": "COLOR",
+          "value": "#40000F",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "secondary/50",
+          "type": "COLOR",
+          "value": "#F1F9F5",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "secondary/100",
+          "type": "COLOR",
+          "value": "#E1F1EA",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "secondary/200",
+          "type": "COLOR",
+          "value": "#C5E3D5",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "secondary/300",
+          "type": "COLOR",
+          "value": "#9ECFBA",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "secondary/400",
+          "type": "COLOR",
+          "value": "#6EB498",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "secondary/500",
+          "type": "COLOR",
+          "value": "#459A7B",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "secondary/600",
+          "type": "COLOR",
+          "value": "#1E7A5C",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "secondary/700",
+          "type": "COLOR",
+          "value": "#0F664B",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "secondary/800",
+          "type": "COLOR",
+          "value": "#05503A",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "secondary/900",
+          "type": "COLOR",
+          "value": "#003C2A",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "secondary/950",
+          "type": "COLOR",
+          "value": "#002519",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "success/50",
+          "type": "COLOR",
+          "value": "#F1F9F5",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "success/100",
+          "type": "COLOR",
+          "value": "#E1F1EA",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "success/200",
+          "type": "COLOR",
+          "value": "#C5E3D5",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "success/300",
+          "type": "COLOR",
+          "value": "#9ECFBA",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "success/400",
+          "type": "COLOR",
+          "value": "#6EB498",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "success/500",
+          "type": "COLOR",
+          "value": "#459A7B",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "success/600",
+          "type": "COLOR",
+          "value": "#1E7A5C",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "success/700",
+          "type": "COLOR",
+          "value": "#0F664B",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "success/800",
+          "type": "COLOR",
+          "value": "#05503A",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "success/900",
+          "type": "COLOR",
+          "value": "#003C2A",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "success/950",
+          "type": "COLOR",
+          "value": "#002519",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "warning/50",
+          "type": "COLOR",
+          "value": "#FCF6ED",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "warning/100",
+          "type": "COLOR",
+          "value": "#F8EBD9",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "warning/200",
+          "type": "COLOR",
+          "value": "#EFD7B4",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "warning/300",
+          "type": "COLOR",
+          "value": "#E3BB82",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "warning/400",
+          "type": "COLOR",
+          "value": "#D99A2B",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "warning/500",
+          "type": "COLOR",
+          "value": "#B47B04",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "warning/600",
+          "type": "COLOR",
+          "value": "#926300",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "warning/700",
+          "type": "COLOR",
+          "value": "#734F0D",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "warning/800",
+          "type": "COLOR",
+          "value": "#5B3D05",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "warning/900",
+          "type": "COLOR",
+          "value": "#442C00",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "warning/950",
+          "type": "COLOR",
+          "value": "#2B1A00",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "error/50",
+          "type": "COLOR",
+          "value": "#FFF4F3",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "error/100",
+          "type": "COLOR",
+          "value": "#FEE6E4",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "error/200",
+          "type": "COLOR",
+          "value": "#FDCEC9",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "error/300",
+          "type": "COLOR",
+          "value": "#FEA8A2",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "error/400",
+          "type": "COLOR",
+          "value": "#EE7D77",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "error/500",
+          "type": "COLOR",
+          "value": "#D95755",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "error/600",
+          "type": "COLOR",
+          "value": "#C64545",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "error/700",
+          "type": "COLOR",
+          "value": "#992529",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "error/800",
+          "type": "COLOR",
+          "value": "#7B191E",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "error/900",
+          "type": "COLOR",
+          "value": "#5E0E13",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "error/950",
+          "type": "COLOR",
+          "value": "#3F0207",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "info/50",
+          "type": "COLOR",
+          "value": "#F2F7FE",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "info/100",
+          "type": "COLOR",
+          "value": "#E3EEFB",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "info/200",
+          "type": "COLOR",
+          "value": "#C9DDF4",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "info/300",
+          "type": "COLOR",
+          "value": "#A6C6EB",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "info/400",
+          "type": "COLOR",
+          "value": "#7CA7D8",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "info/500",
+          "type": "COLOR",
+          "value": "#598BC4",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "info/600",
+          "type": "COLOR",
+          "value": "#3E6FA6",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "info/700",
+          "type": "COLOR",
+          "value": "#2D5989",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "info/800",
+          "type": "COLOR",
+          "value": "#20456E",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "info/900",
+          "type": "COLOR",
+          "value": "#153354",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "info/950",
+          "type": "COLOR",
+          "value": "#081F38",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "neutral/50",
+          "type": "COLOR",
+          "value": "#F8F6F5",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "neutral/100",
+          "type": "COLOR",
+          "value": "#EFECEA",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "neutral/200",
+          "type": "COLOR",
+          "value": "#DFD9D6",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "neutral/300",
+          "type": "COLOR",
+          "value": "#C9C0BB",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "neutral/400",
+          "type": "COLOR",
+          "value": "#ACA09A",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "neutral/500",
+          "type": "COLOR",
+          "value": "#92857D",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "neutral/600",
+          "type": "COLOR",
+          "value": "#776A63",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "neutral/700",
+          "type": "COLOR",
+          "value": "#5F544E",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "neutral/800",
+          "type": "COLOR",
+          "value": "#4B423C",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "neutral/900",
+          "type": "COLOR",
+          "value": "#37302B",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        },
+        {
+          "name": "neutral/950",
+          "type": "COLOR",
+          "value": "#241A14",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Semantic",
+      "modes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "color/primary",
+          "type": "COLOR",
+          "alias": "Primitives/primary/600"
+        },
+        {
+          "name": "color/on-primary",
+          "type": "COLOR",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "color/secondary",
+          "type": "COLOR",
+          "alias": "Primitives/secondary/600"
+        },
+        {
+          "name": "color/on-secondary",
+          "type": "COLOR",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "color/surface",
+          "type": "COLOR",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "color/surface-muted",
+          "type": "COLOR",
+          "alias": "Primitives/neutral/50"
+        },
+        {
+          "name": "color/text",
+          "type": "COLOR",
+          "alias": "Primitives/neutral/950"
+        },
+        {
+          "name": "color/text-muted",
+          "type": "COLOR",
+          "alias": "Primitives/neutral/700"
+        },
+        {
+          "name": "color/border",
+          "type": "COLOR",
+          "alias": "Primitives/neutral/200"
+        },
+        {
+          "name": "color/border-strong",
+          "type": "COLOR",
+          "alias": "Primitives/neutral/400"
+        },
+        {
+          "name": "color/link",
+          "type": "COLOR",
+          "alias": "Primitives/primary/700"
+        },
+        {
+          "name": "color/focus",
+          "type": "COLOR",
+          "alias": "Primitives/primary/400"
+        },
+        {
+          "name": "color/success",
+          "type": "COLOR",
+          "alias": "Primitives/success/600"
+        },
+        {
+          "name": "color/success-bg",
+          "type": "COLOR",
+          "alias": "Primitives/success/50"
+        },
+        {
+          "name": "color/warning",
+          "type": "COLOR",
+          "alias": "Primitives/warning/600"
+        },
+        {
+          "name": "color/warning-bg",
+          "type": "COLOR",
+          "alias": "Primitives/warning/50"
+        },
+        {
+          "name": "color/error",
+          "type": "COLOR",
+          "alias": "Primitives/error/600"
+        },
+        {
+          "name": "color/error-bg",
+          "type": "COLOR",
+          "alias": "Primitives/error/50"
+        },
+        {
+          "name": "color/info",
+          "type": "COLOR",
+          "alias": "Primitives/info/600"
+        },
+        {
+          "name": "color/info-bg",
+          "type": "COLOR",
+          "alias": "Primitives/info/50"
+        }
+      ]
+    },
+    {
+      "name": "Spacing",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "space/0",
+          "type": "FLOAT",
+          "value": 0,
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        },
+        {
+          "name": "space/1",
+          "type": "FLOAT",
+          "value": 4,
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        },
+        {
+          "name": "space/2",
+          "type": "FLOAT",
+          "value": 8,
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        },
+        {
+          "name": "space/3",
+          "type": "FLOAT",
+          "value": 12,
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        },
+        {
+          "name": "space/4",
+          "type": "FLOAT",
+          "value": 16,
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        },
+        {
+          "name": "space/5",
+          "type": "FLOAT",
+          "value": 20,
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        },
+        {
+          "name": "space/6",
+          "type": "FLOAT",
+          "value": 24,
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        },
+        {
+          "name": "space/8",
+          "type": "FLOAT",
+          "value": 32,
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        },
+        {
+          "name": "space/10",
+          "type": "FLOAT",
+          "value": 40,
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        },
+        {
+          "name": "space/12",
+          "type": "FLOAT",
+          "value": 48,
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        },
+        {
+          "name": "space/16",
+          "type": "FLOAT",
+          "value": 64,
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        },
+        {
+          "name": "space/20",
+          "type": "FLOAT",
+          "value": 80,
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        },
+        {
+          "name": "space/24",
+          "type": "FLOAT",
+          "value": 96,
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Radius",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "radius/sm",
+          "type": "FLOAT",
+          "value": 6,
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/md",
+          "type": "FLOAT",
+          "value": 12,
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/lg",
+          "type": "FLOAT",
+          "value": 18,
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/xl",
+          "type": "FLOAT",
+          "value": 24,
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/full",
+          "type": "FLOAT",
+          "value": 999,
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Typography",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "font/heading",
+          "type": "STRING",
+          "value": "Outfit",
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        },
+        {
+          "name": "font/body",
+          "type": "STRING",
+          "value": "Geist",
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        },
+        {
+          "name": "font/body_fallback",
+          "type": "STRING",
+          "value": "Inter",
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        },
+        {
+          "name": "font/mono",
+          "type": "STRING",
+          "value": "Geist Mono",
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        },
+        {
+          "name": "font/arabic",
+          "type": "STRING",
+          "value": "Noto Kufi Arabic",
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        },
+        {
+          "name": "size/xs",
+          "type": "FLOAT",
+          "value": 12.0,
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        {
+          "name": "size/sm",
+          "type": "FLOAT",
+          "value": 14.0,
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        {
+          "name": "size/base",
+          "type": "FLOAT",
+          "value": 16,
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        {
+          "name": "size/lg",
+          "type": "FLOAT",
+          "value": 18.0,
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        {
+          "name": "size/xl",
+          "type": "FLOAT",
+          "value": 20.0,
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        {
+          "name": "size/2xl",
+          "type": "FLOAT",
+          "value": 24.0,
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        {
+          "name": "size/3xl",
+          "type": "FLOAT",
+          "value": 30.0,
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        {
+          "name": "size/4xl",
+          "type": "FLOAT",
+          "value": 36.0,
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        {
+          "name": "size/5xl",
+          "type": "FLOAT",
+          "value": 48,
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        {
+          "name": "size/6xl",
+          "type": "FLOAT",
+          "value": 60.0,
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Components",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "button/radius",
+          "type": "FLOAT",
+          "value": 999
+        },
+        {
+          "name": "button/padding-x",
+          "type": "FLOAT",
+          "value": 25.6
+        },
+        {
+          "name": "button/padding-y",
+          "type": "FLOAT",
+          "value": 15.2
+        },
+        {
+          "name": "button/font-weight",
+          "type": "FLOAT",
+          "value": 600.0
+        },
+        {
+          "name": "control/height",
+          "type": "FLOAT",
+          "value": 52.0
+        },
+        {
+          "name": "control/radius",
+          "type": "FLOAT",
+          "alias": "Radius/radius/lg"
+        },
+        {
+          "name": "control/border-width",
+          "type": "FLOAT",
+          "value": 1.0
+        },
+        {
+          "name": "card/radius",
+          "type": "FLOAT",
+          "alias": "Radius/radius/xl"
+        },
+        {
+          "name": "card/padding",
+          "type": "FLOAT",
+          "value": 32.0
+        },
+        {
+          "name": "badge/radius",
+          "type": "FLOAT",
+          "value": 999
+        },
+        {
+          "name": "icon/size",
+          "type": "FLOAT",
+          "value": 20.0
+        },
+        {
+          "name": "icon/stroke",
+          "type": "FLOAT",
+          "value": 2.0
+        }
+      ]
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "Display",
+      "fontFamily": "Outfit",
+      "fontWeight": 700,
+      "fontSize": 48,
+      "lineHeightPercent": 110
+    },
+    {
+      "name": "Heading/H1",
+      "fontFamily": "Outfit",
+      "fontWeight": 700,
+      "fontSize": 36,
+      "lineHeightPercent": 120
+    },
+    {
+      "name": "Heading/H2",
+      "fontFamily": "Outfit",
+      "fontWeight": 700,
+      "fontSize": 24,
+      "lineHeightPercent": 125
+    },
+    {
+      "name": "Heading/H3",
+      "fontFamily": "Outfit",
+      "fontWeight": 600,
+      "fontSize": 20,
+      "lineHeightPercent": 130
+    },
+    {
+      "name": "Heading/H4",
+      "fontFamily": "Outfit",
+      "fontWeight": 600,
+      "fontSize": 18,
+      "lineHeightPercent": 135
+    },
+    {
+      "name": "Body/Large",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 18,
+      "lineHeightPercent": 160
+    },
+    {
+      "name": "Body/Default",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16,
+      "lineHeightPercent": 160
+    },
+    {
+      "name": "Body/Small",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 14,
+      "lineHeightPercent": 150
+    },
+    {
+      "name": "Label",
+      "fontFamily": "Geist",
+      "fontWeight": 600,
+      "fontSize": 14,
+      "lineHeightPercent": 140
+    },
+    {
+      "name": "Caption",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 12,
+      "lineHeightPercent": 140
+    },
+    {
+      "name": "Code",
+      "fontFamily": "Geist Mono",
+      "fontWeight": 400,
+      "fontSize": 14,
+      "lineHeightPercent": 160
+    }
+  ],
+  "effectStyles": [
+    {
+      "name": "Shadow/sm",
+      "shadows": [
+        {
+          "y": 1,
+          "blur": 2,
+          "color": "#1018280F"
+        },
+        {
+          "y": 1,
+          "blur": 3,
+          "color": "#10182814"
+        }
+      ]
+    },
+    {
+      "name": "Shadow/md",
+      "shadows": [
+        {
+          "y": 4,
+          "blur": 8,
+          "spread": -2,
+          "color": "#10182814"
+        },
+        {
+          "y": 2,
+          "blur": 4,
+          "spread": -2,
+          "color": "#1018280D"
+        }
+      ]
+    },
+    {
+      "name": "Shadow/lg",
+      "shadows": [
+        {
+          "y": 12,
+          "blur": 24,
+          "spread": -4,
+          "color": "#1018281F"
+        },
+        {
+          "y": 4,
+          "blur": 8,
+          "spread": -4,
+          "color": "#1018280F"
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "name": "Icon",
+      "variants": {
+        "size": [
+          "16",
+          "20",
+          "24",
+          "32"
+        ]
+      },
+      "binds": [
+        "icon/size",
+        "icon/stroke"
+      ]
+    },
+    {
+      "name": "Button",
+      "variants": {
+        "variant": [
+          "primary",
+          "secondary",
+          "outline",
+          "ghost",
+          "neutral",
+          "danger"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "state": [
+          "default",
+          "hover",
+          "focus",
+          "disabled",
+          "loading"
+        ],
+        "icon": [
+          "none",
+          "leading",
+          "trailing",
+          "only"
+        ]
+      },
+      "binds": [
+        "color/primary",
+        "color/on-primary",
+        "button/radius",
+        "control/height",
+        "button/padding-x"
+      ]
+    },
+    {
+      "name": "Badge",
+      "variants": {
+        "tone": [
+          "primary",
+          "secondary",
+          "success",
+          "warning",
+          "error",
+          "neutral",
+          "solid"
+        ]
+      },
+      "binds": [
+        "badge/radius"
+      ]
+    },
+    {
+      "name": "Input",
+      "variants": {
+        "state": [
+          "default",
+          "hover",
+          "focus",
+          "error",
+          "disabled"
+        ],
+        "prefix": [
+          "none",
+          "text"
+        ]
+      },
+      "binds": [
+        "control/height",
+        "control/radius",
+        "color/border-strong",
+        "color/focus"
+      ]
+    },
+    {
+      "name": "Select",
+      "variants": {
+        "state": [
+          "default",
+          "focus",
+          "disabled"
+        ]
+      },
+      "binds": [
+        "control/height",
+        "control/radius"
+      ]
+    },
+    {
+      "name": "Textarea",
+      "variants": {
+        "state": [
+          "default",
+          "focus",
+          "error"
+        ]
+      },
+      "binds": [
+        "control/radius"
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "variants": {
+        "checked": [
+          "false",
+          "true"
+        ],
+        "state": [
+          "default",
+          "disabled"
+        ]
+      },
+      "binds": [
+        "color/primary"
+      ]
+    },
+    {
+      "name": "Radio",
+      "variants": {
+        "checked": [
+          "false",
+          "true"
+        ],
+        "state": [
+          "default",
+          "disabled"
+        ]
+      },
+      "binds": [
+        "color/primary"
+      ]
+    },
+    {
+      "name": "Toggle",
+      "variants": {
+        "on": [
+          "false",
+          "true"
+        ]
+      },
+      "binds": [
+        "color/primary"
+      ]
+    },
+    {
+      "name": "Form field",
+      "variants": {
+        "state": [
+          "default",
+          "error"
+        ],
+        "hint": [
+          "false",
+          "true"
+        ]
+      },
+      "binds": [
+        "color/text",
+        "color/error"
+      ]
+    },
+    {
+      "name": "Avatar",
+      "variants": {
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "shape": [
+          "circle",
+          "square"
+        ]
+      },
+      "binds": []
+    },
+    {
+      "name": "Callout",
+      "variants": {
+        "tone": [
+          "info",
+          "success",
+          "warning",
+          "error"
+        ]
+      },
+      "binds": [
+        "color/info-bg",
+        "color/success-bg"
+      ]
+    },
+    {
+      "name": "Card",
+      "variants": {
+        "variant": [
+          "default",
+          "filled",
+          "media"
+        ]
+      },
+      "binds": [
+        "card/radius",
+        "card/padding"
+      ]
+    },
+    {
+      "name": "Tabs",
+      "variants": {
+        "style": [
+          "underline",
+          "pills"
+        ]
+      },
+      "binds": [
+        "color/primary"
+      ]
+    },
+    {
+      "name": "Breadcrumbs",
+      "variants": {},
+      "binds": [
+        "color/link"
+      ]
+    },
+    {
+      "name": "Pagination",
+      "variants": {},
+      "binds": [
+        "color/primary"
+      ]
+    },
+    {
+      "name": "Progress",
+      "variants": {
+        "type": [
+          "bar",
+          "steps"
+        ]
+      },
+      "binds": [
+        "color/primary"
+      ]
+    },
+    {
+      "name": "Tooltip",
+      "variants": {},
+      "binds": []
+    },
+    {
+      "name": "Toast",
+      "variants": {
+        "tone": [
+          "default",
+          "success"
+        ]
+      },
+      "binds": []
+    },
+    {
+      "name": "Modal",
+      "variants": {},
+      "binds": [
+        "radius/lg"
+      ]
+    },
+    {
+      "name": "Drawer",
+      "variants": {},
+      "binds": []
+    },
+    {
+      "name": "Dropdown",
+      "variants": {},
+      "binds": []
+    },
+    {
+      "name": "Accordion",
+      "variants": {
+        "open": [
+          "false",
+          "true"
+        ]
+      },
+      "binds": []
+    },
+    {
+      "name": "App bar",
+      "variants": {},
+      "binds": [
+        "color/surface",
+        "color/border"
+      ]
+    },
+    {
+      "name": "Side navigation",
+      "variants": {
+        "state": [
+          "expanded",
+          "collapsed"
+        ]
+      },
+      "binds": [
+        "color/surface-muted"
+      ]
+    },
+    {
+      "name": "Data table",
+      "variants": {
+        "density": [
+          "default",
+          "compact"
+        ]
+      },
+      "binds": [
+        "color/border"
+      ]
+    },
+    {
+      "name": "Empty state",
+      "variants": {},
+      "binds": []
+    },
+    {
+      "name": "Stat card",
+      "variants": {},
+      "binds": []
+    }
+  ],
+  "icons": {
+    "library": "lucide",
+    "size": 20,
+    "stroke": 2,
+    "names": [
+      "house",
+      "layout-dashboard",
+      "menu",
+      "chevron-left",
+      "chevron-right",
+      "chevron-down",
+      "arrow-left",
+      "arrow-right",
+      "external-link",
+      "ellipsis",
+      "plus",
+      "pencil",
+      "trash-2",
+      "copy",
+      "download",
+      "upload",
+      "share-2",
+      "refresh-cw",
+      "filter",
+      "search",
+      "send",
+      "log-out",
+      "info",
+      "circle-check",
+      "triangle-alert",
+      "circle-x",
+      "circle-help",
+      "clock",
+      "lock",
+      "shield-check",
+      "user",
+      "users",
+      "mail",
+      "phone",
+      "calendar",
+      "file-text",
+      "folder",
+      "image",
+      "credit-card",
+      "map-pin",
+      "globe",
+      "bell",
+      "settings",
+      "chart-column",
+      "message-square",
+      "bookmark",
+      "x",
+      "check",
+      "inbox",
+      "list"
+    ]
+  },
+  "pages": [
+    "Cover",
+    "Foundations",
+    "Icons",
+    "Components",
+    "Patterns",
+    "Blocks"
+  ]
+}

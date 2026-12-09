@@ -1,0 +1,13 @@
+/* Data table */
+.lojo-table-wrap{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:auto;background:var(--surface)}
+.lojo-table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+.lojo-table th{position:sticky;top:0;background:var(--surface-muted);text-align:start;font-weight:600;color:var(--text-muted);padding:.75rem 1rem;border-bottom:1px solid var(--border);white-space:nowrap}
+.lojo-table th button{all:unset;cursor:pointer;display:inline-flex;gap:.35rem;align-items:center}
+.lojo-table th button:focus-visible{outline:3px solid var(--focus-ring)}
+.lojo-table th[aria-sort=ascending] button::after{content:"▲";font-size:.6rem}.lojo-table th[aria-sort=descending] button::after{content:"▼";font-size:.6rem}
+.lojo-table td{padding:.75rem 1rem;border-bottom:1px solid var(--border);color:var(--text)}
+.lojo-table tbody tr:hover{background:var(--primary-50)}
+.lojo-table tr[aria-selected=true]{background:var(--primary-50)}
+.lojo-table .num{text-align:end;font-variant-numeric:tabular-nums}
+.lojo-table--compact td,.lojo-table--compact th{padding:.45rem .75rem}
+.lojo-table-foot{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;font-size:var(--text-sm);color:var(--text-muted)}

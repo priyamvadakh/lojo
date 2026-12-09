@@ -1,0 +1,18 @@
+/* Tabs */
+.lojo-tabs [role=tablist]{display:flex;gap:.25rem;border-bottom:1px solid var(--border);overflow-x:auto}
+.lojo-tabs [role=tab]{background:none;border:none;border-bottom:3px solid transparent;padding:.75rem 1rem;font:500 var(--text-base) var(--font-body);color:var(--text-muted);cursor:pointer;margin-bottom:-1px}
+.lojo-tabs [role=tab][aria-selected=true]{color:var(--primary-700);border-color:var(--color-primary);font-weight:600}
+.lojo-tabs [role=tab]:focus-visible{outline:3px solid var(--focus-ring)}
+.lojo-tabs [role=tabpanel]{padding:1rem 0;color:var(--text-muted)}
+.lojo-tabs--pills [role=tablist]{border:none}.lojo-tabs--pills [role=tab]{border:none;border-radius:var(--radius-full)}.lojo-tabs--pills [role=tab][aria-selected=true]{background:var(--primary-100)}
+
+/* lojo: Inbox pill tabs: dashed outline at rest, grey fill when selected, icon + label + count */
+.lojo-tabs--pills [role=tablist]{gap:8px;flex-wrap:wrap}
+.lojo-tabs--pills [role=tab]{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px dashed var(--neutral-300);border-radius:10px;font:500 .86rem/1 var(--font-body);color:var(--text);margin:0}
+.lojo-tabs--pills [role=tab]:hover{background:var(--neutral-50)}
+.lojo-tabs--pills [role=tab][aria-selected=true]{background:var(--neutral-100);border:1px solid transparent;color:var(--text);font-weight:500}
+.lojo-tabs--pills [role=tab]:focus-visible{outline:2px solid var(--color-primary);outline-offset:1px}
+.lojo-tabs--pills [role=tab][aria-disabled=true]{opacity:.4;cursor:not-allowed}
+.lojo-tabs [role=tab] .lojo-tabs__n{font-size:.78rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.lojo-tabs [role=tab][aria-selected=true] .lojo-tabs__n{color:var(--text)}
+.lojo-tabs:not(.lojo-tabs--pills) [role=tab][aria-selected=true] .lojo-tabs__n{background:var(--color-primary);color:#fff;border-radius:999px;padding:2px 6px}

@@ -1,0 +1,7 @@
+/* Card */
+.lojo-card{display:flex;flex-direction:column;gap:.75rem;background:var(--surface);border:var(--card-border);border-radius:var(--card-radius);padding:var(--card-pad);box-shadow:var(--card-shadow);transition:box-shadow .2s,border-color .2s}
+.lojo-card:hover{box-shadow:var(--card-shadow-hover)}
+.lojo-card h3,.lojo-card h4{margin:0;font-family:var(--font-heading)}
+.lojo-card p{margin:0;color:var(--text-muted)}
+.lojo-card--filled{background:var(--primary-50);border-color:var(--primary-100)}
+.lojo-card--media{padding:0;overflow:hidden}.lojo-card--media .lojo-card__body{padding:1.25rem;display:flex;flex-direction:column;gap:.5rem}

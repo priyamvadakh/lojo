@@ -1,0 +1,12 @@
+/* Badge */
+.lojo-badge{display:inline-flex;align-items:center;gap:.25rem;font:600 var(--text-xs)/1 var(--font-body);padding:.35rem .6rem;border-radius:var(--badge-radius);background:var(--primary-100);color:var(--primary-800)}
+.lojo-badge--secondary{background:var(--secondary-100);color:var(--secondary-900)}
+.lojo-badge--success{background:var(--success-100);color:var(--success-800)}
+.lojo-badge--warning{background:var(--warning-100);color:var(--warning-900)}
+.lojo-badge--error{background:var(--error-100);color:var(--error-800)}
+.lojo-badge--neutral{background:var(--neutral-100);color:var(--neutral-800)}
+.lojo-badge--solid{background:var(--color-primary);color:var(--color-on-primary)}
+
+/* lojo: status badges are small uppercase pills (.badge in the prototype); list-row badges use --row */
+.lojo-badge{height:21px;padding:0 8px;gap:5px;border-radius:999px;font:700 .64rem/1 var(--font-body);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.lojo-badge--row{height:26px;padding:0 10px;border-radius:8px;font-size:.78rem;font-weight:500;letter-spacing:0;text-transform:none;background:var(--neutral-100);color:var(--neutral-700)}

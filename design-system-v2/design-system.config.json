@@ -1,0 +1,135 @@
+{
+  "name": "lojo Design System",
+  "short_name": "lojo",
+  "organization": "lojo",
+  "version": "1.0.0",
+  "tagline": "Tokens, components and patterns for the lojo app: review drafts, close gaps, publish answers.",
+  "class_prefix": "lojo",
+  "colors": {
+    "primary": "#C63C54",
+    "secondary": "#1E7A5C",
+    "neutral": "#241A14",
+    "success": "#1E7A5C",
+    "warning": "#D99A2B",
+    "error": "#C64545",
+    "info": "#3E6FA6"
+  },
+  "fonts": {
+    "heading": "Outfit",
+    "body": "Geist",
+    "body_fallback": "Inter",
+    "mono": "Geist Mono",
+    "load_google_fonts": true
+  },
+  "shape": {
+    "radius": "lg",
+    "base_size": 16
+  },
+  "style": {
+    "preset": "pill"
+  },
+  "rtl": true,
+  "components": {
+    "add": [
+      {
+        "slug": "icon-badge",
+        "name": "Icon badge",
+        "group": "Custom",
+        "summary": "A compact badge for list rows: one icon, sometimes a count. The full text shows in a tooltip.",
+        "anatomy": [
+          "Container",
+          "Icon",
+          "Count (optional)"
+        ],
+        "demos": [
+          [
+            "Types",
+            "<div style=\"display:flex;gap:8px;align-items:center\"><span class=\"PFX-ibadge PFX-ibadge--nosrc\" tabindex=\"0\" role=\"img\" aria-label=\"No source\" title=\"No source answers this yet\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.25 7.38C3.25 5.35 5.03 3.78 7.05 4.03 8.74 4.24 10 5.68 10 7.38v6.75c0 .5 0 .75-.05.96a1.75 1.75 0 0 1-1.24 1.24c-.2.05-.46.05-.96.05-1 0-1.5 0-1.92-.1a3 3 0 0 1-2.48-2.48c-.1-.42-.1-.92-.1-1.92Z\"/><path d=\"M10 7.38c0-1.7 1.26-3.14 2.95-3.35 2.02-.25 3.8 1.32 3.8 3.35v4.5c0 1 0 1.5-.1 1.92a3 3 0 0 1-2.48 2.48c-.42.1-.92.1-1.92.1-.5 0-.75 0-.96-.05a1.75 1.75 0 0 1-1.24-1.24C10 14.88 10 14.63 10 14.13Z\"/><path class=\"xg\" d=\"M3 3l14 14\"/><path class=\"x\" d=\"M3 3l14 14\"/></svg></span><span class=\"PFX-ibadge\" tabindex=\"0\" aria-label=\"Asked 3 times\" title=\"Asked 3 times in Ask lojo and email\"><i data-lucide=\"message-circle\" class=\"PFX-icon\" aria-hidden=\"true\"></i>3×</span><span class=\"PFX-ibadge\" tabindex=\"0\" aria-label=\"1 mention\" title=\"Mentioned in 1 draft\"><i data-lucide=\"quote\" class=\"PFX-icon\" aria-hidden=\"true\"></i>1</span></div>"
+          ]
+        ],
+        "do": [
+          "Give every icon badge an aria-label and a tooltip with the full sentence.",
+          "Use the red No source badge only when nothing answers the question."
+        ],
+        "dont": [
+          "Do not use an icon badge for anything the reader must read to act."
+        ],
+        "a11y": [
+          "Focusable (tabindex=0) so keyboard users get the tooltip.",
+          "The count is part of the aria-label."
+        ],
+        "classes": [
+          "PFX-ibadge",
+          "PFX-ibadge--nosrc"
+        ]
+      },
+      {
+        "slug": "tag",
+        "name": "Tag",
+        "group": "Custom",
+        "summary": "A topic label with a colour dot. Rows show the first tag and +N for the rest.",
+        "anatomy": [
+          "Container",
+          "Colour dot",
+          "Name",
+          "+N (optional)"
+        ],
+        "demos": [
+          [
+            "Colours",
+            "<div style=\"display:flex;gap:8px;flex-wrap:wrap\"><span class=\"PFX-tag\"><i style=\"--tc:#C63C54\"></i>Pricing</span><span class=\"PFX-tag\"><i style=\"--tc:#3E6FA6\"></i>Shipping</span><span class=\"PFX-tag\"><i style=\"--tc:#1E7A5C\"></i>Returns</span><span class=\"PFX-tag\"><i style=\"--tc:#D99A2B\"></i>Warranty<em>+2</em></span></div>"
+          ]
+        ],
+        "do": [
+          "Keep tag names to one or two words."
+        ],
+        "dont": [
+          "Do not use colour alone to tell tags apart: always show the name."
+        ],
+        "a11y": [
+          "The dot is decorative; the name carries the meaning."
+        ],
+        "classes": [
+          "PFX-tag"
+        ]
+      },
+      {
+        "slug": "draft-row",
+        "name": "Draft row",
+        "group": "Custom",
+        "summary": "One question in the Inbox list: reviewer, priority, title, status line and badges.",
+        "anatomy": [
+          "Reviewer avatar",
+          "Priority bars",
+          "Title (one line)",
+          "Status line",
+          "Badges"
+        ],
+        "demos": [
+          [
+            "Types",
+            "<ul class=\"PFX-rows\"><li class=\"PFX-row\"><span class=\"PFX-row__av\">SF</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"High priority\"><i></i><i></i><i></i></span>What is your earliest available delivery date?</b><span class=\"PFX-row__sub\">Drafted a day ago · 3 documents</span></div><span class=\"PFX-tag\"><i style=\"--tc:#C63C54\"></i>Pricing</span></li><li class=\"PFX-row is-new\"><span class=\"PFX-row__av\">PK</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__dot\" aria-label=\"New\"></span>Do you ship to Canada?</b><span class=\"PFX-row__sub\">Drafted just now</span></div></li><li class=\"PFX-row is-sel\" aria-current=\"true\"><span class=\"PFX-row__av PFX-row__av--ok\">SF</span><div class=\"PFX-row__main\"><b>How long is the warranty?</b><span class=\"PFX-row__sub\">Approved 18 days ago</span></div></li><li class=\"PFX-row\"><span class=\"PFX-row__av\">E</span><div class=\"PFX-row__main\"><b>What is your refund window?</b><span class=\"PFX-row__sub\">Waiting for an answer since 3 days ago</span></div><span class=\"PFX-ibadge PFX-ibadge--nosrc\" role=\"img\" aria-label=\"No source\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.25 7.38C3.25 5.35 5.03 3.78 7.05 4.03 8.74 4.24 10 5.68 10 7.38v6.75c0 .5 0 .75-.05.96a1.75 1.75 0 0 1-1.24 1.24c-.2.05-.46.05-.96.05-1 0-1.5 0-1.92-.1a3 3 0 0 1-2.48-2.48c-.1-.42-.1-.92-.1-1.92Z\"/><path d=\"M10 7.38c0-1.7 1.26-3.14 2.95-3.35 2.02-.25 3.8 1.32 3.8 3.35v4.5c0 1 0 1.5-.1 1.92a3 3 0 0 1-2.48 2.48c-.42.1-.92.1-1.92.1-.5 0-.75 0-.96-.05a1.75 1.75 0 0 1-1.24-1.24C10 14.88 10 14.63 10 14.13Z\"/><path class=\"xg\" d=\"M3 3l14 14\"/><path class=\"x\" d=\"M3 3l14 14\"/></svg></span><span class=\"PFX-ibadge\" aria-label=\"Asked 3 times\"><i data-lucide=\"message-circle\" class=\"PFX-icon\" aria-hidden=\"true\"></i>3×</span></li></ul>"
+          ]
+        ],
+        "do": [
+          "Keep the title to one line; it ends in an ellipsis.",
+          "Show the approver’s avatar with a check once a draft is approved."
+        ],
+        "dont": [
+          "Do not put more than two badges on a row."
+        ],
+        "a11y": [
+          "The selected row has aria-current.",
+          "Priority bars carry an aria-label."
+        ],
+        "classes": [
+          "PFX-rows",
+          "PFX-row",
+          "PFX-row.is-new",
+          "PFX-row.is-sel"
+        ]
+      }
+    ]
+  },
+  "custom_css": "src/styles/lojo-custom-components.css"
+}

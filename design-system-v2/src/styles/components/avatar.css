@@ -1,0 +1,6 @@
+/* Avatar */
+.lojo-avatar{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--primary-100);color:var(--primary-800);font:600 var(--text-base) var(--font-body);overflow:hidden;flex:none}
+.lojo-avatar--sm{width:32px;height:32px;font-size:var(--text-xs)}
+.lojo-avatar--lg{width:64px;height:64px;font-size:var(--text-xl)}
+.lojo-avatar--square{border-radius:var(--radius-md)}
+.lojo-avatar-group{display:flex}.lojo-avatar-group .lojo-avatar{border:2px solid var(--surface);margin-inline-start:-10px}.lojo-avatar-group .lojo-avatar:first-child{margin:0}

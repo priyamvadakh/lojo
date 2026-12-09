@@ -1,0 +1,4 @@
+/* Banner */
+.lojo-banner{display:flex;gap:.75rem;align-items:center;justify-content:center;padding:.75rem 1rem;background:var(--primary-900);color:#fff;font-size:var(--text-sm);border-radius:var(--radius-md)}
+.lojo-banner a{color:#fff;font-weight:600}
+.lojo-banner--secondary{background:var(--secondary-100);color:var(--secondary-900)}.lojo-banner--secondary a{color:inherit}
