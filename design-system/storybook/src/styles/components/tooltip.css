@@ -1,0 +1,18 @@
+/* Tooltip. Matched to the prototype (.btip, .htip, .tip): ink bubble, white text, 10px radius,
+   soft drop shadow; fades in on hover and on keyboard focus. --info is the round "i" trigger used next to titles. --light is the white card tip (.mtip). */
+.lojo-tooltip{position:relative;display:inline-flex}
+.lojo-tooltip [role=tooltip]{position:absolute;z-index:50;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);width:max-content;max-width:240px;padding:8px 11px;border-radius:10px;background:var(--text);color:var(--surface);font:500 .76rem/1.4 var(--font-body);text-align:start;white-space:normal;box-shadow:0 14px 30px -18px rgb(36 26 20/.6);opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease}
+.lojo-tooltip:hover [role=tooltip],.lojo-tooltip:focus-within [role=tooltip]{opacity:1;transform:translate(-50%,0)}
+.lojo-tooltip--below [role=tooltip]{bottom:auto;top:calc(100% + 8px);transform:translate(-50%,-4px)}
+.lojo-tooltip--start [role=tooltip]{left:0;transform:translate(0,4px)}
+.lojo-tooltip--start:hover [role=tooltip],.lojo-tooltip--start:focus-within [role=tooltip]{transform:none}
+[dir=rtl] .lojo-tooltip--start [role=tooltip]{left:auto;right:0}
+/* light: white card with a title, for richer hints */
+.lojo-tooltip--light [role=tooltip]{max-width:300px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text-muted);font-size:.8rem;box-shadow:0 24px 50px -20px rgb(36 26 20/.45)}
+.lojo-tooltip--light [role=tooltip] b{display:block;margin-bottom:2px;font:700 .92rem/1.3 var(--font-heading);color:var(--text)}
+/* the small round info trigger (prototype .tip next to tile titles) */
+.lojo-tooltip__i{display:inline-grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:none;color:var(--text-muted);cursor:help}
+.lojo-tooltip__i .lojo-icon{width:16px;height:16px}
+.lojo-tooltip__i:hover{color:var(--text)}
+.lojo-tooltip__i:focus-visible{outline:2px solid var(--color-primary);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){.lojo-tooltip [role=tooltip]{transition:none}}

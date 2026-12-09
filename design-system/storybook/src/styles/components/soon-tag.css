@@ -1,0 +1,22 @@
+/* Coming soon: a small tag for something lojo will add later, and the muted state of its tile.
+   From prototype/_src/build.py (.soon, .soon__tag). */
+
+.lojo-soon__tag{display:inline-flex;align-items:center;height:20px;padding:0 8px;box-sizing:border-box;border-radius:var(--radius-full);background:var(--neutral-100);color:var(--text-muted);font:800 .62rem/1 var(--font-body);font-style:normal;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;vertical-align:1px}
+
+/* The tile or row that is not available yet: muted, grey icon, no lift on hover.
+   Use aria-disabled="true" so it stays focusable and can explain itself. */
+.lojo-soon{cursor:not-allowed!important;background:var(--surface-muted)!important;box-shadow:none!important;transform:none!important}
+.lojo-soon:hover{background:var(--surface-muted)!important}
+.lojo-soon b,.lojo-soon strong{color:var(--text-muted)}
+.lojo-soon .lojo-icon,.lojo-soon img,.lojo-soon svg{filter:grayscale(1);opacity:.55}
+
+/* A simple app tile to show the tag on (Add a source) */
+.lojo-apptile{display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;padding:12px 14px;border:1px solid var(--neutral-300);border-radius:14px;background:var(--surface);font:inherit;font-family:var(--font-body);text-align:start;color:var(--text);cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.lojo-apptile:hover{border-color:var(--neutral-500);box-shadow:0 10px 20px -16px rgb(36 26 20/.6);transform:translateY(-1px)}
+.lojo-apptile:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.lojo-apptile__ic{flex:none;width:40px;height:40px;box-sizing:border-box;border-radius:10px;border:1px solid var(--border);display:grid;place-items:center;color:var(--text)}
+.lojo-apptile__ic .lojo-icon{--icon-size:20px}
+.lojo-apptile__t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lojo-apptile__t b{font-size:.92rem;font-weight:600}
+.lojo-apptile__t span{font-size:.8rem;color:var(--text-muted)}
+@media (prefers-reduced-motion:reduce){.lojo-apptile{transition:none}.lojo-apptile:hover{transform:none}}

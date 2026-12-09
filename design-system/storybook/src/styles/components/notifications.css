@@ -1,0 +1,22 @@
+/* Notifications: panel from the bell in the Side navigation (prototype npop). */
+.lojo-notif{width:380px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);font-family:var(--font-body);font-size:.84rem;line-height:1.4;color:var(--text)}
+.lojo-notif *,.lojo-notif *::before,.lojo-notif *::after{box-sizing:border-box}
+.lojo-notif :focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.lojo-notif__h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 12px;border-bottom:1px solid var(--border)}
+.lojo-notif__h h2{margin:0;font:700 1rem/1.2 var(--font-heading)}
+.lojo-notif__all{min-height:28px;padding:0 4px;border:0;border-radius:6px;background:none;font:inherit;font-size:.8rem;font-weight:600;color:var(--primary-700);cursor:pointer}
+.lojo-notif__all:hover{text-decoration:underline}
+.lojo-notif__all:disabled{color:var(--text-muted);cursor:default;text-decoration:none}
+.lojo-notif__list{list-style:none;margin:0;padding:6px;overflow:auto}
+.lojo-notif__item{display:grid;grid-template-columns:10px 1fr;gap:2px 12px;padding:10px 12px;border-radius:10px;color:var(--text);text-decoration:none}
+.lojo-notif__item:hover{background:var(--neutral-100)}
+.lojo-notif__item::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--primary-600)}
+.lojo-notif__item b{font-size:.88rem;font-weight:600}
+.lojo-notif__item span{grid-column:2;font-size:.76rem;color:var(--text-muted)}
+.lojo-notif__item--read::before{background:transparent}
+.lojo-notif__item--read b{font-weight:500}
+.lojo-notif__item--error b{color:var(--error-700)}
+.lojo-notif__empty{padding:28px 18px;text-align:center;font-size:.84rem;color:var(--text-muted)}
+.lojo-notif__f{display:grid;gap:4px;padding:10px 18px 12px;border-top:1px solid var(--border);font-size:.8rem}
+.lojo-notif__f label{display:flex;align-items:center;gap:10px;min-height:28px;cursor:pointer}
+.lojo-notif__f input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--primary-600)}

@@ -1,0 +1,988 @@
+{
+  "name": "lojo Design System",
+  "short_name": "lojo",
+  "organization": "lojo",
+  "version": "1.0.0",
+  "tagline": "Tokens, components and patterns for the lojo app: review drafts, close gaps, publish answers.",
+  "class_prefix": "lojo",
+  "colors": {
+    "primary": "#C63C54",
+    "secondary": "#1E7A5C",
+    "neutral": "#241A14",
+    "success": "#1E7A5C",
+    "warning": "#D99A2B",
+    "error": "#C64545",
+    "info": "#3E6FA6"
+  },
+  "fonts": {
+    "heading": "Outfit",
+    "body": "Geist",
+    "body_fallback": "Inter",
+    "mono": "Geist Mono",
+    "load_google_fonts": true
+  },
+  "shape": {
+    "radius": "lg",
+    "base_size": 16
+  },
+  "style": {
+    "preset": "pill"
+  },
+  "rtl": true,
+  "components": {
+    "add": [
+      {
+        "slug": "icon-badge",
+        "name": "Icon badge",
+        "group": "Custom",
+        "summary": "A compact badge for list rows: one icon, sometimes a count. The full text shows in a tooltip.",
+        "anatomy": [
+          "Container",
+          "Icon",
+          "Count (optional)"
+        ],
+        "demos": [
+          [
+            "Types",
+            "<div style=\"display:flex;gap:8px;align-items:center\"><span class=\"PFX-ibadge PFX-ibadge--nosrc\" tabindex=\"0\" role=\"img\" aria-label=\"No source\" title=\"No source answers this yet\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.25 7.38C3.25 5.35 5.03 3.78 7.05 4.03 8.74 4.24 10 5.68 10 7.38v6.75c0 .5 0 .75-.05.96a1.75 1.75 0 0 1-1.24 1.24c-.2.05-.46.05-.96.05-1 0-1.5 0-1.92-.1a3 3 0 0 1-2.48-2.48c-.1-.42-.1-.92-.1-1.92Z\"/><path d=\"M10 7.38c0-1.7 1.26-3.14 2.95-3.35 2.02-.25 3.8 1.32 3.8 3.35v4.5c0 1 0 1.5-.1 1.92a3 3 0 0 1-2.48 2.48c-.42.1-.92.1-1.92.1-.5 0-.75 0-.96-.05a1.75 1.75 0 0 1-1.24-1.24C10 14.88 10 14.63 10 14.13Z\"/><path class=\"xg\" d=\"M3 3l14 14\"/><path class=\"x\" d=\"M3 3l14 14\"/></svg></span><span class=\"PFX-ibadge\" tabindex=\"0\" aria-label=\"Asked 3 times\" title=\"Asked 3 times in Ask lojo and email\"><i data-lucide=\"message-circle\" class=\"PFX-icon\" aria-hidden=\"true\"></i>3×</span><span class=\"PFX-ibadge\" tabindex=\"0\" aria-label=\"1 mention\" title=\"Mentioned in 1 draft\"><i data-lucide=\"quote\" class=\"PFX-icon\" aria-hidden=\"true\"></i>1</span></div>"
+          ]
+        ],
+        "do": [
+          "Give every icon badge an aria-label and a tooltip with the full sentence.",
+          "Use the red No source badge only when nothing answers the question."
+        ],
+        "dont": [
+          "Do not use an icon badge for anything the reader must read to act."
+        ],
+        "a11y": [
+          "Focusable (tabindex=0) so keyboard users get the tooltip.",
+          "The count is part of the aria-label."
+        ],
+        "classes": [
+          "PFX-ibadge",
+          "PFX-ibadge--nosrc"
+        ]
+      },
+      {
+        "slug": "tag",
+        "name": "Tag",
+        "group": "Custom",
+        "summary": "A topic label with a colour dot. Rows show the first tag and +N for the rest.",
+        "anatomy": [
+          "Container",
+          "Colour dot",
+          "Name",
+          "+N (optional)"
+        ],
+        "demos": [
+          [
+            "Colours",
+            "<div style=\"display:flex;gap:8px;flex-wrap:wrap\"><span class=\"PFX-tag\"><i style=\"--tc:#C63C54\"></i>Pricing</span><span class=\"PFX-tag\"><i style=\"--tc:#3E6FA6\"></i>Shipping</span><span class=\"PFX-tag\"><i style=\"--tc:#1E7A5C\"></i>Returns</span><span class=\"PFX-tag\"><i style=\"--tc:#D99A2B\"></i>Warranty<em>+2</em></span></div>"
+          ]
+        ],
+        "do": [
+          "Keep tag names to one or two words."
+        ],
+        "dont": [
+          "Do not use colour alone to tell tags apart: always show the name."
+        ],
+        "a11y": [
+          "The dot is decorative; the name carries the meaning."
+        ],
+        "classes": [
+          "PFX-tag"
+        ]
+      },
+      {
+        "slug": "draft-row",
+        "name": "Draft row",
+        "group": "Custom",
+        "summary": "One question in the Inbox list: reviewer, priority, title, status line and badges.",
+        "anatomy": [
+          "Reviewer avatar",
+          "Priority bars",
+          "Title (one line)",
+          "Status line",
+          "Badges"
+        ],
+        "demos": [
+          [
+            "Types",
+            "<ul class=\"PFX-rows\"><li class=\"PFX-row\"><span class=\"PFX-row__av\">SF</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"High priority\"><i></i><i></i><i></i></span>What is your earliest available delivery date?</b><span class=\"PFX-row__sub\">Drafted a day ago · 3 documents</span></div><span class=\"PFX-tag\"><i style=\"--tc:#C63C54\"></i>Pricing</span></li><li class=\"PFX-row is-new\"><span class=\"PFX-row__av\">PK</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__dot\" aria-label=\"New\"></span>Do you ship to Canada?</b><span class=\"PFX-row__sub\">Drafted just now</span></div></li><li class=\"PFX-row is-sel\" aria-current=\"true\"><span class=\"PFX-row__av PFX-row__av--ok\">SF</span><div class=\"PFX-row__main\"><b>How long is the warranty?</b><span class=\"PFX-row__sub\">Approved 18 days ago</span></div></li><li class=\"PFX-row\"><span class=\"PFX-row__av\">E</span><div class=\"PFX-row__main\"><b>What is your refund window?</b><span class=\"PFX-row__sub\">Waiting for an answer since 3 days ago</span></div><span class=\"PFX-ibadge PFX-ibadge--nosrc\" role=\"img\" aria-label=\"No source\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.25 7.38C3.25 5.35 5.03 3.78 7.05 4.03 8.74 4.24 10 5.68 10 7.38v6.75c0 .5 0 .75-.05.96a1.75 1.75 0 0 1-1.24 1.24c-.2.05-.46.05-.96.05-1 0-1.5 0-1.92-.1a3 3 0 0 1-2.48-2.48c-.1-.42-.1-.92-.1-1.92Z\"/><path d=\"M10 7.38c0-1.7 1.26-3.14 2.95-3.35 2.02-.25 3.8 1.32 3.8 3.35v4.5c0 1 0 1.5-.1 1.92a3 3 0 0 1-2.48 2.48c-.42.1-.92.1-1.92.1-.5 0-.75 0-.96-.05a1.75 1.75 0 0 1-1.24-1.24C10 14.88 10 14.63 10 14.13Z\"/><path class=\"xg\" d=\"M3 3l14 14\"/><path class=\"x\" d=\"M3 3l14 14\"/></svg></span><span class=\"PFX-ibadge\" aria-label=\"Asked 3 times\"><i data-lucide=\"message-circle\" class=\"PFX-icon\" aria-hidden=\"true\"></i>3×</span></li></ul>"
+          ]
+        ],
+        "do": [
+          "Keep the title to one line; it ends in an ellipsis.",
+          "Show the approver’s avatar with a check once a draft is approved."
+        ],
+        "dont": [
+          "Do not put more than two badges on a row."
+        ],
+        "a11y": [
+          "The selected row has aria-current.",
+          "Priority bars carry an aria-label."
+        ],
+        "classes": [
+          "PFX-rows",
+          "PFX-row",
+          "PFX-row.is-new",
+          "PFX-row.is-sel"
+        ]
+      },
+      {
+        "slug": "filter-menu",
+        "name": "Filter menu",
+        "group": "Custom",
+        "summary": "Narrows a list. A main menu of filters, each opening a submenu with radio or checkbox options and counts.",
+        "anatomy": [
+          "Filter button (with count when on)",
+          "Main menu: one row per filter with its current value",
+          "Submenu: Back row, options with counts",
+          "Clear all",
+          "Applied filter chips and Reset"
+        ],
+        "demos": [
+          [
+            "Filter button",
+            "<div style=\"display:flex;gap:10px;align-items:center\"><button class=\"PFX-fbtn\" aria-haspopup=\"true\" aria-expanded=\"false\" aria-label=\"Filter\"><i data-lucide=\"list-filter\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fbtn\" aria-haspopup=\"true\" aria-expanded=\"true\" aria-label=\"Filter, menu open\"><i data-lucide=\"list-filter\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fbtn is-on\" aria-haspopup=\"true\" aria-expanded=\"false\" aria-label=\"Filter, 3 on\"><i data-lucide=\"list-filter\" class=\"PFX-icon\" aria-hidden=\"true\"></i><b>3</b></button></div>"
+          ],
+          [
+            "Main menu",
+            "<div class=\"PFX-fmenu\" role=\"menu\" aria-label=\"Filter\"><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"star\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Starred</span><em>Off</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"circle-help\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Questions</span><em>All</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"tag\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Tags</span><em>Pricing</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"calendar\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Date</span><em>Last 7 days</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"file-text\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Sources</span><em>All</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"user\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Assignee</span><em>Anyone</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"signal\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Priority</span><em>High</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><hr><button class=\"PFX-fopt PFX-fopt--clear\" role=\"menuitem\">Clear all</button></div>"
+          ],
+          [
+            "Single choice (radio)",
+            "<div class=\"PFX-fmenu\" role=\"menu\" aria-label=\"Questions\"><button class=\"PFX-fopt PFX-fopt--back\" role=\"menuitem\"><i data-lucide=\"chevron-left\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Questions</span></button><hr><button class=\"PFX-fopt PFX-fopt--radio\" role=\"menuitemradio\" aria-checked=\"true\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><span>All</span><em>962</em></button><button class=\"PFX-fopt PFX-fopt--radio\" role=\"menuitemradio\" aria-checked=\"false\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><span>Needs you</span><em>48</em></button><button class=\"PFX-fopt PFX-fopt--radio\" role=\"menuitemradio\" aria-checked=\"false\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><span>From you</span><em>12</em></button><button class=\"PFX-fopt PFX-fopt--radio\" role=\"menuitemradio\" aria-checked=\"false\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><span>Left out</span><em>0</em></button></div>"
+          ],
+          [
+            "Multiple choice (checkbox, colour dots)",
+            "<div class=\"PFX-fmenu\" role=\"menu\" aria-label=\"Tags\"><button class=\"PFX-fopt PFX-fopt--back\" role=\"menuitem\"><i data-lucide=\"chevron-left\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Tags</span></button><hr><button class=\"PFX-fopt PFX-fopt--check\" role=\"menuitemcheckbox\" aria-checked=\"true\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><i class=\"PFX-fopt__dot\" style=\"--tc:#C63C54\"></i><span>Pricing</span><em>214</em></button><button class=\"PFX-fopt PFX-fopt--check\" role=\"menuitemcheckbox\" aria-checked=\"false\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><i class=\"PFX-fopt__dot\" style=\"--tc:#3E6FA6\"></i><span>Shipping</span><em>180</em></button><button class=\"PFX-fopt PFX-fopt--check\" role=\"menuitemcheckbox\" aria-checked=\"true\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><i class=\"PFX-fopt__dot\" style=\"--tc:#1E7A5C\"></i><span>Returns</span><em>96</em></button><button class=\"PFX-fopt PFX-fopt--check\" role=\"menuitemcheckbox\" aria-checked=\"false\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><i class=\"PFX-fopt__dot\" style=\"--tc:#D99A2B\"></i><span>Warranty</span><em>41</em></button><button class=\"PFX-fopt PFX-fopt--check\" role=\"menuitemcheckbox\" aria-checked=\"false\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><span>No tag</span><em>431</em></button></div>"
+          ],
+          [
+            "Applied filters",
+            "<div class=\"PFX-fapplied\"><span class=\"PFX-fchip\">Starred<button aria-label=\"Remove Starred\"><i data-lucide=\"x\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-fchip\">High<button aria-label=\"Remove High\"><i data-lucide=\"x\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-fchip\">Last 7 days<button aria-label=\"Remove Last 7 days\"><i data-lucide=\"x\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-fchip\">Pricing<button aria-label=\"Remove Pricing\"><i data-lucide=\"x\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></span><button class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\">Reset</button></div>"
+          ]
+        ],
+        "do": [
+          "Show the current value of every filter in the main menu.",
+          "Show a count next to each option.",
+          "Show applied filters as chips the reader can remove one by one."
+        ],
+        "dont": [
+          "Do not apply filters only on a separate Apply click: change the list at once.",
+          "Do not hide Clear all when a filter is on."
+        ],
+        "a11y": [
+          "The button has aria-haspopup and aria-expanded; its label says how many filters are on.",
+          "Options use menuitemradio / menuitemcheckbox with aria-checked.",
+          "Each chip’s remove button names the filter."
+        ],
+        "classes": [
+          "PFX-fbtn",
+          "PFX-fbtn.is-on",
+          "PFX-fmenu",
+          "PFX-fopt",
+          "PFX-fopt--radio",
+          "PFX-fopt--check",
+          "PFX-fopt--back",
+          "PFX-fopt--clear",
+          "PFX-fchip",
+          "PFX-fapplied"
+        ]
+      },
+      {
+        "slug": "status-pill",
+        "name": "Status pill",
+        "group": "Custom",
+        "summary": "Shows whether something is running: a coloured dot and one word.",
+        "anatomy": [
+          "Container",
+          "Dot",
+          "Label"
+        ],
+        "demos": [
+          [
+            "Statuses",
+            "<div style=\"display:flex;gap:8px\"><span class=\"PFX-spill PFX-spill--active\"><i aria-hidden=\"true\"></i>Active</span><span class=\"PFX-spill PFX-spill--attention\"><i aria-hidden=\"true\"></i>Needs attention</span><span class=\"PFX-spill PFX-spill--paused\"><i aria-hidden=\"true\"></i>Paused</span></div>"
+          ]
+        ],
+        "do": [
+          "Use for agents, sources and connectors: things that run."
+        ],
+        "dont": [
+          "Do not use for review states of a draft: use a Badge."
+        ],
+        "a11y": [
+          "The label carries the meaning; the dot is decorative."
+        ],
+        "classes": [
+          "PFX-spill",
+          "PFX-spill--active",
+          "PFX-spill--attention",
+          "PFX-spill--paused"
+        ]
+      },
+      {
+        "slug": "draft-list",
+        "name": "Draft list",
+        "group": "Custom",
+        "summary": "The Inbox list: groups of draft rows with a header and count, a Hide switch for drafts not written yet, and a floating pager.",
+        "anatomy": [
+          "Group header (name + count)",
+          "Hide switch (Not written yet only)",
+          "Draft rows",
+          "Pager (Showing x–y of n)"
+        ],
+        "demos": [
+          [
+            "Inbox list",
+            "<div class=\"PFX-dlist\"><ul class=\"PFX-rows\"><li class=\"PFX-lgrp\"><span>New questions <em>2</em></span></li><li class=\"PFX-row\"><span class=\"PFX-row__av\">SF</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"High priority\"><i></i><i></i><i></i></span><span class=\"PFX-row__dot\" aria-label=\"New\"></span>What is your earliest available delivery date?</b><span class=\"PFX-row__sub\">Drafted a day ago · 3 documents</span></div><span class=\"PFX-tag\"><i style=\"--tc:#C63C54\"></i>Pricing</span></li><li class=\"PFX-row\"><span class=\"PFX-row__av\">PK</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Medium priority\"><i></i><i></i><i class=\"off\"></i></span><span class=\"PFX-row__dot\" aria-label=\"New\"></span>Do you ship to Canada?</b><span class=\"PFX-row__sub\">Drafted just now</span></div><span class=\"PFX-tag\"><i style=\"--tc:#3E6FA6\"></i>Shipping</span></li><li class=\"PFX-lgrp\"><span>Drafts <em>961</em></span></li><li class=\"PFX-row is-sel\"><span class=\"PFX-row__av\">SF</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Medium priority\"><i></i><i></i><i class=\"off\"></i></span>How long is the warranty?</b><span class=\"PFX-row__sub\">Rewriting with your reason…</span></div><span class=\"PFX-row__spin\" role=\"status\" aria-label=\"Rewriting\"></span></li><li class=\"PFX-row\"><span class=\"PFX-row__av PFX-row__av--ok\">SF</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Low priority\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>Can I change my delivery address?</b><span class=\"PFX-row__sub\">Approved 18 days ago</span></div></li><li class=\"PFX-row\"><span class=\"PFX-row__av\">AM</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Medium priority\"><i></i><i></i><i class=\"off\"></i></span>Do you offer gift wrapping?</b><span class=\"PFX-row__sub\">Drafted 2 days ago · 1 document</span></div><span class=\"PFX-tag\"><i style=\"--tc:#1E7A5C\"></i>Returns</span></li><li class=\"PFX-lgrp\"><span>Not written yet <em>49</em></span><label class=\"PFX-toggle PFX-lgrp__sw\"><input type=\"checkbox\" role=\"switch\" aria-label=\"Hide drafts not written yet\"> Hide</label></li><li class=\"PFX-row PFX-row--wait\"><span class=\"PFX-row__av PFX-row__av--retry\"><i data-lucide=\"rotate-cw\" class=\"PFX-icon\" aria-hidden=\"true\"></i></span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Low priority\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>What payment methods do you accept?</b><span class=\"PFX-row__sub\">Retrying at 19:53</span></div><button class=\"PFX-btn PFX-btn--secondary PFX-btn--sm\">Try now</button></li><li class=\"PFX-row PFX-row--wait\"><span class=\"PFX-row__av PFX-row__av--retry\"><i data-lucide=\"rotate-cw\" class=\"PFX-icon\" aria-hidden=\"true\"></i></span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Low priority\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>Is there a student discount?</b><span class=\"PFX-row__sub\">Retrying at 20:10</span></div><button class=\"PFX-btn PFX-btn--secondary PFX-btn--sm\">Try now</button></li></ul><div class=\"PFX-pager\" role=\"navigation\" aria-label=\"Pages\"><button aria-label=\"Previous page\"><i data-lucide=\"chevron-up\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><span>Showing <b>1–11</b> of <b>965</b></span><button aria-label=\"Next page\"><i data-lucide=\"chevron-down\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></div></div>"
+          ],
+          [
+            "Waiting for an answer",
+            "<div class=\"PFX-dlist\"><ul class=\"PFX-rows\"><li class=\"PFX-lgrp\"><span>Waiting for an answer <em>111</em></span></li><li class=\"PFX-row\"><span class=\"PFX-row__av\">E</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Medium priority\"><i></i><i></i><i class=\"off\"></i></span>What is your earliest available appointment?</b><span class=\"PFX-row__sub\">Waiting for an answer since 3 days ago</span></div><span class=\"PFX-ibadge PFX-ibadge--nosrc\" role=\"img\" aria-label=\"No source\" title=\"No source answers this yet\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.25 7.38C3.25 5.35 5.03 3.78 7.05 4.03 8.74 4.24 10 5.68 10 7.38v6.75c0 .5 0 .75-.05.96a1.75 1.75 0 0 1-1.24 1.24c-.2.05-.46.05-.96.05-1 0-1.5 0-1.92-.1a3 3 0 0 1-2.48-2.48c-.1-.42-.1-.92-.1-1.92Z\"/><path d=\"M10 7.38c0-1.7 1.26-3.14 2.95-3.35 2.02-.25 3.8 1.32 3.8 3.35v4.5c0 1 0 1.5-.1 1.92a3 3 0 0 1-2.48 2.48c-.42.1-.92.1-1.92.1-.5 0-.75 0-.96-.05a1.75 1.75 0 0 1-1.24-1.24C10 14.88 10 14.63 10 14.13Z\"/><path class=\"xg\" d=\"M3 3l14 14\"/><path class=\"x\" d=\"M3 3l14 14\"/></svg></span><span class=\"PFX-ibadge\" aria-label=\"Asked 3 times\" title=\"Asked 3 times in Ask lojo and email\"><i data-lucide=\"message-circle\" class=\"PFX-icon\" aria-hidden=\"true\"></i>3×</span></li><li class=\"PFX-row\"><span class=\"PFX-row__av\">N</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Low priority\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>Do you work on public holidays?</b><span class=\"PFX-row__sub\">Waiting for an answer since 5 days ago</span></div><span class=\"PFX-ibadge PFX-ibadge--nosrc\" role=\"img\" aria-label=\"No source\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.25 7.38C3.25 5.35 5.03 3.78 7.05 4.03 8.74 4.24 10 5.68 10 7.38v6.75c0 .5 0 .75-.05.96a1.75 1.75 0 0 1-1.24 1.24c-.2.05-.46.05-.96.05-1 0-1.5 0-1.92-.1a3 3 0 0 1-2.48-2.48c-.1-.42-.1-.92-.1-1.92Z\"/><path d=\"M10 7.38c0-1.7 1.26-3.14 2.95-3.35 2.02-.25 3.8 1.32 3.8 3.35v4.5c0 1 0 1.5-.1 1.92a3 3 0 0 1-2.48 2.48c-.42.1-.92.1-1.92.1-.5 0-.75 0-.96-.05a1.75 1.75 0 0 1-1.24-1.24C10 14.88 10 14.63 10 14.13Z\"/><path class=\"xg\" d=\"M3 3l14 14\"/><path class=\"x\" d=\"M3 3l14 14\"/></svg></span></li></ul></div>"
+          ],
+          [
+            "Not written yet, hidden",
+            "<div class=\"PFX-dlist\"><ul class=\"PFX-rows\"><li class=\"PFX-lgrp\"><span>Not written yet <em>49</em></span><label class=\"PFX-toggle PFX-lgrp__sw\"><input type=\"checkbox\" role=\"switch\" checked aria-label=\"Hide drafts not written yet\"> Hide</label></li></ul></div>"
+          ]
+        ],
+        "do": [
+          "Order groups: New questions, Drafts, Not written yet.",
+          "Keep the pager floating at the bottom of the list."
+        ],
+        "dont": [
+          "Do not draw a line under group headers.",
+          "Do not page with numbers: use Showing x–y of n with up and down."
+        ],
+        "a11y": [
+          "Group headers are list items with the count in the text.",
+          "The Hide switch has its own aria-label.",
+          "The pager is a navigation landmark with labelled buttons."
+        ],
+        "classes": [
+          "PFX-dlist",
+          "PFX-lgrp",
+          "PFX-lgrp__sw",
+          "PFX-pager",
+          "PFX-row--wait"
+        ]
+      },
+      {
+        "slug": "workspace-switcher",
+        "name": "Workspace switcher",
+        "group": "Custom",
+        "summary": "Switch, find, add or delete workspaces. Opens from the workspace button in the sidebar.",
+        "anatomy": [
+          "Company line (name · domain)",
+          "Header: Workspaces, count, add button",
+          "Find field (more than 5 workspaces)",
+          "List: initial tile, name and region, Current mark, delete button",
+          "Scroll for N more",
+          "New workspace form with duplicate-name warning",
+          "Invite and manage people row"
+        ],
+        "demos": [
+          [
+            "Default",
+            "<div class=\"PFX-wsswitch\" role=\"dialog\" aria-label=\"Workspaces\"><div class=\"PFX-wsswitch__org\">Oslo · oslo.com</div><hr class=\"PFX-wsswitch__sep\"><div class=\"PFX-wsswitch__h\"><span>Workspaces<em>2</em></span><button class=\"PFX-wsswitch__add\" type=\"button\" aria-label=\"New workspace\"><i data-lucide=\"plus\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></div><ul class=\"PFX-wsswitch__list\" aria-label=\"Workspaces\"><li class=\"PFX-wsswitch__item\"><span class=\"PFX-wsswitch__dot\" aria-hidden=\"true\">O</span><button class=\"PFX-wsswitch__name\" type=\"button\" aria-current=\"true\"><b>Oslo</b><span>Europe · Frankfurt</span></button><span class=\"PFX-wsswitch__cur\">Current</span><button class=\"PFX-wsswitch__del\" type=\"button\" aria-label=\"Delete Oslo\"><i data-lucide=\"trash\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></li><li class=\"PFX-wsswitch__item\"><span class=\"PFX-wsswitch__dot\" aria-hidden=\"true\">O</span><button class=\"PFX-wsswitch__name\" type=\"button\"><b>Oslo Support</b><span>Europe · Frankfurt</span></button><button class=\"PFX-wsswitch__del\" type=\"button\" aria-label=\"Delete Oslo Support\"><i data-lucide=\"trash\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></li></ul><hr class=\"PFX-wsswitch__sep\"><a class=\"PFX-wsswitch__row\" href=\"#\">Invite and manage people</a></div>"
+          ]
+        ],
+        "do": [
+          "Put the current workspace first.",
+          "Warn before creating a duplicate name and offer another one.",
+          "Ask for confirmation before deleting."
+        ],
+        "dont": [
+          "Do not show the find field for 5 workspaces or fewer.",
+          "Do not show delete to people who are not admins."
+        ],
+        "a11y": [
+          "The popover is a dialog with aria-label; Escape closes it and focus returns to the workspace button.",
+          "The current workspace has aria-current=\"true\".",
+          "Delete buttons are labelled with the workspace name and show on hover and focus.",
+          "The duplicate warning is linked with aria-describedby and uses role=\"status\"."
+        ],
+        "classes": [
+          "PFX-wsswitch",
+          "PFX-wsswitch__org",
+          "PFX-wsswitch__sep",
+          "PFX-wsswitch__h",
+          "PFX-wsswitch__add",
+          "PFX-wsswitch__find",
+          "PFX-wsswitch__list",
+          "PFX-wsswitch__item",
+          "PFX-wsswitch__dot",
+          "PFX-wsswitch__name",
+          "PFX-wsswitch__cur",
+          "PFX-wsswitch__del",
+          "PFX-wsswitch__none",
+          "PFX-wsswitch__more",
+          "PFX-wsswitch__new",
+          "PFX-wsswitch__new--dup",
+          "PFX-wsswitch__create",
+          "PFX-wsswitch__warn",
+          "PFX-wsswitch__row"
+        ]
+      },
+      {
+        "slug": "notifications",
+        "name": "Notifications",
+        "group": "Custom",
+        "summary": "What happened while you were away. Opens from the bell in the sidebar.",
+        "anatomy": [
+          "Header: title and Mark all read",
+          "List: unread dot, message, time; errors in red",
+          "Empty state",
+          "Footer: daily email and browser notification settings"
+        ],
+        "demos": [
+          [
+            "Default",
+            "<div class=\"PFX-notif\" role=\"dialog\" aria-labelledby=\"nt\"><div class=\"PFX-notif__h\"><h2 id=\"nt\">Notifications</h2><button class=\"PFX-notif__all\" type=\"button\">Mark all read</button></div><ul class=\"PFX-notif__list\"><li><a class=\"PFX-notif__item PFX-notif__item--error\" href=\"#\"><span class=\"sr-only\">Unread: </span><b>Confluence failed to sync</b><span>25 min ago</span></a></li><li><a class=\"PFX-notif__item\" href=\"#\"><span class=\"sr-only\">Unread: </span><b>11 drafts waiting in Review</b><span>40 min ago</span></a></li><li><a class=\"PFX-notif__item PFX-notif__item--read\" href=\"#\"><b>680 documents read and indexed</b><span>6 h ago</span></a></li></ul><div class=\"PFX-notif__f\"><label><input type=\"checkbox\" checked> Email me a daily summary</label><label><input type=\"checkbox\"> Browser notifications while lojo is open</label></div></div>"
+          ]
+        ],
+        "do": [
+          "Say what happened in a few words, with numbers.",
+          "Link each notification to the page where you act on it.",
+          "Show errors first."
+        ],
+        "dont": [
+          "Do not notify about things that need no attention.",
+          "Do not rely on the dot alone to show unread."
+        ],
+        "a11y": [
+          "The panel is a dialog labelled by its title; Escape closes it and focus returns to the bell.",
+          "The bell's label includes the unread count.",
+          "Unread items start with hidden text Unread:.",
+          "Mark all read is disabled when nothing is unread."
+        ],
+        "classes": [
+          "PFX-notif",
+          "PFX-notif__h",
+          "PFX-notif__all",
+          "PFX-notif__list",
+          "PFX-notif__item",
+          "PFX-notif__item--read",
+          "PFX-notif__item--error",
+          "PFX-notif__empty",
+          "PFX-notif__f"
+        ]
+      },
+      {
+        "slug": "user-menu",
+        "name": "User menu",
+        "group": "Custom",
+        "summary": "Your account and the theme. Opens upwards from the user button at the foot of the sidebar.",
+        "anatomy": [
+          "Email",
+          "Your profile",
+          "Settings",
+          "Dark mode row with theme switch",
+          "Sign out"
+        ],
+        "demos": [
+          [
+            "Default",
+            "<div class=\"PFX-usermenu\" role=\"menu\" aria-label=\"Eric Ouisse\"><div class=\"PFX-usermenu__h\">eric@oslo.com</div><a class=\"PFX-usermenu__row\" href=\"#\" role=\"menuitem\">Your profile</a><a class=\"PFX-usermenu__row\" href=\"#\" role=\"menuitem\">Settings</a><div class=\"PFX-usermenu__row PFX-usermenu__row--theme\"><span id=\"umd\">Dark mode</span><button class=\"PFX-usermenu__toggle\" type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"false\" aria-labelledby=\"umd\"><i data-lucide=\"sun\" class=\"PFX-icon PFX-usermenu__sun\" aria-hidden=\"true\"></i><i data-lucide=\"moon\" class=\"PFX-icon PFX-usermenu__moon\" aria-hidden=\"true\"></i></button></div><a class=\"PFX-usermenu__row\" href=\"#\" role=\"menuitem\">Sign out</a></div>"
+          ]
+        ],
+        "do": [
+          "Keep it to account items.",
+          "Put Sign out last."
+        ],
+        "dont": [
+          "Do not put workspace or page actions here."
+        ],
+        "a11y": [
+          "role=menu with menuitem rows; arrow keys move, Escape closes and returns focus to the user button.",
+          "The theme switch is a menuitemcheckbox with aria-checked, labelled Dark mode; icons are decorative."
+        ],
+        "classes": [
+          "PFX-usermenu",
+          "PFX-usermenu__h",
+          "PFX-usermenu__row",
+          "PFX-usermenu__row--theme",
+          "PFX-usermenu__toggle",
+          "PFX-usermenu__sun",
+          "PFX-usermenu__moon",
+          "PFX-usermenu__sep"
+        ]
+      },
+      {
+        "slug": "ask-panel",
+        "name": "Ask lojo panel",
+        "group": "Custom",
+        "summary": "The assistant that answers only from approved knowledge: a floating launcher, a panel with the conversation and sources, suggestion chips, a composer and a chat list.",
+        "anatomy": [
+          "Launcher with tooltip",
+          "Header: mascot, title, status, icon buttons",
+          "Chat list: New chat, search, grouped chats",
+          "Log: your message in a dark bubble, lojo's answer beside the mascot with its source",
+          "Suggestion chips",
+          "Composer: text area, attach, send",
+          "Note: Answers come only from approved knowledge",
+          "Drop zone"
+        ],
+        "demos": [
+          [
+            "Conversation",
+            "<section class=\"PFX-askp\" aria-label=\"Ask lojo\" style=\"height:420px\"><div class=\"PFX-askp__head\"><div class=\"PFX-askp__id\"><b>Ask lojo</b><span><i class=\"PFX-askp__live\" aria-hidden=\"true\"></i>Approved answers only</span></div><button class=\"PFX-askp__ic\" type=\"button\" aria-label=\"Close\"><i data-lucide=\"x\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></div><div class=\"PFX-askp__body\"><div class=\"PFX-askp__main\"><div class=\"PFX-askp__log\" aria-live=\"polite\"><div class=\"PFX-askp__msg PFX-askp__msg--me\">Who is our support contact?</div><div class=\"PFX-askp__row\"><div class=\"PFX-askp__msg\"><p>Customers can call support on +33 1 84 88 42 10 or email support@oslo.com.</p><div class=\"PFX-askp__src\"><span class=\"PFX-askp__srcic\"><i data-lucide=\"shield-check\" class=\"PFX-icon\" aria-hidden=\"true\"></i></span><span class=\"PFX-askp__srct\">Approved answer</span><span class=\"PFX-askp__srcchip\"><b>Help Center export</b>Contact us</span></div></div></div></div><div class=\"PFX-askp__foot\"><form class=\"PFX-composer\"><textarea rows=\"1\" placeholder=\"Ask about Oslo…\" aria-label=\"Ask lojo\"></textarea><div class=\"PFX-composer__bar\"><span class=\"PFX-composer__tools\"><button class=\"PFX-clip\" type=\"button\" aria-label=\"Attach a file\"><i data-lucide=\"plus\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></span><button class=\"PFX-send\" type=\"submit\" aria-label=\"Send\" disabled><i data-lucide=\"arrow-up\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></div></form><p class=\"PFX-askp__note\"><i data-lucide=\"shield-check\" class=\"PFX-icon\" aria-hidden=\"true\"></i>Answers come only from approved knowledge</p></div></div></div></section>"
+          ]
+        ],
+        "do": [
+          "Show the source under every answer.",
+          "When nothing approved answers, say so and offer to open the draft. Never guess.",
+          "Keep the send button disabled until there is text."
+        ],
+        "dont": [
+          "Do not show the launcher to super admins: they never see a company's answers.",
+          "Do not put more than three suggestion chips."
+        ],
+        "a11y": [
+          "The launcher has aria-label=\"Ask lojo\" and aria-expanded; the tooltip is decorative.",
+          "The panel is a section with aria-label; the log is aria-live=\"polite\".",
+          "Every icon button has an aria-label. Esc closes the panel; Cmd/Ctrl+K opens it.",
+          "Delete buttons in the chat list name the chat they delete."
+        ],
+        "classes": [
+          "PFX-fab",
+          "PFX-askp",
+          "PFX-askp--drawer",
+          "PFX-askp--page",
+          "PFX-askp__head",
+          "PFX-askp__mascot",
+          "PFX-askp__id",
+          "PFX-askp__live",
+          "PFX-askp__ic",
+          "PFX-askp__body",
+          "PFX-askp__hist",
+          "PFX-askp__main",
+          "PFX-askp__log",
+          "PFX-askp__welcome",
+          "PFX-askp__msg",
+          "PFX-askp__msg--me",
+          "PFX-askp__row",
+          "PFX-askp__src",
+          "PFX-askp__miss",
+          "PFX-askp__chips",
+          "PFX-askp__chip",
+          "PFX-askp__foot",
+          "PFX-askp__note",
+          "PFX-composer",
+          "PFX-composer__bar",
+          "PFX-composer__tools",
+          "PFX-send",
+          "PFX-clip",
+          "PFX-askdrop",
+          "PFX-cl",
+          "PFX-cl__new",
+          "PFX-cl__find",
+          "PFX-cl__g",
+          "PFX-cl__i",
+          "PFX-cl__t",
+          "PFX-cl__x",
+          "PFX-cl__empty"
+        ]
+      },
+      {
+        "slug": "source-search",
+        "name": "Source search",
+        "group": "Custom",
+        "summary": "Search, filter and sort for a list: a search bar with round filter and sort buttons, or quiet icon tools beside a page title that open a menu or a search field.",
+        "anatomy": [
+          "Search field with icon",
+          "Filter button with a count of active filters",
+          "Sort button",
+          "Menu anchored to its button: heading, options, counts"
+        ],
+        "demos": [
+          [
+            "Search bar",
+            "<div class=\"PFX-srcbar\" style=\"max-width:420px;min-height:220px;align-items:flex-start\"><label class=\"PFX-srcbar__q\"><i data-lucide=\"search\" class=\"PFX-icon\" aria-hidden=\"true\"></i><input type=\"search\" placeholder=\"Search sources\" aria-label=\"Search sources\"></label><details class=\"PFX-srcdrop\" open><summary class=\"PFX-srcbar__f is-on\" aria-label=\"Filter, 1 active\"><i data-lucide=\"list-filter\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span class=\"PFX-srcbar__n\" aria-hidden=\"true\">1</span></summary><div class=\"PFX-srcmenu PFX-srcmenu--end\" role=\"group\" aria-label=\"Filter by status\"><p class=\"PFX-srcmenu__h\">Status</p><button type=\"button\" aria-pressed=\"true\">All<em class=\"PFX-srcmenu__c\">5</em></button><button type=\"button\" aria-pressed=\"false\">Active<em class=\"PFX-srcmenu__c\">3</em></button><button type=\"button\" aria-pressed=\"false\">Paused<em class=\"PFX-srcmenu__c\">1</em></button></div></details><button class=\"PFX-srcbar__s\" type=\"button\" aria-label=\"Sort\"><i data-lucide=\"arrow-up-down\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></div>"
+          ]
+        ],
+        "do": [
+          "Show how many items each filter option has.",
+          "Show the number of active filters on the filter button and turn it dark when filtering.",
+          "Keep one option selected in a sort menu."
+        ],
+        "dont": [
+          "Do not put more than two tools beside the search.",
+          "Do not hide the search behind an icon when search is the main task of the page."
+        ],
+        "a11y": [
+          "Icon buttons have an aria-label; the tooltip (data-tip) only repeats it.",
+          "The menu button uses aria-expanded (or details/summary); options use aria-pressed or aria-checked.",
+          "The search field has an aria-label."
+        ],
+        "classes": [
+          "PFX-srcbar",
+          "PFX-srcbar__q",
+          "PFX-srcbar__f",
+          "PFX-srcbar__s",
+          "PFX-srcbar__n",
+          "PFX-srcdrop",
+          "PFX-srcmenu",
+          "PFX-srcmenu--end",
+          "PFX-srcmenu__h",
+          "PFX-srcmenu__c",
+          "PFX-stools",
+          "PFX-stools__b",
+          "PFX-stools__in",
+          "PFX-stools__q"
+        ]
+      },
+      {
+        "slug": "connector-row",
+        "name": "Connector row",
+        "group": "Custom",
+        "summary": "A connected source on Sources: icon, name, share of answers, what it holds and a status pill. Also a workspace row with actions and the documents table with each file's status.",
+        "anatomy": [
+          "List and heading with a count",
+          "Connector row: icon, name, usage, details, status pill",
+          "Workspace row: icon, name, counts, actions",
+          "Documents view: title, search, status chips, type select, table",
+          "Document row: file type, name, status"
+        ],
+        "demos": [
+          [
+            "Connector",
+            "<ul class=\"PFX-srclist__b\" style=\"max-width:440px\"><li><button type=\"button\" class=\"PFX-sitem is-sel\" aria-current=\"true\"><span class=\"PFX-sitem__ic\"><i data-lucide=\"book-open\" class=\"PFX-icon\" aria-hidden=\"true\"></i></span><span class=\"PFX-sitem__t\"><b>Notion</b><span class=\"PFX-sitem__m\"><span class=\"PFX-sitem__use\">46% of answers</span> · Drapewell HQ · 103 pages</span></span><span class=\"PFX-spill PFX-spill--active\"><i aria-hidden=\"true\"></i>Active</span></button></li><li><button type=\"button\" class=\"PFX-sitem\"><span class=\"PFX-sitem__ic\"><i data-lucide=\"mail\" class=\"PFX-icon\" aria-hidden=\"true\"></i></span><span class=\"PFX-sitem__t\"><b>Gmail</b><span class=\"PFX-sitem__m\"><span class=\"PFX-sitem__use\">0% of answers</span> · 2 failed</span></span><span class=\"PFX-spill PFX-spill--attention\"><i aria-hidden=\"true\"></i>Needs attention</span></button></li></ul>"
+          ]
+        ],
+        "do": [
+          "Lead the details with usage: 46% of answers.",
+          "Use the Status pill for whether the connector runs.",
+          "Keep each row to one line of details; it ends in an ellipsis."
+        ],
+        "dont": [
+          "Do not use colour alone for a failed sync: say Failed with an icon.",
+          "Do not use a brand logo you do not have the right to use."
+        ],
+        "a11y": [
+          "Each connector row is a button; the selected one has aria-current=\"true\".",
+          "Status chips are toggle buttons with aria-pressed.",
+          "The documents table has a caption and header cells."
+        ],
+        "classes": [
+          "PFX-srclist",
+          "PFX-srclist__h",
+          "PFX-srclist__b",
+          "PFX-sitem",
+          "PFX-sitem__ic",
+          "PFX-sitem__t",
+          "PFX-sitem__m",
+          "PFX-sitem__use",
+          "PFX-sitem__rank",
+          "PFX-kcon",
+          "PFX-kcon__ic",
+          "PFX-kcon__t",
+          "PFX-kcon__a",
+          "PFX-dv",
+          "PFX-dv__h",
+          "PFX-dv__bar",
+          "PFX-dv__q",
+          "PFX-dv__st",
+          "PFX-dv__chip",
+          "PFX-dv__type",
+          "PFX-dv__body",
+          "PFX-dv__empty",
+          "PFX-drow",
+          "PFX-dname",
+          "PFX-dname__ext",
+          "PFX-dst",
+          "PFX-dst--ok",
+          "PFX-dst--run",
+          "PFX-dst--fail"
+        ]
+      },
+      {
+        "slug": "knowledge-row",
+        "name": "Knowledge row",
+        "group": "Custom",
+        "summary": "An answer in the Knowledge list: state icon, question, sources count and status line. With it, count tiles for the store and the header of the open answer.",
+        "anatomy": [
+          "State icon: Live, Draft, Needs review, Refused",
+          "Question (one line)",
+          "Sources count",
+          "Status line: state, category, updated",
+          "Count tile: label, number, sub line, tag",
+          "Detail header and status box"
+        ],
+        "demos": [
+          [
+            "Rows",
+            "<ul class=\"PFX-krs\" style=\"max-width:440px\"><li><button type=\"button\" class=\"PFX-kr is-sel\" aria-current=\"true\"><span class=\"PFX-kr__st PFX-kr__st--drf\" aria-hidden=\"true\"><i data-lucide=\"clock\" class=\"PFX-icon\"></i></span><b>How do I set up SAML with Okta?</b><span class=\"PFX-kr__side\" aria-label=\"1 source\"><i data-lucide=\"book-open\" class=\"PFX-icon\" aria-hidden=\"true\"></i>1</span><span class=\"PFX-kr__sub\">Waiting for approval<i aria-hidden=\"true\">·</i>Product<i aria-hidden=\"true\">·</i>Updated Sep 9, 2026</span></button></li><li><button type=\"button\" class=\"PFX-kr\"><span class=\"PFX-kr__st PFX-kr__st--pub\" aria-hidden=\"true\"><i data-lucide=\"check\" class=\"PFX-icon\"></i></span><b>Who is our support contact?</b><span class=\"PFX-kr__side\" aria-label=\"1 source\"><i data-lucide=\"book-open\" class=\"PFX-icon\" aria-hidden=\"true\"></i>1</span><span class=\"PFX-kr__sub\">Live in Ask lojo<i aria-hidden=\"true\">·</i>Support<i aria-hidden=\"true\">·</i>Updated Sep 8, 2026</span></button></li></ul>"
+          ]
+        ],
+        "do": [
+          "Say the state in words in the status line; the icon only repeats it.",
+          "Keep the question to one line; it ends in an ellipsis.",
+          "Use tile colours only for meaning: green live, amber waiting, blue in progress."
+        ],
+        "dont": [
+          "Do not show an answer as live before a person approves it.",
+          "Do not add more than five count tiles in a row."
+        ],
+        "a11y": [
+          "Each row is a button; the open one has aria-current=\"true\".",
+          "The state icon is decorative; the status line carries the state.",
+          "The sources count has an aria-label such as 2 sources."
+        ],
+        "classes": [
+          "PFX-krs",
+          "PFX-kr",
+          "PFX-kr__st",
+          "PFX-kr__st--pub",
+          "PFX-kr__st--drf",
+          "PFX-kr__st--rev",
+          "PFX-kr__st--ref",
+          "PFX-kr__side",
+          "PFX-kr__sub",
+          "PFX-kts",
+          "PFX-kt",
+          "PFX-kt--ok",
+          "PFX-kt--warn",
+          "PFX-kt--sp",
+          "PFX-kt--ref",
+          "PFX-kt__sub",
+          "PFX-kt__tag",
+          "PFX-kd",
+          "PFX-kd__top",
+          "PFX-kd__state",
+          "PFX-kd__chip",
+          "PFX-kd__ib",
+          "PFX-kd__q",
+          "PFX-kd__status",
+          "PFX-kd__status--ok",
+          "PFX-kd__status--drf",
+          "PFX-kd__status--rev",
+          "PFX-kd__dot",
+          "PFX-kd__lbl",
+          "PFX-kd__note"
+        ]
+      },
+      {
+        "slug": "activity-card",
+        "name": "Activity card",
+        "group": "Custom",
+        "summary": "One agent on Activity: avatar, state pill, name, stage, what it does, three numbers, last run and the models it uses.",
+        "anatomy": [
+          "Avatar: lojo cloud on a colour tile with a job icon",
+          "State pill: Working, Idle, Failed",
+          "Name and stage tag",
+          "One-line description",
+          "Three numbers",
+          "Last run line with a live dot",
+          "Models disclosure"
+        ],
+        "demos": [
+          [
+            "Running",
+            "<article class=\"PFX-acardx is-run\" style=\"max-width:380px\"><div class=\"PFX-acardx__top\"><span class=\"PFX-acardx__av\" aria-hidden=\"true\"><i data-lucide=\"refresh-cw\" class=\"PFX-icon\"></i></span><span class=\"PFX-apill PFX-apill--run\">Working</span></div><h3>Sync agent</h3><a class=\"PFX-acardx__stage\" href=\"#\">01 Source</a><p class=\"PFX-acardx__d\">Keeps your uploads and connected apps current</p><div class=\"PFX-acardx__nums\"><div><b>13</b><span>Documents synced</span></div><div><b>5</b><span>Apps connected</span></div><div class=\"is-bad\"><b>1</b><span>Failed syncs</span></div></div><p class=\"PFX-acardx__last\"><i class=\"PFX-acardx__ld\" aria-hidden=\"true\"></i><b>Running now</b> · Reading Partner terms.docx</p><div class=\"PFX-amods\"><p class=\"PFX-amods__none\">No model: it only reads the sources</p></div></article>"
+          ]
+        ],
+        "do": [
+          "Put running agents first, in their own group, with the green card.",
+          "Say where each model runs: self-hosted or the vendor's name.",
+          "Use the agent's own words for what it does."
+        ],
+        "dont": [
+          "Do not show more than three numbers.",
+          "Do not rely on the pulse alone: the pill says Working."
+        ],
+        "a11y": [
+          "The avatar is decorative (aria-hidden); the name is a heading.",
+          "The pill text carries the state; the pulse stops with reduced motion.",
+          "Models use details/summary, so they open with the keyboard."
+        ],
+        "classes": [
+          "PFX-acards",
+          "PFX-acardx",
+          "PFX-acardx__top",
+          "PFX-acardx__av",
+          "PFX-acardx__av--index",
+          "PFX-acardx__av--draft",
+          "PFX-acardx__av--rewrite",
+          "PFX-acardx__stage",
+          "PFX-acardx__d",
+          "PFX-acardx__nums",
+          "PFX-acardx__last",
+          "PFX-acardx__ld",
+          "PFX-apill",
+          "PFX-apill--run",
+          "PFX-apill--fail",
+          "PFX-amods",
+          "PFX-amods__h",
+          "PFX-amods__sum",
+          "PFX-amods__chev",
+          "PFX-amods__row",
+          "PFX-amods__l",
+          "PFX-amods__m",
+          "PFX-amods__none"
+        ]
+      },
+      {
+        "slug": "page-loader",
+        "name": "Page loader",
+        "group": "Custom",
+        "summary": "The lojo cloud bouncing over a soft shadow with a short label, over the page while it loads or switches workspace, or inline for longer waits.",
+        "anatomy": [
+          "Overlay: blurred page behind",
+          "Loader: cloud and its shadow",
+          "Label"
+        ],
+        "demos": [
+          [
+            "Loader",
+            "<span class=\"PFX-load PFX-load--lg\" role=\"status\" aria-live=\"polite\"><span class=\"PFX-load__c\"><svg viewBox=\"0 -8.57 90.71 90.71\" aria-hidden=\"true\"><circle cx=\"45\" cy=\"37\" r=\"36\" style=\"fill:var(--color-primary)\"/></svg></span><span>Opening Oslo…</span></span>"
+          ]
+        ],
+        "do": [
+          "Say what is loading: Opening Oslo….",
+          "Fade the overlay out (is-out) as soon as the page is ready.",
+          "Use the small size inside rows and panels, the large one for the page."
+        ],
+        "dont": [
+          "Do not show it for waits under half a second.",
+          "Do not stack it with a skeleton for the same content."
+        ],
+        "a11y": [
+          "The loader has role=\"status\" and aria-live=\"polite\", so the label is read out.",
+          "The cloud is decorative (aria-hidden).",
+          "The bounce and shadow stop with reduced motion."
+        ],
+        "classes": [
+          "PFX-pgload",
+          "PFX-load",
+          "PFX-load--sm",
+          "PFX-load--lg",
+          "PFX-load__c"
+        ]
+      },
+      {
+        "slug": "soon-tag",
+        "name": "Coming soon tag",
+        "group": "Custom",
+        "summary": "A small uppercase tag for something lojo will add later, and the muted state of the tile it sits on.",
+        "anatomy": [
+          "Tag: Coming later",
+          "Muted tile: grey icon, muted name, no lift on hover"
+        ],
+        "demos": [
+          [
+            "On a tile",
+            "<button type=\"button\" class=\"PFX-apptile PFX-soon\" aria-disabled=\"true\" style=\"max-width:260px\"><span class=\"PFX-apptile__ic\"><i data-lucide=\"folder\" class=\"PFX-icon\" aria-hidden=\"true\"></i></span><span class=\"PFX-apptile__t\"><b>Google Drive</b><span><em class=\"PFX-soon__tag\">Coming later</em></span></span></button>"
+          ]
+        ],
+        "do": [
+          "Say what to use for now when someone picks it: Connect Website, Notion, Gmail, Slack, ZIWO, respond.io or Maqsam for now.",
+          "Keep the tag to two words."
+        ],
+        "dont": [
+          "Do not promise a date in the tag.",
+          "Do not hide the tile: people should see what is coming."
+        ],
+        "a11y": [
+          "Use aria-disabled=\"true\", not disabled, so the tile stays focusable and can explain itself.",
+          "The tag text is part of the tile's name, so screen readers hear Coming later.",
+          "Text keeps 4.5:1 contrast; only the icon is faded."
+        ],
+        "classes": [
+          "PFX-soon",
+          "PFX-soon__tag",
+          "PFX-apptile",
+          "PFX-apptile__ic",
+          "PFX-apptile__t"
+        ]
+      }
+    ]
+  },
+  "custom_css": "src/styles/lojo-custom-components.css",
+  "guidelines": {
+    "typography": {
+      "lead": "Outfit for headings and numbers. Geist for everything people read and click in the app.",
+      "add": [
+        [
+          "App text styles",
+          "<table class=\"tbl\"><thead><tr><th>Style</th><th>Font</th><th>Weight</th><th>App size</th><th>Line height</th><th>Tracking</th></tr></thead><tbody><tr><td>Display/XL</td><td>Outfit</td><td>Bold</td><td>40</td><td>105%</td><td>−2.5%</td></tr><tr><td>Display/L</td><td>Outfit</td><td>Bold</td><td>32</td><td>108%</td><td>−2%</td></tr><tr><td>Heading/H1</td><td>Outfit</td><td>Bold</td><td>28</td><td>110%</td><td>−2%</td></tr><tr><td>Heading/H2</td><td>Outfit</td><td>Bold</td><td>22</td><td>115%</td><td>−1.5%</td></tr><tr><td>Heading/H3</td><td>Outfit</td><td>SemiBold</td><td>18</td><td>125%</td><td>−1%</td></tr><tr><td>Heading/H4</td><td>Outfit</td><td>SemiBold</td><td>16</td><td>130%</td><td>−0.5%</td></tr><tr><td>Body/L</td><td>Geist</td><td>Regular</td><td>16</td><td>155%</td><td>0</td></tr><tr><td>Body/M</td><td>Geist</td><td>Regular</td><td>14</td><td>150%</td><td>0</td></tr><tr><td>Body/S</td><td>Geist</td><td>Regular</td><td>13</td><td>150%</td><td>0</td></tr><tr><td>Label/M</td><td>Geist</td><td>SemiBold</td><td>13</td><td>130%</td><td>0</td></tr><tr><td>Label/S</td><td>Geist</td><td>Medium</td><td>12</td><td>130%</td><td>0</td></tr><tr><td>Eyebrow</td><td>Geist</td><td>SemiBold</td><td>11</td><td>120%</td><td>+12%, UPPERCASE</td></tr></tbody></table><p class=\"hint\">The app uses Geist for body text, as in the prototype. The brand guide sets Manrope for decks and the website.</p>",
+          "after:Type scale"
+        ]
+      ],
+      "replace": {
+        "Rules": "<div class=\"dd\"><div class=\"do\"><h4>Do</h4><ul><li>Use sentence case for titles, buttons and menu items.</li><li>Use the Eyebrow style for short section labels, such as UP NEXT or YOUR KNOWLEDGE TODAY.</li><li>Set counts and KPIs in Outfit with tabular numbers.</li></ul></div><div class=\"dont\"><h4>Don't</h4><ul><li>Do not use pure black. Text is ink <code>#221D1A</code>.</li><li>Do not set more than one phrase per screen in the rose highlight.</li><li>Do not use uppercase for anything longer than a label.</li></ul></div></div>"
+      }
+    },
+    "colour": {
+      "lead": "Rose is lojo’s one strong colour. Everything else is warm neutrals, with mint for the solution voice and four status colours.",
+      "add": [
+        [
+          "Card pairings",
+          "<table class=\"tbl\"><thead><tr><th>Card</th><th>Fill</th><th>Border</th><th>Label</th><th>Body</th></tr></thead><tbody><tr><td>Neutral</td><td><span style=\"display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgb(0 0 0/.08);background:#FFFFFF\"></span><code>#FFFFFF</code></td><td><span style=\"display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgb(0 0 0/.08);background:#EEE5E2\"></span><code>#EEE5E2</code></td><td><span style=\"display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgb(0 0 0/.08);background:#C63C54\"></span><code>#C63C54</code></td><td><span style=\"display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgb(0 0 0/.08);background:#5E5552\"></span><code>#5E5552</code></td></tr><tr><td>Problem (rose)</td><td><span style=\"display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgb(0 0 0/.08);background:#FEE9E6\"></span><code>#FEE9E6</code></td><td>none</td><td><span style=\"display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgb(0 0 0/.08);background:#C63C54\"></span><code>#C63C54</code></td><td><span style=\"display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgb(0 0 0/.08);background:#221D1A\"></span><code>#221D1A</code></td></tr><tr><td>Solution (mint)</td><td><span style=\"display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgb(0 0 0/.08);background:#E4F5EF\"></span><code>#E4F5EF</code></td><td><span style=\"display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgb(0 0 0/.08);background:#D8F1E7\"></span><code>#D8F1E7</code></td><td><span style=\"display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgb(0 0 0/.08);background:#1E7A5C\"></span><code>#1E7A5C</code></td><td><span style=\"display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgb(0 0 0/.08);background:#3F4A45\"></span><code>#3F4A45</code></td></tr></tbody></table>",
+          "before:Scales"
+        ]
+      ],
+      "replace": {
+        "Usage": "<p>Balance on a screen: about 80% canvas and white, 10% ink text, 7% soft rose or mint, 3% rose.</p><div class=\"dd\"><div class=\"do\"><h4>Do</h4><ul><li>Use rose for the primary action, eyebrows and big numbers.</li><li>Use mint only for the solution or for success.</li><li>Use the status colours for state, always with a word.</li></ul></div><div class=\"dont\"><h4>Don't</h4><ul><li>Do not put rose or grey text on rose fills.</li><li>Do not add colours outside the scales.</li><li>Do not use colour alone to show a state.</li></ul></div></div>"
+      }
+    },
+    "iconography": {
+      "lead": "lojo uses <b>Lucide</b> outline icons. The lojo logo and the No source badge are the only custom marks.",
+      "replace": {
+        "Core set": "<h3>Main navigation</h3><div class=\"icongrid\"><div class=\"ic\"><i data-lucide=\"house\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>house</code></div><div class=\"ic\"><i data-lucide=\"refresh-ccw-dot\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>refresh-ccw-dot</code></div><div class=\"ic\"><i data-lucide=\"book-open\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>book-open</code></div><div class=\"ic\"><i data-lucide=\"inbox\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>inbox</code></div><div class=\"ic\"><i data-lucide=\"target\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>target</code></div><div class=\"ic\"><i data-lucide=\"network\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>network</code></div><div class=\"ic\"><i data-lucide=\"chart-column-big\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>chart-column-big</code></div><div class=\"ic\"><i data-lucide=\"route\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>route</code></div><div class=\"ic\"><i data-lucide=\"chart-no-axes-column\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>chart-no-axes-column</code></div></div><p class=\"hint\">Dashboard, My loop, Sources, Inbox · Review, Insights, Distribute, Knowledge, SOPs, Activity.</p><h3>Shell</h3><div class=\"icongrid\"><div class=\"ic\"><i data-lucide=\"bell\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>bell</code></div><div class=\"ic\"><i data-lucide=\"panel-left\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>panel-left</code></div><div class=\"ic\"><i data-lucide=\"chevrons-up-down\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>chevrons-up-down</code></div><div class=\"ic\"><i data-lucide=\"sun\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>sun</code></div><div class=\"ic\"><i data-lucide=\"moon\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>moon</code></div><div class=\"ic\"><i data-lucide=\"log-out\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>log-out</code></div><div class=\"ic\"><i data-lucide=\"settings\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>settings</code></div><div class=\"ic\"><i data-lucide=\"user\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>user</code></div></div><h3>Lists and filters</h3><div class=\"icongrid\"><div class=\"ic\"><i data-lucide=\"list-filter\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>list-filter</code></div><div class=\"ic\"><i data-lucide=\"search\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>search</code></div><div class=\"ic\"><i data-lucide=\"arrow-up-down\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>arrow-up-down</code></div><div class=\"ic\"><i data-lucide=\"star\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>star</code></div><div class=\"ic\"><i data-lucide=\"tag\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>tag</code></div><div class=\"ic\"><i data-lucide=\"calendar\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>calendar</code></div><div class=\"ic\"><i data-lucide=\"signal\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>signal</code></div><div class=\"ic\"><i data-lucide=\"x\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>x</code></div><div class=\"ic\"><i data-lucide=\"chevron-left\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>chevron-left</code></div><div class=\"ic\"><i data-lucide=\"chevron-right\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>chevron-right</code></div><div class=\"ic\"><i data-lucide=\"chevron-up\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>chevron-up</code></div><div class=\"ic\"><i data-lucide=\"chevron-down\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>chevron-down</code></div></div><h3>Drafts and answers</h3><div class=\"icongrid\"><div class=\"ic\"><i data-lucide=\"message-circle\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>message-circle</code></div><div class=\"ic\"><i data-lucide=\"quote\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>quote</code></div><div class=\"ic\"><i data-lucide=\"file-text\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>file-text</code></div><div class=\"ic\"><i data-lucide=\"shield-check\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>shield-check</code></div><div class=\"ic\"><i data-lucide=\"rotate-cw\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>rotate-cw</code></div><div class=\"ic\"><i data-lucide=\"check\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>check</code></div><div class=\"ic\"><i data-lucide=\"clock\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>clock</code></div><div class=\"ic\"><i data-lucide=\"circle-help\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>circle-help</code></div><div class=\"ic\"><i data-lucide=\"triangle-alert\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>triangle-alert</code></div><div class=\"ic\"><i data-lucide=\"trash-2\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>trash-2</code></div><div class=\"ic\"><i data-lucide=\"plus\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>plus</code></div><div class=\"ic\"><i data-lucide=\"arrow-up\" class=\"PFX-icon PFX-icon--lg\" aria-hidden=\"true\"></i><code>arrow-up</code></div></div><p class=\"hint\">Any Lucide icon works. Add one here when a screen starts using it.</p>"
+      }
+    },
+    "imagery": {
+      "lead": "lojo shows the product, the lojo cloud and simple line illustrations. No stock photos.",
+      "replace": {
+        "Principles": "<ul class=\"list\"><li>Use the lojo cloud for the assistant, loaders and friendly empty states.</li><li>Use the line illustrations for empty lists and searches with no results.</li><li>Show real product screens in decks and help pages.</li></ul>",
+        "Usage": "<div class=\"dd\"><div class=\"do\"><h4>Do</h4><ul><li>Keep the logo’s clear space: a quarter of the mark’s width on every side.</li><li>Use the app icon at 24px or larger (16px only for favicons).</li><li>Write alt text that says what the image shows; leave it empty for decoration.</li></ul></div><div class=\"dont\"><h4>Don't</h4><ul><li>Do not recolour, rotate, stretch or add effects to the logo.</li><li>Do not place the logo on rose fills or busy backgrounds.</li><li>Do not put text inside images.</li></ul></div></div>"
+      },
+      "remove": [
+        "Ratios"
+      ],
+      "add": [
+        [
+          "Logo on backgrounds",
+          "<table class=\"tbl\"><thead><tr><th>Background</th><th>Allowed mark</th></tr></thead><tbody><tr><td>bg/canvas, bg/surface</td><td>Any</td></tr><tr><td>bg/brand-soft, bg/brand-faint, bg/peach-soft</td><td>App icon, cloud mark</td></tr><tr><td>bg/inverse (dark ink)</td><td>App icon only</td></tr><tr><td>bg/brand (rose)</td><td>None</td></tr></tbody></table>",
+          "after:Principles"
+        ]
+      ]
+    },
+    "content": {
+      "lead": "Short, confident, concrete. Say what happened, with numbers, and what to do next.",
+      "replace": {
+        "Voice": "<div class=\"grid3\"><div class=\"tile\"><b>Short</b><p>One idea per line. Cut every word that does not help.</p></div><div class=\"tile\"><b>Confident</b><p>State what lojo did and what it needs from you.</p></div><div class=\"tile\"><b>Concrete</b><p>Use numbers, names and times: 11 drafts waiting.</p></div></div>",
+        "Writing rules": "<ul class=\"list\"><li>Lead with the count or the result: 3 questions need a human answer.</li><li>Use the same words everywhere: draft, source, gap, insight, approve.</li><li>Use sentence case for titles, buttons and menu items.</li><li>Write times as people say them: 3 days ago, Retrying at 19:53.</li><li>Put the customer’s problem first and lojo as the answer.</li></ul>",
+        "Examples": "<div class=\"dd\"><div class=\"do\"><h4>Do</h4><ul><li>Review 11 drafts</li><li>1 draft could not be written. Try it again in Build.</li><li>Approved by Eric Ouisse · 9 Dec</li></ul></div><div class=\"dont\"><h4>Don't</h4><ul><li>Pending items requiring your attention</li><li>An error occurred</li><li>Click here to continue</li></ul></div></div>"
+      }
+    },
+    "layout-and-spacing": {
+      "lead": "A 4px spacing scale, a 60px icon rail and one white page panel.",
+      "add": [
+        [
+          "App layout",
+          "<ul class=\"list\"><li>Icon rail 60px wide on the canvas; it expands to 240px with labels.</li><li>Page panel: white, 1px border, 20px radius, 12px from the rail and the window edge.</li><li>Page header: title, tool icons, primary action on the right.</li><li>Ask lojo launcher fixed bottom-right, 24px from the edges.</li></ul>",
+          "before:Spacing scale"
+        ],
+        [
+          "Spacing names",
+          "<table class=\"tbl\"><thead><tr><th>Name</th><th>px</th></tr></thead><tbody><tr><td>2xs</td><td>2</td></tr><tr><td>xs</td><td>4</td></tr><tr><td>sm</td><td>8</td></tr><tr><td>md</td><td>12</td></tr><tr><td>lg</td><td>16</td></tr><tr><td>xl</td><td>20</td></tr><tr><td>2xl</td><td>24</td></tr><tr><td>3xl</td><td>32</td></tr><tr><td>4xl</td><td>40</td></tr><tr><td>5xl</td><td>48</td></tr><tr><td>6xl</td><td>64</td></tr><tr><td>7xl</td><td>80</td></tr></tbody></table>",
+          "after:Spacing scale"
+        ],
+        [
+          "Elevation",
+          "<table class=\"tbl\"><thead><tr><th>Shadow</th><th>Use</th></tr></thead><tbody><tr><td>Shadow/SM</td><td>Cards</td></tr><tr><td>Shadow/MD</td><td>Menus, popovers, floating cards</td></tr><tr><td>Shadow/LG</td><td>Dialogs, the Ask lojo panel</td></tr></tbody></table>",
+          "after:Radius"
+        ]
+      ],
+      "replace": {
+        "Radius": "<div class=\"grid4\"><div class=\"tile c\" style=\"border-radius:6px;border:2px solid var(--primary-500)\">sm · 6px</div><div class=\"tile c\" style=\"border-radius:10px;border:2px solid var(--primary-500)\">md · 10px</div><div class=\"tile c\" style=\"border-radius:16px;border:2px solid var(--primary-500)\">lg · 16px</div><div class=\"tile c\" style=\"border-radius:24px;border:2px solid var(--primary-500)\">xl · 24px</div></div><p class=\"hint\">Cards use lg to xl. Buttons, badges and tags are fully round.</p>"
+      }
+    },
+    "actions": {
+      "lead": "Buttons are pills. One rose button per screen; everything else is quieter.",
+      "replace": {
+        "Hierarchy": "<div class=\"demo\"><div style=\"display:flex;gap:.75rem;flex-wrap:wrap;align-items:center\"><button class=\"PFX-btn\">Start reviewing</button><button class=\"PFX-btn PFX-btn--secondary\">Enable</button><button class=\"PFX-btn PFX-btn--ghost\">Disable</button><a class=\"PFX-link\" href=\"#\">See readout</a></div></div>",
+        "Rules": "<div class=\"dd\"><div class=\"do\"><h4>Do</h4><ul><li>Use one rose button per screen for the main action.</li><li>Start labels with a verb: Approve, Start reviewing, Add user.</li><li>Use a link when it only goes to another page.</li><li>Apply filters at once; show them as chips people can remove.</li></ul></div><div class=\"dont\"><h4>Don't</h4><ul><li>Do not use solid red outside a confirm dialog: danger is outlined red with a trash icon.</li><li>Do not disable a button without saying why.</li><li>Do not put more than three buttons side by side.</li></ul></div></div>"
+      }
+    },
+    "mobile-applications": {
+      "title": "Mobile web",
+      "lead": "lojo is a web app. On small screens the icon rail becomes a top bar with a menu.",
+      "replace": {
+        "Touch": "<ul class=\"list\"><li>Touch targets at least 44 by 44 px.</li><li>Keep the primary action at the end of the page header, or at the bottom on long forms.</li><li>Support system text size and dark mode.</li></ul>",
+        "Navigation": "<ul class=\"list\"><li>Below 900px, show the mobile top bar: menu button and the lojo logo.</li><li>The menu opens the full sidebar as a drawer over a scrim.</li><li>The Ask lojo launcher stays bottom-right.</li></ul>"
+      }
+    },
+    "accessibility": {
+      "add": [
+        [
+          "lojo specifics",
+          "<ul class=\"list\"><li>Rose <code>#C63C54</code> on white is 5.03:1: fine for text and buttons.</li><li>Badge text uses the 700 step of its colour to reach 4.5:1 on the tint.</li><li>Input borders use neutral-500 to reach 3:1.</li><li>Focus ring: 2px rose with a 2px gap, on every control.</li><li>State is always written, never shown by colour or a dot alone.</li></ul>",
+          "after:Checklist"
+        ]
+      ]
+    }
+  },
+  "content": {
+    "principles": [
+      [
+        "One strong colour",
+        "Rose is for the main action and big numbers. The rest stays calm."
+      ],
+      [
+        "Say it with numbers",
+        "Every status is a count, a name or a time."
+      ],
+      [
+        "Show the source",
+        "Every answer shows where it came from."
+      ],
+      [
+        "A person decides",
+        "Nothing is published until someone approves it."
+      ]
+    ],
+    "features": [
+      [
+        "Built from the prototype",
+        "Shell, lists, filters and drafts match the lojo app."
+      ],
+      [
+        "WCAG 2.2 AA",
+        "Keyboard support, visible focus and contrast built in."
+      ],
+      [
+        "Powered by tokens",
+        "One source of truth for colour, type, space and radius."
+      ],
+      [
+        "Light and dark",
+        "Every component has dark values."
+      ],
+      [
+        "Arabic and RTL ready",
+        "Logical properties and mirrored layouts."
+      ],
+      [
+        "Ready-made screens",
+        "App shell, dashboard, inbox, list, settings, sign in."
+      ]
+    ],
+    "timeline": [
+      [
+        "Dec 2026",
+        "Version 2",
+        "Storybook rebuilt from the prototype: shell, 56 components, real screens."
+      ],
+      [
+        "Dec 2026",
+        "Version 1",
+        "Tokens, foundations and the first lojo components."
+      ]
+    ],
+    "roadmap": [
+      [
+        "Now",
+        "Half-circle review gauge for the dashboard"
+      ],
+      [
+        "Next",
+        "Staff console sidebar for the Users screens"
+      ],
+      [
+        "Later",
+        "Matching Figma library from these components"
+      ]
+    ]
+  },
+  "component_css_dir": "src/styles/components",
+  "logo": "../../assets/lojo-app-icon.svg",
+  "color_modes": {
+    "light": "tokens/Color.Light.tokens.json",
+    "dark": "tokens/Color.Dark.tokens.json"
+  },
+  "dark_mode": "auto"
+}

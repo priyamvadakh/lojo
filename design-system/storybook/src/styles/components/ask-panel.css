@@ -1,0 +1,129 @@
+/* Ask lojo panel: launcher button, panel, conversation, composer, chat list, drop zone.
+   From prototype/_src/shell.py (.fab, .askp, .composer, .send, .clip, .cl, .is-drop). */
+
+/* Launcher (floating button). Fixed to the bottom corner of the page. */
+.lojo-fab{position:fixed;inset-inline-end:24px;bottom:24px;z-index:50;width:58px;height:58px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--color-primary);color:var(--color-on-primary);box-shadow:0 18px 36px -14px color-mix(in srgb,var(--color-primary) 80%,transparent);display:grid;place-items:center;transition:transform .2s ease,box-shadow .2s ease}
+.lojo-fab:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 22px 40px -14px color-mix(in srgb,var(--color-primary) 90%,transparent)}
+.lojo-fab:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+.lojo-fab svg{width:38px;height:38px}
+.lojo-fab::after{content:attr(data-tip);position:absolute;inset-inline-end:calc(100% + 12px);top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:8px 12px;border-radius:10px;background:var(--text);color:var(--surface);font:600 .82rem/1.2 var(--font-body);opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease}
+.lojo-fab:hover::after,.lojo-fab:focus-visible::after,.lojo-fab.is-hint::after{opacity:1;transform:translate(0,-50%)}
+.lojo-fab[aria-expanded="true"]::after,.lojo-fab:not([data-tip])::after{display:none}
+@media (prefers-reduced-motion:reduce){.lojo-fab,.lojo-fab::after{transition:none}.lojo-fab:hover{transform:none}}
+
+/* Panel */
+.lojo-askp{display:flex;flex-direction:column;width:min(432px,100%);height:640px;max-height:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:0 30px 70px -30px rgb(36 26 20/.55);overflow:hidden;font-family:var(--font-body);font-size:.88rem;line-height:1.55}
+.lojo-askp--drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:50;height:auto;border-radius:0;border-block:0;border-inline-end:0;box-shadow:-16px 0 40px -30px rgb(36 26 20/.45)}
+.lojo-askp--page{width:100%;height:100%;min-height:520px;border-radius:20px;box-shadow:0 16px 30px -28px rgb(36 26 20/.3)}
+.lojo-askp__head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;border-bottom:1px solid var(--border)}
+.lojo-askp__mascot{flex:none;width:40px;height:40px;margin:-4px 0;color:var(--color-primary)}
+.lojo-askp__mascot svg{display:block;width:100%;height:100%}
+.lojo-askp__id{flex:1 1 auto;min-width:0}
+.lojo-askp__id b{display:block;font:700 1rem/1.3 var(--font-heading);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lojo-askp__id > span{display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(--text-muted);white-space:nowrap}
+.lojo-askp__live{width:7px;height:7px;border-radius:50%;background:var(--success-600);box-shadow:0 0 0 3px var(--success-100);flex:none}
+.lojo-askp__ic{flex:none;width:34px;height:34px;border-radius:10px;border:0;background:none;color:var(--text-muted);cursor:pointer;display:grid;place-items:center}
+.lojo-askp__ic:hover,.lojo-askp__ic[aria-pressed="true"]{background:var(--neutral-100);color:var(--text)}
+.lojo-askp__ic:focus-visible{outline:2px solid var(--color-primary);outline-offset:1px}
+.lojo-askp__ic .lojo-icon{--icon-size:18px}
+.lojo-askp__body{position:relative;flex:1;display:flex;min-height:0}
+.lojo-askp__hist{display:none;flex-direction:column;gap:10px;width:260px;flex:none;padding:16px 12px;border-inline-end:1px solid var(--border);background:var(--surface-muted);overflow:auto}
+.lojo-askp--page .lojo-askp__hist,.lojo-askp.show-hist .lojo-askp__hist{display:flex}
+.lojo-askp__main{flex:1;display:flex;flex-direction:column;min-width:0}
+.lojo-askp__log{flex:1;overflow:auto;padding:18px 16px 8px;display:grid;gap:18px;align-content:start}
+.lojo-askp__foot{position:relative;padding:10px 14px 12px;border-top:1px solid var(--border);display:grid;gap:8px}
+.lojo-askp__note{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:.72rem;color:var(--text-muted)}
+.lojo-askp__note .lojo-icon{--icon-size:13px}
+
+/* Welcome */
+.lojo-askp__welcome{display:grid;justify-items:center;text-align:center;gap:8px;padding:18px 6px 6px;max-width:520px;margin:0 auto;width:100%}
+.lojo-askp__welcome .lojo-askp__mascot{width:56px;height:56px;margin:0}
+.lojo-askp__welcome h3{margin:6px 0 0;font:700 1.3rem/1.3 var(--font-heading);letter-spacing:-.01em}
+.lojo-askp__welcome p{margin:0;color:var(--text-muted);font-size:.86rem}
+
+/* Messages: you in a dark bubble, lojo as plain text beside its avatar */
+.lojo-askp__msg{max-width:82%;font-size:.88rem;line-height:1.55}
+.lojo-askp__msg--me{justify-self:end;padding:10px 14px;border-radius:16px 16px 4px 16px;background:var(--text);color:var(--surface)}
+[dir=rtl] .lojo-askp__msg--me{border-radius:16px 16px 16px 4px}
+.lojo-askp__row{display:flex;align-items:flex-start;gap:10px;width:100%}
+.lojo-askp__row > .lojo-askp__mascot{width:30px;height:30px;margin:0;color:var(--primary-200)}
+.lojo-askp__row .lojo-askp__msg{flex:1;min-width:0;max-width:100%;padding-top:3px}
+.lojo-askp__msg a{color:var(--primary-700);font-weight:600}
+.lojo-askp__msg p{margin:0 0 6px}
+.lojo-askp__miss{padding:14px 16px;border-radius:14px;border:1px solid var(--warning-200);background:var(--warning-50)}
+.lojo-askp__miss b{display:block;font-size:.9rem}
+.lojo-askp__miss p{margin:4px 0 0;color:var(--text-muted);font-size:.84rem}
+.lojo-askp__acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* the source line under an answer */
+.lojo-askp__src{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:10px}
+.lojo-askp__srcic{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--success-100);color:var(--success-700);flex:none}
+.lojo-askp__srcic .lojo-icon{--icon-size:12px}
+.lojo-askp__srct{font-size:.76rem;font-weight:600;color:var(--success-700)}
+.lojo-askp__srcchip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:1px solid var(--neutral-300);border-radius:6px;font-size:.72rem;color:var(--text-muted)}
+.lojo-askp__srcchip b{color:var(--text);font-weight:600}
+.lojo-askp__src--doc .lojo-askp__srcic{background:var(--info-100);color:var(--info-700)}
+.lojo-askp__src--doc .lojo-askp__srct{color:var(--info-700)}
+/* typing */
+.lojo-askp__dots{display:inline-flex;gap:4px;vertical-align:middle;margin-inline-end:8px}
+.lojo-askp__dots i{width:6px;height:6px;border-radius:50%;background:var(--color-primary);opacity:.35;animation:lojoAskDot 1s ease-in-out infinite}
+.lojo-askp__dots i:nth-child(2){animation-delay:.15s}.lojo-askp__dots i:nth-child(3){animation-delay:.3s}
+@keyframes lojoAskDot{40%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.lojo-askp__dots i{animation:none;opacity:.7}}
+
+/* Suggestion chips above the composer */
+.lojo-askp__chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lojo-askp__chips:empty{display:none}
+.lojo-askp__lbl{margin-inline-end:4px;font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+.lojo-askp__chip{min-height:32px;padding:5px 12px;border-radius:var(--radius-full);border:1px solid var(--neutral-300);background:var(--surface);font:inherit;font-size:.78rem;line-height:1.35;color:var(--text);text-align:start;cursor:pointer}
+.lojo-askp__chip:hover{border-color:var(--neutral-500)}
+.lojo-askp__chip:focus-visible{outline:2px solid var(--color-primary);outline-offset:1px}
+
+/* Composer */
+.lojo-composer{display:block;margin:0;border:1px solid var(--neutral-300);border-radius:18px;background:var(--surface);padding:12px 12px 10px 16px;box-shadow:0 8px 24px -20px rgb(36 26 20/.5);transition:border-color .15s ease,box-shadow .15s ease}
+.lojo-composer:focus-within{border-color:color-mix(in srgb,var(--color-primary) 55%,transparent);box-shadow:0 0 0 3px var(--focus-ring)}
+.lojo-composer textarea{display:block;width:100%;border:0;outline:0;resize:none;background:none;font:inherit;font-size:.95rem;line-height:1.45;color:var(--text);min-height:24px;max-height:160px;padding:2px 0}
+.lojo-composer textarea::placeholder{color:var(--text-muted)}
+.lojo-composer__bar{display:flex;align-items:center;gap:6px;margin-top:8px}
+.lojo-composer__tools{display:flex;gap:4px;flex:1}
+.lojo-send{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--text);color:var(--surface);display:grid;place-items:center;cursor:pointer;transition:background-color .15s ease,transform .15s ease}
+.lojo-send .lojo-icon{--icon-size:18px;stroke-width:2.2}
+.lojo-send:hover:not([disabled]){transform:translateY(-1px)}
+.lojo-send:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.lojo-send[disabled]{background:var(--neutral-300);color:var(--surface);cursor:default}
+.lojo-clip{flex:none;width:36px;height:36px;border-radius:10px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--text-muted)}
+.lojo-clip:hover{color:var(--text);background:var(--neutral-100)}
+.lojo-clip:focus-visible{outline:2px solid var(--color-primary);outline-offset:1px}
+.lojo-clip .lojo-icon{--icon-size:19px}
+
+/* Drop zone: shown over the panel while a file is dragged in */
+.lojo-askdrop{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:14px;background:color-mix(in srgb,var(--primary-50) 90%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-radius:inherit}
+.lojo-askdrop[hidden]{display:none}
+.lojo-askdrop__in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;border:2px dashed color-mix(in srgb,var(--color-primary) 70%,transparent);border-radius:18px;text-align:center;color:var(--primary-700)}
+.lojo-askdrop__in .lojo-icon{--icon-size:44px;stroke-width:1.7;color:var(--primary-500)}
+.lojo-askdrop__in b{font:700 1.05rem/1.4 var(--font-heading)}
+.lojo-askdrop__in span{font-size:.8rem;font-weight:500;color:var(--text-muted)}
+
+/* Chat list (history) */
+.lojo-cl__new{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--neutral-300);background:var(--surface);font:600 .9rem/1 var(--font-body);color:var(--text);cursor:pointer}
+.lojo-cl__new:hover{border-color:var(--neutral-500)}
+.lojo-cl__new:focus-visible{outline:2px solid var(--color-primary);outline-offset:1px}
+.lojo-cl__new .lojo-icon{--icon-size:20px}
+.lojo-cl__find{position:relative;display:block}
+.lojo-cl__find .lojo-icon{position:absolute;inset-inline-start:10px;top:50%;--icon-size:15px;transform:translateY(-50%);color:var(--text-muted);pointer-events:none}
+.lojo-cl__find input{box-sizing:border-box;width:100%;height:36px;padding-block:0;padding-inline:32px 10px;border-radius:10px;border:1px solid var(--neutral-300);background:var(--surface);font:inherit;font-size:.84rem;color:var(--text)}
+.lojo-cl__find input:focus{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 3px var(--focus-ring)}
+.lojo-cl{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.lojo-cl__g{margin:10px 8px 4px;font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+.lojo-cl__i{display:flex;align-items:center;border-radius:9px}
+.lojo-cl__i:hover{background:var(--surface)}
+.lojo-cl__i.is-on{background:var(--surface);box-shadow:inset 3px 0 0 var(--color-primary)}
+[dir=rtl] .lojo-cl__i.is-on{box-shadow:inset -3px 0 0 var(--color-primary)}
+.lojo-cl__t{flex:1;min-width:0;text-align:start;border:0;background:none;padding:8px 10px;font:inherit;font-size:.82rem;color:var(--text);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:9px}
+.lojo-cl__t:focus-visible{outline:2px solid var(--color-primary);outline-offset:-2px}
+.lojo-cl__x{flex:none;border:0;background:none;width:26px;height:26px;margin-inline-end:4px;border-radius:6px;color:var(--text-muted);cursor:pointer;display:grid;place-items:center;opacity:0}
+.lojo-cl__x .lojo-icon{--icon-size:14px}
+.lojo-cl__i:hover .lojo-cl__x,.lojo-cl__x:focus-visible{opacity:1}
+.lojo-cl__x:hover{background:var(--neutral-100);color:var(--error-600)}
+.lojo-cl__x:focus-visible{outline:2px solid var(--color-primary)}
+@media (hover:none){.lojo-cl__x{opacity:1}}
+.lojo-cl__empty{margin:8px;font-size:.8rem;color:var(--text-muted)}

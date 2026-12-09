@@ -1,0 +1,4 @@
+/* Separator */
+.lojo-separator{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
+.lojo-separator--text{display:flex;align-items:center;gap:1rem;color:var(--text-muted);font-size:var(--text-sm);border:none}
+.lojo-separator--text::before,.lojo-separator--text::after{content:"";flex:1;border-top:1px solid var(--border)}

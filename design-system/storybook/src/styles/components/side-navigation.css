@@ -1,0 +1,93 @@
+/* Side navigation: the lojo sidebar. Light grey rail on the page canvas.
+   Default in the app is collapsed (60px icon rail); expanded shows labels (240px).
+   Colours the token palette has no match for are defined once here: */
+:root{
+  /* org avatar tint (prototype .avt2): no violet in the palette */
+  --sidenav-org-bg:var(--avatar-2-bg,#ECE7FE);--sidenav-org-fg:var(--avatar-2-text,#5B3FCB);
+  /* dark theme values from the prototype (theme.py); the palette has no dark scale yet */
+  --sidenav-dark-bg:#08090A;--sidenav-dark-text:#D0D6E0;--sidenav-dark-strong:#F7F8F8;
+  --sidenav-dark-icon:#8A8F98;--sidenav-dark-hover:#1C1D1F;--sidenav-dark-line:#23252A;--sidenav-dark-tile:#232427;
+}
+.lojo-sidenav{
+  --sn-bg:var(--surface-muted);--sn-text:var(--text-muted);--sn-strong:var(--text);--sn-icon:var(--neutral-600);
+  --sn-hover:var(--neutral-100);--sn-active:var(--neutral-100);--sn-line:var(--border);
+  --sn-tip-bg:var(--neutral-950);--sn-tip-fg:var(--surface);
+  --sn-w:240px;
+  position:relative;width:var(--sn-w);min-height:560px;box-sizing:border-box;display:flex;flex-direction:column;
+  padding:12px 10px;background:var(--sn-bg);color:var(--sn-strong);font-family:var(--font-body);font-size:.8125rem;line-height:1.4
+}
+.lojo-sidenav *,.lojo-sidenav *::before,.lojo-sidenav *::after{box-sizing:border-box}
+.lojo-sidenav svg.lucide{--icon-size:19px;stroke-width:1.75}
+.lojo-sidenav :focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+
+/* top row: logo, bell, collapse */
+.lojo-sidenav__top{display:flex;align-items:center;gap:4px;margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid var(--sn-line)}
+.lojo-sidenav__brand{display:flex;align-items:center;gap:8px;height:36px;padding:0 4px;margin-inline-end:auto;border-radius:9px;color:var(--sn-strong);text-decoration:none}
+.lojo-sidenav__brand:hover{background:var(--sn-hover)}
+.lojo-sidenav__brand svg{width:26px;height:26px;flex:none;display:block}
+.lojo-sidenav__brand b{font:800 1.3rem/1 var(--font-heading);letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate}
+.lojo-sidenav__brand b i{font-style:normal;color:var(--primary-500)}
+.lojo-sidenav__icon-btn{position:relative;width:32px;height:32px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:9px;background:none;color:var(--sn-icon);cursor:pointer}
+.lojo-sidenav__icon-btn:hover,.lojo-sidenav__icon-btn[aria-expanded="true"]:not(.lojo-sidenav__collapse){background:var(--sn-hover);color:var(--sn-strong)}
+.lojo-sidenav__badge{position:absolute;top:0;inset-inline-end:-2px;min-width:17px;height:17px;padding:0 4px;border-radius:var(--radius-full);background:var(--primary-600);color:var(--color-on-primary);font:800 .625rem/17px var(--font-body);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--sn-bg)}
+
+/* account buttons: workspace (top) and user (foot) */
+.lojo-sidenav__account{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:4px 6px;border:0;border-radius:10px;background:none;color:var(--sn-strong);font:inherit;text-align:start;cursor:pointer}
+.lojo-sidenav__account:hover,.lojo-sidenav__account[aria-expanded="true"]{background:var(--sn-hover)}
+.lojo-sidenav__org,.lojo-sidenav__avatar{width:28px;height:28px;flex:none;display:grid;place-items:center;font:800 .75rem/1 var(--font-heading)}
+.lojo-sidenav__org{border-radius:8px;background:var(--sidenav-org-bg);color:var(--sidenav-org-fg)}
+.lojo-sidenav__avatar{border-radius:50%;background:var(--success-100);color:var(--success-700)}
+.lojo-sidenav__who{flex:1;min-width:0}
+.lojo-sidenav__who b,.lojo-sidenav__who span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lojo-sidenav__who b{font-weight:600;font-size:.84rem;line-height:1.25}
+.lojo-sidenav__who span{font-size:.72rem;color:var(--sn-text)}
+.lojo-sidenav__chev{color:var(--sn-icon)}
+.lojo-sidenav .lojo-sidenav__chev svg.lucide,.lojo-sidenav svg.lucide.lojo-sidenav__chev{--icon-size:16px}
+
+.lojo-sidenav__rule{height:1px;margin:8px 4px;border:0;background:var(--sn-line)}
+
+/* nav list */
+.lojo-sidenav__nav{display:grid;gap:2px;align-content:start;flex:1 1 auto;min-height:0;overflow-y:auto}
+.lojo-sidenav__item{position:relative;display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:10px;color:var(--sn-text);font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+.lojo-sidenav__item svg.lucide{color:var(--sn-icon)}
+.lojo-sidenav__item:hover{background:var(--sn-hover);color:var(--sn-strong)}
+.lojo-sidenav__item[aria-current="page"]{background:var(--sn-active);color:var(--sn-strong)}
+.lojo-sidenav__item[aria-current="page"] svg.lucide{color:var(--sn-strong)}
+.lojo-sidenav__label{overflow:hidden;text-overflow:ellipsis}
+.lojo-sidenav__count{margin-inline-start:auto;min-width:24px;height:22px;padding:0 8px;border-radius:var(--radius-full);display:grid;place-items:center;font-size:.72rem;font-weight:700;background:var(--neutral-200);color:var(--sn-strong)}
+.lojo-sidenav__count--hot{background:var(--primary-600);color:var(--color-on-primary)}
+.lojo-sidenav__foot{margin-top:auto}
+
+/* collapsed: 60px icon rail (the prototype's default) */
+.lojo-sidenav--collapsed{--sn-w:60px;padding:12px 6px;align-items:stretch}
+.lojo-sidenav--collapsed .lojo-sidenav__top{flex-direction:column;gap:6px;margin:0 0 8px;padding:0 0 8px}
+.lojo-sidenav--collapsed .lojo-sidenav__brand{margin:0;padding:0;width:36px;justify-content:center}
+.lojo-sidenav--collapsed .lojo-sidenav__brand svg{width:28px;height:28px}
+.lojo-sidenav--collapsed .lojo-sidenav__brand b{display:none}
+.lojo-sidenav--collapsed .lojo-sidenav__icon-btn{width:36px;height:36px;border-radius:10px}
+.lojo-sidenav--collapsed .lojo-sidenav__collapse svg{transform:scaleX(-1)}
+.lojo-sidenav--collapsed .lojo-sidenav__account{justify-content:center;padding:0;height:40px;width:40px;margin:0 auto}
+.lojo-sidenav--collapsed .lojo-sidenav__avatar{width:30px;height:30px}
+.lojo-sidenav--collapsed .lojo-sidenav__chev{display:none}
+.lojo-sidenav--collapsed .lojo-sidenav__rule{margin:8px 10px}
+.lojo-sidenav--collapsed .lojo-sidenav__nav{gap:6px;overflow:visible}
+.lojo-sidenav--collapsed .lojo-sidenav__item{width:40px;height:40px;margin:0 auto;padding:0;justify-content:center;border-radius:12px}
+/* labels stay in the accessibility tree; on hover or focus they show as a tooltip */
+.lojo-sidenav--collapsed .lojo-sidenav__who,.lojo-sidenav--collapsed .lojo-sidenav__count{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lojo-sidenav--collapsed .lojo-sidenav__label{position:absolute;inset-inline-start:calc(100% + 12px);top:50%;transform:translateY(-50%);z-index:5;padding:7px 11px;border-radius:9px;background:var(--sn-tip-bg);color:var(--sn-tip-fg);font-weight:600;font-size:.8rem;line-height:1.2;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .12s ease}
+.lojo-sidenav--collapsed .lojo-sidenav__item:hover .lojo-sidenav__label,.lojo-sidenav--collapsed .lojo-sidenav__item:focus-visible .lojo-sidenav__label{opacity:1}
+
+/* dark theme */
+.lojo-sidenav--dark,[data-theme="dark"] .lojo-sidenav{
+  --sn-bg:var(--sidenav-dark-bg);--sn-text:var(--sidenav-dark-text);--sn-strong:var(--sidenav-dark-strong);--sn-icon:var(--sidenav-dark-icon);
+  --sn-hover:var(--sidenav-dark-hover);--sn-active:var(--sidenav-dark-hover);--sn-line:var(--sidenav-dark-line);
+  --sn-tip-bg:var(--sidenav-dark-strong);--sn-tip-fg:var(--sidenav-dark-bg)
+}
+.lojo-sidenav--dark .lojo-sidenav__org,[data-theme="dark"] .lojo-sidenav__org{background:var(--sidenav-dark-tile);color:var(--sidenav-dark-strong)}
+.lojo-sidenav--dark .lojo-sidenav__count,[data-theme="dark"] .lojo-sidenav__count{background:var(--sidenav-dark-tile);color:var(--sidenav-dark-text)}
+.lojo-sidenav--dark .lojo-sidenav__count--hot,[data-theme="dark"] .lojo-sidenav__count--hot{background:var(--primary-600);color:var(--color-on-primary)}
+.lojo-sidenav--dark :focus-visible{outline-color:var(--primary-400)}
+
+@media (prefers-reduced-motion:reduce){.lojo-sidenav__item,.lojo-sidenav--collapsed .lojo-sidenav__label{transition:none}}
+[dir="rtl"] .lojo-sidenav__collapse svg{transform:scaleX(-1)}
+[dir="rtl"] .lojo-sidenav--collapsed .lojo-sidenav__collapse svg{transform:none}

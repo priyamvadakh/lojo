@@ -1,0 +1,29 @@
+/* Avatar. Matched to the prototype (.av, .avt1-4): people are circles, companies and workspaces are rounded squares.
+   Initials in Outfit 800 on a pastel tint; the tint comes from the name (pick one of four tones). */
+/* The prototype's violet tone has no token. */
+:root{--lojo-violet-bg:var(--avatar-2-bg,#ECE7FE);--lojo-violet-fg:var(--avatar-2-text,#5B3FCB)}
+
+.lojo-avatar{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--primary-100);color:var(--color-action,var(--primary-700));font:800 .78rem/1 var(--font-heading);text-transform:uppercase;overflow:hidden;flex:none;user-select:none}
+.lojo-avatar img{width:100%;height:100%;object-fit:cover}
+.lojo-avatar--sm{width:28px;height:28px;font-size:.7rem}
+.lojo-avatar--lg{width:44px;height:44px;font-size:.95rem}
+/* tones (prototype .avt1-.avt4) */
+.lojo-avatar--rose{background:var(--primary-100);color:var(--color-action,var(--primary-700))}
+.lojo-avatar--violet{background:var(--lojo-violet-bg);color:var(--lojo-violet-fg)}
+.lojo-avatar--amber{background:var(--warning-100);color:var(--warning-700)}
+.lojo-avatar--green{background:var(--success-100);color:var(--success-700)}
+/* shapes */
+.lojo-avatar--square,.lojo-avatar--org{border-radius:11px}
+.lojo-avatar--sm.lojo-avatar--square,.lojo-avatar--sm.lojo-avatar--org{border-radius:8px}
+.lojo-avatar--org{background:var(--text);color:var(--surface)}
+/* invited, not signed in yet */
+.lojo-avatar--pending{background:var(--neutral-50);color:var(--text-muted);border:1.5px dashed var(--neutral-400)}
+/* stack: approvers, people on a source */
+.lojo-avatar-group{display:inline-flex;align-items:center}
+.lojo-avatar-group .lojo-avatar{box-shadow:0 0 0 2px var(--surface);margin-inline-start:-8px}
+.lojo-avatar-group .lojo-avatar:first-child{margin-inline-start:0}
+.lojo-avatar-group .lojo-avatar--more{background:var(--neutral-100);color:var(--text-muted);font-family:var(--font-body);font-weight:700}
+/* avatar + name + sub line, as in the Users table */
+.lojo-person{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.lojo-person__name{display:block;font-weight:600;font-size:.875rem;color:var(--text);line-height:1.3}
+.lojo-person__sub{display:block;font-size:.8rem;color:var(--text-muted);line-height:1.3}

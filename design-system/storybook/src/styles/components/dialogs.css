@@ -1,0 +1,28 @@
+/* Dialogs: modal + drawer. Modal matched to the prototype (.dlg): 460px, 18px radius, deep soft shadow,
+   warm backdrop, Outfit title, grey footer with a hairline. --wide is 560px. */
+.lojo-modal{border:none;border-radius:18px;padding:0;width:min(460px,calc(100vw - 32px));box-shadow:0 40px 90px -30px rgb(36 26 20/.5);color:var(--text);background:var(--surface);overflow:hidden}
+.lojo-modal--wide{width:min(560px,calc(100vw - 32px))}
+.lojo-modal::backdrop{background:rgb(36 26 20/.35)}
+.lojo-modal[open]{animation:lojo-pop .18s ease}
+@keyframes lojo-pop{from{transform:translateY(8px) scale(.98);opacity:0}}
+.lojo-modal__head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:24px 24px 0}
+.lojo-modal__head h2{margin:0;font:700 1.2rem/1.3 var(--font-heading);color:var(--text)}
+.lojo-modal__head .lojo-close{margin:-8px -8px 0 0}
+[dir=rtl] .lojo-modal__head .lojo-close{margin:-8px 0 0 -8px}
+.lojo-modal__body{padding:8px 24px 24px;color:var(--text-muted);font-size:.88rem;line-height:1.55;display:flex;flex-direction:column;gap:14px}
+.lojo-modal__body p{margin:0}
+.lojo-modal__body .lojo-field{max-width:none}
+.lojo-modal__foot{display:flex;gap:10px;justify-content:flex-end;padding:14px 24px;border-top:1px solid var(--border);background:var(--neutral-50)}
+/* warning strip inside a modal (prototype .dlg .warn) */
+.lojo-modal__warn{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--error-50);color:var(--error-700);font-size:.82rem}
+.lojo-modal__warn .lojo-icon{width:16px;height:16px;flex:none;margin-top:1px}
+.lojo-close{display:inline-grid;place-items:center;background:none;border:none;line-height:1;cursor:pointer;color:var(--text-muted);width:40px;height:40px;border-radius:10px;flex:none}
+.lojo-close .lojo-icon{width:18px;height:18px}
+.lojo-close:hover{background:var(--neutral-100);color:var(--text)}
+.lojo-close:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.lojo-drawer{margin:0;margin-inline-start:auto;height:100vh;max-height:100vh;width:min(400px,90vw);border-radius:0}
+.lojo-drawer[open]{animation:lojo-slide .25s ease}
+@keyframes lojo-slide{from{transform:translateX(100%)}}
+[dir=rtl] .lojo-drawer[open]{animation-name:lojo-slide-rtl}
+@keyframes lojo-slide-rtl{from{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.lojo-modal[open],.lojo-drawer[open]{animation:none}}

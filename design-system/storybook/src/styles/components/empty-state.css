@@ -1,0 +1,12 @@
+/* Empty state. Matched to the prototype (.sempty, .lnr): centred, no box, a 56px rounded-square icon
+   tile in brand-faint rose, Outfit title, muted line, then actions. --boxed adds the dashed frame for empty panels. */
+.lojo-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:48px 24px;color:var(--text-muted)}
+.lojo-empty--boxed{border:1.5px dashed var(--neutral-300);border-radius:14px;background:var(--surface)}
+.lojo-empty--compact{padding:28px 18px;gap:6px}
+.lojo-empty__icon{width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:var(--primary-50);color:var(--color-action,var(--primary-700));margin-bottom:6px}
+.lojo-empty__icon .lojo-icon{width:26px;height:26px}
+.lojo-empty--neutral .lojo-empty__icon{background:var(--neutral-100);color:var(--text)}
+.lojo-empty h3{margin:0;font:700 1.15rem/1.3 var(--font-heading);color:var(--text)}
+.lojo-empty p{margin:0;max-width:360px;font-size:.86rem;line-height:1.5;color:var(--text-muted)}
+.lojo-empty__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.lojo-empty > .lojo-btn{margin-top:10px}
