@@ -13,7 +13,3 @@ export const Default = {
   render: () => "<div class=\"lojo-field\">\n  <label class=\"lojo-label\" for=\"rg1\">Budget: <output id=\"rgo\">50</output>%</label>\n  <input class=\"lojo-range\" type=\"range\" id=\"rg1\" value=\"50\" oninput=\"rgo.value=this.value\">\n</div>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<div class=\"lojo-field\">\n  <label class=\"lojo-label\" for=\"rg1\">Budget: <output id=\"rgo\">50</output>%</label>\n  <input class=\"lojo-range\" type=\"range\" id=\"rg1\" value=\"50\" oninput=\"rgo.value=this.value\">\n</div>"}</div>`,
-};
-

@@ -13,7 +13,3 @@ export const Default = {
   render: () => "<div class=\"lojo-field\">\n  <label class=\"lojo-label\" for=\"dp1\">Date of visit</label>\n  <span class=\"lojo-hint\" id=\"dp1h\">For example, 27/03/2026</span>\n  <input class=\"lojo-input\" type=\"date\" id=\"dp1\" aria-describedby=\"dp1h\">\n</div>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<div class=\"lojo-field\">\n  <label class=\"lojo-label\" for=\"dp1\">Date of visit</label>\n  <span class=\"lojo-hint\" id=\"dp1h\">For example, 27/03/2026</span>\n  <input class=\"lojo-input\" type=\"date\" id=\"dp1\" aria-describedby=\"dp1h\">\n</div>"}</div>`,
-};
-

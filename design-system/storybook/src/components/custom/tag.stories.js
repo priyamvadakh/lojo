@@ -13,7 +13,3 @@ export const Colours = {
   render: () => "<div style=\"display:flex;gap:8px;flex-wrap:wrap\">\n  <span class=\"lojo-tag\">\n    <i style=\"--tc:#C63C54\">\n    </i>Pricing</span>\n    <span class=\"lojo-tag\">\n      <i style=\"--tc:#3E6FA6\">\n      </i>Shipping</span>\n      <span class=\"lojo-tag\">\n        <i style=\"--tc:#1E7A5C\">\n        </i>Returns</span>\n        <span class=\"lojo-tag\">\n          <i style=\"--tc:#D99A2B\">\n          </i>Warranty<em>+2</em>\n        </span>\n      </div>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<div style=\"display:flex;gap:8px;flex-wrap:wrap\">\n  <span class=\"lojo-tag\">\n    <i style=\"--tc:#C63C54\">\n    </i>Pricing</span>\n    <span class=\"lojo-tag\">\n      <i style=\"--tc:#3E6FA6\">\n      </i>Shipping</span>\n      <span class=\"lojo-tag\">\n        <i style=\"--tc:#1E7A5C\">\n        </i>Returns</span>\n        <span class=\"lojo-tag\">\n          <i style=\"--tc:#D99A2B\">\n          </i>Warranty<em>+2</em>\n        </span>\n      </div>"}</div>`,
-};
-

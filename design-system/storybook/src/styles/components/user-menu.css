@@ -1,0 +1,21 @@
+/* User menu: opens upwards from the user button at the foot of the Side navigation (prototype pop--up #mePop). */
+.lojo-usermenu{width:230px;box-sizing:border-box;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);font-family:var(--font-body);font-size:.8125rem;line-height:1.3;color:var(--text)}
+.lojo-usermenu *,.lojo-usermenu *::before,.lojo-usermenu *::after{box-sizing:border-box}
+.lojo-usermenu :focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.lojo-usermenu__h{padding:7px 10px 5px;font-size:.75rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lojo-usermenu__row{display:flex;align-items:center;gap:10px;width:100%;height:32px;padding:0 10px;border:0;border-radius:7px;background:none;font:inherit;font-weight:400;color:var(--text);text-align:start;text-decoration:none;cursor:pointer}
+.lojo-usermenu__row:hover,.lojo-usermenu__row:focus-visible{background:var(--neutral-100)}
+.lojo-usermenu__row--theme{justify-content:space-between;cursor:default}
+.lojo-usermenu__row--theme:hover{background:none}
+.lojo-usermenu__sep{height:1px;margin:4px 6px;border:0;background:var(--border)}
+/* theme toggle: a switch with sun and moon */
+.lojo-usermenu__toggle{position:relative;display:inline-flex;align-items:center;justify-content:space-between;width:44px;height:24px;padding:0 5px;flex:none;border:1px solid var(--neutral-300);border-radius:var(--radius-full);background:var(--neutral-100);color:var(--text-muted);cursor:pointer}
+.lojo-usermenu__toggle::before{content:"";position:absolute;top:2px;inset-inline-start:2px;width:18px;height:18px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-sm);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.lojo-usermenu__toggle svg.lucide{position:relative;z-index:1;--icon-size:11px;stroke-width:2.2}
+.lojo-usermenu__toggle .lojo-usermenu__sun{color:var(--warning-500)}
+.lojo-usermenu__toggle[aria-checked="true"]{background:var(--neutral-900);border-color:var(--neutral-800)}
+.lojo-usermenu__toggle[aria-checked="true"]::before{transform:translateX(20px);background:var(--neutral-700)}
+[dir="rtl"] .lojo-usermenu__toggle[aria-checked="true"]::before{transform:translateX(-20px)}
+.lojo-usermenu__toggle[aria-checked="true"] .lojo-usermenu__sun{color:var(--neutral-400)}
+.lojo-usermenu__toggle[aria-checked="true"] .lojo-usermenu__moon{color:var(--surface)}
+@media (prefers-reduced-motion:reduce){.lojo-usermenu__toggle::before{transition:none}}

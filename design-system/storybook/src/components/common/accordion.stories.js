@@ -13,7 +13,3 @@ export const Default = {
   render: () => "<div class=\"lojo-accordion\">\n  <details open>\n    <summary>Who can apply for this service?</summary>\n    <div class=\"lojo-accordion__body\">Any resident aged 18 or over with a valid national ID.</div>\n  </details>\n  <details>\n    <summary>How long does it take?</summary>\n    <div class=\"lojo-accordion__body\">Most requests are completed within 3 working days.</div>\n  </details>\n  <details>\n    <summary>What does it cost?</summary>\n    <div class=\"lojo-accordion__body\">The service is free of charge.</div>\n  </details>\n</div>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<div class=\"lojo-accordion\">\n  <details open>\n    <summary>Who can apply for this service?</summary>\n    <div class=\"lojo-accordion__body\">Any resident aged 18 or over with a valid national ID.</div>\n  </details>\n  <details>\n    <summary>How long does it take?</summary>\n    <div class=\"lojo-accordion__body\">Most requests are completed within 3 working days.</div>\n  </details>\n  <details>\n    <summary>What does it cost?</summary>\n    <div class=\"lojo-accordion__body\">The service is free of charge.</div>\n  </details>\n</div>"}</div>`,
-};
-

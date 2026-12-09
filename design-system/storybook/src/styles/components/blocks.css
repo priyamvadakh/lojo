@@ -1,0 +1,135 @@
+/* Blocks: page-level layout only (frame, shell, page header, dashboard grid, auth page).
+   Components keep their own CSS; this file only places them on a page. Tokens only. */
+
+/* frame: gives a block a page-sized box in the story canvas.
+   transform makes it the containing block for the fixed Ask lojo launcher. */
+.lojo-frame{position:relative;height:760px;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius-lg);transform:translateZ(0);background:var(--surface-muted)}
+
+/* shell: icon rail on the grey canvas, page in a white rounded panel beside it */
+.lojo-shell{display:flex;height:100%;background:var(--surface-muted)}
+.lojo-shell > .lojo-sidenav{flex:none;height:100%}
+.lojo-shell__page{flex:1;min-width:0;max-width:none;display:flex;flex-direction:column;margin:12px;margin-inline-start:0;padding:0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.lojo-shell__body{flex:1;min-height:0;overflow:auto;padding:24px}
+.lojo-shell__body--flush{padding:0}
+
+/* page header: title, quiet tools, primary action at the end */
+.lojo-phead{display:flex;align-items:center;gap:10px;min-height:68px;padding:12px 24px;border-bottom:1px solid var(--border)}
+.lojo-phead h1{margin:0;margin-inline-end:4px;font:700 1.25rem/1.3 var(--font-heading);color:var(--text)}
+.lojo-phead__end{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.lojo-phead--plain{border-bottom:0}
+/* a row under the header (tabs, filters) */
+.lojo-pbar{padding:12px 24px;border-bottom:1px solid var(--border)}
+.lojo-pbar--center{display:flex;justify-content:center;padding:0 24px}
+.lojo-pbar.lojo-pbar--center [role=tablist]{border-bottom:0}
+
+/* dashboard */
+.lojo-hello{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 32px;border-bottom:1px solid var(--border)}
+.lojo-hello h1{margin:0;font:700 1.85rem/1.2 var(--font-heading);letter-spacing:-.02em;color:var(--color-action,var(--primary-700))}
+.lojo-hello p{margin:2px 0 0;font:700 .78rem/1.3 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.lojo-loopmini{margin-inline-start:auto;display:flex;align-items:center;gap:14px;padding:8px 22px 8px 8px;border:0;border-radius:999px;background:var(--neutral-100);color:var(--text);font:inherit;text-align:start;cursor:pointer}
+.lojo-loopmini:hover{background:var(--neutral-200)}
+.lojo-loopmini:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.lojo-loopmini svg{width:48px;height:48px;flex:none}
+.lojo-loopmini__track{fill:none;stroke:var(--neutral-200);stroke-width:5}
+.lojo-loopmini__arc{fill:none;stroke:var(--color-primary);stroke-width:5;stroke-linecap:round}
+.lojo-loopmini text{font:700 13px var(--font-heading);fill:var(--text)}
+.lojo-loopmini b{display:block;font:700 1rem/1.3 var(--font-heading)}
+.lojo-loopmini small{display:block;font-size:.82rem;color:var(--text-muted)}
+.lojo-loopmini__sep{width:1px;align-self:stretch;margin:6px 4px;background:var(--neutral-300)}
+.lojo-loopmini__k{text-align:center}
+.lojo-loopmini__k small{font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.lojo-loopmini__k b{font-size:1.35rem;color:var(--color-action,var(--primary-700))}
+.lojo-dash{display:flex;flex-direction:column;gap:16px;padding:24px 32px}
+.lojo-dash > .lojo-card--section{padding:16px}
+.lojo-dash .lojo-card__eyebrow{padding:4px 8px 10px;margin:0}
+.lojo-card.lojo-next{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.lojo-next > .lojo-card{border:0;padding:24px}
+.lojo-next h2{margin:6px 0 0;font:700 1.6rem/1.25 var(--font-heading);color:var(--text)}
+.lojo-next h2 em{font-style:normal;font-size:2.1rem;color:var(--color-action,var(--primary-700))}
+.lojo-next .lojo-btn{align-self:flex-start;margin-top:12px}
+.lojo-next .lojo-next__label{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:0;font:700 .76rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.lojo-next__label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--color-primary)}
+.lojo-next .lojo-card h3{margin:0 0 6px;font:700 .76rem/1.3 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.lojo-also{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.lojo-also a{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;color:inherit;text-decoration:none}
+.lojo-also a:hover{background:var(--neutral-50)}
+.lojo-also a:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.lojo-also__ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--neutral-100)}
+.lojo-also__ic--bad{background:var(--error-50);color:var(--error-600)}
+.lojo-also__ic--info{background:var(--info-50);color:var(--info-700)}
+.lojo-also b{display:block;font-weight:600;font-size:.95rem}
+.lojo-also span span{display:block;font-size:.85rem;color:var(--text-muted)}
+.lojo-also .lojo-icon:last-child{color:var(--text-muted)}
+.lojo-dash .lojo-stat{border:0}
+.lojo-checks{display:flex;align-items:center;flex-wrap:wrap;gap:8px 0;padding:16px 8px 4px;font-size:.88rem;color:var(--text-muted)}
+.lojo-checks > span{display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-inline-start:1px solid var(--border)}
+.lojo-checks > span:first-child{padding-inline-start:0;border:0}
+.lojo-checks .lojo-icon{width:16px;height:16px;color:var(--success-600)}
+.lojo-checks__ok{color:var(--text)}
+.lojo-checks a{margin-inline-start:auto;font-weight:600;color:var(--text);text-decoration:none}
+.lojo-checks a:hover{text-decoration:underline}
+
+.lojo-next > .lojo-card p{font-size:.95rem}
+
+/* settings form */
+.lojo-settings{max-width:760px;margin:0 auto}
+.lojo-settings .lojo-card__body{padding:24px;gap:20px}
+.lojo-settings .lojo-field{max-width:none}
+.lojo-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;align-items:start}
+.lojo-form-grid > .is-wide{grid-column:1 / -1}
+.lojo-photo{display:flex;align-items:center;gap:16px}
+.lojo-photo .lojo-avatar{width:88px;height:88px;font-size:1.6rem}
+.lojo-preview{padding:16px 20px;border-radius:14px;background:var(--neutral-100)}
+.lojo-settings .lojo-preview p{margin:0;font-size:.92rem;color:var(--text)}
+.lojo-settings .lojo-preview p:first-child{margin-bottom:4px;font:700 .72rem/1.3 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+.lojo-preview .lojo-icon{width:16px;height:16px;vertical-align:-3px}
+
+/* auth: logo top-left, one centred card, legal line at the bottom, dotted canvas */
+.lojo-auth{min-height:760px;height:100%;display:flex;flex-direction:column;padding:28px 40px 24px;background-color:var(--surface);background-image:radial-gradient(var(--neutral-200) 1px,transparent 1.3px);background-size:22px 22px}
+.lojo-auth__top{display:flex;align-items:center}
+.lojo-auth__logo{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font:700 1.5rem/1 var(--font-heading);letter-spacing:-.02em}
+.lojo-auth__logo svg{width:34px;height:34px}
+.lojo-auth__logo i{font-style:normal;color:var(--color-primary)}
+.lojo-auth__main{flex:1;display:grid;place-items:center;padding:24px 0;max-width:none;margin:0}
+.lojo-card.lojo-auth__card{width:min(460px,100%);padding:40px 40px 34px;gap:0;box-shadow:0 30px 60px -44px rgb(36 26 20/.4)}
+.lojo-auth__card h1{margin:0;text-align:center;font:700 1.6rem/1.25 var(--font-heading);letter-spacing:-.02em;color:var(--text)}
+.lojo-auth .lojo-auth__card > p{margin:4px 0 28px;text-align:center;font-size:.95rem}
+.lojo-auth__ic{width:52px;height:52px;margin:0 auto 16px;border-radius:16px;display:grid;place-items:center;background:var(--primary-50);color:var(--primary-700)}
+.lojo-auth__ic .lojo-icon{width:24px;height:24px}
+.lojo-auth form{display:flex;flex-direction:column;gap:16px}
+.lojo-auth .lojo-field{max-width:none}
+.lojo-auth__row{display:flex;justify-content:space-between;align-items:baseline}
+.lojo-auth__row a,.lojo-auth__back,.lojo-auth__switch a{font-size:.86rem;font-weight:600;color:var(--text)}
+.lojo-auth__or{display:flex;align-items:center;gap:14px;margin:20px 0;color:var(--text-muted);font-size:.8rem;font-weight:600}
+.lojo-auth__or::before,.lojo-auth__or::after{content:"";flex:1;height:1px;background:var(--border)}
+.lojo-auth__sso svg{width:20px;height:20px;flex:none}
+.lojo-auth__ssos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lojo-auth__switch{margin:20px 0 0!important;text-align:center;font-size:.86rem}
+.lojo-auth__back{display:block;margin-top:18px;text-align:center}
+.lojo-auth__legal{margin:0;text-align:center;font-size:.8rem;color:var(--text-muted)}
+.lojo-auth__legal a{color:inherit}
+
+/* page tabs: tablist in a bar under the header, each panel scrolls in the body */
+.lojo-ptabs{flex:1;min-height:0;display:flex;flex-direction:column}
+.lojo-ptabs > .lojo-shell__body[role=tabpanel]{padding:16px 24px;color:var(--text);font-size:1rem}
+.lojo-ptabs > .lojo-shell__body[hidden]{display:none}
+.lojo-ptabs .lojo-table-wrap{border:0;border-radius:0}
+.lojo-you{margin-inline-start:6px;font-weight:400;color:var(--text-muted)}
+/* an empty state placed under a page h1 uses an h2 */
+.lojo-empty h2.lojo-empty__title{margin:0;font:700 1.15rem/1.3 var(--font-heading);color:var(--text)}
+.lojo-shell__body > .lojo-empty{margin-top:64px}
+
+/* list | detail (Inbox) */
+.lojo-split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(320px,440px) 1fr}
+.lojo-split__list{display:flex;flex-direction:column;min-height:0;border-inline-end:1px solid var(--border)}
+.lojo-split__scroll{flex:1;min-height:0;overflow:auto;padding:8px 12px}
+.lojo-split__detail{display:grid;place-items:center;padding:24px;background:var(--neutral-50)}
+
+/* dimmed backdrop for a dialog shown in place */
+.lojo-scrim{min-height:380px;display:grid;place-items:center;padding:24px;border-radius:var(--radius-lg);background:rgb(36 26 20/.35)}
+
+@media (max-width:760px){
+  .lojo-next,.lojo-form-grid,.lojo-split{grid-template-columns:1fr}
+  .lojo-auth{padding:20px 16px}
+  .lojo-auth__card{padding:28px 20px}
+}

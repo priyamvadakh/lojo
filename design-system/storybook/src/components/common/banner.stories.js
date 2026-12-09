@@ -13,7 +13,3 @@ export const DefaultAndSecondary = {
   render: () => "<div style=\"display:grid;gap:.75rem\">\n  <div class=\"lojo-banner\" role=\"region\" aria-label=\"Notice\">This is a new service. <a href=\"#\">Give feedback</a>\n</div>\n<div class=\"lojo-banner lojo-banner--secondary\" role=\"region\" aria-label=\"Notice\">Planned maintenance on Friday from 22:00. <a href=\"#\">Details</a>\n</div>\n</div>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<div style=\"display:grid;gap:.75rem\">\n  <div class=\"lojo-banner\" role=\"region\" aria-label=\"Notice\">This is a new service. <a href=\"#\">Give feedback</a>\n</div>\n<div class=\"lojo-banner lojo-banner--secondary\" role=\"region\" aria-label=\"Notice\">Planned maintenance on Friday from 22:00. <a href=\"#\">Details</a>\n</div>\n</div>"}</div>`,
-};
-

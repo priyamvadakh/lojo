@@ -4,4 +4,7 @@ export default {
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   framework: { name: '@storybook/html-vite', options: {} },
   staticDirs: [{ from: '../src/tokens', to: '/tokens' }],
+  features: { sidebarOnboardingChecklist: false, menuOnboardingChecklist: false },
+  // Storybook 11 reads the sidebar order here (preview.js storySort is ignored).
+  storySorts: [{ order: ['Introduction', 'Foundations', 'Components', ['Common', 'Forms', 'App layout', 'Custom'], 'Patterns', 'Blocks', 'Docs', 'Resources'] }],
 };

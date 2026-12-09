@@ -13,7 +13,3 @@ export const Group = {
   render: () => "<fieldset class=\"lojo-fieldset\">\n  <legend>Delivery method</legend>\n  <label class=\"lojo-check\">\n    <input type=\"radio\" name=\"rd\" checked> Collect in person</label>\n    <label class=\"lojo-check\">\n      <input type=\"radio\" name=\"rd\"> Courier (2 to 3 days)</label>\n    </fieldset>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<fieldset class=\"lojo-fieldset\">\n  <legend>Delivery method</legend>\n  <label class=\"lojo-check\">\n    <input type=\"radio\" name=\"rd\" checked> Collect in person</label>\n    <label class=\"lojo-check\">\n      <input type=\"radio\" name=\"rd\"> Courier (2 to 3 days)</label>\n    </fieldset>"}</div>`,
-};
-

@@ -1,7 +1,26 @@
-/* Card */
-.lojo-card{display:flex;flex-direction:column;gap:.75rem;background:var(--surface);border:var(--card-border);border-radius:var(--card-radius);padding:var(--card-pad);box-shadow:var(--card-shadow);transition:box-shadow .2s,border-color .2s}
-.lojo-card:hover{box-shadow:var(--card-shadow-hover)}
-.lojo-card h3,.lojo-card h4{margin:0;font-family:var(--font-heading)}
-.lojo-card p{margin:0;color:var(--text-muted)}
+/* Card. Matched to the prototype: .card (white, 1px line, 16px radius, no shadow) with an optional
+   .card__head / .card__body, and .sec (20px radius, soft shadow, small uppercase rose title). */
+.lojo-card{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:none;transition:box-shadow .18s ease,border-color .18s ease}
+.lojo-card h3,.lojo-card h4{margin:0;font:700 1.05rem/1.3 var(--font-heading);color:var(--text)}
+.lojo-card p{margin:0;color:var(--text-muted);font-size:.875rem;line-height:1.5}
+/* clickable card: hover adds a rose hairline, like the dashboard tiles */
+a.lojo-card,.lojo-card--link{color:inherit;text-decoration:none;cursor:pointer}
+a.lojo-card:hover,.lojo-card--link:hover{border-color:var(--primary-300);box-shadow:0 18px 26px -16px rgb(198 60 84/.22)}
+a.lojo-card:focus-visible,.lojo-card--link:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+/* head + body: head gets a hairline under it */
+.lojo-card:has(> .lojo-card__head){padding:0;gap:0}
+.lojo-card__head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--border)}
+.lojo-card__head h2,.lojo-card__head h3{margin:0;font:700 1.05rem/1.3 var(--font-heading);color:var(--text)}
+.lojo-card__head > :last-child:not(:first-child){margin-inline-start:auto}
+.lojo-card__body{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+/* section (prototype .sec): page section with a small uppercase title */
+.lojo-card--section{border-radius:20px;padding:20px 22px 22px;box-shadow:0 16px 30px -28px rgb(36 26 20/.3)}
+.lojo-card__eyebrow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.lojo-card__eyebrow h2,.lojo-card__eyebrow h3{margin:0;font:800 .8rem/1.3 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--color-action-hover,var(--primary-800))}
+.lojo-card__eyebrow span{font-size:.86rem;color:var(--text-muted)}
+.lojo-card__eyebrow a{margin-inline-start:auto;font-size:.82rem;font-weight:600;color:var(--text)}
+/* filled: brand-faint background for one highlighted card */
 .lojo-card--filled{background:var(--primary-50);border-color:var(--primary-100)}
-.lojo-card--media{padding:0;overflow:hidden}.lojo-card--media .lojo-card__body{padding:1.25rem;display:flex;flex-direction:column;gap:.5rem}
+/* muted: the grey panel used for empty or secondary blocks */
+.lojo-card--muted{background:var(--neutral-50);border-color:transparent}
+.lojo-card--media{padding:0;overflow:hidden}.lojo-card--media .lojo-card__body{padding:16px 20px}

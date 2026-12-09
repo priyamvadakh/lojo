@@ -86,7 +86,9 @@ def load_config(cfg_path, report=None):
         if report is not None:
             report.append(f"tokens imported from {tp.name}:")
             report += ["  " + x for x in lines]
-    return deep_merge(DEFAULTS, deep_merge(imported, raw)), raw
+    merged = deep_merge(DEFAULTS, deep_merge(imported, raw))
+    merged["_base_dir"] = str(pathlib.Path(cfg_path).resolve().parent)
+    return merged, raw
 
 
 # ------------------------------------------------------------------ tokens
@@ -158,9 +160,15 @@ def build_tokens(cfg, report):
             "}",
             "[dir=rtl]{--font-heading:var(--font-arabic);--font-body:var(--font-arabic)}"]
     tokens_css = "\n".join(css)
+    from color_modes import build_modes
+    modes_css, cfg["_modes"] = build_modes(cfg, scales, on_color, cfg.get("_base_dir", "."), report)
+    if modes_css:
+        tokens_css += "\n" + modes_css
 
     # DTCG json
     dt = {"color": {role: {str(s): {"$type": "color", "$value": sc[s]} for s in STEPS} for role, sc in scales.items()},
+          "semantic": {n.replace("/", "-"): {"$type": "color", "$value": h, "$extensions": {"css": v, **({"mode": {"dark": dict((x[1], x[2]) for x in cfg["_modes"]["dark"]).get(v)}} if cfg["_modes"]["dark"] else {})}}
+                       for n, v, h in cfg["_modes"]["light"]},
           "font": {k: {"$type": "fontFamily", "$value": v} for k, v in f.items() if k != "load_google_fonts" and v},
           "fontSize": {n: {"$type": "dimension", "$value": f"{v}rem"} for n, v in TYPE_SCALE},
           "spacing": {str(n): {"$type": "dimension", "$value": f"{n * .25}rem"} for n in SPACING},
@@ -236,9 +244,9 @@ def guideline_pages(cfg, scales, bases, st):
                         f'<span>{contrast(sc[s], "#FFFFFF"):.1f} / {contrast(sc[s], "#0B0F14"):.1f}</span></div>' for s in STEPS)
         sw += f'<h3 style="text-transform:capitalize">{role}</h3><div class="swatches">{cells}</div>'
     P.append(("guidelines/colour", "Colour system", "Brand palettes, supporting colours and how to use them with enough contrast.",
-              h2("Core palette") + f'<div class="grid3"><div class="tile big" style="background:var(--color-primary);color:var(--color-on-primary)">Primary<br><b>{cfg["colors"]["primary"]}</b></div>'
-              f'<div class="tile big" style="background:var(--color-secondary);color:var(--color-on-secondary)">Secondary<br><b>{cfg["colors"]["secondary"]}</b></div>'
-              f'<div class="tile big" style="background:var(--neutral-900);color:#fff">Neutral<br><b>{scales["neutral"][900]}</b></div></div>'
+              h2("Core palette") + f'<div class="grid3"><div class="tile big" style="background:{cfg["colors"]["primary"]};color:{on_color(cfg["colors"]["primary"])}">Primary<br><b>{cfg["colors"]["primary"]}</b></div>'
+              f'<div class="tile big" style="background:{cfg["colors"]["secondary"]};color:{on_color(cfg["colors"]["secondary"])}">Secondary<br><b>{cfg["colors"]["secondary"]}</b></div>'
+              f'<div class="tile big" style="background:{scales["neutral"][900]};color:#fff">Neutral<br><b>{scales["neutral"][900]}</b></div></div>'
               + h2("Scales") + '<p class="hint">★ marks your exact brand colour. Numbers show contrast on white / on black.</p>' + sw
               + h2("Usage") + do_dont(["Use primary for main actions and links.", "Use secondary for highlights and accents.", "Text on white: step 700 or darker."],
                                       ["Do not use colour alone to show meaning.", "Do not put primary text on secondary backgrounds.", "Do not invent new colours outside the scales."])
@@ -287,7 +295,44 @@ def guideline_pages(cfg, scales, bases, st):
                   "Pages have one h1 and a logical heading order.", "Content reflows at 320px with no horizontal scroll.",
                   "Targets are at least 24 by 24 px (44 recommended).", "Language and direction are set on the page."]) + '</ul>'
               + h2("Accessibility statement") + '<p>Publish a statement that names the standard you follow, known issues and how to contact you. A template is in Resources.</p>'))
-    return P
+    from color_modes import modes_table
+    table = modes_table(cfg.get("_modes"), esc)
+    if table:
+        P = [(r, t, l, b.replace('<h2 id="scales">', h2("Light and dark") + table + '<h2 id="scales">', 1) if r.endswith("/colour") else b) for r, t, l, b in P]
+    return apply_guidelines(P, cfg.get("guidelines") or {})
+
+
+def apply_guidelines(pages, G):
+    """Brand-specific foundation content from the config `guidelines` block, keyed by page slug
+    (typography, colour, iconography, imagery, content, layout-and-spacing, actions, mobile-applications, accessibility):
+      {"title": str, "lead": html, "remove": [heading], "replace": {heading: html},
+       "add": [[heading, html] or [heading, html, "before:<heading>" | "after:<heading>"]]}
+    Generated, token-driven sections (type scale, colour scales, spacing) stay unless removed or replaced."""
+    import re
+    out = []
+    for route, title, lead, body in pages:
+        g = G.get(route.split("/")[-1]) or {}
+        if g:
+            parts = re.split(r'(?=<h2 id=")', body)
+            head, secs = parts[0], []
+            for s in parts[1:]:
+                m = re.match(r'<h2 id="[^"]*">(.*?)</h2>', s)
+                secs.append([html.unescape(m.group(1)) if m else "", s])
+            rep, rem = g.get("replace") or {}, set(g.get("remove") or [])
+            secs = [[n, (h2(n) + rep[n]) if n in rep else s] for n, s in secs if n not in rem]
+            for item in g.get("add") or []:
+                name, markup, where = item[0], item[1], (item[2] if len(item) > 2 else "")
+                new = [name, h2(name) + markup]
+                names = [n for n, _ in secs]
+                if ":" in where and where.split(":", 1)[1] in names:
+                    i = names.index(where.split(":", 1)[1]) + (1 if where.startswith("after:") else 0)
+                    secs.insert(i, new)
+                else:
+                    secs.append(new)
+            body = head + "".join(s for _, s in secs)
+            title, lead = g.get("title", title), g.get("lead", lead)
+        out.append((route, title, lead, body))
+    return out
 
 
 def pattern_pages(cfg):
@@ -420,14 +465,14 @@ h1,h2,h3,h4{font-family:var(--font-heading);line-height:1.2;color:var(--text)}
 .logo{display:flex;align-items:center;gap:.6rem;font:700 1.1rem var(--font-heading);color:var(--text);text-decoration:none}
 .logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--color-primary),var(--color-secondary))}
 .top nav{display:flex;gap:.25rem}.top nav a{padding:.5rem .75rem;border-radius:var(--radius-md);color:var(--text-muted);text-decoration:none;font-weight:500}
-.top nav a:hover,.top nav a.on{color:var(--primary-800);background:var(--primary-50)}
+.top nav a:hover,.top nav a.on{color:var(--neutral-900);background:var(--neutral-100)}
 .top .tools{margin-inline-start:auto;display:flex;gap:.5rem;align-items:center}
 .top input{border:1px solid var(--border);border-radius:var(--radius-md);padding:.5rem .75rem;font:inherit;width:200px}
 .layout{display:grid;grid-template-columns:260px 1fr;max-width:1400px;margin:auto}
 .side{position:sticky;top:61px;height:calc(100vh - 61px);overflow:auto;padding:1.5rem 1rem;border-inline-end:1px solid var(--border)}
 .side h5{margin:1.25rem .5rem .4rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)}
 .side a{display:block;padding:.35rem .5rem;border-radius:var(--radius-sm);color:var(--text);text-decoration:none;font-size:.925rem}
-.side a:hover{background:var(--surface-muted)}.side a.on{background:var(--primary-50);color:var(--primary-800);font-weight:600}
+.side a:hover{background:var(--surface-muted)}.side a.on{background:var(--neutral-100);color:var(--neutral-900);font-weight:600}
 main{padding:2rem 3rem 5rem;min-width:0;max-width:1040px}
 body.is-home .layout{grid-template-columns:1fr}body.is-home .side{display:none}body.is-home main{max-width:1200px;margin:auto}
 .page h1:focus{outline:none}
@@ -439,6 +484,7 @@ body.is-home .layout{grid-template-columns:1fr}body.is-home .side{display:none}b
 .demo+.code{border-radius:0 0 var(--radius-lg) var(--radius-lg);margin-top:0;border-top:none}
 .code{position:relative;margin:1rem 0;background:var(--neutral-950);color:var(--neutral-100);padding:1rem 1.25rem;border-radius:var(--radius-lg);overflow:auto;font:400 .8rem/1.6 var(--font-mono);max-height:320px}
 .code .copy{position:absolute;top:.5rem;inset-inline-end:.5rem;background:var(--neutral-800);color:#fff;border:none;border-radius:6px;padding:.25rem .6rem;cursor:pointer;font-size:.75rem}
+[data-theme=dark] .code{background:var(--neutral-100);color:var(--neutral-900)}[data-theme=dark] .code .copy{background:var(--neutral-300)}
 .tbl{width:100%;border-collapse:collapse}.tbl th,.tbl td{text-align:start;padding:.6rem .75rem;border-bottom:1px solid var(--border);vertical-align:middle}.tbl th{font-size:.8rem;color:var(--text-muted)}
 .dd{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.dd>div{padding:1rem 1.25rem;border-radius:var(--radius-md);border-top:4px solid}.dd h4{margin:0 0 .5rem}
 .do{background:var(--success-50);border-color:var(--success-600)!important}.dont{background:var(--error-50);border-color:var(--error-600)!important}
@@ -457,9 +503,9 @@ body.is-home .layout{grid-template-columns:1fr}body.is-home .side{display:none}b
 .hero{padding:4rem 0 2rem;text-align:center}.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);margin:1rem 0;background:linear-gradient(135deg,var(--primary-800),var(--color-primary) 60%,var(--secondary-600));-webkit-background-clip:text;color:transparent}
 .hero .lead{margin:0 auto 2rem}.cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 .home>h2{text-align:center;font-size:var(--text-3xl);margin:4rem 0 1.5rem;border:none}
-.entry{display:block;padding:2rem;border-radius:var(--card-radius);background:var(--primary-50);text-decoration:none;color:var(--text);border:1px solid var(--primary-100);transition:transform .15s}
-.entry:hover{transform:translateY(-3px)}.entry h3{margin:0 0 .5rem;font-size:var(--text-2xl)}.entry p{color:var(--text-muted)}.entry span{color:var(--primary-700);font-weight:600}
-.band{margin-top:4rem;padding:3rem;text-align:center;border-radius:var(--radius-xl);background:var(--primary-900);color:#fff}.band h2{color:#fff;margin:0 0 .5rem}
+.entry{display:block;padding:2rem;border-radius:var(--card-radius);background:var(--surface-muted);text-decoration:none;color:var(--text);border:1px solid var(--border);transition:transform .15s}
+.entry:hover{transform:translateY(-3px)}.entry h3{margin:0 0 .5rem;font-size:var(--text-2xl)}.entry p{color:var(--text-muted)}.entry span{color:var(--text);font-weight:600}
+.band{margin-top:4rem;padding:3rem;text-align:center;border-radius:var(--radius-xl);background:var(--neutral-100);color:var(--text)}.band h2{color:var(--text);margin:0 0 .5rem}
 .tags{display:flex;gap:.5rem}
 .foot{padding:2rem 1.5rem;border-top:1px solid var(--border);color:var(--text-muted);font-size:.875rem;text-align:center}
 .menu-btn{display:none}

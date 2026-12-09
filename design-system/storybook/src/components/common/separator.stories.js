@@ -13,7 +13,3 @@ export const DefaultAndText = {
   render: () => "<p>Section one</p>\n<hr class=\"lojo-separator\">\n<p>Section two</p>\n<div class=\"lojo-separator--text\" role=\"separator\">or</div>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<p>Section one</p>\n<hr class=\"lojo-separator\">\n<p>Section two</p>\n<div class=\"lojo-separator--text\" role=\"separator\">or</div>"}</div>`,
-};
-

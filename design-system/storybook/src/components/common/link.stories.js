@@ -13,7 +13,3 @@ export const Default = {
   render: () => "<p>Read the <a class=\"lojo-link\" href=\"#\">eligibility rules</a> before you apply. Or see <a class=\"lojo-link\" href=\"#\" target=\"_blank\" rel=\"noopener\">the full policy (opens in a new tab)</a>.</p>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<p>Read the <a class=\"lojo-link\" href=\"#\">eligibility rules</a> before you apply. Or see <a class=\"lojo-link\" href=\"#\" target=\"_blank\" rel=\"noopener\">the full policy (opens in a new tab)</a>.</p>"}</div>`,
-};
-

@@ -13,7 +13,3 @@ export const S1694311 = {
   render: () => "<div style=\"display:grid;grid-template-columns:2fr 1.5fr 1fr;gap:1rem;align-items:start\">\n  <div class=\"lojo-ratio lojo-ratio--16x9\">\n  </div>\n  <div class=\"lojo-ratio lojo-ratio--4x3\">\n  </div>\n  <div class=\"lojo-ratio lojo-ratio--1x1\">\n  </div>\n</div>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<div style=\"display:grid;grid-template-columns:2fr 1.5fr 1fr;gap:1rem;align-items:start\">\n  <div class=\"lojo-ratio lojo-ratio--16x9\">\n  </div>\n  <div class=\"lojo-ratio lojo-ratio--4x3\">\n  </div>\n  <div class=\"lojo-ratio lojo-ratio--1x1\">\n  </div>\n</div>"}</div>`,
-};
-

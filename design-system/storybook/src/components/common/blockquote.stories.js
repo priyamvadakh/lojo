@@ -13,7 +13,3 @@ export const Default = {
   render: () => "<blockquote class=\"lojo-blockquote\">Good services are simple to find, simple to use and simple to trust.<cite>Service standard, principle 1</cite>\n</blockquote>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<blockquote class=\"lojo-blockquote\">Good services are simple to find, simple to use and simple to trust.<cite>Service standard, principle 1</cite>\n</blockquote>"}</div>`,
-};
-

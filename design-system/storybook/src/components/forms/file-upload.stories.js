@@ -13,7 +13,3 @@ export const Default = {
   render: () => "<label class=\"lojo-upload\">\n  <input type=\"file\" multiple data-upload>\n  <i data-lucide=\"upload\" class=\"lojo-icon\" aria-hidden=\"true\">\n  </i>\n  <strong>Choose files</strong> or drag them here<span class=\"lojo-hint\">PDF, JPG or PNG. Max 5 MB each.</span>\n  <span class=\"lojo-hint\" data-upload-list>\n  </span>\n</label>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<label class=\"lojo-upload\">\n  <input type=\"file\" multiple data-upload>\n  <i data-lucide=\"upload\" class=\"lojo-icon\" aria-hidden=\"true\">\n  </i>\n  <strong>Choose files</strong> or drag them here<span class=\"lojo-hint\">PDF, JPG or PNG. Max 5 MB each.</span>\n  <span class=\"lojo-hint\" data-upload-list>\n  </span>\n</label>"}</div>`,
-};
-

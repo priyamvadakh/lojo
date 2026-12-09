@@ -97,6 +97,26 @@ def figma_export(cfg, scales, bases, st, rad, type_scale, spacing, dn):
             sem.append({"name": name, "type": "COLOR", "value": step})
         else:
             sem.append({"name": name, "type": "COLOR", "alias": f"Primitives/{role}/{step}"})
+    # dark mode: the Semantic collection gets a Dark mode (mirrored scale steps); files from Figma
+    # modes become a "Color" collection with Light and Dark values, as in the source file
+    md = cfg.get("_modes") or {}
+    mirror = {50: 950, 100: 900, 200: 800, 300: 700, 400: 600, 500: 500, 600: 400, 700: 300, 800: 200, 900: 100, 950: 50}
+    sem_modes = ["Light"]
+    if md.get("dark_enabled"):
+        sem_modes = ["Light", "Dark"]
+        for v in sem:
+            a = v.get("alias", "")
+            parts = a.split("/")
+            if len(parts) == 3 and parts[2].isdigit():
+                v["dark_alias"] = f"{parts[0]}/{parts[1]}/{mirror[int(parts[2])]}"
+            elif "value" in v:
+                v["dark_value"] = v["value"]
+    color_coll = None
+    if md.get("light"):
+        dk = {x[1]: x[2] for x in md.get("dark", [])}
+        color_coll = {"name": "Color", "modes": ["Light", "Dark"] if dk else ["Light"],
+                      "variables": [{"name": n, "type": "COLOR", "values": {"Light": h, **({"Dark": dk[v]} if v in dk else {})},
+                                     "codeSyntax": {"WEB": f"var({v})"}} for n, v, h in md["light"]]}
     spc = [{"name": f"space/{n}", "type": "FLOAT", "value": n * 4, "scopes": ["GAP", "WIDTH_HEIGHT"]} for n in spacing]
     spc += [{"name": f"space/{k}", "type": "FLOAT", "value": _px(v) or 0, "scopes": ["GAP", "WIDTH_HEIGHT"]}
             for k, v in (cfg.get("spacing_px") or {}).items()]
@@ -136,7 +156,8 @@ def figma_export(cfg, scales, bases, st, rad, type_scale, spacing, dn):
                    "style_preset": cfg["style"].get("preset", "soft")},
         "collections": [
             {"name": "Primitives", "modes": ["Value"], "variables": prim},
-            {"name": "Semantic", "modes": ["Light"], "variables": sem},
+            {"name": "Semantic", "modes": sem_modes, "variables": sem},
+            *([color_coll] if color_coll else []),
             {"name": "Spacing", "modes": ["Value"], "variables": spc},
             {"name": "Radius", "modes": ["Value"], "variables": rads},
             {"name": "Typography", "modes": ["Value"], "variables": typo},

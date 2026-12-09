@@ -13,7 +13,3 @@ export const Statuses = {
   render: () => "<div style=\"display:flex;gap:8px\">\n  <span class=\"lojo-spill lojo-spill--active\">\n    <i aria-hidden=\"true\">\n    </i>Active</span>\n    <span class=\"lojo-spill lojo-spill--attention\">\n      <i aria-hidden=\"true\">\n      </i>Needs attention</span>\n      <span class=\"lojo-spill lojo-spill--paused\">\n        <i aria-hidden=\"true\">\n        </i>Paused</span>\n      </div>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<div style=\"display:flex;gap:8px\">\n  <span class=\"lojo-spill lojo-spill--active\">\n    <i aria-hidden=\"true\">\n    </i>Active</span>\n    <span class=\"lojo-spill lojo-spill--attention\">\n      <i aria-hidden=\"true\">\n      </i>Needs attention</span>\n      <span class=\"lojo-spill lojo-spill--paused\">\n        <i aria-hidden=\"true\">\n        </i>Paused</span>\n      </div>"}</div>`,
-};
-

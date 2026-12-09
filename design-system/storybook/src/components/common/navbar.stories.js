@@ -13,7 +13,3 @@ export const Default = {
   render: () => "<nav class=\"lojo-navbar\" aria-label=\"Account\">\n  <a href=\"#\" aria-current=\"page\">Overview</a>\n  <a href=\"#\">Applications</a>\n  <a href=\"#\">Payments</a>\n  <a href=\"#\">Settings</a>\n</nav>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<nav class=\"lojo-navbar\" aria-label=\"Account\">\n  <a href=\"#\" aria-current=\"page\">Overview</a>\n  <a href=\"#\">Applications</a>\n  <a href=\"#\">Payments</a>\n  <a href=\"#\">Settings</a>\n</nav>"}</div>`,
-};
-

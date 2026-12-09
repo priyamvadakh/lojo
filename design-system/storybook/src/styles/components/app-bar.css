@@ -1,6 +1,24 @@
-/* App bar */
-.lojo-appbar{display:flex;align-items:center;gap:1rem;height:64px;padding:0 1rem;background:var(--surface);border-bottom:1px solid var(--border)}
-.lojo-appbar__title{font:700 var(--text-lg) var(--font-heading);color:var(--text);display:flex;align-items:center;gap:.6rem}
-.lojo-appbar__title i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--color-primary),var(--color-secondary))}
-.lojo-appbar__search{flex:1;max-width:420px}
-.lojo-appbar__actions{margin-inline-start:auto;display:flex;align-items:center;gap:.5rem}
+/* App bar: the phone top bar (prototype .mnav / .mbrand / .mscrim).
+   On desktop there is no top bar: the Side navigation is the only navigation. */
+.lojo-appbar{position:relative;display:flex;align-items:center;gap:10px;height:60px;padding:0 12px;background:var(--surface);border-bottom:1px solid var(--border);font-family:var(--font-body)}
+.lojo-appbar__menu{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--neutral-300);border-radius:12px;background:var(--surface);color:var(--text);cursor:pointer}
+.lojo-appbar__menu:hover{background:var(--neutral-50)}
+.lojo-appbar__menu:focus-visible,.lojo-appbar__brand:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.lojo-appbar__menu svg.lucide{--icon-size:20px;stroke-width:1.8}
+.lojo-appbar__brand{display:flex;align-items:center;gap:7px;height:40px;padding:0 4px;border-radius:9px;color:var(--text);text-decoration:none}
+.lojo-appbar__brand svg{width:26px;height:26px;flex:none;display:block}
+.lojo-appbar__brand b{font:800 1.15rem/1 var(--font-heading);letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate}
+.lojo-appbar__brand b i{font-style:normal;color:var(--primary-500)}
+.lojo-appbar__actions{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+
+/* menu open: the sidebar slides in as a drawer over a scrim */
+.lojo-appbar-shell{position:relative;overflow:hidden;background:var(--surface-muted)}
+.lojo-appbar__scrim{position:absolute;inset:0;z-index:3;background:color-mix(in srgb,var(--neutral-950) 35%,transparent)}
+.lojo-appbar__drawer{position:absolute;top:0;bottom:0;inset-inline-start:0;z-index:4;width:272px;display:flex;box-shadow:var(--shadow-lg)}
+.lojo-appbar__drawer .lojo-sidenav{--sn-w:100%;flex:1;min-height:0}
+.lojo-appbar__drawer .lojo-sidenav__collapse{display:none}
+.lojo-appbar__close{position:absolute;top:10px;inset-inline-start:284px;z-index:5}
+@media (prefers-reduced-motion:no-preference){.lojo-appbar__drawer{animation:lojo-appbar-in .3s cubic-bezier(.2,.8,.2,1)}}
+@keyframes lojo-appbar-in{from{transform:translateX(-100%)}to{transform:none}}
+[dir="rtl"] .lojo-appbar__drawer{animation-name:lojo-appbar-in-rtl}
+@keyframes lojo-appbar-in-rtl{from{transform:translateX(100%)}to{transform:none}}

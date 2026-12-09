@@ -1,5 +1,16 @@
-/* Toast */
-.lojo-toast-region{position:fixed;z-index:100;bottom:1.5rem;inset-inline-end:1.5rem;display:flex;flex-direction:column;gap:.5rem}
-.lojo-toast{display:flex;gap:.75rem;align-items:flex-start;min-width:280px;max-width:380px;padding:1rem;background:var(--neutral-900);color:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);animation:lojo-up .2s ease}
-.lojo-toast--success{border-inline-start:4px solid var(--success-500)}
-@keyframes lojo-up{from{transform:translateY(12px);opacity:0}}
+/* Toast. Matched to the prototype (.toast): ink pill-ish box, 12px radius, white 600 text, bottom centre,
+   optional Undo chip. --error is the light red version (.toast.is-err). */
+.lojo-toast-region{position:fixed;z-index:100;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.lojo-toast{display:flex;align-items:center;gap:12px;max-width:min(460px,calc(100vw - 32px));padding:11px 18px;background:var(--text);color:var(--surface);border-radius:12px;font:600 .88rem/1.4 var(--font-body);box-shadow:0 16px 40px -20px rgb(36 26 20/.7);pointer-events:auto;animation:lojo-up .25s ease}
+.lojo-toast .lojo-icon{width:18px;height:18px;flex:none}
+.lojo-toast--success .lojo-icon{color:var(--success-300)}
+.lojo-toast__undo{margin-inline-start:4px;min-height:28px;padding:0 12px;border:0;border-radius:999px;background:rgb(255 255 255/.14);color:inherit;font:700 .82rem/1 var(--font-body);cursor:pointer}
+.lojo-toast__undo:hover{background:rgb(255 255 255/.24)}
+.lojo-toast__undo:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.lojo-toast--error{background:var(--error-50);color:var(--error-800);border:1px solid var(--error-300)}
+.lojo-toast--error .lojo-icon{color:var(--error-600)}
+.lojo-toast--error .lojo-toast__undo{background:var(--error-100);text-decoration:underline}
+/* static: for showing a toast inline in docs */
+.lojo-toast--static{animation:none}
+@keyframes lojo-up{from{transform:translateY(20px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lojo-toast{animation:none}}

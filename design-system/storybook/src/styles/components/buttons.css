@@ -1,47 +1,53 @@
-/* Buttons */
-.lojo-btn{--_bg:var(--color-primary);--_fg:var(--color-on-primary);--_bd:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:var(--btn-weight) var(--text-base)/1 var(--font-body);text-transform:var(--btn-case);letter-spacing:var(--btn-tracking);padding:var(--btn-py) var(--btn-px);min-height:var(--control-height);border-radius:var(--btn-radius);border:var(--border-width) solid var(--_bd);background:var(--_bg);color:var(--_fg);cursor:pointer;text-decoration:none;transition:background .15s,box-shadow .15s,transform .05s}
-.lojo-btn:hover{--_bg:color-mix(in srgb,var(--color-primary) 82%,#000)}
-.lojo-btn:active{transform:translateY(1px)}
-.lojo-btn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
-.lojo-btn--secondary{--_bg:var(--color-secondary);--_fg:var(--color-on-secondary)}
-.lojo-btn--secondary:hover{--_bg:color-mix(in srgb,var(--color-secondary) 85%,#000)}
-.lojo-btn--outline{--_bg:transparent;--_fg:var(--primary-700);--_bd:var(--primary-600)}
-.lojo-btn--outline:hover{--_bg:var(--primary-50)}
-.lojo-btn--ghost{--_bg:transparent;--_fg:var(--primary-700)}
-.lojo-btn--ghost:hover{--_bg:var(--primary-50)}
-.lojo-btn--neutral{--_bg:var(--neutral-900);--_fg:#fff}
-.lojo-btn--neutral:hover{--_bg:var(--neutral-700)}
-.lojo-btn--danger{--_bg:var(--error-600);--_fg:#fff}
-.lojo-btn--danger:hover{--_bg:var(--error-700)}
-.lojo-btn--sm{padding:.5rem .875rem;min-height:36px;font-size:var(--text-sm)}
-.lojo-btn--lg{padding:1rem 1.75rem;min-height:52px;font-size:var(--text-lg)}
-.lojo-btn--icon{padding:0;width:44px}
+/* Buttons. Matched to the prototype (.btn): 40px pill, weight 600, deep rose action colour. */
+/* The prototype's action rose (#A82E45) and its hover sit between primary-600 and primary-700: kept as one custom property. */
+:root{--color-action:var(--color-bg-action,#A82E45);--color-action-hover:var(--color-bg-action-hover,#862437)}
+
+.lojo-btn{--_bg:var(--color-action);--_fg:var(--color-on-primary);--_bd:var(--_bg);display:inline-flex;align-items:center;justify-content:center;gap:8px;font:var(--btn-weight) .86rem/1 var(--font-body);text-transform:var(--btn-case);letter-spacing:var(--btn-tracking);padding:0 18px;min-height:40px;border-radius:var(--btn-radius);border:var(--border-width) solid var(--_bd);background:var(--_bg);color:var(--_fg);cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease,color .15s ease}
+.lojo-btn .lojo-icon{width:16px;height:16px}
+.lojo-btn:hover{--_bg:var(--color-action-hover);text-decoration:none;box-shadow:0 10px 22px -14px rgb(134 36 55/.8)}
+.lojo-btn:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+
+/* Secondary: white with a line (Enable, Cancel, Export) */
+.lojo-btn--secondary{--_bg:var(--surface);--_fg:var(--text);--_bd:var(--neutral-300)}
+.lojo-btn--secondary:hover{--_bg:var(--neutral-100);--_bd:var(--neutral-500);box-shadow:none}
+/* Outline: rose line, for a second brand action */
+.lojo-btn--outline{--_bg:var(--surface);--_fg:var(--color-action);--_bd:var(--primary-300)}
+.lojo-btn--outline:hover{--_bg:var(--primary-50);--_bd:var(--color-action);box-shadow:none}
+/* Ghost: no box until hover (Disable, Skip tour) */
+.lojo-btn--ghost{--_bg:transparent;--_fg:var(--text-muted);--_bd:transparent;padding:0 12px}
+.lojo-btn--ghost:hover{--_bg:var(--neutral-100);--_fg:var(--text);box-shadow:none}
+/* Ink: near-black (prototype .btn--ink). --neutral is the starter name for the same look. */
+.lojo-btn--ink,.lojo-btn--neutral{--_bg:var(--text);--_fg:var(--surface);--_bd:var(--text)}
+.lojo-btn--ink:hover,.lojo-btn--neutral:hover{--_bg:var(--neutral-800);--_bd:var(--neutral-800);box-shadow:none}
+/* Danger: white with red text and a soft red line; pair with a trash-2 icon */
+.lojo-btn--danger{--_bg:var(--surface);--_fg:var(--error-600);--_bd:var(--error-300)}
+.lojo-btn--danger:hover{--_bg:var(--error-50);--_bd:var(--error-600);box-shadow:none}
+/* Danger, solid: for the confirm button inside a delete dialog */
+.lojo-btn--danger-solid{--_bg:var(--error-600);--_fg:#fff;--_bd:var(--_bg)}
+/* dark: the scales are mirrored, so step 400 is the light theme's 600: same red, white text (5:1) */
+[data-theme=dark] .lojo-btn--danger-solid{--_bg:var(--error-400)}
+.lojo-btn--danger-solid:hover{--_bg:var(--error-700);--_bd:var(--error-700);box-shadow:none}
+/* Gradient: the tour / onboarding call to action */
+.lojo-btn--grad{--_bd:transparent;background:linear-gradient(135deg,var(--color-action),var(--color-primary));font-weight:700}
+.lojo-btn--grad:hover{background:linear-gradient(135deg,var(--color-action-hover),var(--color-action));box-shadow:0 12px 26px -12px rgb(198 60 84/.7)}
+/* Go: the big rose page CTA (Start reviewing) */
+.lojo-btn--go{--_bg:var(--color-primary);--_bd:var(--color-primary);min-height:48px;padding:0 24px;gap:10px;font-size:.95rem}
+.lojo-btn--go:hover{--_bg:var(--color-action);--_bd:var(--color-action)}
+
+.lojo-btn--sm{min-height:32px;padding:0 13px;font-size:.8rem;gap:6px}
+.lojo-btn--sm .lojo-icon{width:14px;height:14px}
+.lojo-btn--lg{min-height:48px;padding:0 24px;font-size:.95rem}
+.lojo-btn--icon{width:40px;padding:0}
+.lojo-btn--icon.lojo-btn--sm{width:32px}
 .lojo-btn--block{width:100%}
-.lojo-btn[disabled],.lojo-btn[aria-disabled=true]{--_bg:var(--neutral-200);--_fg:var(--neutral-500);--_bd:transparent;cursor:not-allowed}
+.lojo-btn[disabled],.lojo-btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;box-shadow:none;pointer-events:none}
 .lojo-btn.is-loading::before{content:"";width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:lojo-spin .7s linear infinite}
 @keyframes lojo-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lojo-btn{transition:none}.lojo-btn.is-loading::before{animation-duration:2s}}
 .lojo-btn-group{display:inline-flex}
 .lojo-btn-group .lojo-btn{border-radius:0}
 .lojo-btn-group .lojo-btn:first-child{border-start-start-radius:var(--btn-radius);border-end-start-radius:var(--btn-radius)}
 .lojo-btn-group .lojo-btn:last-child{border-start-end-radius:var(--btn-radius);border-end-end-radius:var(--btn-radius)}
-.lojo-btn-group .lojo-btn+.lojo-btn{margin-inline-start:-1.5px}
+.lojo-btn-group .lojo-btn+.lojo-btn{margin-inline-start:-1px}
+.lojo-btn-group .lojo-btn[aria-pressed=true]{--_bg:var(--neutral-100);--_fg:var(--text)}
 [dir=rtl] .lojo-flip{transform:scaleX(-1)}
-
-/* lojo: matched to the prototype (.btn): 40px pill, weight 600, action rose #A82E45, white secondary with a line */
-:root{--color-action:#A82E45;--color-action-hover:#862437}
-:root[data-theme=dark]{--color-action:#E45A72;--color-action-hover:#EE8FA0}
-.lojo-btn{--_bg:var(--color-action);font-weight:600;font-size:.86rem;min-height:40px;padding:0 18px;gap:8px;border-radius:999px;letter-spacing:0;text-transform:none}
-.lojo-btn:hover{--_bg:var(--color-action-hover);box-shadow:0 10px 22px -14px rgba(134,36,55,.8)}
-.lojo-btn--secondary{--_bg:var(--surface,#fff);--_fg:var(--text);--_bd:var(--border)}
-.lojo-btn--secondary:hover{--_bg:var(--neutral-50);--_bd:color-mix(in srgb,var(--text) 30%,transparent);box-shadow:none}
-.lojo-btn--ghost{--_fg:var(--text-muted);padding:0 12px}
-.lojo-btn--ghost:hover{--_bg:var(--neutral-100);--_fg:var(--text);box-shadow:none}
-.lojo-btn--outline:hover,.lojo-btn--neutral:hover,.lojo-btn--danger:hover{box-shadow:none}
-.lojo-btn--sm{min-height:32px;padding:0 12px;font-size:.78rem}
-.lojo-btn--icon{width:40px;padding:0}
-/* lojo: restore each variant's colours after the base override above */
-.lojo-btn--outline{--_bg:transparent}.lojo-btn--outline:hover{--_bg:var(--primary-50)}
-.lojo-btn--ghost{--_bg:transparent}.lojo-btn--ghost:hover{--_bg:var(--neutral-100)}
-.lojo-btn--neutral{--_bg:var(--neutral-900)}.lojo-btn--neutral:hover{--_bg:var(--neutral-700)}
-.lojo-btn--danger{--_bg:var(--error-600)}.lojo-btn--danger:hover{--_bg:var(--error-700)}
-.lojo-btn[disabled],.lojo-btn[aria-disabled=true]{--_bg:var(--neutral-200);--_fg:var(--neutral-500);--_bd:transparent;box-shadow:none}

@@ -13,7 +13,3 @@ export const BarAndSteps = {
   render: () => "<div style=\"display:grid;gap:1.5rem;max-width:520px\">\n  <div>\n    <div class=\"lojo-hint\" id=\"pg-l\">Uploading: 60%</div>\n    <div class=\"lojo-progress\" role=\"progressbar\" aria-labelledby=\"pg-l\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n      <span style=\"width:60%\">\n      </span>\n    </div>\n  </div>\n  <ol class=\"lojo-steps\">\n    <li class=\"is-done\">Details</li>\n    <li class=\"is-done\">Documents</li>\n    <li aria-current=\"step\">Payment</li>\n    <li>Review</li>\n  </ol>\n</div>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<div style=\"display:grid;gap:1.5rem;max-width:520px\">\n  <div>\n    <div class=\"lojo-hint\" id=\"pg-l\">Uploading: 60%</div>\n    <div class=\"lojo-progress\" role=\"progressbar\" aria-labelledby=\"pg-l\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n      <span style=\"width:60%\">\n      </span>\n    </div>\n  </div>\n  <ol class=\"lojo-steps\">\n    <li class=\"is-done\">Details</li>\n    <li class=\"is-done\">Documents</li>\n    <li aria-current=\"step\">Payment</li>\n    <li>Review</li>\n  </ol>\n</div>"}</div>`,
-};
-

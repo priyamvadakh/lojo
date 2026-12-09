@@ -1,12 +1,23 @@
-/* Badge */
-.lojo-badge{display:inline-flex;align-items:center;gap:.25rem;font:600 var(--text-xs)/1 var(--font-body);padding:.35rem .6rem;border-radius:var(--badge-radius);background:var(--primary-100);color:var(--primary-800)}
-.lojo-badge--secondary{background:var(--secondary-100);color:var(--secondary-900)}
-.lojo-badge--success{background:var(--success-100);color:var(--success-800)}
-.lojo-badge--warning{background:var(--warning-100);color:var(--warning-900)}
-.lojo-badge--error{background:var(--error-100);color:var(--error-800)}
-.lojo-badge--neutral{background:var(--neutral-100);color:var(--neutral-800)}
+/* Badge. Matched to the prototype (.badge): 21px pill, uppercase, weight 700, soft tint behind a darker text colour. */
+/* The prototype's "gap" blue (#2F74E8) has no token; this is a darker step of it so the text passes 4.5:1. */
+:root{--lojo-gap-fg:#1D5BC4;--lojo-gap-bg:#E8F0FD}
+[data-theme=dark]{--lojo-gap-fg:#9CC8FF;--lojo-gap-bg:#13284A}
+
+.lojo-badge{display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 8px;border-radius:var(--badge-radius);font:700 .64rem/1 var(--font-body);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;background:var(--primary-100);color:var(--color-action,var(--primary-700))}
+.lojo-badge .lojo-icon{width:12px;height:12px}
+/* tones: starter names first, then the prototype's extra ones */
+.lojo-badge--rose{background:var(--primary-100);color:var(--color-action,var(--primary-700))}
+.lojo-badge--secondary{background:var(--secondary-100);color:var(--secondary-800)}
+.lojo-badge--success,.lojo-badge--ok{background:var(--success-100);color:var(--success-700)}
+.lojo-badge--warning,.lojo-badge--amber{background:var(--warning-100);color:var(--warning-700)}
+.lojo-badge--error,.lojo-badge--bad{background:var(--error-100);color:var(--error-700)}
+.lojo-badge--info{background:var(--info-100);color:var(--info-700)}
+.lojo-badge--gap{background:var(--lojo-gap-bg);color:var(--lojo-gap-fg)}
+.lojo-badge--neutral,.lojo-badge--muted{background:var(--neutral-100);color:var(--neutral-700)}
+.lojo-badge--q{background:var(--neutral-100);color:var(--text)}
 .lojo-badge--solid{background:var(--color-primary);color:var(--color-on-primary)}
 
-/* lojo: status badges are small uppercase pills (.badge in the prototype); list-row badges use --row */
-.lojo-badge{height:21px;padding:0 8px;gap:5px;border-radius:999px;font:700 .64rem/1 var(--font-body);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+/* Cell: sentence-case status inside table rows (Users: Active, Not signed in yet, Disabled) */
+.lojo-badge--cell{height:22px;padding:0 8px;border-radius:6px;font-size:.72rem;font-weight:500;letter-spacing:0;text-transform:none}
+/* Row: list-row tags (draft list) */
 .lojo-badge--row{height:26px;padding:0 10px;border-radius:8px;font-size:.78rem;font-weight:500;letter-spacing:0;text-transform:none;background:var(--neutral-100);color:var(--neutral-700)}

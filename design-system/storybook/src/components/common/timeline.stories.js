@@ -13,7 +13,3 @@ export const Default = {
   render: () => "<ol class=\"lojo-timeline\">\n  <li>\n    <time>Mar 2026</time>\n    <h4>Application received</h4>\n    <p class=\"lojo-hint\">We checked your documents.</p>\n  </li>\n  <li>\n    <time>Apr 2026</time>\n    <h4>Under review</h4>\n    <p class=\"lojo-hint\">A specialist is reviewing your case.</p>\n  </li>\n  <li>\n    <time>May 2026</time>\n    <h4>Decision</h4>\n  </li>\n</ol>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<ol class=\"lojo-timeline\">\n  <li>\n    <time>Mar 2026</time>\n    <h4>Application received</h4>\n    <p class=\"lojo-hint\">We checked your documents.</p>\n  </li>\n  <li>\n    <time>Apr 2026</time>\n    <h4>Under review</h4>\n    <p class=\"lojo-hint\">A specialist is reviewing your case.</p>\n  </li>\n  <li>\n    <time>May 2026</time>\n    <h4>Decision</h4>\n  </li>\n</ol>"}</div>`,
-};
-

@@ -13,10 +13,6 @@ export const Default = {
   render: () => "<button class=\"lojo-btn lojo-btn--outline\" data-open=\"demo-drawer\">Open drawer</button>\n<dialog id=\"demo-drawer\" class=\"lojo-modal lojo-drawer\" aria-labelledby=\"dr-t\">\n  <div class=\"lojo-modal__head\">\n    <h2 id=\"dr-t\">Filters</h2>\n    <button class=\"lojo-close\" data-close aria-label=\"Close\">\n      <i data-lucide=\"x\" class=\"lojo-icon\" aria-hidden=\"true\">\n      </i>\n    </button>\n  </div>\n  <div class=\"lojo-modal__body\">\n    <fieldset class=\"lojo-fieldset\">\n      <legend>Status</legend>\n      <label class=\"lojo-check\">\n        <input type=\"checkbox\" checked> Open</label>\n        <label class=\"lojo-check\">\n          <input type=\"checkbox\"> Closed</label>\n        </fieldset>\n      </div>\n      <div class=\"lojo-modal__foot\">\n        <button class=\"lojo-btn\" data-close>Apply</button>\n      </div>\n    </dialog>",
 };
 
-export const RTL = {
-  render: () => `<div dir="rtl" lang="ar">${"<button class=\"lojo-btn lojo-btn--outline\" data-open=\"demo-drawer\">Open drawer</button>\n<dialog id=\"demo-drawer\" class=\"lojo-modal lojo-drawer\" aria-labelledby=\"dr-t\">\n  <div class=\"lojo-modal__head\">\n    <h2 id=\"dr-t\">Filters</h2>\n    <button class=\"lojo-close\" data-close aria-label=\"Close\">\n      <i data-lucide=\"x\" class=\"lojo-icon\" aria-hidden=\"true\">\n      </i>\n    </button>\n  </div>\n  <div class=\"lojo-modal__body\">\n    <fieldset class=\"lojo-fieldset\">\n      <legend>Status</legend>\n      <label class=\"lojo-check\">\n        <input type=\"checkbox\" checked> Open</label>\n        <label class=\"lojo-check\">\n          <input type=\"checkbox\"> Closed</label>\n        </fieldset>\n      </div>\n      <div class=\"lojo-modal__foot\">\n        <button class=\"lojo-btn\" data-close>Apply</button>\n      </div>\n    </dialog>"}</div>`,
-};
-
 
 export const ReviewLojo = {
   name: 'Review (lojo)',
