@@ -8,7 +8,7 @@
 <script type="module" src="assets/vercel-toolbar.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- ASSUMPTION: onboarding uses the app shell with other sections locked until setup is done. check with Eric -->
 <!-- ASSUMPTION: the prototype always indexes Oslo sample content, whatever files are chosen. check with Eric -->
 <script>
@@ -36,7 +36,7 @@
     --warning:#D99A2B;
     --error:#C64545;
     --info:#3E6FA6;
-    --display:"Geist",system-ui,sans-serif;
+    --display:"Outfit",system-ui,sans-serif;
     --body:"Geist",system-ui,sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
@@ -669,6 +669,7 @@
   body.is-focus .shell{padding-left:72px}
   #panel{padding-top:56px}
   @media (max-width:760px){.obar{top:10px;right:12px}.obar .skipsetup{padding:0 12px;font-size:.8rem}.shell,body.is-collapsed .shell{padding:64px 12px 64px!important}}
+  h1,h2,h3,h4,h5,h6{font-family:var(--display)!important}
 </style>
 <style id="dark-linear">
   :root[data-theme="dark"]{

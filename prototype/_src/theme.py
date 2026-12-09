@@ -7,9 +7,9 @@ HEAD_JS = """<script>
     var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme-pref', pref);
-    // agents and Activity are shown; ?agents=off hides them, ?agents=on brings them back
+    // agents and Activity are always shown; ?agents=off hides them on that one page only (nothing is remembered)
     var ag = 'on';
-    try { var q = new URLSearchParams(location.search).get('agents'); if (q === 'on' || q === 'off') localStorage.setItem('lojo-agents', q); ag = localStorage.getItem('lojo-agents') || 'on'; } catch (e) {}
+    try { localStorage.removeItem('lojo-agents'); if (new URLSearchParams(location.search).get('agents') === 'off') ag = 'off'; } catch (e) {}
     document.documentElement.setAttribute('data-agents', ag);
   })();
 </script>"""

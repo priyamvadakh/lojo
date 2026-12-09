@@ -8,7 +8,7 @@
 <script type="module" src="assets/vercel-toolbar.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- ASSUMPTION: login and onboarding sit outside the app shell, so they have no sidebar. check with Eric -->
 <script>
   (function () {
@@ -35,7 +35,7 @@
     --warning:#D99A2B;
     --error:#C64545;
     --info:#3E6FA6;
-    --display:"Geist",system-ui,sans-serif;
+    --display:"Outfit",system-ui,sans-serif;
     --body:"Geist",system-ui,sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
@@ -211,6 +211,7 @@
   .side__top{gap:16px}
   .side__top .theme-toggle{margin-left:auto}
   .help{margin:18px -40px -34px;padding:14px 40px;border-top:1px solid var(--line);text-align:center;font-size:.82rem;color:var(--muted);border-radius:0 0 16px 16px;background:var(--bg-soft)}
+  h1,h2,h3,h4,h5,h6{font-family:var(--display)!important}
 </style>
 <style id="dark-linear">
   :root[data-theme="dark"]{

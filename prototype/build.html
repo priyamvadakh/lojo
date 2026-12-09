@@ -9,7 +9,7 @@
 <script type="module" src="assets/vercel-toolbar.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Proof-of-concept screen, scoped to the four-week build. Generated from one template so the sidebar stays identical. -->
 <script>
   (function () {
@@ -18,9 +18,9 @@
     var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme-pref', pref);
-    // agents and Activity are shown; ?agents=off hides them, ?agents=on brings them back
+    // agents and Activity are always shown; ?agents=off hides them on that one page only (nothing is remembered)
     var ag = 'on';
-    try { var q = new URLSearchParams(location.search).get('agents'); if (q === 'on' || q === 'off') localStorage.setItem('lojo-agents', q); ag = localStorage.getItem('lojo-agents') || 'on'; } catch (e) {}
+    try { localStorage.removeItem('lojo-agents'); if (new URLSearchParams(location.search).get('agents') === 'off') ag = 'off'; } catch (e) {}
     document.documentElement.setAttribute('data-agents', ag);
   })();
 </script>
@@ -71,6 +71,7 @@
 :root[data-theme="dark"] .ksopload__bar{background:#232427}
 :root[data-theme="dark"] .ksopload__l li i{background:#1C1D1F}
 :root[data-theme="dark"] .ksopload__l li.is-done i{background:#232427}
+:root[data-theme="dark"] .lgrp__sw i{background:var(--panel,#0F1011)}
 :root[data-theme="dark"] .kasg__av{color:#EE8FA0}
 :root[data-theme="dark"] .kasgbtn.is-on .kasg__av{background:#0F1011;color:var(--color-bg-action,#EE8FA0)}
 :root[data-theme="dark"] .kasg__o--sg small{color:var(--color-text-brand,#EE8FA0)}
@@ -173,11 +174,13 @@
     --line:var(--color-border-default); --line-2:var(--color-border-strong); --muted:var(--color-text-secondary); --cream:#F6EEE6;
     --amber:#C9A24A; --amber-soft:var(--color-status-warning-soft);
     --success:var(--color-status-success); --warning:var(--color-status-warning); --error:var(--color-status-error); --info:var(--color-status-info);
-    --display:"Geist",system-ui,sans-serif; --body:"Geist",system-ui,sans-serif; --side:252px;
+    --display:"Outfit",system-ui,sans-serif; --body:"Geist",system-ui,sans-serif; --side:252px;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{font-size:15px}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:13.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  /* headings always use the display face (Outfit); body text stays Geist */
+  h1,h2,h3,h4,h5,h6{font-family:var(--display)!important}
   a{color:var(--color-text-brand);font-weight:600;text-decoration:none}
   a:hover{text-decoration:underline}
   button,input,select,textarea{font:inherit;color:inherit}
@@ -457,6 +460,15 @@
   .badge--err{background:rgba(198,69,69,.1);color:var(--error)}
   .badge--info{background:rgba(62,111,166,.1);color:var(--info)}
   .badge--muted{background:rgba(36,26,20,.06);color:var(--muted)}
+  .badge--ico{position:relative;display:inline-flex;align-items:center;gap:3px;background:rgba(36,26,20,.06);color:var(--muted);font-variant-numeric:tabular-nums;cursor:default}
+  .badge--ico svg{width:14px;height:14px;flex:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .badge--nosrc{width:26px;padding:0!important;justify-content:center;background:var(--color-status-error-soft)!important;color:var(--color-status-error)!important}
+  .badge--nosrc svg{width:15px;height:15px}
+  .badge--nosrc svg .xg{stroke:var(--color-status-error-soft);stroke-width:4.5}
+  .badge--nosrc svg .x{stroke-width:1.9}
+  .badge--asked{padding:0 8px 0 6px}
+  .btip{position:fixed;z-index:9999;padding:6px 9px;border-radius:8px;background:var(--color-bg-inverse);color:var(--color-text-inverse);font:600 .76rem/1.2 var(--body);white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+  .btip[hidden]{display:none}
   .src{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:8px;padding:3px 8px;font-size:.74rem;font-weight:600;background:var(--panel);white-space:nowrap}
   .src em{font-style:normal;color:var(--muted);font-weight:500}
   .src--warn{border-color:rgba(217,154,43,.5);background:rgba(217,154,43,.07)}
@@ -1547,6 +1559,23 @@
   body.is-fs .detail .acts .spacer + .sub:has(kbd){display:inline}
   .lgrp{list-style:none;padding:14px 18px 6px;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
   .lgrp em{font-style:normal;margin-left:4px}
+  /* Review list group headers sit on the list with no rule under them */
+  #kItems > .lgrp,#items > .lgrp{border-bottom:0;padding-bottom:4px}
+  .lgrp.lgrp--fail{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:0;padding-top:10px;padding-bottom:4px}
+  .lgrp__sw{isolation:isolate;display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:2px 0;font:600 .7rem/1 var(--body);letter-spacing:0;text-transform:none;color:var(--muted);cursor:pointer}
+  /* lojo switch: the knob is the cloud mark itself, white with a smile, on a rose-plum track; a soft halo on hover */
+  .lgrp__sw i{position:relative;box-sizing:border-box;width:42px;height:24px;border-radius:999px;background:var(--panel,#fff);border:2px solid #A9A4A1;transition:background .25s ease,border-color .25s ease;flex:none}
+  :root[data-theme="dark"] .lgrp__sw i{background:transparent;border-color:#8A8A90}
+  .lgrp__sw i::before{content:"";position:absolute;top:50%;left:10px;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(0,0,0,.09);opacity:0;transform:scale(.6);transition:opacity .2s ease,transform .25s cubic-bezier(.3,1.3,.5,1),left .25s cubic-bezier(.3,1.3,.5,1);z-index:-1}
+  .lgrp__sw:hover i::before,.lgrp__sw:focus-visible i::before{opacity:1;transform:scale(1)}
+  .lgrp__sw i::after{content:"";position:absolute;top:4px;left:4px;width:12px;height:12px;border-radius:50%;background:#8F8A87 center/contain no-repeat;transition:transform .25s cubic-bezier(.3,1.3,.5,1),width .2s ease,height .2s ease,top .2s ease,left .2s ease,background-color .2s ease}
+  .lgrp__sw[aria-checked="true"] i{border-color:transparent;background:linear-gradient(90deg,#8E3570,var(--color-bg-brand,#C63C54)) border-box}
+  .lgrp__sw[aria-checked="true"] i::before{left:29px;background:var(--color-bg-brand-faint,#FFF2EF)}
+  .lgrp__sw[aria-checked="true"] i::after{top:1.5px;left:1px;width:20px;height:17px;border-radius:0;background-color:transparent;transform:translateX(18px);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2090.71%2073.57%27%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M82.71%2C23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36%2C0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5%2C1.09-2.73.13-8.58-6.54-19.89-2.45-22.07%2C7.63-.27%2C1.23-1.09%2C1.64-2.72%2C1.5-7.36-.27-13.63%2C6.68-11.31%2C14.17.81%2C2.59.41%2C3.14-1.77%2C4.77-7.77%2C6.54-5.73%2C16.22%2C3.67%2C21.12%2C2.05.95%2C2.32.82%2C2.87%2C3.41%2C1.49%2C7.63%2C9.4%2C16.08%2C15.53%2C16.35%2C3.27.27%2C5.31-2.05%2C7.36-5.32%2C3.54-5.58%2C8.58-7.35%2C13.62-4.49%2C8.04%2C4.77%2C14.58%2C1.63%2C16.49-5.45.27-1.37.54-1.5%2C1.63-.82%2C7.22%2C5.18%2C15.67.41%2C16.76-7.77.27-2.59-.68-3.95%2C1.5-5.31%2C8.31-4.91%2C8.72-12.94.82-18.39C83.26%2C24.77%2C82.58%2C24.5%2C82.71%2C23.68Z%27%2F%3E%3Cpath%20fill%3D%27%23A8385F%27%20d%3D%27M65.47%2C37.78c-.06-1.26%2C1-2.28%2C1.81-2.52s2.36.26%2C2.75%2C1.66c1.08%2C5.03-2.17%2C10.03-7.13%2C11.79-4.56%2C1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92%2C1.06-2.75%2C1.44-2.94s1.57-.79%2C2.84%2C1.18c1.53%2C2.74%2C4.44%2C3.88%2C7.24%2C2.92C63.94%2C43.19%2C65.56%2C40.62%2C65.47%2C37.78Z%27%2F%3E%3C%2Fsvg%3E");filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.22))}
+  .lgrp__sw:focus-visible{outline:none}
+  .lgrp__sw:focus-visible i{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--color-bg-brand,#C63C54)}
+  .lgrp__sw:hover{color:var(--ink)}
+  .lgrp__sw:hover:not([aria-checked="true"]) i{border-color:#8F8A87}
   @media (max-width:700px){.sopp__tabs{grid-template-columns:1fr}.sopm li{grid-template-columns:1fr auto}.pct{display:none}}
 
   /* ---------- Drapewell workspace: Review from the live POC (drapewell-claude-code-prompt.md) ---------- */
@@ -2080,6 +2109,10 @@
   .khw__mic{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;align-self:flex-end;min-width:34px;height:36px;padding:0 8px;margin-right:2px;border:0;border-radius:999px;background:none;color:var(--color-text-secondary);font:inherit;font-size:.78rem;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .15s ease,color .15s ease}
   .khw__mic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .khw__mic:hover{background:var(--color-border-default);color:var(--ink)}
+  .khw__mic[data-mtip]{position:relative}
+  .khw__mic[data-mtip]::after{content:attr(data-mtip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,3px);z-index:40;white-space:nowrap;padding:5px 9px;border-radius:8px;background:var(--color-bg-inverse,#1A1C1F);color:var(--color-text-inverse,#fff);font:600 .74rem/1.2 var(--body);opacity:0;pointer-events:none;transition:opacity .12s,transform .12s}
+  .khw__mic[data-mtip]:hover::after,.khw__mic[data-mtip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+  .khw__mic.is-rec[data-mtip]::after{content:'Stop dictating'}
   .khw__mic.is-rec{background:var(--color-bg-brand,#C63C54);color:#fff;padding:0 12px 0 10px;animation:micPulse 1.4s ease-out infinite}
   .khw__mic.is-rec svg rect{fill:currentColor}
   .khw__micT:empty{display:none}
@@ -3055,6 +3088,10 @@
   #kItems > .item > .rav,#items > .item > .rav{grid-column:1!important;grid-row:1/span 2!important;width:28px;height:28px;font-size:.76rem;font-weight:700;align-self:center}
   /* assignee avatars in the brand colour */
   #kItems > .item > .rav--who:not(.rav--none),#items > .item > .rav--who:not(.rav--none){background:#FBEAED!important;color:#C63C54!important}
+  #kItems > .item > .rav--appr,#items > .item > .rav--appr{position:relative;overflow:visible;font-size:.68rem}
+  .rav__ok{position:absolute;right:-4px;bottom:-4px;width:13px;height:13px;border-radius:50%;display:grid;place-items:center;background:var(--color-bg-brand,#C63C54);box-shadow:0 0 0 2px var(--panel,#fff)}
+  .rav__ok svg{width:8px;height:8px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+  .item.is-sel .rav__ok,.item:hover .rav__ok{box-shadow:0 0 0 2px var(--bg-soft,#F4F2F1)}
   :root[data-theme="dark"] #kItems > .item > .rav--who:not(.rav--none),:root[data-theme="dark"] #items > .item > .rav--who:not(.rav--none){background:rgba(198,60,84,.22)!important;color:#F29AAB!important}
   #kItems > .item > b,#items > .item > b{grid-column:2!important;grid-row:1!important;min-width:0;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;-webkit-line-clamp:unset}
   #kItems > .item > b .prio,#items > .item > b .prio{vertical-align:-2px}
@@ -3255,7 +3292,7 @@
   /* waiting-to-retry rows: title left; document count and retry time flush right */
   .rv > .list.has-tb .items .item.is-wait > b{grid-column:2!important;grid-row:1!important;padding-right:0}
   .rv > .list.has-tb .items .item.is-wait > .meta{grid-column:3!important;grid-row:1!important;justify-self:end!important;justify-content:flex-end;margin:0!important;white-space:nowrap;flex-wrap:nowrap}
-  .rv > .list.has-tb .items .item.is-wait > .fstate{grid-column:2 / -1!important;grid-row:2!important;justify-self:stretch!important;justify-content:flex-end;text-align:right;contain:inline-size;min-width:0}
+  .rv > .list.has-tb .items .item.is-wait.is-wait > .fstate{grid-column:2 / -1!important;grid-row:2!important;justify-self:stretch!important;justify-content:flex-start!important;text-align:left!important;margin-left:0!important;padding-left:0!important;contain:inline-size;min-width:0}
   .rv > .list.has-tb .items .item > .rav,.bulk-on .rv > .list.has-tb .items .item > .rav{visibility:visible!important}
   .rv > .list.has-tb .items .item.has-av > b{grid-row:1!important;align-self:center;min-height:0;display:flex;align-items:center;line-height:1.35}
   .rv > .list.has-tb .items .item{row-gap:6px!important;padding:12px 14px!important}
@@ -3840,6 +3877,22 @@ const tagStack = (ts) => '<span class="tstack" aria-hidden="true">' + ts.slice(0
   };
   document.addEventListener('mouseover', (e) => { const el = e.target.closest && e.target.closest('[data-tagtip]'); el ? show(el) : on && hide(); });
   document.addEventListener('focusin', (e) => { const el = e.target.closest && e.target.closest('[data-tagtip]'); el ? show(el) : on && hide(); });
+  addEventListener('scroll', hide, true); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+})();
+// hover or focus a small icon badge ([data-btip]): a one-line tooltip on the page, so rows can't clip it
+(function () {
+  let tip = null, on = null;
+  const hide = () => { if (tip) tip.hidden = true; on = null; };
+  const show = (el) => {
+    if (on === el) return; on = el;
+    if (!tip) { tip = document.createElement('div'); tip.className = 'btip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
+    tip.textContent = el.dataset.btip; tip.hidden = false;
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+    tip.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px';
+  };
+  document.addEventListener('mouseover', (e) => { const el = e.target.closest && e.target.closest('[data-btip]'); el ? show(el) : on && hide(); });
+  document.addEventListener('focusin', (e) => { const el = e.target.closest && e.target.closest('[data-btip]'); el ? show(el) : on && hide(); });
   addEventListener('scroll', hide, true); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
 })();
 // list | detail divider: drag to make the list wider or narrower; remembered in this browser
@@ -5359,6 +5412,12 @@ function rowLead(name) {
   const ini = String(name).trim().charAt(0).toUpperCase();
   return '<span class="rav rav--who ' + tone(name) + '" title="Assigned to ' + esc(name) + '" aria-label="Assigned to ' + esc(name) + '">' + ini + '</span>';
 }
+// an approved row leads with the person who approved it, initials and a small check
+function rowApprover(name) {
+  const nm = String(name || 'You').trim(), ini = nm === 'You' ? 'Y' : nm.split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase();
+  return '<span class="rav rav--who rav--appr ' + tone(nm) + '" title="Approved by ' + esc(nm) + '" aria-label="Approved by ' + esc(nm) + '">' + ini +
+    '<i class="rav__ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></span>';
+}
 function rowWho(name) {
   if (!name) return '';
   const ini = String(name).split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 1).toUpperCase();
@@ -5516,6 +5575,8 @@ function prioIc(p, cls) {
   const fromSlug = (v) => v === 'no-tag' ? 'none' : ((S.tags.find(t => slug(t.name) === v) || {}).id || 'all');
   if (params.get('tag')) { params.get('tag').split(',').forEach(v => { const id = fromSlug(v); if (id !== 'all') ktags.add(id); }); syncTag(); }
   let ksel = params.get('q') || null;
+  // the Not written yet group can be folded away; remembered on this device
+  let khideFail = false; try { khideFail = localStorage.getItem('lojo.hideNotWritten') === '1'; } catch (e) {}
   const RJ = ['Wrong answer', 'Outdated source', 'Missing detail'];   // reject reasons (the spec's three); the note is optional
   let krew = false;   // To review: show only drafts being rewritten or just rewritten
   const rewIds = new Set();   // rejected and sent for rewriting this session: the "Show them" filter keeps them after they're opened
@@ -5753,6 +5814,11 @@ function prioIc(p, cls) {
   }
 
 
+  // no source: the Sources book, struck through; asked: a chat bubble with the count
+  const NOSRC_BADGE = '<span class="badge badge--ico badge--nosrc" tabindex="0" role="img" aria-label="No source" data-btip="No source answers this yet"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.25 7.38C3.25 5.35 5.03 3.78 7.05 4.03 8.74 4.24 10 5.68 10 7.38v6.75c0 .5 0 .75-.05.96a1.75 1.75 0 0 1-1.24 1.24c-.2.05-.46.05-.96.05-1 0-1.5 0-1.92-.1a3 3 0 0 1-2.48-2.48c-.1-.42-.1-.92-.1-1.92Z"/><path d="M10 7.38c0-1.7 1.26-3.14 2.95-3.35 2.02-.25 3.8 1.32 3.8 3.35v4.5c0 1 0 1.5-.1 1.92a3 3 0 0 1-2.48 2.48c-.42.1-.92.1-1.92.1-.5 0-.75 0-.96-.05a1.75 1.75 0 0 1-1.24-1.24C10 14.88 10 14.63 10 14.13Z"/><path class="xg" d="M3 3l14 14"/><path class="x" d="M3 3l14 14"/></svg></span>';
+  const askedBadge = (n) => '<span class="badge badge--ico badge--asked" tabindex="0" aria-label="Asked ' + n + ' times" data-btip="Asked ' + n + ' times in Ask lojo and email"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.75 10a6.75 6.75 0 0 1-9.8 6l-3.7.95.95-3.45A6.75 6.75 0 1 1 16.75 10Z"/></svg>' + n + '×</span>';
+  // mentions of a gap: a quote mark with the count
+  const mentBadge = (n) => '<span class="badge badge--ico badge--asked" tabindex="0" aria-label="' + n + (n === 1 ? ' mention' : ' mentions') + '" data-btip="Mentioned in ' + n + (n === 1 ? ' draft' : ' drafts') + '"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.25 5.75C5.9 6.6 4.5 8.4 4.5 11v2.25c0 .7.55 1.25 1.25 1.25h1.5c.7 0 1.25-.55 1.25-1.25v-1.5c0-.7-.55-1.25-1.25-1.25H4.6"/><path d="M15.25 5.75c-2.35.85-3.75 2.65-3.75 5.25v2.25c0 .7.55 1.25 1.25 1.25h1.5c.7 0 1.25-.55 1.25-1.25v-1.5c0-.7-.55-1.25-1.25-1.25H11.6"/></svg>' + n + '</span>';
   // badges on a draft row, like Oslo
   function badges(i, noTag) {
     const ts = noTag ? [] : tagsOf(i).map(tagOf); let b = '';
@@ -5761,7 +5827,7 @@ function prioIc(p, cls) {
     if (i.conflict) b += '<span class="badge badge--amber">Sources disagree</span>';
     if (i.fromGap) b += '<span class="badge badge--fromgap" title="Added as a question from a gap">From gap</span>';
     if (i.fromYou) b += '<span class="badge badge--fromgap" title="A question you added">From you</span>';
-    if (i.status === 'human') b += (i.rejects > 2 ? '<span class="badge badge--amber">Rejected 3 times</span>' : '<span class="badge badge--muted">No source</span>') + (i.asked > 1 ? '<span class="badge badge--muted">Asked ' + i.asked + ' times</span>' : '');
+    if (i.status === 'human') b += (i.rejects > 2 ? '<span class="badge badge--amber">Rejected 3 times</span>' : NOSRC_BADGE) + (i.asked > 1 ? askedBadge(i.asked) : '');
     if (i.edited) b += '<span class="badge badge--muted">Edited</span>';
     if (i.sop) b += '<span class="badge badge--sop" title="Linked to ' + esc(i.sop) + '">SOP</span>';
     if (false) b += '<span class="badge badge--asg" title="Asked ' + esc(i.assigned) + ' to review it"><i aria-hidden="true">' + ((n) => String(n).split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase())(i.assigned) + '</i>' + esc(i.assigned.split(' ')[0]) + '</span>';
@@ -5847,7 +5913,7 @@ function prioIc(p, cls) {
     const side = i.status !== 'human', und = i.status === 'open' || i.status === 'human';
     if (!und) starUnset(i.id);
     const [bm, bt] = splitTag(badges(i));
-    return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + (i.status === 'out' ? ' is-leftout' : '') + '" data-id="' + i.id + '" tabindex="0">' + rowLead(reviewerOf(i)) +
+    return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + (i.status === 'out' ? ' is-leftout' : '') + '" data-id="' + i.id + '" tabindex="0">' + (i.status === 'approved' ? rowApprover(approverOf(i)) : rowLead(reviewerOf(i))) +
       '<b>' + (i.fresh && !i.redrafting ? '<i class="kfresh" title="New draft, not opened yet" aria-label="New draft"></i>' : '') + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + bm + '</span>' + rowSub(evsOf(i), '') +
       (side ? '<span class="rside">' + (und ? starBtn(i.id) : '') + (((i.fromGap || i.fromYou) && !i.draft) || i.redrafting ? '<span class="spin" style="width:16px;height:16px"' + (i.redrafting ? ' title="lojo is rewriting it" aria-label="Rewriting"' : '') + '></span>' : i.src ? kSrc(docN(i), 'the documents this draft is based on', i.id) : '') + bt + '</span>' : '') + '</li>';
   }
@@ -5912,7 +5978,7 @@ function prioIc(p, cls) {
     if (k === 'gap') {
       const st = x.state === 'reading' ? '<span class="badge badge--ok">Document sent</span>' : x.state === 'asked' ? '<span class="badge badge--info">Added as a question</span>' : '';
       return '<li class="item has-av' + sel(x.id) + '" data-id="' + x.id + '" tabindex="0">' + rowAv('gap') + '<b>' + prioIc(lojoPrio(x.topic, { asked: x.mentions })) + esc(x.topic) + '</b>' +
-        '<span class="meta"><span class="badge badge--gap">Gap</span>' + st + '<span class="badge badge--muted">' + plural(x.mentions, 'mention') + '</span></span></li>';
+        '<span class="meta"><span class="badge badge--gap">Gap</span>' + st + '' + mentBadge(x.mentions) + '</span></li>';
     }
     // calm: the banner says why; the row says when lojo tries again
     const busy = x.state === 'retrying';
@@ -6009,20 +6075,25 @@ function prioIc(p, cls) {
       $('kQbar').hidden = true;
       if (false) $('kQbar').innerHTML = '<div class="kqchips" role="group" aria-label="Questions">' + QF.map(([k, l]) =>
         '<button type="button" class="kqchip" data-qf="' + k + '" aria-pressed="' + (qf === k) + '">' + l + '</button>').join('') + '</div>';
-      const list = fresh.concat(ql.map(q => ({ id: q.id, qq: q })), gl.map(g => ({ id: g.id, g })), fl.map(q => ({ id: q.id, fq: q })), dl);
+      const fls = khideFail ? [] : fl;
+      const list = fresh.concat(ql.map(q => ({ id: q.id, qq: q })), gl.map(g => ({ id: g.id, g })), fls.map(q => ({ id: q.id, fq: q })), dl);
       window.__kList = list;
       if (ksel && !list.some(i => i.id === ksel)) ksel = null;
       if (!ksel && list.length && mode !== 'addq') ksel = list[0].id;
       // paging: show the selected item even when it's further down
       const at = list.findIndex(i => i.id === ksel);
       if (at >= shown) shown = Math.ceil((at + 1) / PAGE) * PAGE;
-      const groups = [['New questions', fresh.length], ['Questions', ql.length], ['Gaps', gl.length], ['Not written yet', fl.length], [qMode() ? 'Relies on a gap' : ktab === 'human' ? 'Waiting for an answer' : 'Drafts', dl.length]];
-      const heads = groups.filter(g => g[1]).length > 1, starts = {};
-      groups.reduce((at, [l, n]) => { if (n) starts[at] = [l, n]; return at + n; }, 0);
+      const groups = [['New questions', fresh.length], ['Questions', ql.length], ['Gaps', gl.length], ['Not written yet', fl.length, fls.length], [qMode() ? 'Relies on a gap' : ktab === 'human' ? 'Waiting for an answer' : 'Drafts', dl.length]];
+      const heads = groups.filter(g => g[1]).length > 1 || fl.length > 0, starts = {};
+      // a folded group keeps its header (with the switch) but takes no rows
+      groups.reduce((at, [l, n, span]) => { if (n) (starts[at] = starts[at] || []).push([l, n]); return at + (span === undefined ? n : span); }, 0);
+      const failHead = (n) => '<li class="lgrp lgrp--fail"><span>Not written yet<em>' + fmt(n) + '</em></span><button type="button" class="lgrp__sw" role="switch" aria-checked="' + khideFail + '" aria-label="Hide drafts not written yet" data-khidefail>Hide<i aria-hidden="true"></i></button></li>';
+      const headAt = (n) => (starts[n] || []).map(([l, c]) => l === 'Not written yet' ? failHead(c) : '<li class="lgrp" aria-hidden="true">' + l + '<em>' + fmt(c) + '</em></li>').join('');
       $('kListN').textContent = (list.length > shown ? fmt(shown) + ' of ' : '') + fmt(list.length) + ' ' + (qMode() && !gl.length && !dl.length ? (list.length === 1 ? 'question' : 'questions') : ktab === 'open' ? (list.length === 1 ? 'item' : 'items') : ktab === 'approved' ? 'approved' : (list.length === 1 ? 'question' : 'questions'));
       html = list.slice(0, shown).map((x, n) =>
-        (heads && starts[n] ? '<li class="lgrp" aria-hidden="true">' + starts[n][0] + '<em>' + fmt(starts[n][1]) + '</em></li>' : '') +
+        (heads ? headAt(n) : '') +
         (x.g ? needHtml(['gap', x.g]) : x.fq ? needHtml(['failed', x.fq]) : x.qq ? qCard(x.qq) : rowHtml(x))).join('') +
+        (heads && shown >= list.length && starts[list.length] ? headAt(list.length) : '') +
         (!list.length && filterEmpty(kprio, kasn, kq || kf.size || ksrc.size || ktags.size) ? filterEmpty(kprio, kasn, kq || kf.size || ksrc.size || ktags.size) : '') +
         (!list.length && !filterEmpty(kprio, kasn, kq || kf.size || ksrc.size || ktags.size) ? '<li class="empty"><b>' + (kq || kf.size || kprio.size || kasn.size ? 'Nothing matches.' : ktag === 'all' ? 'Nothing here.' : 'No answers under this tag.') + '</b>' + (kq || kf.size || kprio.size || kasn.size ? 'Try other words or another filter.' : '') + '</li>' : '') +
         // infinite scroll: the next 50 load as you near the end
@@ -6242,6 +6313,7 @@ function prioIc(p, cls) {
   // every draft has a reviewer: the one a person asked, else lojo's closest match (spec: "there is always a closest one")
   const SUG = {};
   const suggested = (i) => { const k = i.id + '|' + tagsOf(i).join(','); if (!(k in SUG)) { const s = suggestFor(i)[0]; SUG[k] = s ? { name: s.x.name, why: s.why, title: s.x.title || '' } : null; } return SUG[k]; };
+  const approverOf = (i) => i.by || i.approvedBy || (i.kind === 'approved' ? 'Sadaf Farman' : ME_NAME() || 'You');
   const reviewerOf = (i) => i.assigned || ((i.status === 'open' || i.status === 'human') && suggested(i) ? suggested(i).name : '');
   // Ask someone to review it: a person button in the top-right corner with a dropdown
   const initials = (n) => String(n || '').split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 1).toUpperCase();
@@ -6584,7 +6656,7 @@ function prioIc(p, cls) {
   }, true);
   function fitEditor() { const t = $('kAns'); if (!t) return; t.style.height = 'auto'; t.style.height = Math.max(160, t.scrollHeight + 2) + 'px'; }
   function gapDetail(g) {
-    let h = '<div class="meta" style="display:flex;gap:6px"><span class="badge badge--gap">Gap</span><span class="badge badge--muted">' + plural(g.mentions, 'mention') + '</span></div>' +
+    let h = '<div class="meta" style="display:flex;gap:6px"><span class="badge badge--gap">Gap</span>' + mentBadge(g.mentions) + '</div>' +
       '<h2>' + esc(g.topic) + '</h2><p class="gwhy">' + esc(g.why) + '</p>';
     if (g.state === 'reading') h += '<div class="gsent"><span class="spin"></span><span><b>' + esc(g.doc) + '</b> is being read. The gap closes once it’s explained.</span></div>';
     if (g.state === 'asked') h += '<div class="gsent"><span>✓</span><span><b>Added as a question.</b> lojo drafts it first. It goes to a person only if lojo can’t find an answer.</span></div>';
@@ -7069,6 +7141,12 @@ function prioIc(p, cls) {
     const L = $('kItems'), B = $('kDetail').querySelector('.kbody'), lt = L.scrollTop, bt = B ? B.scrollTop : 0;
     draw(); L.scrollTop = lt; const B2 = $('kDetail').querySelector('.kbody'); if (B2) B2.scrollTop = bt;
   }
+  $('kItems').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-khidefail]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    khideFail = !khideFail; try { localStorage.setItem('lojo.hideNotWritten', khideFail ? '1' : '0'); } catch (err) {}
+    draw(); const nb = document.querySelector('[data-khidefail]'); if (nb) nb.focus();
+  }, true);
   $('kItems').addEventListener('scroll', () => {
     const L = $('kItems');
     if (!loadingMore && !mode && L.querySelector('.kmore--auto') && L.scrollTop + L.clientHeight > L.scrollHeight - 320) {
@@ -7656,7 +7734,7 @@ function hwMenu(box, open) { const m = box.querySelector('.khw__menu'), b = box.
 document.addEventListener('click', (e) => { document.querySelectorAll('.khw__menu:not([hidden])').forEach(m => { if (!m.parentElement.contains(e.target)) hwMenu(m.closest('.khw'), false); }); });
 document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const m = document.querySelector('.khw__menu:not([hidden])'); if (m) { e.stopPropagation(); hwMenu(m.closest('.khw'), false); m.closest('.khw').querySelector('.khw__more').focus(); } }, true);
 // ---- voice: say the change instead of typing it. The words land in the box; nothing is sent until you press Polish ----
-const MIC = '<button type="button" class="khw__mic" data-mic aria-pressed="false" aria-label="Dictate" title="Record or upload audio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="khw__micT" aria-hidden="true"></span></button>';
+const MIC = '<button type="button" class="khw__mic" data-mic aria-pressed="false" aria-label="Dictate" data-mtip="Dictate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="khw__micT" aria-hidden="true"></span></button>';
 const SPEECH_LANG = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', nl: 'nl-NL', es: 'es-ES', it: 'it-IT', pt: 'pt-PT', pl: 'pl-PL', ar: 'ar-SA', hi: 'hi-IN', zh: 'zh-CN', ja: 'ja-JP' };
 (function dictate() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
