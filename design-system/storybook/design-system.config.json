@@ -221,6 +221,52 @@
           "PFX-spill--attention",
           "PFX-spill--paused"
         ]
+      },
+      {
+        "slug": "draft-list",
+        "name": "Draft list",
+        "group": "Custom",
+        "summary": "The Inbox list: groups of draft rows with a header and count, a Hide switch for drafts not written yet, and a floating pager.",
+        "anatomy": [
+          "Group header (name + count)",
+          "Hide switch (Not written yet only)",
+          "Draft rows",
+          "Pager (Showing x–y of n)"
+        ],
+        "demos": [
+          [
+            "Inbox list",
+            "<div class=\"PFX-dlist\"><ul class=\"PFX-rows\"><li class=\"PFX-lgrp\"><span>New questions <em>2</em></span></li><li class=\"PFX-row\"><span class=\"PFX-row__av\">SF</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"High priority\"><i></i><i></i><i></i></span><span class=\"PFX-row__dot\" aria-label=\"New\"></span>What is your earliest available delivery date?</b><span class=\"PFX-row__sub\">Drafted a day ago · 3 documents</span></div><span class=\"PFX-tag\"><i style=\"--tc:#C63C54\"></i>Pricing</span></li><li class=\"PFX-row\"><span class=\"PFX-row__av\">PK</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Medium priority\"><i></i><i></i><i class=\"off\"></i></span><span class=\"PFX-row__dot\" aria-label=\"New\"></span>Do you ship to Canada?</b><span class=\"PFX-row__sub\">Drafted just now</span></div><span class=\"PFX-tag\"><i style=\"--tc:#3E6FA6\"></i>Shipping</span></li><li class=\"PFX-lgrp\"><span>Drafts <em>961</em></span></li><li class=\"PFX-row is-sel\"><span class=\"PFX-row__av\">SF</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Medium priority\"><i></i><i></i><i class=\"off\"></i></span>How long is the warranty?</b><span class=\"PFX-row__sub\">Rewriting with your reason…</span></div><span class=\"PFX-row__spin\" role=\"status\" aria-label=\"Rewriting\"></span></li><li class=\"PFX-row\"><span class=\"PFX-row__av PFX-row__av--ok\">SF</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Low priority\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>Can I change my delivery address?</b><span class=\"PFX-row__sub\">Approved 18 days ago</span></div></li><li class=\"PFX-row\"><span class=\"PFX-row__av\">AM</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Medium priority\"><i></i><i></i><i class=\"off\"></i></span>Do you offer gift wrapping?</b><span class=\"PFX-row__sub\">Drafted 2 days ago · 1 document</span></div><span class=\"PFX-tag\"><i style=\"--tc:#1E7A5C\"></i>Returns</span></li><li class=\"PFX-lgrp\"><span>Not written yet <em>49</em></span><label class=\"PFX-toggle PFX-lgrp__sw\"><input type=\"checkbox\" role=\"switch\" aria-label=\"Hide drafts not written yet\"> Hide</label></li><li class=\"PFX-row PFX-row--wait\"><span class=\"PFX-row__av PFX-row__av--retry\"><i data-lucide=\"rotate-cw\" class=\"PFX-icon\" aria-hidden=\"true\"></i></span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Low priority\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>What payment methods do you accept?</b><span class=\"PFX-row__sub\">Retrying at 19:53</span></div><button class=\"PFX-btn PFX-btn--secondary PFX-btn--sm\">Try now</button></li><li class=\"PFX-row PFX-row--wait\"><span class=\"PFX-row__av PFX-row__av--retry\"><i data-lucide=\"rotate-cw\" class=\"PFX-icon\" aria-hidden=\"true\"></i></span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Low priority\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>Is there a student discount?</b><span class=\"PFX-row__sub\">Retrying at 20:10</span></div><button class=\"PFX-btn PFX-btn--secondary PFX-btn--sm\">Try now</button></li></ul><div class=\"PFX-pager\" role=\"navigation\" aria-label=\"Pages\"><button aria-label=\"Previous page\"><i data-lucide=\"chevron-up\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><span>Showing <b>1–11</b> of <b>965</b></span><button aria-label=\"Next page\"><i data-lucide=\"chevron-down\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></div></div>"
+          ],
+          [
+            "Waiting for an answer",
+            "<div class=\"PFX-dlist\"><ul class=\"PFX-rows\"><li class=\"PFX-lgrp\"><span>Waiting for an answer <em>111</em></span></li><li class=\"PFX-row\"><span class=\"PFX-row__av\">E</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Medium priority\"><i></i><i></i><i class=\"off\"></i></span>What is your earliest available appointment?</b><span class=\"PFX-row__sub\">Waiting for an answer since 3 days ago</span></div><span class=\"PFX-ibadge PFX-ibadge--nosrc\" role=\"img\" aria-label=\"No source\" title=\"No source answers this yet\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.25 7.38C3.25 5.35 5.03 3.78 7.05 4.03 8.74 4.24 10 5.68 10 7.38v6.75c0 .5 0 .75-.05.96a1.75 1.75 0 0 1-1.24 1.24c-.2.05-.46.05-.96.05-1 0-1.5 0-1.92-.1a3 3 0 0 1-2.48-2.48c-.1-.42-.1-.92-.1-1.92Z\"/><path d=\"M10 7.38c0-1.7 1.26-3.14 2.95-3.35 2.02-.25 3.8 1.32 3.8 3.35v4.5c0 1 0 1.5-.1 1.92a3 3 0 0 1-2.48 2.48c-.42.1-.92.1-1.92.1-.5 0-.75 0-.96-.05a1.75 1.75 0 0 1-1.24-1.24C10 14.88 10 14.63 10 14.13Z\"/><path class=\"xg\" d=\"M3 3l14 14\"/><path class=\"x\" d=\"M3 3l14 14\"/></svg></span><span class=\"PFX-ibadge\" aria-label=\"Asked 3 times\" title=\"Asked 3 times in Ask lojo and email\"><i data-lucide=\"message-circle\" class=\"PFX-icon\" aria-hidden=\"true\"></i>3×</span></li><li class=\"PFX-row\"><span class=\"PFX-row__av\">N</span><div class=\"PFX-row__main\"><b><span class=\"PFX-row__prio\" aria-label=\"Low priority\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>Do you work on public holidays?</b><span class=\"PFX-row__sub\">Waiting for an answer since 5 days ago</span></div><span class=\"PFX-ibadge PFX-ibadge--nosrc\" role=\"img\" aria-label=\"No source\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.25 7.38C3.25 5.35 5.03 3.78 7.05 4.03 8.74 4.24 10 5.68 10 7.38v6.75c0 .5 0 .75-.05.96a1.75 1.75 0 0 1-1.24 1.24c-.2.05-.46.05-.96.05-1 0-1.5 0-1.92-.1a3 3 0 0 1-2.48-2.48c-.1-.42-.1-.92-.1-1.92Z\"/><path d=\"M10 7.38c0-1.7 1.26-3.14 2.95-3.35 2.02-.25 3.8 1.32 3.8 3.35v4.5c0 1 0 1.5-.1 1.92a3 3 0 0 1-2.48 2.48c-.42.1-.92.1-1.92.1-.5 0-.75 0-.96-.05a1.75 1.75 0 0 1-1.24-1.24C10 14.88 10 14.63 10 14.13Z\"/><path class=\"xg\" d=\"M3 3l14 14\"/><path class=\"x\" d=\"M3 3l14 14\"/></svg></span></li></ul></div>"
+          ],
+          [
+            "Not written yet, hidden",
+            "<div class=\"PFX-dlist\"><ul class=\"PFX-rows\"><li class=\"PFX-lgrp\"><span>Not written yet <em>49</em></span><label class=\"PFX-toggle PFX-lgrp__sw\"><input type=\"checkbox\" role=\"switch\" checked aria-label=\"Hide drafts not written yet\"> Hide</label></li></ul></div>"
+          ]
+        ],
+        "do": [
+          "Order groups: New questions, Drafts, Not written yet.",
+          "Keep the pager floating at the bottom of the list."
+        ],
+        "dont": [
+          "Do not draw a line under group headers.",
+          "Do not page with numbers: use Showing x–y of n with up and down."
+        ],
+        "a11y": [
+          "Group headers are list items with the count in the text.",
+          "The Hide switch has its own aria-label.",
+          "The pager is a navigation landmark with labelled buttons."
+        ],
+        "classes": [
+          "PFX-dlist",
+          "PFX-lgrp",
+          "PFX-lgrp__sw",
+          "PFX-pager",
+          "PFX-row--wait"
+        ]
       }
     ]
   },

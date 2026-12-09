@@ -6,4 +6,4 @@ error-700 on white: 7.92:1 OK
 success-700 on white: 6.95:1 OK
 inside git repo lojo-main: design system in 'design-system/storybook/', workflow at .github/workflows/deploy-design-system.yml
 Netlify/Vercel: set the base directory to 'design-system/storybook'
-components: 45 | files generated 14, created 0, kept (your edits) 86
+components: 46 | files generated 14, created 2, kept (your edits) 86
