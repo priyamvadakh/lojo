@@ -128,6 +128,99 @@
           "PFX-row.is-new",
           "PFX-row.is-sel"
         ]
+      },
+      {
+        "slug": "filter-menu",
+        "name": "Filter menu",
+        "group": "Custom",
+        "summary": "Narrows a list. A main menu of filters, each opening a submenu with radio or checkbox options and counts.",
+        "anatomy": [
+          "Filter button (with count when on)",
+          "Main menu: one row per filter with its current value",
+          "Submenu: Back row, options with counts",
+          "Clear all",
+          "Applied filter chips and Reset"
+        ],
+        "demos": [
+          [
+            "Filter button",
+            "<div style=\"display:flex;gap:10px;align-items:center\"><button class=\"PFX-fbtn\" aria-haspopup=\"true\" aria-expanded=\"false\" aria-label=\"Filter\"><i data-lucide=\"list-filter\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fbtn\" aria-haspopup=\"true\" aria-expanded=\"true\" aria-label=\"Filter, menu open\"><i data-lucide=\"list-filter\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fbtn is-on\" aria-haspopup=\"true\" aria-expanded=\"false\" aria-label=\"Filter, 3 on\"><i data-lucide=\"list-filter\" class=\"PFX-icon\" aria-hidden=\"true\"></i><b>3</b></button></div>"
+          ],
+          [
+            "Main menu",
+            "<div class=\"PFX-fmenu\" role=\"menu\" aria-label=\"Filter\"><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"star\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Starred</span><em>Off</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"circle-help\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Questions</span><em>All</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"tag\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Tags</span><em>Pricing</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"calendar\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Date</span><em>Last 7 days</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"file-text\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Sources</span><em>All</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"user\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Assignee</span><em>Anyone</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><button class=\"PFX-fopt\" role=\"menuitem\" aria-haspopup=\"true\"><i data-lucide=\"signal\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Priority</span><em>High</em><i data-lucide=\"chevron-right\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button><hr><button class=\"PFX-fopt PFX-fopt--clear\" role=\"menuitem\">Clear all</button></div>"
+          ],
+          [
+            "Single choice (radio)",
+            "<div class=\"PFX-fmenu\" role=\"menu\" aria-label=\"Questions\"><button class=\"PFX-fopt PFX-fopt--back\" role=\"menuitem\"><i data-lucide=\"chevron-left\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Questions</span></button><hr><button class=\"PFX-fopt PFX-fopt--radio\" role=\"menuitemradio\" aria-checked=\"true\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><span>All</span><em>962</em></button><button class=\"PFX-fopt PFX-fopt--radio\" role=\"menuitemradio\" aria-checked=\"false\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><span>Needs you</span><em>48</em></button><button class=\"PFX-fopt PFX-fopt--radio\" role=\"menuitemradio\" aria-checked=\"false\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><span>From you</span><em>12</em></button><button class=\"PFX-fopt PFX-fopt--radio\" role=\"menuitemradio\" aria-checked=\"false\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><span>Left out</span><em>0</em></button></div>"
+          ],
+          [
+            "Multiple choice (checkbox, colour dots)",
+            "<div class=\"PFX-fmenu\" role=\"menu\" aria-label=\"Tags\"><button class=\"PFX-fopt PFX-fopt--back\" role=\"menuitem\"><i data-lucide=\"chevron-left\" class=\"PFX-icon\" aria-hidden=\"true\"></i><span>Tags</span></button><hr><button class=\"PFX-fopt PFX-fopt--check\" role=\"menuitemcheckbox\" aria-checked=\"true\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><i class=\"PFX-fopt__dot\" style=\"--tc:#C63C54\"></i><span>Pricing</span><em>214</em></button><button class=\"PFX-fopt PFX-fopt--check\" role=\"menuitemcheckbox\" aria-checked=\"false\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><i class=\"PFX-fopt__dot\" style=\"--tc:#3E6FA6\"></i><span>Shipping</span><em>180</em></button><button class=\"PFX-fopt PFX-fopt--check\" role=\"menuitemcheckbox\" aria-checked=\"true\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><i class=\"PFX-fopt__dot\" style=\"--tc:#1E7A5C\"></i><span>Returns</span><em>96</em></button><button class=\"PFX-fopt PFX-fopt--check\" role=\"menuitemcheckbox\" aria-checked=\"false\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><i class=\"PFX-fopt__dot\" style=\"--tc:#D99A2B\"></i><span>Warranty</span><em>41</em></button><button class=\"PFX-fopt PFX-fopt--check\" role=\"menuitemcheckbox\" aria-checked=\"false\"><i class=\"PFX-fopt__box\" aria-hidden=\"true\"></i><span>No tag</span><em>431</em></button></div>"
+          ],
+          [
+            "Applied filters",
+            "<div class=\"PFX-fapplied\"><span class=\"PFX-fchip\">Starred<button aria-label=\"Remove Starred\"><i data-lucide=\"x\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-fchip\">High<button aria-label=\"Remove High\"><i data-lucide=\"x\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-fchip\">Last 7 days<button aria-label=\"Remove Last 7 days\"><i data-lucide=\"x\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></span><span class=\"PFX-fchip\">Pricing<button aria-label=\"Remove Pricing\"><i data-lucide=\"x\" class=\"PFX-icon\" aria-hidden=\"true\"></i></button></span><button class=\"PFX-btn PFX-btn--ghost PFX-btn--sm\">Reset</button></div>"
+          ]
+        ],
+        "do": [
+          "Show the current value of every filter in the main menu.",
+          "Show a count next to each option.",
+          "Show applied filters as chips the reader can remove one by one."
+        ],
+        "dont": [
+          "Do not apply filters only on a separate Apply click: change the list at once.",
+          "Do not hide Clear all when a filter is on."
+        ],
+        "a11y": [
+          "The button has aria-haspopup and aria-expanded; its label says how many filters are on.",
+          "Options use menuitemradio / menuitemcheckbox with aria-checked.",
+          "Each chip’s remove button names the filter."
+        ],
+        "classes": [
+          "PFX-fbtn",
+          "PFX-fbtn.is-on",
+          "PFX-fmenu",
+          "PFX-fopt",
+          "PFX-fopt--radio",
+          "PFX-fopt--check",
+          "PFX-fopt--back",
+          "PFX-fopt--clear",
+          "PFX-fchip",
+          "PFX-fapplied"
+        ]
+      },
+      {
+        "slug": "status-pill",
+        "name": "Status pill",
+        "group": "Custom",
+        "summary": "Shows whether something is running: a coloured dot and one word.",
+        "anatomy": [
+          "Container",
+          "Dot",
+          "Label"
+        ],
+        "demos": [
+          [
+            "Statuses",
+            "<div style=\"display:flex;gap:8px\"><span class=\"PFX-spill PFX-spill--active\"><i aria-hidden=\"true\"></i>Active</span><span class=\"PFX-spill PFX-spill--attention\"><i aria-hidden=\"true\"></i>Needs attention</span><span class=\"PFX-spill PFX-spill--paused\"><i aria-hidden=\"true\"></i>Paused</span></div>"
+          ]
+        ],
+        "do": [
+          "Use for agents, sources and connectors: things that run."
+        ],
+        "dont": [
+          "Do not use for review states of a draft: use a Badge."
+        ],
+        "a11y": [
+          "The label carries the meaning; the dot is decorative."
+        ],
+        "classes": [
+          "PFX-spill",
+          "PFX-spill--active",
+          "PFX-spill--attention",
+          "PFX-spill--paused"
+        ]
       }
     ]
   },

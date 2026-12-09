@@ -15,6 +15,7 @@
 @import './draft-row.css';
 @import './dropdown-popover.css';
 @import './empty-state.css';
+@import './filter-menu.css';
 @import './forms.css';
 @import './icon-badge.css';
 @import './icons.css';
@@ -25,6 +26,7 @@
 @import './separator.css';
 @import './side-navigation.css';
 @import './stats.css';
+@import './status-pill.css';
 @import './tabs.css';
 @import './tag.css';
 @import './timeline.css';
