@@ -773,13 +773,44 @@ DOCUMENTS = dict(
   .soon .logo,.soon .tile,.soon .mono{filter:grayscale(1)}
   .soon[data-app="respondio"] .logo,.soon[data-app="maqsam"] .logo,.soon[data-app="respondio"] .mono,.soon[data-app="maqsam"] .mono{filter:none}
   .soon__tag{display:inline-block;margin-left:0;font-style:normal;height:18px;padding:0 7px;border-radius:999px;background:rgba(36,26,20,.07);color:var(--muted);font-size:.58rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:1px;line-height:18px}
-  .about{position:relative;display:inline-flex}
-  .aboutpop{position:absolute;top:calc(100% + 8px);right:0;z-index:30;width:300px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);box-shadow:0 24px 50px -24px rgba(36,26,20,.45);opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease}
-  .about.is-open .aboutpop,.about:hover .aboutpop{opacity:1;pointer-events:auto;transform:none}
-  .aboutpop dl{margin:0;display:grid;gap:10px}
-  .aboutpop dt{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
-  .aboutpop dd{color:var(--muted)!important}
-  .aboutpop dd{margin:2px 0 0;font-size:.84rem;color:var(--ink)}
+  .sh__acts{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+  .sact{position:relative;flex:none}
+  .sact__b{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 11px;border:0;border-radius:999px;background:var(--bg-soft);color:var(--ink);font:inherit;font-size:.8rem;font-weight:600;white-space:nowrap;cursor:pointer}
+  .sact__b svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .sact__b:hover,.sact__b[aria-expanded="true"]{background:var(--line)}
+  .sact__b:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .sact__b--ic{width:36px;padding:0;justify-content:center}
+  .sact__b.is-ok svg{color:var(--color-status-success,#2E7D4F)}
+  .sact__b.is-warn svg{color:#C98A1B}
+  .sact__b.is-off{color:var(--muted)}
+  .sact__p{position:absolute;top:calc(100% + 8px);right:0;z-index:30;width:340px;max-width:calc(100vw - 48px);box-sizing:border-box;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 24px 50px -24px rgba(36,26,20,.45)}
+  .sact__p[hidden]{display:none}
+  .sact__p--rout{width:420px}
+  .sact__p--about{width:300px}
+  .sact__p dl{margin:0;display:grid;gap:10px}
+  .sact__p dt{font-size:.78rem;font-weight:600;color:var(--ink)}
+  .sact__p dd{margin:2px 0 0;font-size:.84rem;color:var(--muted)}
+  .sact__p .strow,.sact__p .srout{margin:0;padding:0;border:0;border-radius:0;background:none}
+  .sact__p .strow{flex-wrap:wrap}
+  .sact__p .strow__ic{display:none}
+  .sact__p .strow > div{flex:1 1 calc(100% - 60px)}
+  .sact__p .strow .srsw{order:1}
+  .sact__p .strow .btn,.sact__p .strow__a{order:2}
+  .sact__p .srout{gap:12px}
+  .sact__p .srout__h .srsw{order:1}
+  .sact__p .rtseg,.sact__p .srout__c,.sact__p .srout__off{order:2;flex:1 0 100%;box-sizing:border-box}
+  .sact__p .rtseg button{flex:1}
+  .sact__p .srout__hist{padding-top:12px;border-top:1px solid var(--line)}
+  .sact__p .srout__hist > summary{flex-wrap:wrap}
+  .sact__p .srout__nx{flex:1 0 100%}
+  .sact__p .srout__sep{display:none}
+  .sact__p .srout__last{flex:1}
+  .sact__p .srout__hist li{grid-template-columns:18px 92px minmax(0,1fr) auto}
+  @media (max-width:1250px){
+    .sh__acts{position:relative;flex:1 0 100%;justify-content:flex-start}
+    .sact{position:static}
+    .sact__p{left:0;right:auto;max-width:100%}
+  }
   .srcsum{margin:-8px 0 16px;font-size:.86rem;color:var(--muted)}
   .srcsum b{color:var(--ink)}
   .srcwrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
@@ -833,8 +864,6 @@ DOCUMENTS = dict(
   .spwhy .spex em{font-style:normal;font-weight:600;color:#A82E45}
   .spwhy ul{margin:0;padding-left:18px;color:var(--muted)}
   .strow{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-  #trustUp .strow{margin:16px 22px 0}
-  #trustUp + .forgap:not([hidden]){margin-top:14px}
   .strow__ic{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:var(--bg-soft);color:var(--muted)}
   .strow__ic svg{width:17px;height:17px}
   .strow.is-on .strow__ic{background:var(--color-status-success-soft,#E8F5EC);color:var(--color-status-success,#2E7D4F)}
@@ -1212,7 +1241,6 @@ DOCUMENTS = dict(
       <section class="srcdet" id="srcDet" aria-live="polite">
         <div class="card srchead" id="srcHead"></div>
         <div id="uploadBody">
-          <div id="trustUp"></div>
           <div class="forgap" id="forGap" hidden></div>
           <section class="scope" id="scope">
             <span class="ok">✓</span>
@@ -1714,7 +1742,6 @@ const ABOUT = (s) => {
     aircall: ['Aircall', 'Support line and Sales line, with transcripts', 'Automatic · after each call'] }[s.id] || [s.name, 'Everything the account can read', 'Automatic · every hour'];
   return [['Source type', app[0]], ['Configured scope', app[1]], ['Sync mode', s.id === 'upload' ? app[2] : ST.srcPaused[s.id] ? 'Paused' : routLbl(s.id)], ['Connected by', s.id === 'upload' ? 'Anyone who uploads' : 'Eric Ouisse · eric@oslo.com'], ['Access', 'Read only. lojo never edits your files.']];
 };
-document.addEventListener('click', (e) => { if (!e.target.closest('.about')) document.querySelectorAll('.about.is-open').forEach(w => { w.classList.remove('is-open'); w.querySelector('[data-about]').setAttribute('aria-expanded', 'false'); }); });
 // list filter + sort (same pattern as the Review inbox)
 let srcStatus = 'all', srcType = 'all', srcDir = 'all', srcSort = 'attention', srcAct = 'all';
 // kind of connection: documents & wikis, or conversations
@@ -1781,7 +1808,28 @@ document.addEventListener('click', (e) => {
 });
 // in every connect form: trust it from the start
 const trustAsk = (id) => '<label class="zok ztrust"><input type="checkbox" data-trchk' + (trustOn(id) ? ' checked' : '') + '><span><b>Trust this source</b><small>Answers that come only from ' + esc((SRC_META[id] || [id])[0]) + ' are approved automatically. Leave it off to review them first.</small></span></label>';
-function routineHtml(s) { return s && s.id !== 'upload' ? trustHtml(s) + schedHtml(s) : ''; }
+// Source header actions: trust, routine and details each sit behind a small button, like the actions on a Review draft
+let srcPop = null, srcPopFor = null;
+const SA_IC = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
+function routShort(id) { const r = routOf(id); return ST.srcPaused[id] ? 'Paused' : r.f === 'manual' ? 'Manual' : r.f === 'daily' ? 'Daily, ' + r.at : r.f === 'weekly' ? 'Weekly, ' + r.at : 'Every ' + RT_EVERY.find(x => x[0] === r.every)[1]; }
+function srcActs(s) {
+  const id = s.id, on = trustOn(id), off = !!ST.srcPaused[id]; if (srcPopFor !== id) { srcPop = null; srcPopFor = id; }
+  const one = (k, cls, ic, txt, lab, body) => '<div class="sact"><button type="button" class="sact__b' + cls + '" data-sact="' + k + '" aria-haspopup="dialog" aria-expanded="' + (srcPop === k) + '" aria-label="' + esc(lab) + '" title="' + esc(lab) + '">' + ic + (txt ? '<span>' + esc(txt) + '</span>' : '') + '</button>' +
+    '<div class="sact__p sact__p--' + k + '" role="dialog" aria-label="' + esc(lab) + '"' + (srcPop === k ? '' : ' hidden') + '>' + body + '</div></div>';
+  const last = (RT_RUNS[id] || RT_RUNS_DEF)[0], bad = !off && last[2] !== 1;
+  return one('trust', on ? ' is-ok' : '', TRUST_IC, on ? 'Trusted' : 'Trust source', on ? 'Trusted source: answers are approved automatically' : 'Trusted source: off', trustHtml(s)) +
+    (id === 'upload' ? '' : one('rout', off ? ' is-off' : bad ? ' is-warn' : '', off ? SA_IC('<path d="M9 5v14M15 5v14"/>') : SA_IC('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), routShort(id), 'Routine: ' + (off ? 'Paused' : routLbl(id)) + (bad ? '. The last run had a problem' : ''), schedHtml(s))) +
+    one('about', ' sact__b--ic', SA_IC('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'), '', 'About this source', '<dl>' + ABOUT(s).map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl>');
+}
+function srcPopSet(k) { srcPop = k; document.querySelectorAll('#srcHead [data-sact]').forEach(b => { const o = b.dataset.sact === k; b.setAttribute('aria-expanded', o); b.nextElementSibling.hidden = !o; }); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-sact]'); if (b) { srcPopSet(srcPop === b.dataset.sact ? null : b.dataset.sact); return; }
+  // composedPath still knows the popover when the click redrew it
+  if (srcPop && !e.composedPath().some(x => x.classList && x.classList.contains('sact__p'))) srcPopSet(null);
+});
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || !srcPop) return; const b = document.querySelector('#srcHead [data-sact="' + srcPop + '"]'); srcPopSet(null); if (b) b.focus(); });
+// a change redraws the header, so put the focus back on the control that was used
+const srcRefocus = (q) => { const f = document.querySelector('#srcHead ' + q); if (f) f.focus(); };
 function schedHtml(s) {
   const id = s.id, off = !!ST.srcPaused[id], r = routOf(id), runs = RT_RUNS[id] || RT_RUNS_DEF, last = runs[0], nx = routNext(id);
   const seg = [['interval', 'Interval'], ['daily', 'Daily'], ['weekly', 'Weekly'], ['manual', 'Manual']].map(([k, l]) => '<button type="button" role="radio" aria-checked="' + (r.f === k) + '" data-rtf="' + k + '">' + l + '</button>').join('');
@@ -1835,22 +1883,20 @@ function renderSources() {
     $('srcList').innerHTML = (d.length ? '<p class="sgrp">Documents <span>' + d.length + '</span></p>' + d.map(row).join('') : '') + (cv.length ? '<p class="sgrp">Connectors <span>' + cv.length + '</span></p>' + cv.map(row).join('') : '') || '<p class="empty"><b>Nothing matches.</b>Try other words or another filter.</p>'; }
   const s = all.find(x => x.id === srcSel);
   $('srcHead').innerHTML = '<div class="sh__top">' + s.icon + '<div><h2>' + esc(s.name) + '</h2><p>' + esc(s.sub) + '</p></div><span class="spacer"></span>' +
-    '<span class="about"><button class="btn btn--secondary" type="button" data-about aria-expanded="false"><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>About this source</button>' +
-    '<span class="aboutpop" role="dialog" aria-label="About this source"><dl>' + ABOUT(s).map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl></span></span>' +
-    (s.id === 'upload' ? '<button class="btn btn--grad" type="button" data-upload>Upload documents</button>' : '<button class="btn btn--grad" type="button" data-sync>Sync now</button>') + '</div>';
+    '<div class="sh__acts">' + srcActs(s) +
+    (s.id === 'upload' ? '<button class="btn btn--grad" type="button" data-upload>Upload documents</button>' : '<button class="btn btn--grad" type="button" data-sync>Sync now</button>') + '</div></div>';
   $('trustDlg').innerHTML = trustHtml({ id: 'upload', name: 'Uploaded files' });
-  $('trustUp').innerHTML = s.id === 'upload' ? trustHtml(s) : '';
   $('uploadBody').hidden = s.id !== 'upload'; $('appBody').hidden = s.id === 'upload';
   if (s.id === 'gmail' && !isKurt()) { renderGmail(); return; }
   if (s.conns) {
-    $('appBody').innerHTML = routineHtml(s) + '<div class="kcon__h"><h3>' + esc(s.id === 'website' ? 'Websites' : s.name) + '</h3><button class="btn btn--secondary btn--sm" type="button" data-kcon-add="' + esc(s.add) + '">+ ' + esc(s.add) + '</button></div>' +
+    $('appBody').innerHTML = '<div class="kcon__h"><h3>' + esc(s.id === 'website' ? 'Websites' : s.name) + '</h3><button class="btn btn--secondary btn--sm" type="button" data-kcon-add="' + esc(s.add) + '">+ ' + esc(s.add) + '</button></div>' +
       s.conns.map(c => '<div class="kcon">' + s.icon + '<div class="kcon__t"><b>' + (c.href ? '<a href="' + esc(c.href) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>' : esc(c.name)) + '</b>' +
         c.meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</div><div class="kcon__a">' +
         c.acts.map(a => '<button class="btn btn--secondary btn--sm" type="button" data-kcon-act="' + esc(a) + '" data-kcon-n="' + esc(c.name) + '">' + esc(a) + '</button>').join('') +
         '<button class="btn btn--ghost btn--sm" type="button" data-kcon-act="Disconnect" data-kcon-n="' + esc(c.name) + '">Disconnect</button></div></div>').join('');
     return;
   }
-  if (s.id !== 'upload') $('appBody').innerHTML = routineHtml(s) + '<h3>What’s synced<span class="spacer"></span><button class="btn btn--ghost btn--sm" type="button" data-off="' + s.id + '">Disconnect</button></h3>' +
+  if (s.id !== 'upload') $('appBody').innerHTML = '<h3>What’s synced<span class="spacer"></span><button class="btn btn--ghost btn--sm" type="button" data-off="' + s.id + '">Disconnect</button></h3>' +
     s.items.map(([n, st]) => '<div class="sirow"><span>' + esc(n) + '</span><em>' + esc(st) + '</em><span class="pstage ' + (/couldn|changed/.test(st) ? 'is-fail' : /awaiting|running|ready/.test(st) ? 'is-wait' : 'is-done') + '">' + (/couldn|changed/.test(st) ? 'Needs attention' : /awaiting|running/.test(st) ? 'Waiting' : /ready/.test(st) ? 'Ready' : 'Synced') + '</span></div>').join('');
 }
 // ---------- Gmail: one card per address; pick labels, then lojo reads them
@@ -1859,7 +1905,7 @@ ST.gmail = ST.gmail || { open: true, accounts: [{ id: 'g1', email: 'support@oslo
 let gRead = null; // { id, done: [] } while labels are being read
 function renderGmail() {
   const G = ST.gmail;
-  $('appBody').innerHTML = routineHtml(sources().find(x => x.id === 'gmail')) + '<div class="gm-h"><h3>Gmail</h3><button class="btn btn--secondary btn--sm" type="button" data-gm="add">+ Add another address</button></div>' +
+  $('appBody').innerHTML = '<div class="gm-h"><h3>Gmail</h3><button class="btn btn--secondary btn--sm" type="button" data-gm="add">+ Add another address</button></div>' +
     G.accounts.map(a => {
       const reading = gRead && gRead.id === a.id, open = G.open === a.id || G.open === true;
       const on = a.labels.filter(l => l[1]), total = on.reduce((n, l) => n + l[2], 0), done = reading ? gRead.done.length : 0;
@@ -1877,16 +1923,16 @@ function renderGmail() {
           '<span class="sub">' + (on.length ? on.length + ' label' + (on.length === 1 ? '' : 's') + ' · about ' + Math.min(total, 200) + ' threads' : 'Pick at least one label') + '</span></div>' : '') + '</div>';
     }).join('');
 }
-$('appBody').addEventListener('change', (e) => {
-  const k = e.target.closest('[data-rtk]'); if (k) { const id = k.closest('[data-rtid]').dataset.rtid, r = routOf(id); r[k.dataset.rtk] = k.dataset.rtk === 'every' ? +k.value : k.value; ST.srcRoutine[id] = r; save(); renderSources(); toast('Saved. ' + routLbl(id) + '.'); return; }
+$('srcDet').addEventListener('change', (e) => {
+  const k = e.target.closest('[data-rtk]'); if (k) { const id = k.closest('[data-rtid]').dataset.rtid, r = routOf(id); r[k.dataset.rtk] = k.dataset.rtk === 'every' ? +k.value : k.value; ST.srcRoutine[id] = r; save(); renderSources(); srcRefocus('[data-rtk="' + k.dataset.rtk + '"]'); toast('Saved. ' + routLbl(id) + '.'); return; }
   const c = e.target.closest('[data-gl]'); if (!c) return;
   const a = ST.gmail.accounts.find(x => x.id === c.dataset.a); a.labels[+c.dataset.gl][1] = c.checked ? 1 : 0; save(); renderGmail();
 });
-$('appBody').addEventListener('click', (e) => {
+$('srcDet').addEventListener('click', (e) => {
   const rf = e.target.closest('[data-rtf],[data-rtd]'); if (rf) { const id = rf.closest('[data-rtid]').dataset.rtid, r = routOf(id);
     if (rf.dataset.rtf) r.f = rf.dataset.rtf; else { const d = +rf.dataset.rtd; r.days = r.days.includes(d) ? (r.days.length > 1 ? r.days.filter(x => x !== d) : r.days) : r.days.concat(d).sort(); }
-    ST.srcRoutine[id] = r; save(); renderSources(); if (rf.dataset.rtf) toast(r.f === 'manual' ? 'lojo now checks only when someone presses Sync now.' : 'Saved. ' + routLbl(id) + '.'); return; }
-  const ps = e.target.closest('[data-spause]'); if (ps) { const id = ps.dataset.spause, on = !ST.srcPaused[id]; if (on) ST.srcPaused[id] = 1; else delete ST.srcPaused[id]; save(); renderSources(); toast(on ? 'Paused. lojo stops reading it; what it already gave stays.' : 'Active again. lojo is catching up now.'); return; }
+    ST.srcRoutine[id] = r; save(); renderSources(); srcRefocus(rf.dataset.rtf ? '[data-rtf="' + rf.dataset.rtf + '"]' : '[data-rtd="' + rf.dataset.rtd + '"]'); if (rf.dataset.rtf) toast(r.f === 'manual' ? 'lojo now checks only when someone presses Sync now.' : 'Saved. ' + routLbl(id) + '.'); return; }
+  const ps = e.target.closest('[data-spause]'); if (ps) { const id = ps.dataset.spause, on = !ST.srcPaused[id]; if (on) ST.srcPaused[id] = 1; else delete ST.srcPaused[id]; save(); renderSources(); srcRefocus('[data-spause]'); toast(on ? 'Paused. lojo stops reading it; what it already gave stays.' : 'Active again. lojo is catching up now.'); return; }
   const b = e.target.closest('[data-gm]'); if (!b) return;
   const G = ST.gmail, a = G.accounts.find(x => x.id === b.dataset.a), k = b.dataset.gm;
   if (k === 'labels') { G.open = G.open === a.id || G.open === true ? null : a.id; save(); renderGmail(); }
@@ -1908,7 +1954,6 @@ $('srcDet').addEventListener('click', (e) => {
   if (e.target.closest('[data-upload]')) { openAdd('docs'); return; }
   const sy = e.target.closest('[data-sync]');
   if (sy) { sy.disabled = true; sy.innerHTML = '<span class="spin" style="width:12px;height:12px"></span> Syncing…'; setTimeout(() => { ST.synced = ST.synced || {}; ST.synced[srcSel] = true; save(); if (APPINFO[srcSel]) { APPINFO[srcSel].state = 'ok'; APPINFO[srcSel].fresh = 'Synced just now'; APPINFO[srcSel].items = APPINFO[srcSel].items.map(([n, st]) => [n, /changed/.test(st) ? 'synced' : st]); delete APPINFO[srcSel].next; } renderSources(); toast('Synced'); }, 1400); }
-  const ab = e.target.closest('[data-about]'); if (ab) { const w = ab.parentNode; w.classList.toggle('is-open'); ab.setAttribute('aria-expanded', w.classList.contains('is-open')); }
   const off = e.target.closest('[data-off]'); if (off) { setApp(off.dataset.off, false); srcSel = 'upload'; render(); renderSources(); toast('Disconnected. Knowledge already imported stays until you retire it.'); }
 });
 // Add source: the same Documents / Connect choice as setup, in a popup
