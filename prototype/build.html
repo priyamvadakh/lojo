@@ -120,6 +120,8 @@
 @media (min-width:1001px){:root[data-theme="dark"] main.wrap:has(> .kr:not([hidden]) > .rv),:root[data-theme="dark"] main.wrap:has(> .rv:not([hidden])){background:#0F1011}}
 :root[data-theme="dark"] .rvtools .kpill__b,:root[data-theme="dark"] .rvtools__b{color:#B4BCD0!important}
 :root[data-theme="dark"] .rvtools .kpill__b:hover,:root[data-theme="dark"] .rvtools__b:hover,:root[data-theme="dark"] .rvtools .kpill__b[aria-expanded="true"],:root[data-theme="dark"] .rvtools__b[aria-expanded="true"]{background:#1C1D1F!important}
+:root[data-theme="dark"] .badge--auto{background:var(--color-status-success-soft,#232427)!important}
+:root[data-theme="dark"] #kItems > .item > .rav--auto,:root[data-theme="dark"] #items > .item > .rav--auto{background:var(--color-status-success-soft,#232427)!important}
 :root[data-theme="dark"] .rvq__c{border:1px dashed #23252A;background:#0F1011;color:#B4BCD0}
 :root[data-theme="dark"] .rvq__c:hover{background:#08090A}
 :root[data-theme="dark"] .rvq__c.is-on{border-color:#23252A;background:#1C1D1F}
@@ -1644,6 +1646,9 @@
   .kdrw__nb:hover:not([disabled]){background:var(--bg-soft)}
   .kdrw__nb[disabled]{opacity:.35;cursor:default}
   .kdrw__nb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .kdrw__for{flex:none;padding:12px 22px 14px;border-bottom:1px solid var(--line);background:var(--bg-soft)}
+  .kdrw__for span{display:block;margin-bottom:3px;font-size:.72rem;font-weight:600;color:var(--muted)}
+  .kdrw__for b{display:block;max-height:7.5em;overflow:auto;font-size:.9rem;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
   .kdrw__b{flex:1;overflow:auto;padding:22px}
   .kdrw__b h3{margin:10px 0 4px;font-family:var(--display);font-size:1.1rem;line-height:1.3}
   .kdrw__sec{margin:0 0 20px;font-size:.8rem;color:var(--muted)}
@@ -2075,6 +2080,15 @@
   .krefine__c--ask{background:none;box-shadow:none;color:var(--color-text-secondary);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
   .krefine.is-busy .krefine__c{pointer-events:none;opacity:.55}
   .krefine__c.is-busy{opacity:1!important;background:var(--color-bg-inverse);color:var(--color-text-inverse);box-shadow:none}
+  .krefine__c.is-busy{display:inline-flex;align-items:center;gap:7px}
+  .krefine__c.is-busy .spin{width:12px;height:12px;border-color:rgba(255,255,255,.35);border-top-color:currentColor}
+  .krefine.is-busy .krefine__c:not(.is-busy){opacity:.45!important}
+  .krefine__c.is-done{display:inline-flex;align-items:center;gap:6px;border-color:var(--success)!important;color:var(--success)!important;background:rgba(63,143,95,.08)!important}
+  .krefine__c.is-done svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .rjob{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+  .rjob .spin{width:11px;height:11px;flex:none}
+  .rjob--ready{color:var(--success)}
+  .rjob svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   .kstick .answer.is-busy{opacity:.45;transition:opacity .2s}
   .krefine__done{flex-basis:100%;margin:6px 0 0;font-size:.8rem;color:var(--color-text-secondary)}
   .krefine__done::before{content:"✨ "}
@@ -2135,6 +2149,76 @@
   .tamic--sm > textarea{padding-right:48px!important}
   .tamic--sm > .khw__mic{top:6px;bottom:auto;right:6px;height:32px;min-width:32px;padding:0 7px}
   .tamic--sm > .khw__mic.is-rec{padding:0 10px 0 8px}
+  /* validity: a calendar button in the draft header; a chip once a limit is set; one line under the answer when there is something to decide */
+  .vchip{flex:none;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px 0 10px;border:0;border-radius:999px;background:var(--bg-soft);color:var(--ink);font:600 .8rem/1 var(--body);cursor:pointer;max-width:230px}
+  .vchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+  .vchip svg,.vmark svg,.vsug > svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .vchip--any{width:32px;padding:0;justify-content:center}
+  .vchip:hover,.vchip[aria-expanded="true"]{background:var(--line)}
+  .vchip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .vchip.is-soon{background:#FFF1D6;color:#7A4B00}
+  .vchip.is-off{color:var(--muted)}
+  .vmark{display:inline-flex;color:var(--muted)}
+  .vmark svg{width:15px;height:15px}
+  .vmark.is-soon{color:#B26A00}
+  .vsug{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0;padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink)}
+  .vsug p{flex:1 1 240px;margin:0;font-size:.86rem;line-height:1.45}
+  .vsug__a{display:flex;gap:4px;flex-wrap:wrap}
+  .vsug.is-soon{border-color:#F0D9A8;background:#FFFAEF}
+  .vpop{position:fixed;z-index:900;width:340px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 22px 48px -20px rgba(16,24,40,.35)}
+  .vpop form{display:grid;gap:10px}
+  .vpop [hidden]{display:none!important}
+  .vpop__h{margin:0;font-family:var(--display);font-weight:700;font-size:.98rem}
+  .vpop__o > label{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:10px;cursor:pointer}
+  .vpop__o > label:hover{background:var(--bg-soft)}
+  .vpop__o input[type=radio]{margin:2px 0 0;accent-color:var(--action,#A82E45)}
+  .vpop__o b,.vpop__o small{display:block;font-size:.86rem;line-height:1.35}
+  .vpop__o small{font-size:.76rem;color:var(--muted)}
+  .vpop__f{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 6px 10px 30px}
+  .vpop__f label,.vpop__l{display:grid;gap:4px;min-width:0;font-size:.76rem;font-weight:600}
+  .vpop__f em{font-style:normal;font-weight:400;color:var(--muted)}
+  .vpop__f .is-wide{grid-column:1/-1}
+  .vpop__f .text{width:100%;min-width:0;height:36px;padding:0 8px;font-size:.82rem}
+  .vpop__md{display:grid;grid-template-columns:1fr 1.3fr;gap:4px}
+  .vpop__n{margin:0;font-size:.76rem;line-height:1.45;color:var(--muted)}
+  .vpop__n:empty{display:none}
+  .vpop__e{margin:0;font-size:.8rem;color:var(--color-text-danger,#C64545)}
+  .vpop__a{display:flex;gap:8px}
+  .lfstar.lfstar--val svg{fill:none;stroke:currentColor}
+  :root[data-theme="dark"] .vchip.is-soon{background:rgba(224,163,37,.18);color:#F0C774}
+  :root[data-theme="dark"] .vsug.is-soon{background:rgba(224,163,37,.08);border-color:rgba(224,163,37,.35)}
+  /* internal notes: a light-yellow icon on the answer; the notes unfold below it */
+  .incard{--iny:#FFFBE8;--inl:#F3E8B8;--int:#4D3D00;--ins:#7A6720;scroll-margin:80px 0 96px;margin:8px 0 0;padding:8px 14px 10px;border:1px solid var(--inl);border-radius:12px;background:var(--iny);color:var(--int)}
+  .incard__h{margin:0 0 2px;font-size:.72rem;color:var(--ins)}
+  .inchip svg,.inmark svg,.inadd svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .incard__n{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;padding:4px 0}
+  .incard__n + .incard__n,.incard__n + .incard__f,.incard__f + .incard__n{border-top:1px solid var(--inl)}
+  .incard__n p{flex:1 1 260px;margin:0;font-size:.84rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+  .incard__m{display:flex;align-items:center;gap:10px;font-size:.74rem;color:var(--ins)}
+  .incard__m button{padding:2px 0;border:0;background:none;font:inherit;font-weight:600;color:var(--int);cursor:pointer}
+  .incard__m button:hover{text-decoration:underline}
+  .incard__f{display:grid;gap:8px;padding:6px 0 2px}
+  .incard__f textarea.text{width:100%;min-height:40px;padding:8px 12px;border-color:var(--inl);background:var(--panel);font-size:.84rem;line-height:1.5;resize:none}
+  .incard__a{display:flex;gap:8px}
+  .btn.incard__save{background:var(--int);border-color:var(--int);color:var(--iny)}
+  .incard__a .btn--ghost{color:var(--int)}
+  .inchip{flex:none;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 6px;border:1px solid #F3E8B8;border-radius:8px;background:#FFFBE8;color:#7A6720;font:600 .74rem/1 var(--body);cursor:pointer}
+  .inchip:hover,.inchip[aria-expanded="true"]{background:#FFF3C4}
+  .inchip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .kstick:has(> .inchip) > .seclbl{display:inline-flex;vertical-align:middle;width:auto}
+  .kstick > .inchip{vertical-align:middle;margin:0 0 0 4px}
+  .btn.inadd{flex:none;display:inline-flex;align-items:center;gap:6px;background:#FFFBE8;border-color:#F3E8B8;color:#4D3D00;white-space:nowrap}
+  .btn.inadd:hover{background:#FFF3C4}
+  .inmark{display:inline-flex;color:#A58A1F}
+  :root[data-theme="dark"] .incard{--iny:#2B2614;--inl:#4A4122;--int:#F3E6B0;--ins:#BFAE72}
+  :root[data-theme="dark"] .inchip,:root[data-theme="dark"] .btn.inadd{background:#2B2614;border-color:#4A4122;color:#F3E6B0}
+  /* Add a question: a labelled Speak button; the recorder fills the question box */
+  .tamic--slot > textarea{padding-right:12px!important}
+  .kaddpop__mic{margin-left:auto}
+  .kaddpop__mic .khw__mic{height:32px;margin:0;padding:0 12px 0 9px;border:1px solid var(--line);color:var(--ink)}
+  .kaddpop__mic .khw__mic svg{width:16px;height:16px}
+  .kaddpop__mic .khw__mic.is-rec{visibility:hidden;animation:none}
+  .vrec.is-inline.is-fill{border-radius:12px;border-color:var(--color-bg-brand,#C63C54)}
   /* voice recorder: the bar turns into it — 🗑 · ● 0:15 · level · ⏸ · ■ */
   .vrec{position:fixed;z-index:120;box-sizing:border-box;background:var(--panel)}
   .vrec[hidden]{display:none}
@@ -3022,6 +3106,21 @@
   .kqsrc li{overflow-wrap:anywhere}
   .kqsrc span{font-weight:700;color:var(--ink)}
   .kqsrc--full{margin:0 0 22px;gap:6px;font-size:.84rem}
+  .fnd{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .fnd__c{max-width:100%;padding:6px 11px;border:1px solid var(--line-2);border-radius:9px;background:var(--panel);color:var(--ink);font:600 .8rem/1.4 var(--body);text-align:left;overflow-wrap:anywhere;cursor:pointer}
+  .fnd__c:hover,.fnd__c:focus-visible{border-color:var(--red);outline:none}
+  .fnd__c:focus-visible{box-shadow:0 0 0 3px rgba(166,38,62,.14)}
+  .incard + .kpend{margin-top:12px}
+  .kpend.kpend--no{border:0;background:rgba(198,69,69,.07);color:var(--error)}
+  .kfoot .kfoot__n,.acts .kfoot__n{align-self:center;font-size:.78rem;color:var(--muted)}
+  .btn--primary:disabled{opacity:.45;cursor:not-allowed}
+  .fnd__p{margin:0 0 14px}
+  .fnd__p .kdrw__q{margin:0 0 4px}
+  .fnd__l{list-style:none;margin:0 0 20px;padding:0;font-size:.84rem;color:var(--muted)}
+  .fnd__l li{padding:8px 0;border-bottom:1px solid var(--line)}
+  .kqsrc--full q{display:block;margin-top:2px;color:var(--muted);quotes:'“' '”'}
+  .seclbl.fndin{margin-top:16px}
+  .seclbl.fndin > span{margin-left:6px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
   .kqsrc--full li{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
   .kqst{grid-column:2;justify-self:start;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:.7rem;font-weight:700;background:var(--bg-soft);color:var(--muted)}
   .kqst--rev{background:#FFF0E8;color:var(--color-text-brand)}
@@ -3222,6 +3321,11 @@
   .rvtools .lfmenu{left:0;right:auto;top:calc(100% + 6px)}
   .rvtools .kpill__b.is-on svg{display:block!important;opacity:1!important}
   .rvtools .kpill__b.is-on{color:var(--ink)!important}
+  .badge--auto{gap:4px;background:var(--color-status-success-soft,#E8F5EC)!important;color:var(--color-status-success,#2E7D4F)!important}
+  .badge--auto svg{width:12px;height:12px}
+  #kItems > .item > .rav--auto,#items > .item > .rav--auto{display:grid;place-items:center;background:var(--color-status-success-soft,#E8F5EC)!important;color:var(--color-status-success,#2E7D4F)!important}
+  .rav--auto svg{width:15px;height:15px}
+  .lfstar--me svg{fill:none!important;stroke:currentColor!important;stroke-width:1.8;stroke-linecap:round;color:var(--muted)}
   .rvtools .lfsearch{display:none;width:280px;margin-left:4px}
   .rvtools.is-searching .lfsearch{display:flex;animation:rvqIn .15s ease}
   .rvtools .lfsearch .text{height:34px}
@@ -3332,6 +3436,8 @@
   .qcard .kstick.is-shut .answer{display:none}
   .detail .qcard .kstick .answer,.detail .qcard .kstick .answer p,.detail .qcard .kstick .answer li{font-size:13px;line-height:1.65}
   /* the "Describe your change" bar stays pinned to the bottom of the answer panel, above the action bar */
+  /* an open header menu sits above the answer bar */
+  .detail .kbody > .meta:has([aria-expanded="true"]),.detail .kbody > .khead:has([aria-expanded="true"]){z-index:12!important}
   .detail .kbody > .khw--read{position:sticky;bottom:-24px;z-index:4;margin:auto -26px -24px;padding:12px 26px 16px;background:var(--kbg,#fff);box-shadow:none}
   .kcompose{position:relative;margin:12px 0 0;border:1px solid var(--line);border-radius:16px;background:#fff;transition:border-color .15s,box-shadow .15s}
   .kcompose:focus-within{border-color:var(--line-2);box-shadow:0 0 0 3px rgba(36,26,20,.05)}
@@ -3506,7 +3612,7 @@ if(document.readyState==='complete')done();else addEventListener('load',done);})
     <div class="fromins" id="fromIns" hidden></div>
     <div class="rv">
       <section class="card list" aria-label="Inbox">
-        <div class="lhead"><h2 id="oInboxT">Inbox</h2><div class="kaddpop" id="oAddFPop" role="dialog" aria-label="Add a question" hidden><form id="oAddF"><p class="kaddpop__h">Add a question</p><p class="kaddpop__n">lojo drafts it from your documents, with sources. It goes to a person only if nothing answers it.</p><textarea class="text" id="oAddT" aria-label="Question" placeholder="For example: Do you cover dental cleaning?"></textarea><div class="kaddpop__a"><button class="btn btn--primary btn--sm" type="submit">Add question <kbd>⌘↵</kbd></button><button class="btn btn--ghost btn--sm" type="button" data-addx>Cancel</button></div></form></div><button class="lhead__add lhead__add--label" id="addQBtn" type="button" data-tip="Add a question" data-key="N" aria-label="Add a question" aria-keyshortcuts="N" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add question</span></button></div>
+        <div class="lhead"><h2 id="oInboxT">Inbox</h2><div class="kaddpop" id="oAddFPop" role="dialog" aria-label="Add a question" hidden><form id="oAddF"><p class="kaddpop__h">Add a question</p><p class="kaddpop__n">lojo drafts it from your documents, with sources. It goes to a person only if nothing answers it.</p><textarea class="text" id="oAddT" aria-label="Question" placeholder="Type or say it. For example: Do you cover dental cleaning?"></textarea><div class="kaddpop__a"><button class="btn btn--primary btn--sm" type="submit">Add question <kbd>⌘↵</kbd></button><button class="btn btn--ghost btn--sm" type="button" data-addx>Cancel</button><span class="kaddpop__mic" data-mic-slot="oAddT"></span></div></form></div><button class="lhead__add lhead__add--label" id="addQBtn" type="button" data-tip="Add a question" data-key="N" aria-label="Add a question" aria-keyshortcuts="N" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add question</span></button></div>
         <div class="lfind">
           <div class="lfrow">
             <label class="lfsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="text" id="lq" type="search" placeholder="Search drafts  ( / )" aria-label="Search drafts" autocomplete="off"></label>
@@ -3594,6 +3700,11 @@ const QUESTIONS = [
   { id: 'q23', q: 'How long do we keep call recordings?', origin: 'you', docs: [], gap: 'g3' },
   { id: 'q24', q: 'How do customers contact support?', origin: 'faq', docs: ['d2'] },
   { id: 'q25', q: 'Où puis-je effectuer mes remboursements si je me rends dans une clinique vétérinaire ailleurs qu’à Dubaï ? (Par exemple à Abu Dhabi.)', origin: 'found', docs: ['d5'] },
+  // time-limited samples: a promotion, a season, stock, and an approved offer about to end
+  { id: 'q26', q: 'Is there a discount for new customers right now?', origin: 'found', docs: ['d1'] },
+  { id: 'q27', q: 'Do you have a Valentine’s offer?', origin: 'found', docs: ['d1'] },
+  { id: 'q28', q: 'Do new customers get a welcome kit?', origin: 'found', docs: ['d6'] },
+  { id: 'q29', q: 'Is the migration session free?', origin: 'found', docs: ['d6'] },
 ];
 
 // things the documents refer to but never explain
@@ -3664,6 +3775,18 @@ const DRAFTS = [
   { id: 'r17', qid: 'q24', src: [['d2', 'Contact us', 'Call +33 1 84 88 42 10, Monday to Friday 9:00–18:00 CET, or email support@oslo.com.']],
     draft: 'Customers can call support on +33 1 84 88 42 10 (Monday to Friday, 9:00–18:00 CET) or email support@oslo.com. Answers to common questions are at help.oslo.com.',
     redraft: 'Call +33 1 84 88 42 10, weekdays 9:00–18:00 CET, or email support@oslo.com. The help centre is at help.oslo.com.' },
+  { id: 'r19', qid: 'q26', src: [['d1', 'p. 12', 'Launch offer: 20% off the first year of Growth for new customers, until 31 January.']],
+    draft: 'Yes. New customers get **20% off** their first year on Growth. The offer runs until 31 January.',
+    redraft: 'Yes: 20% off the first year on Growth for new customers, until 31 January.' },
+  { id: 'r20', qid: 'q27', src: [['d1', 'p. 13', 'Valentine’s: from 1 to 14 February, refer a friend and both get one month free.']],
+    draft: 'Yes, every year. From 1 to 14 February, customers who refer a friend get one month free, and so does the friend.',
+    redraft: 'Yes. Every year from 1 to 14 February, refer a friend and you both get one month free.' },
+  { id: 'r21', qid: 'q28', src: [['d6', 'p. 8', 'Send the printed welcome kit to new customers while stock lasts.']],
+    draft: 'Yes. New customers get a printed welcome kit, while stock lasts.',
+    redraft: 'Yes, while stock lasts: every new customer is sent a printed welcome kit.' },
+  { id: 'r22', qid: 'q29', src: [['d6', 'p. 9', 'The 60-minute migration session is free during the current offer.']],
+    draft: 'Yes. New customers get a free 60-minute migration session during the current offer.',
+    redraft: 'Yes, the 60-minute migration session is free during the current offer.' },
 ];
 const draftByQ = (qid) => DRAFTS.find(d => d.qid === qid);
 
@@ -4023,6 +4146,8 @@ if (ST.workspaces) {
   if (!ST.workspaces.some(w => w.slug === 'oslo')) ST.workspaces.push({ id: 'w1', name: 'Oslo', slug: 'oslo', region: 'Europe · Frankfurt' });
   ST.workspaces = ST.workspaces.filter(w => w.slug === 'oslo' || w.slug === 'drapewell');
   if (!ST.workspaces.some(w => w.current)) ST.workspaces.find(w => w.slug === 'drapewell').current = true;
+  // ?ws=oslo opens that workspace, so a link can point at one draft (build.html?ws=oslo&sel=r19)
+  { const to = new URLSearchParams(location.search).get('ws'); if (ST.workspaces.some(w => w.slug === to)) ST.workspaces.forEach(w => { w.current = w.slug === to; }); }
   // people added to the seed later (Drapewell' team) join sessions from before
   if (ST.people) PEOPLE_SEED().filter(x => /^p([6-9]|10)$/.test(x.id) && !ST.people.some(p => p.id === x.id)).forEach(x => ST.people.push(x));
   // roles in removed workspaces go too; the old second workspace's roles move to Drapewell
@@ -4069,6 +4194,43 @@ const curWsId = () => ((ST.workspaces || []).find(w => w.current) || {}).id || '
 function prioRules(ws) { ST.prioRules = ST.prioRules || {}; const id = ws || curWsId(); if (!ST.prioRules[id]) ST.prioRules[id] = PRIO_DEFAULT(); return ST.prioRules[id]; }
 // High from `high` asks, Medium from `medium` (always below High)
 const prioCuts = () => { const R = prioRules(), H = Math.max(2, +R.high || 10); return { H, M: Math.max(1, Math.min(+R.medium || 3, H - 1)) }; };
+// ---------- Validity: when an approved answer may be used ----------
+// ST.valid[id]: nothing = always. until {from?, to} · yearly {from, to as MM-DD} · while {cond, owner, check}. Two rules per workspace (Settings › Time-limited answers).
+const VMON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const vPad = (n) => String(n).padStart(2, '0');
+const vIso = (d) => d.getFullYear() + '-' + vPad(d.getMonth() + 1) + '-' + vPad(d.getDate());
+const vDay = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+const vAdd = (iso, n) => { const d = vDay(iso); d.setDate(d.getDate() + n); return vIso(d); };
+const vDiff = (a, b) => Math.round((vDay(b) - vDay(a)) / 864e5);
+const vToday = () => vIso(new Date());
+// 02-29 falls back to 28 Feb in a short year
+const vOn = (y, md) => { const [m, d] = md.split('-').map(Number); return y + '-' + vPad(m) + '-' + vPad(Math.min(d, new Date(y, m, 0).getDate())); };
+const vShort = (iso) => { const [y, m, d] = iso.split('-').map(Number); return d + ' ' + VMON[m - 1] + (y !== new Date().getFullYear() && Math.abs(vDiff(vToday(), iso)) > 180 ? ' ' + y : ''); };
+const vMd = (md) => { const [m, d] = md.split('-').map(Number); return d + ' ' + VMON[m - 1]; };
+const validRules = () => Object.assign({ remind: 7, end: 'stop' }, (ST.validRules || {})[curWsId()]);
+function saveValidRules(r) { ST.validRules = ST.validRules || {}; ST.validRules[curWsId()] = r; save(); }
+// st: always · before (not started) · on · soon (the owner is asked) · ended · off (out of season) · due (check missed) · paused; live: may lojo use it today?
+function validInfo(id) {
+  const v = (ST.valid || {})[id]; if (!v) return { st: 'always', live: true };
+  const t = vToday(), R = validRules(), keep = R.end === 'keep';
+  const run = (end) => { const left = vDiff(t, end), ok = v.let === end; return { st: left <= R.remind && !ok ? 'soon' : 'on', live: true, left, end, ok }; };
+  if (v.k === 'until') {
+    if (v.from && t < v.from) return { st: 'before', live: false, next: v.from };
+    return t > v.to ? { st: 'ended', live: keep && v.let !== v.to, end: v.to } : run(v.to);
+  }
+  if (v.k === 'yearly') {
+    const md = t.slice(5), y = +t.slice(0, 4), wrap = v.to < v.from;
+    if (wrap ? md >= v.from || md <= v.to : md >= v.from && md <= v.to) return run(vOn(wrap && md >= v.from ? y + 1 : y, v.to));
+    return { st: 'off', live: false, next: vOn(md < v.from ? y : y + 1, v.from) };
+  }
+  if (v.off) return { st: 'paused', live: false };
+  const left = vDiff(t, v.check);
+  return { st: left < 0 ? 'due' : left <= R.remind ? 'soon' : 'on', live: left >= 0 || keep, left, end: v.check };
+}
+// sample internal note on an Oslo draft
+if (!ST.inotes) ST.inotes = { r8: [{ text: 'Finance is reviewing invoicing for Starter. Check with them before approving.', by: 'Sofie Berg', at: Date.now() - 3 * 36e5 }] };
+// sample: one approved Oslo offer that is about to end
+if (!ST.valid) { ST.valid = { r22: { k: 'until', to: vAdd(vToday(), 5) } }; if (!ST.decisions.r22) ST.decisions.r22 = { status: 'approved', at: 'Tue 29 Sep' }; }
 // Source priority (spec B6): 'together' (default) searches every source at once; 'order' drafts from the first ranked source that answers.
 // Sources left unranked are searched after, together. Set in Settings › Source priority; Sources and Review show it read-only.
 const SRC_META = { upload: ['Uploaded files', 'Documents you upload', 'U', '#6B6B6B'], agents: ['Agents’ replies', 'Replies your team already sent customers', 'A', '#7A5AF8'], notion: ['Notion', 'Pages & wikis', 'N', '#1A1A1A'], website: ['Website', 'Public web pages', 'W', '#3E6FA6'], gmail: ['Gmail', 'Email threads', 'G', '#C5221F'], ziwo: ['ZIWO', 'Call recordings', 'Z', '#0E9F6E'], slack: ['Slack', 'Channels & threads', 'S', '#4A154B'], respondio: ['respond.io', 'Customer chats', 'r', '#448AFF'], maqsam: ['Maqsam', 'Call recordings', 'M', '#0B7A75'], aircall: ['Aircall', 'Call recordings', 'A', '#00A67E'] };
@@ -4082,12 +4244,29 @@ function srcPrio() {
   const on = ST.srcPrioMode === 'order' && order.length > 0, nm = (id) => (pool.find(x => x.id === id) || { name: id }).name;
   return { on, order, pool, nm, rest: ids.filter(id => !order.includes(id)) };
 }
+const GAP_WORDS = { g1: /enterprise/i, g2: /chargeback fee/i, g3: /retention/i, g4: /onboarding manager/i, g5: /over the limit|requests per second|burst/i };
+const DRAFT_GAP_RE = /\b(no (documents?|sources?|information)\b|(the )?(documents?|sources?|records?|materials?) (do(es)? not|don.t|did not|never) (confirm|mention|specify|say|state|provide|cover|include|explain|list|define|detail)|not (specified|mentioned|stated|confirmed|provided|covered|defined|detailed) in the (provided )?(documents?|sources?)|no (specific|explicit) (information|mention|details?))/i;
+// Trusted sources: an answer is approved without a person only when every source it cites is trusted,
+// it doesn't rely on a gap, its sources agree, and nobody has rejected it. Kept per workspace.
+const TRUST_IC = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>';
+const trustBox = () => { const all = ST.trust = ST.trust || {}, w = curWsId(); return all[w] = all[w] || { on: {}, fill: {} }; };
+const trustOn = (id) => !!trustBox().on[id];
+const trustAll = (origins, map) => origins.length > 0 && origins.every(o => map[o]);
+function trustSet(id, on) { const T = trustBox(); if (on) T.on[id] = { by: ST.me || '', at: Date.now() }; else delete T.on[id]; save(); }
+const trustDw = () => ((ST.workspaces || []).find(w => w.current) || {}).slug === 'drapewell';
+const trustNames = (origins) => origins.map(o => (SRC_META[o] || [o])[0]).join(' and ');
+// Oslo drafts cite uploaded files only
+const trustOsloOk = (r) => !!(r && !r.own && r.draft && (r.src || []).length && !r.conflict && !GAPS.some(g => !ST.gaps[g.id] && r.src.some(x => GAP_WORDS[g.id].test(x[2]))));
 function savePrioRules(r, ws) { ST.prioRules = ST.prioRules || {}; ST.prioRules[ws || curWsId()] = r; save(); }
 // keywords match the start of a word: "refund" finds refunds and refunded
 const prioRe = (words) => { const w = String(words || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
   return w.length ? new RegExp('\\b(' + w.join('|') + ')', 'i') : null; };
 
-function decision(r) { return ST.decisions[r.id] || { status: 'pending' }; }
+function decision(r) {
+  if (ST.decisions[r.id]) return ST.decisions[r.id];
+  const f = !trustDw() && trustBox().fill.upload;
+  return f && trustOsloOk(r) ? { status: 'approved', auto: true, by: 'lojo', ts: f, at: 'today' } : { status: 'pending' };
+}
 function answerOf(r) { const d = decision(r); return d.answer || (d.pick && d.pick === r.conflict && r.alt) || (d.redrafted ? r.redraft : r.draft); }
 function allQuestions() { return QUESTIONS.concat(ST.extra); }
 // every time a question came in: channel (c chat, e email, k call, d documents), day in October, hour
@@ -4613,6 +4792,16 @@ function toastUndo(msg, undo) {
   t.querySelector('button').onclick = () => { t.classList.remove('show'); undo(); };
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 7000);
 }
+// lojo finished a change while you were elsewhere
+function jobToast(j, open) {
+  const t = $('toast'); t.classList.remove('is-err');
+  t.innerHTML = '<span>Ready to check: ' + esc(j.q.length > 46 ? j.q.slice(0, 45).trim() + '…' : j.q) + '</span><button type="button" class="toast__undo">Open</button>';
+  t.classList.add('show'); t.querySelector('button').onclick = () => { t.classList.remove('show'); open(); };
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 7000);
+}
+// on every other page: the Inbox carries on by itself
+window.addEventListener('load', () => { if (/build\.html$/.test(location.pathname)) return;
+  Object.values(ST.jobs || {}).forEach(j => { if (j.st !== 'busy') return; setTimeout(() => { j.st = 'ready'; save(); jobToast(j, () => { location.href = 'build.html?ws=' + j.ws + '&job=' + encodeURIComponent(j.id); }); }, Math.max(400, 3200 - (Date.now() - j.t0))); }); });
 function toastError(msg, retry) {
   const t = $('toast');
   t.innerHTML = '<span>' + esc(msg) + '</span>' + (retry ? '<button type="button">Try again</button>' : '');
@@ -4930,7 +5119,7 @@ if (document.body.dataset.persona !== 'super') {
 (function askLojo() {
   const fab = $('fab'); if (!fab) return;
   const panel = $('askp'), log = $('askLog'), host = $('askHost'), isPage = !!host;
-  const store = () => DRAFTS.filter(r => decision(r).status === 'approved').map(r => ({ r, q: allQuestions().find(q => q.id === r.qid).q, a: answerOf(r) }));
+  const store = () => DRAFTS.filter(r => decision(r).status === 'approved' && validInfo(r.id).live).map(r => ({ r, q: allQuestions().find(q => q.id === r.qid).q, a: answerOf(r) }));
   // on the Ask lojo page the same assistant sits in the page instead of floating
   if (isPage) { host.appendChild(panel); panel.classList.add('is-page'); panel.hidden = false; fab.hidden = true; }
   const scroll = () => { log.scrollTop = log.scrollHeight; };
@@ -4981,7 +5170,7 @@ if (document.body.dataset.persona !== 'super') {
       const ws = q.match(/write (?:the |an? )?sop (?:for|on|about) (.+)/i);
       if (ws && window.LOJO_ROLE !== 'viewer') {
         const t = ws[1].replace(/[.?!]+$/, '');
-        const rids = DRAFTS.filter(r => decision(r).status === 'approved').map(r => [r.id, score(t, allQuestions().find(x => x.id === r.qid).q + ' ' + answerOf(r)).c]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+        const rids = DRAFTS.filter(r => decision(r).status === 'approved' && validInfo(r.id).live).map(r => [r.id, score(t, allQuestions().find(x => x.id === r.qid).q + ' ' + answerOf(r)).c]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
         if (!rids.length) { mood('curious', 2400); say('bot am--miss', '<div class="miss"><b>No approved answer covers “' + esc(t) + '” yet</b><p>Every step of an SOP needs a source. Approve an answer about it in Build first.</p></div>'); return; }
         const me = ST.people.find(p => p.id === ROLE_PERSON[window.LOJO_ROLE || 'admin']);
         const sop = draftSop({ title: t.charAt(0).toUpperCase() + t.slice(1), rids, from: 'ask', by: me ? me.name : 'You' }); save();
@@ -5146,6 +5335,8 @@ const RVV = [['To review', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20
   ['Approved', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M7.5 5L8.53131 7.78706C8.73388 8.3345 9.1655 8.76612 9.71294 8.96869L12.5 10L9.71294 11.0313C9.1655 11.2339 8.73388 11.6655 8.53131 12.2129L7.5 15L6.46869 12.2129C6.26612 11.6655 5.8345 11.2339 5.28706 11.0313L2.5 10L5.28706 8.96869C5.8345 8.76612 6.26612 8.3345 6.46869 7.78706L7.5 5Z" fill="currentColor"></path><path d="M13.5 3L14.0157 4.39353C14.1169 4.66725 14.3327 4.88306 14.6065 4.98435L16 5.5L14.6065 6.01565C14.3327 6.11694 14.1169 6.33275 14.0157 6.60647L13.5 8L12.9843 6.60647C12.8831 6.33275 12.6673 6.11694 12.3935 6.01565L11 5.5L12.3935 4.98435C12.6673 4.88306 12.8831 4.66725 12.9843 4.39353L13.5 3Z" fill="currentColor"></path><path d="M13.5 12L14.0157 13.3935C14.1169 13.6673 14.3327 13.8831 14.6065 13.9843L16 14.5L14.6065 15.0157C14.3327 15.1169 14.1169 15.3327 14.0157 15.6065L13.5 17L12.9843 15.6065C12.8831 15.3327 12.6673 15.1169 12.3935 15.0157L11 14.5L12.3935 13.9843C12.6673 13.8831 12.8831 13.6673 12.9843 13.3935L13.5 12Z" fill="currentColor"></path></svg>'],
   ['Gaps', '<svg viewBox="0 0 24 24"><path d="M9 3h6v3a2 2 0 1 0 4 0h2v6h-3a2 2 0 1 0 0 4h3v5h-6v-2a2 2 0 1 0-4 0v2H3v-6h2a2 2 0 1 0 0-4H3V3h6Z"/></svg>'],
   ['Left out', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.75" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 14.5l9-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>']];
+document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() !== 'm' || e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable],dialog,[role="menu"],[role="dialog"]'))) return; const h = rvHook(); if (h && document.querySelector('.rvbar')) { e.preventDefault(); h.toggle('me'); rvSync(); } });   // M: only what's assigned to me
+const ME_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
 const rvHook = () => window.DRAPEWELL_ON ? window.__kQuick : window.__oQuick;
 function rvToolbar() {
   document.querySelectorAll('.rv > .list:not([data-tb])').forEach(list => {
@@ -5407,13 +5598,201 @@ document.addEventListener('click', (e) => {
   if (e.target.closest && e.target.closest('[data-reset],[data-kfclear]')) STARF.on = false;
 }, true);
 document.addEventListener('change', (e) => { if (e.target.matches && e.target.matches('[data-starf]')) { e.stopPropagation(); STARF.on = e.target.checked; starRedraw(); } }, true);
+// ---- validity: when an answer is true. Set in the draft header; lojo suggests one when the text mentions a limit ----
+const VAL_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+const VALF = { on: false };
+const VAL_ATT = ['soon', 'ended', 'due', 'paused'];
+const valAtt = (id) => VAL_ATT.includes(validInfo(id).st);
+const valOk = (id) => !VALF.on || valAtt(id);
+const vLen = (n) => n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days';
+function validLabel(id) {
+  const v = (ST.valid || {})[id]; if (!v) return 'Always';
+  const n = validInfo(id);
+  if (n.st === 'ended') return 'Ended ' + vShort(v.to);
+  if (n.st === 'paused') return 'Paused';
+  if (v.k === 'until') return n.st === 'before' ? 'From ' + vShort(v.from) : 'Until ' + vShort(v.to);
+  if (v.k === 'yearly') return 'Every year, ' + vMd(v.from) + ' – ' + vMd(v.to);
+  return 'While ' + v.cond;
+}
+const vTone = (id) => { const s = validInfo(id).st; return ['soon', 'due'].includes(s) ? ' is-soon' : ['ended', 'paused', 'off', 'before'].includes(s) ? ' is-off' : ''; };
+const validMark = (id) => (ST.valid || {})[id] ? '<span class="vmark' + vTone(id) + '" data-ts="' + esc(validLabel(id)) + '" role="img" aria-label="Valid: ' + esc(validLabel(id)) + '">' + VAL_IC + '</span>' : '';
+// read a time limit in the text: a date, a yearly season or a condition. "12 consecutive months" is a rule, not a limit
+function validGuess(text) {
+  const t = String(text || '').replace(/[*_]/g, ''), M = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*', mon = (s) => vPad(VMON.findIndex(x => x.toLowerCase() === s.slice(0, 3).toLowerCase()) + 1);
+  const yr = /every year|each year|valentine|christmas/i.test(t);
+  let m = t.match(new RegExp('\\b(\\d{1,2})(?:\\s+' + M + ')?\\s*(?:to|until|–|-)\\s*(\\d{1,2})\\s+' + M + '\\b', 'i'));
+  if (yr && m) return { k: 'yearly', from: mon(m[2] || m[4]) + '-' + vPad(m[1]), to: mon(m[4]) + '-' + vPad(m[3]) };
+  if (/valentine/i.test(t)) return { k: 'yearly', from: '02-01', to: '02-14' };
+  if (/christmas/i.test(t)) return { k: 'yearly', from: '12-01', to: '12-25' };
+  if (/\bwhile (?:stocks?|supplies) lasts?\b|\buntil sold out\b/i.test(t)) return { k: 'while', cond: 'stock lasts', check: vAdd(vToday(), 14) };
+  m = t.match(new RegExp('\\b(?:until|till|ends?(?: on)?|ending|expires?(?: on)?)\\s+(\\d{1,2})\\s+' + M + '(?:\\s+(\\d{4}))?\\b', 'i'));
+  if (m) { const md = mon(m[2]) + '-' + vPad(m[1]), y = new Date().getFullYear(); let to = vOn(m[3] ? +m[3] : y, md); if (!m[3] && to < vToday()) to = vOn(y + 1, md); return to < vToday() ? null : { k: 'until', to }; }
+  return null;
+}
+const vRedraw = () => { const f = window.DRAPEWELL_ON ? window.__starD : window.__validO; if (f) f(); };
+let vCur = null;   // the answer open in the detail panel
+function validSet(id, v, msg) {
+  ST.valid = ST.valid || {}; ST.validNo = ST.validNo || {};
+  if (v) ST.valid[id] = v; else { delete ST.valid[id]; ST.validNo[id] = 1; }
+  save(); vClose(); vRedraw(); toast(msg);
+  const c = document.querySelector('[data-vopen].vchip'); if (c) c.focus({ preventScroll: true });
+}
+// called after the detail is drawn: the chip in the header, and one line under the answer when there is something to decide
+function validDecor(box, it) {
+  vCur = it; if (!it || !it.text) return;
+  const body = box.querySelector('.kbody'); if (!body) return;
+  const v = (ST.valid || {})[it.id], lab = validLabel(it.id), head = body.querySelector('.kcorner') || body.querySelector(':scope > .khead') || body.querySelector(':scope > .meta');
+  if (!head) return;
+  const chip = '<button type="button" class="vchip' + (v ? vTone(it.id) : ' vchip--any') + '" data-vopen="' + esc(it.id) + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Valid: ' + esc(lab) + '. Change" data-ts="' + esc(v ? 'Valid: ' + lab : 'Valid: always. Set a time limit') + '">' + VAL_IC + (v ? '<span>' + esc(lab) + '</span>' : '') + '</button>';
+  const lbl = head.querySelector(':scope > .meta');
+  if (lbl) lbl.insertAdjacentHTML('afterend', chip); else if (head.classList.contains('kcorner')) head.insertAdjacentHTML('afterbegin', chip); else head.insertAdjacentHTML('beforeend', chip);
+  const st = body.querySelector('.kstick'); if (!st || body.querySelector('textarea.kedit__ta, #editBox')) return;
+  const b = (k, l, main) => '<button type="button" class="btn btn--' + (main ? 'secondary' : 'ghost') + ' btn--sm" data-v="' + k + '">' + l + '</button>';
+  const n = validInfo(it.id), say = (t, acts, tone) => st.insertAdjacentHTML('afterend', '<div class="vsug' + (tone || '') + '" role="note">' + VAL_IC + '<p>' + t + '</p><div class="vsug__a">' + acts + '</div></div>');
+  if (it.status === 'open') {
+    const g = !v && !(ST.validNo || {})[it.id] && validGuess(it.text); if (!g) return;
+    say(g.k === 'until' ? '<b>This looks like it ends on ' + vShort(g.to) + '.</b> Use it only until then?' : g.k === 'yearly' ? '<b>This looks seasonal.</b> Use it every year, ' + vMd(g.from) + ' – ' + vMd(g.to) + '?' : '<b>This depends on stock.</b> Use it only while stock lasts?',
+      b('set', 'Set', 1) + b('change', 'Change') + b('no', 'Not time-limited'));
+  } else if (it.status === 'approved' && v) {
+    const use = n.live ? ' lojo still uses it until you decide.' : ' lojo no longer uses it.';
+    if (n.st === 'soon' && v.k === 'while') say('<b>Is this still true: “while ' + esc(v.cond) + '”?</b> ' + esc(v.owner) + ' checks it ' + (n.left > 1 ? 'by ' + vShort(n.end) : vLen(n.left)) + '.', b('true', 'Still true', 1) + b('off', 'No longer true'), ' is-soon');
+    else if (n.st === 'due') say('<b>The check on ' + vShort(n.end) + ' was missed.</b>' + use, b('true', 'Still true', 1) + b('off', 'No longer true'), ' is-soon');
+    else if (n.st === 'soon') say('<b>' + (n.left ? 'Ends ' + vLen(n.left) : 'Today is the last day') + '.</b> ' + (v.k === 'yearly' ? 'It comes back next season.' : validRules().end === 'keep' ? 'If nobody decides, lojo keeps using it.' : 'After that, lojo stops using it.'), b('change', v.k === 'yearly' ? 'Change dates' : 'Extend', 1) + b('let', 'Let it end'), ' is-soon');
+    else if (n.st === 'ended') say('<b>Ended ' + vShort(n.end) + '.</b>' + use, b('change', 'Extend', 1) + (n.live ? b('let', 'Stop using it') : ''), n.live ? ' is-soon' : '');
+    else if (n.st === 'paused') say('<b>Paused: no longer “while ' + esc(v.cond) + '”.</b> lojo isn’t using it.', b('true', 'Turn back on', 1));
+    else if (n.st === 'off' || n.st === 'before') say('<b>' + (n.st === 'off' ? 'Out of season' : 'Not started') + '.</b> lojo uses it from ' + vShort(n.next) + '.', b('change', 'Change dates', 1));
+  }
+}
+const vPeople = () => (ST.people || []).filter(p => p.status === 'member' && (!p.ws || !Object.keys(p.ws).length || p.ws[window.DRAPEWELL_ON ? 'w8' : 'w1'])).map(p => p.name);
+function vClose(back) { const p = document.querySelector('.vpop'); if (!p) return; p.remove(); const b = document.querySelector('.vchip[data-vopen]'); if (b) { b.setAttribute('aria-expanded', 'false'); if (back) b.focus(); } }
+function vOpen(id, init) {
+  vClose(); if (typeof tsHide === 'function') tsHide();
+  const btn = document.querySelector('.vchip[data-vopen]'); if (!btn) return;
+  const t = vToday(), v = Object.assign({ k: 'always' }, init || (ST.valid || {})[id]), U = v.k === 'until' ? v : {}, Y = v.k === 'yearly' ? v : { from: '02-01', to: '02-14' }, W = v.k === 'while' ? v : {};
+  const md = (n, x, l) => '<span class="vpop__md"><input class="text" type="number" min="1" max="31" name="' + n + 'd" value="' + +x.slice(3) + '" aria-label="' + l + ' day"><select class="text" name="' + n + 'm" aria-label="' + l + ' month">' + VMON.map((m, i) => '<option value="' + vPad(i + 1) + '"' + (+x.slice(0, 2) === i + 1 ? ' selected' : '') + '>' + m + '</option>').join('') + '</select></span>';
+  const own = W.owner || ME_NAME(), names = vPeople(); if (own && !names.includes(own)) names.unshift(own);
+  const opt = (k, l, d, f) => '<div class="vpop__o"><label><input type="radio" name="vk" value="' + k + '"' + (v.k === k ? ' checked' : '') + '><span><b>' + l + '</b><small>' + d + '</small></span></label>' + (f ? '<div class="vpop__f" data-vf="' + k + '"' + (v.k === k ? '' : ' hidden') + '>' + f + '</div>' : '') + '</div>';
+  const pop = document.createElement('div'); pop.className = 'vpop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'When is this answer valid?');
+  pop.innerHTML = '<form novalidate><p class="vpop__h">When is this answer valid?</p><div role="radiogroup" aria-label="Valid">' +
+    opt('always', 'Always', 'No time limit') +
+    opt('until', 'Until a date', 'A promotion or a one-off change', '<label><span>Starts <em>optional</em></span><input class="text" type="date" name="from" value="' + (U.from || '') + '"></label><label>Last day<input class="text" type="date" name="to" value="' + (U.to || '') + '"></label>') +
+    opt('yearly', 'Every year', 'A season, such as Valentine’s', '<div class="vpop__l">From' + md('yf', Y.from, 'From') + '</div><div class="vpop__l">To' + md('yt', Y.to, 'To') + '</div>') +
+    opt('while', 'While something is true', 'Stock, or any other condition', '<label class="is-wide">While…<input class="text" name="cond" maxlength="40" placeholder="stock lasts" value="' + esc(W.cond || '') + '"></label><label>Who checks<select class="text" name="owner">' + names.map(x => '<option' + (x === own ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select></label><label>Check by<input class="text" type="date" name="check" min="' + t + '" value="' + (W.check || vAdd(t, 14)) + '"></label>') +
+    '</div><p class="vpop__e" role="alert" hidden></p><p class="vpop__n"></p><div class="vpop__a"><button class="btn btn--primary btn--sm" type="submit">Save</button><button class="btn btn--ghost btn--sm" type="button" data-vx>Cancel</button></div></form>';
+  document.body.appendChild(pop);
+  const F = pop.querySelector('form'), E = pop.querySelector('.vpop__e'), k = () => F.elements.vk.value;
+  const place = () => { const r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight; pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.right - w)) + 'px'; pop.style.top = Math.max(12, Math.min(r.bottom + 8, innerHeight - h - 12)) + 'px'; };
+  const sync = () => { pop.querySelectorAll('[data-vf]').forEach(x => { x.hidden = x.dataset.vf !== k(); }); E.hidden = true;
+    const R = validRules(), rem = 'The owner is asked ' + R.remind + ' day' + (R.remind === 1 ? '' : 's') + ' before. ', end = R.end === 'keep' ? 'If nobody replies, lojo keeps using it.' : 'If nobody replies, lojo stops using it.';
+    pop.querySelector('.vpop__n').textContent = k() === 'always' ? '' : k() === 'yearly' ? 'lojo uses it only between these dates, every year.' : rem + end; place(); };
+  pop.addEventListener('change', (e) => { if (e.target.name === 'vk') sync(); });
+  // Inbox shortcuts (A, E, R…) must not fire while this is open
+  pop.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); });
+  F.addEventListener('submit', (e) => {
+    e.preventDefault(); e.stopPropagation(); const g = (n) => F.elements[n].value.trim(), fail = (m, n) => { E.textContent = m; E.hidden = false; F.elements[n].focus(); place(); };
+    if (k() === 'always') return validSet(id, null, 'No time limit. This answer is always valid.');
+    if (k() === 'until') {
+      if (!g('to')) return fail('Pick the last day.', 'to'); if (g('to') < t) return fail('That day has passed. Pick a later one.', 'to'); if (g('from') && g('from') > g('to')) return fail('The start is after the last day.', 'from');
+      const x = { k: 'until', to: g('to') }; if (g('from')) x.from = g('from'); return validSet(id, x, 'Valid until ' + vShort(x.to) + '.');
+    }
+    if (k() === 'yearly') {
+      for (const n of ['yf', 'yt']) { const d = +g(n + 'd'); if (!(d >= 1 && d <= new Date(2024, +g(n + 'm'), 0).getDate())) return fail('That month doesn’t have this day.', n + 'd'); }
+      const x = { k: 'yearly', from: g('yfm') + '-' + vPad(+g('yfd')), to: g('ytm') + '-' + vPad(+g('ytd')) }; return validSet(id, x, 'Valid every year, ' + vMd(x.from) + ' – ' + vMd(x.to) + '.');
+    }
+    const cond = g('cond').replace(/^while\s+/i, ''); if (!cond) return fail('Say what has to be true.', 'cond'); if (!g('check') || g('check') < t) return fail('Pick a day from today on.', 'check');
+    validSet(id, { k: 'while', cond, owner: g('owner'), check: g('check') }, 'Valid while ' + cond + '. ' + g('owner').split(' ')[0] + ' checks it by ' + vShort(g('check')) + '.');
+  });
+  sync(); btn.setAttribute('aria-expanded', 'true'); F.querySelector('[name=vk]:checked').focus({ preventScroll: true });
+}
+document.addEventListener('click', (e) => {
+  const c = e.target.closest && e.target; if (!c) return;
+  if (c.closest('[data-vx]')) { vClose(true); return; }
+  const o = c.closest('[data-vopen]'); if (o) { e.preventDefault(); e.stopPropagation(); if (document.querySelector('.vpop')) vClose(true); else vOpen(o.dataset.vopen); return; }
+  if (c.closest('[data-unvalidf]')) { e.stopPropagation(); VALF.on = false; vRedraw(); return; }
+  if (c.closest('[data-reset],[data-kfclear]')) VALF.on = false;
+  const s = c.closest('.vsug [data-v]');
+  if (s && vCur) { e.preventDefault(); e.stopPropagation();
+    const id = vCur.id, v = (ST.valid || {})[id], g = v ? null : validGuess(vCur.text), a = s.dataset.v;
+    if (a === 'set') { if (g.k === 'while') g.owner = ME_NAME(); validSet(id, g, 'Time limit set. Approve the answer to use it.'); }
+    else if (a === 'change') vOpen(id, g);
+    else if (a === 'no') validSet(id, null, 'Kept as always valid.');
+    else if (a === 'let') { const end = validInfo(id).end, done = end < vToday(); validSet(id, Object.assign({}, v, { let: end }), done ? 'lojo stopped using it.' : 'OK. It ends on ' + vShort(end) + '.'); }
+    else if (a === 'true') { const x = Object.assign({}, v, { check: vAdd(vToday(), Math.max(14, validRules().remind + 7)) }); delete x.off; validSet(id, x, 'Still valid. Next check by ' + vShort(x.check) + '.'); }
+    else if (a === 'off') validSet(id, Object.assign({}, v, { off: 1 }), 'Paused. lojo stopped using it.');
+    return; }
+  if (!c.closest('.vpop')) vClose();
+}, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('.vpop')) { e.preventDefault(); e.stopImmediatePropagation(); vClose(true); } }, true);
+document.addEventListener('change', (e) => { if (e.target.matches && e.target.matches('[data-validf]')) { e.stopPropagation(); VALF.on = e.target.checked; vRedraw(); } }, true);
+// ---- internal notes: yellow, for the team only. Never part of the answer, never shown to customers, never used by lojo ----
+const NOTE_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5V14L14 20.5H5A1.5 1.5 0 0 1 3.5 19V5.5A1.5 1.5 0 0 1 5 4z"/><path d="M20.5 14H15.5A1.5 1.5 0 0 0 14 15.5v5M8 9h8M8 13h4"/></svg>';
+const inotes = (id) => (ST.inotes || {})[id] || [];
+const inoteN = (id) => { const n = inotes(id).length; return n + ' note' + (n === 1 ? '' : 's'); };
+const inoteMark = (id) => inotes(id).length ? '<span class="inmark" data-ts="' + esc(inoteN(id) + ' for the team') + '" role="img" aria-label="' + esc(inoteN(id)) + '">' + NOTE_IC + '</span>' : '';
+const INO = { id: null, key: null, text: '', open: null };   // open: the draft whose notes are unfolded
+// the note being written: key is null for a new one, or the note's time when editing
+let inCur = null;
+function inoteSave(id, list) { ST.inotes = ST.inotes || {}; if (list.length) ST.inotes[id] = list; else delete ST.inotes[id]; save(); INO.id = null; INO.open = id; vRedraw(); }
+function inoteDecor(box, id) {
+  inCur = id ? { box, id } : null;
+  box.querySelectorAll('[data-inote-ui]').forEach(x => x.remove());
+  const body = id && box.querySelector('.kbody'); if (!body) return;
+  const L = inotes(id), me = ME_NAME(), writing = INO.id === id;
+  // a small icon on the answer, next to its label; hover reads the notes, a click unfolds them. No answer on screen: it sits in the header
+  const open = writing || INO.open === id;
+  if (L.length) {
+    const chip = '<button type="button" class="inchip" data-inote-ui data-in="go" aria-expanded="' + open + '" aria-label="' + inoteN(id) + ' for the team" data-ts="' + esc(L.map(n => n.by + ': ' + n.text).join('\n')) + '">' + NOTE_IC + '<span>' + L.length + '</span></button>';
+    const lab = body.querySelector('.kstick > .seclbl'), head = body.querySelector('.kcorner') || body.querySelector(':scope > .khead') || body.querySelector(':scope > .meta'), lbl = head && head.querySelector(':scope > .meta');
+    if (lab) lab.insertAdjacentHTML('afterend', chip); else if (lbl) lbl.insertAdjacentHTML('afterend', chip); else if (head) head.insertAdjacentHTML(head.classList.contains('kcorner') ? 'afterbegin' : 'beforeend', chip);
+  }
+  // action bar: add one
+  const row = box.querySelector('.kfoot .kacts, .kfoot .acts, .kfoot .kact');
+  if (row && row.querySelector('[data-a="approve"],[data-a="write"],[data-a="edit"],[data-a="bringback"],#kHSave,#oOwnSave')) {
+    const btn = '<button type="button" class="btn btn--sm inadd" data-inote-ui data-in="add" title="Add an internal note. Only your team sees it">' + NOTE_IC + 'Add note</button>', sp = row.querySelector(':scope > .spacer, :scope > .kfoot__n');
+    if (sp) sp.insertAdjacentHTML('beforebegin', btn); else row.insertAdjacentHTML('beforeend', btn); }
+  if (!open || (!L.length && !writing)) return;
+  const form = '<form class="incard__f"><textarea class="text" id="inoteT" rows="2" aria-label="Internal note" placeholder="Write a note for your team"></textarea><div class="incard__a"><button class="btn btn--sm incard__save" type="submit">Save note</button><button class="btn btn--ghost btn--sm" type="button" data-in="cancel">Cancel</button></div></form>';
+  const card = document.createElement('section'); card.className = 'incard'; card.dataset.inoteUi = ''; card.setAttribute('aria-label', 'Internal notes');
+  card.innerHTML = '<p class="incard__h">Only your team sees this</p>' +
+    L.map(n => writing && INO.key === n.at ? form : '<div class="incard__n"><p>' + esc(n.text) + '</p><div class="incard__m"><span>' + esc(n.by) + ' · ' + relAgo(new Date(n.at)) + (n.edited ? ' · edited' : '') + '</span>' +
+      (n.by === me ? '<button type="button" data-in="edit" data-k="' + n.at + '">Edit</button><button type="button" data-in="del" data-k="' + n.at + '">Delete</button>' : '') + '</div></div>').join('') + (writing && INO.key == null ? form : '');
+  const q = body.querySelector('.qcard'), h2 = body.querySelector(':scope > h2'); if (q) q.append(card); else if (h2) h2.after(card); else body.append(card);
+  const ta = card.querySelector('textarea'); if (!ta) return;
+  ta.value = INO.text;
+  const fit = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; }; fit();
+  ta.addEventListener('input', () => { INO.text = ta.value; fit(); });
+  ta.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); inoteCancel(); } else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); ta.form.requestSubmit(); } });
+  ta.form.addEventListener('submit', (e) => {
+    e.preventDefault(); e.stopPropagation(); const t = ta.value.trim(); if (!t) { ta.focus(); return; }
+    const ed = INO.key != null; inoteSave(id, ed ? inotes(id).map(n => n.at === INO.key ? Object.assign({}, n, { text: t, edited: 1 }) : n) : inotes(id).concat([{ text: t, by: me, at: Date.now() }]));
+    toast(ed ? 'Note updated.' : 'Note added. Only your team sees it.');
+  });
+}
+function inoteCancel() { INO.id = null; if (inCur) { inoteDecor(inCur.box, inCur.id); const b = inCur.box.querySelector('.inadd'); if (b) b.focus(); } }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-in]'); if (!b || !inCur) return;
+  e.preventDefault(); e.stopPropagation(); const { box, id } = inCur, a = b.dataset.in, k = +b.dataset.k, show = () => { const c = box.querySelector('.incard'); if (c) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+  if (a === 'go') { tsHide(); INO.open = INO.open === id ? null : id; if (INO.id === id) INO.id = null; inoteDecor(box, id); const c = box.querySelector('.inchip'); if (c) c.focus({ preventScroll: true }); show(); }
+  else if (a === 'cancel') inoteCancel();
+  else if (a === 'add' || a === 'edit') {
+    if (INO.id !== id || INO.key !== (a === 'edit' ? k : null)) { INO.id = id; INO.key = a === 'edit' ? k : null; INO.text = a === 'edit' ? inotes(id).find(n => n.at === k).text : ''; inoteDecor(box, id); }
+    const t = document.getElementById('inoteT'); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); show();
+  } else if (a === 'del') { const was = inotes(id); inoteSave(id, was.filter(n => n.at !== k)); toastUndo('Note deleted.', () => inoteSave(id, was)); }
+}, true);
 function rowLead(name) {
   if (!name) return '<span class="rav rav--who rav--none" title="Not assigned" aria-label="Not assigned"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>';
   const ini = String(name).trim().charAt(0).toUpperCase();
   return '<span class="rav rav--who ' + tone(name) + '" title="Assigned to ' + esc(name) + '" aria-label="Assigned to ' + esc(name) + '">' + ini + '</span>';
 }
 // an approved row leads with the person who approved it, initials and a small check
+const autoBadge = (n) => '<span class="badge badge--auto" title="Approved automatically: ' + esc(n) + ' is trusted">' + TRUST_IC + 'Auto</span>';
+// Filter › Approved automatically, on the Approved tab only
+const AUTOF = { on: new URLSearchParams(location.search).get('auto') === '1' };
+document.addEventListener('change', (e) => { if (e.target.matches && e.target.matches('[data-autof]')) { e.stopPropagation(); AUTOF.on = e.target.checked; starRedraw(); } }, true);
+document.addEventListener('click', (e) => { if (!e.target.closest) return; if (e.target.closest('[data-unautof]')) { e.stopPropagation(); AUTOF.on = false; starRedraw(); } else if (e.target.closest('[data-reset],[data-kfclear]')) AUTOF.on = false; }, true);
+const AUTO_CHIP = '<span class="lfchip">Approved automatically<button type="button" data-unautof aria-label="Remove Approved automatically">×</button></span>';
 function rowApprover(name) {
+  if (name === 'lojo') return '<span class="rav rav--who rav--auto" title="Approved automatically from a trusted source" aria-label="Approved automatically">' + TRUST_IC + '</span>';
   const nm = String(name || 'You').trim(), ini = nm === 'You' ? 'Y' : nm.split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase();
   return '<span class="rav rav--who rav--appr ' + tone(nm) + '" title="Approved by ' + esc(nm) + '" aria-label="Approved by ' + esc(nm) + '">' + ini +
     '<i class="rav__ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></span>';
@@ -5476,7 +5855,7 @@ function prioIc(p, cls) {
 
   // A draft "relies on a gap" when it says your documents don't cover part of the question.
   // The export has no such flag, so this reads the draft's own words.
-  const GAP_RE = /\b(no (documents?|sources?|information)\b|(the )?(documents?|sources?|records?|materials?) (do(es)? not|don.t|did not|never) (confirm|mention|specify|say|state|provide|cover|include|explain|list|define|detail)|not (specified|mentioned|stated|confirmed|provided|covered|defined|detailed) in the (provided )?(documents?|sources?)|no (specific|explicit) (information|mention|details?))/i;
+  const GAP_RE = DRAFT_GAP_RE;
 
   // drafts: status open (Review) | approved | human
   const ITEMS = [].concat(
@@ -5487,13 +5866,16 @@ function prioIc(p, cls) {
   // questions added from a gap go to the top of Review while lojo drafts them
   S.added.forEach(a => ITEMS.unshift(Object.assign({ kind: 'review', src: 0, sources: [], tag_id: null, status: 'open' }, a)));
   ITEMS.forEach(i => { i.tag_set_by = i.tag_set_by || 'lojo'; i.gap = !!(i.draft && GAP_RE.test(i.draft)); Object.assign(i, S.ov[i.id] || {}); });
+  { const F = trustBox().fill;   // approved by lojo: every source it cites is trusted. A person's own decision always wins.
+    ITEMS.forEach(i => { if (i.kind !== 'review' || i.status !== 'open' || i.gap || i.conflict || i.rejects || !i.draft || (S.ov[i.id] || {}).status) return;
+      const o = [...new Set((i.sources || []).map(x => x.origin))]; if (trustAll(o, F)) Object.assign(i, { status: 'approved', answer: i.answer || i.draft, auto: o, by: 'lojo', at: new Date(Math.max(...o.map(k => F[k]))).toISOString() }); }); }
   const BY = Object.fromEntries(ITEMS.map(i => [i.id, i]));
   // sorting: lojo's queue order (first = newest), how often customers ask it, and how many sources it has
   ITEMS.forEach((i, n) => { i.ord = i.fromGap ? -1e6 + n : n; });   // added from a gap = newest
   const ASKED = {};
   QDATA.questions.forEach(q => { const k = q.text.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase(); ASKED[k] = Math.max(ASKED[k] || 0, q.asked || 1); });
   const askedOf = (i) => i.asked || ASKED[i.q.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase()] || 1;
-  const change = (i, patch) => { Object.assign(i, patch); S.ov[i.id] = Object.assign(S.ov[i.id] || {}, patch); keep(); };
+  const change = (i, patch) => { if (i.auto && patch.status) { delete i.auto; delete i.by; } Object.assign(i, patch); S.ov[i.id] = Object.assign(S.ov[i.id] || {}, patch); keep(); };
   // a reload in the middle of a rewrite: treat it as finished rather than spinning forever
   ITEMS.forEach(i => { if (i.redrafting) change(i, { redrafting: false, rejecting: false, redrafted: true }); });
 
@@ -5689,7 +6071,7 @@ function prioIc(p, cls) {
   const SRC_KINDS = [['website', 'Website'], ['upload', 'Uploaded'], ['notion', 'Notion']];
   const srcOk = (i) => !ksrc.size || (i.sources || []).some(x => ksrc.has(x.origin));
   const qSrcOk = (q) => !ksrc.size || q.sources.some(x => ksrc.has(({ Uploaded: 'upload', Website: 'website', Notion: 'notion' })[x.origin] || String(x.origin).toLowerCase()));
-  const pass = (i) => (!kq || words(i).includes(kq)) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i) && dateOk(i) && starOk(i.id);
+  const pass = (i) => (!kq || words(i).includes(kq)) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i) && dateOk(i) && starOk(i.id) && valOk(i.id) && (!AUTOF.on || ktab !== 'approved' || !!i.auto);
   window.__starD = () => { draw(); drawFilter(); };
   const SORTS = [['prio', 'Priority'], ['new', 'Newest first'], ['old', 'Oldest first'], ['asked', 'Most asked'], ['most', 'Most sources'], ['fewest', 'Fewest sources'], ['approved', 'Recently approved']];
   const sortsFor = (tab) => SORTS.filter(([k]) => tab === 'approved' ? k !== 'new' && k !== 'old' && k !== 'prio' : tab === 'human' ? ['prio', 'new', 'old', 'asked'].includes(k) : k !== 'approved');
@@ -5724,7 +6106,7 @@ function prioIc(p, cls) {
     '<div class="meter kmeter" id="kMeter" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" title="Progress by priority"><em class="kmeter__lv" id="kMLv" hidden></em><b id="kCount"></b><span>reviewed</span><div class="bar"><i id="kBar"></i></div></div>' +
     '<div class="kmm" id="kMM" role="menu" aria-label="Progress by priority" hidden></div></div>' +
     '<div class="rv"><section class="card list" aria-label="Inbox">' +
-    '<div class="lhead"><h2 id="kInboxT">Inbox</h2><div class="kaddpop" id="kAddFPop" role="dialog" aria-label="Add a question" hidden><form id="kAddF"><p class="kaddpop__h">Add a question</p><p class="kaddpop__n">lojo drafts it from your documents, with sources. It goes to a person only if nothing answers it.</p><textarea class="text" id="kAddT" aria-label="Question" placeholder="For example: Do you install curtains on weekends?"></textarea><div class="kaddpop__a"><button class="btn btn--primary btn--sm" type="submit">Add question <kbd>⌘↵</kbd></button><button class="btn btn--ghost btn--sm" type="button" data-addx>Cancel</button></div></form></div><button class="lhead__add lhead__add--label" id="kAddQ" type="button" data-tip="Add a question" data-key="N" aria-label="Add a question" aria-keyshortcuts="N" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add question</span></button></div>' +
+    '<div class="lhead"><h2 id="kInboxT">Inbox</h2><div class="kaddpop" id="kAddFPop" role="dialog" aria-label="Add a question" hidden><form id="kAddF"><p class="kaddpop__h">Add a question</p><p class="kaddpop__n">lojo drafts it from your documents, with sources. It goes to a person only if nothing answers it.</p><textarea class="text" id="kAddT" aria-label="Question" placeholder="Type or say it. For example: Do you install curtains on weekends?"></textarea><div class="kaddpop__a"><button class="btn btn--primary btn--sm" type="submit">Add question <kbd>⌘↵</kbd></button><button class="btn btn--ghost btn--sm" type="button" data-addx>Cancel</button><span class="kaddpop__mic" data-mic-slot="kAddT"></span></div></form></div><button class="lhead__add lhead__add--label" id="kAddQ" type="button" data-tip="Add a question" data-key="N" aria-label="Add a question" aria-keyshortcuts="N" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add question</span></button></div>' +
     '<div class="lfind"><div class="lfrow">' +
     '<label class="lfsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="text" id="kq" type="search" placeholder="Search drafts  ( / )" aria-label="Search" autocomplete="off"></label>' +
     '<div class="kpill" role="toolbar" aria-label="Sort and filter">' +
@@ -5790,22 +6172,22 @@ function prioIc(p, cls) {
         html = back('Sources') + box('data-srcall', 'All sources', sn(null), !ksrc.size) + SRC_KINDS.map(([k, l]) => box('data-srcf="' + k + '"', l, sn(k), ksrc.has(k))).join('');
       } else {
         fview = 'main';
-        html = (qMode() ? '' : box('data-starf', 'Starred', inTab.filter(i => isStar(i.id)).length, STARF.on).replace('<span>Starred', '<span class="lfstar">' + STAR_IC + 'Starred')) + (open ? next('questions', 'Questions', kf.has('question') ? QF.find(x => x[0] === qf)[1] : fmt(qBase.length)) : '') +
+        html = (ktab === 'approved' && !qMode() ? box('data-autof', 'Approved automatically', inTab.filter(i => i.auto).length, AUTOF.on).replace('<span>Approved', '<span class="lfstar lfstar--me">' + TRUST_IC + 'Approved') : '') + (qMode() || ktab === 'approved' ? '' : box('data-asnf="me"', 'Assigned to me', inTab.filter(i => reviewerOf(i) === ME_NAME()).length, kasn.has('me')).replace('<span>Assigned', '<span class="lfstar lfstar--me">' + ME_IC + 'Assigned')) + (qMode() ? '' : box('data-starf', 'Starred', inTab.filter(i => isStar(i.id)).length, STARF.on).replace('<span>Starred', '<span class="lfstar">' + STAR_IC + 'Starred')) + (qMode() ? '' : box('data-validf', 'Ending soon or ended', inTab.filter(i => valAtt(i.id)).length, VALF.on).replace('<span>Ending', '<span class="lfstar lfstar--val">' + VAL_IC + 'Ending')) + (open ? next('questions', 'Questions', kf.has('question') ? QF.find(x => x[0] === qf)[1] : fmt(qBase.length)) : '') +
           (S.tags.length ? next('tags', 'Tags', ktags.size === 1 ? ([...ktags][0] === 'none' ? 'No tag' : tagOf([...ktags][0]).name) : sel(ktags.size)) : '') +
           next('date', 'Date', dateLbl(kdate, kdFrom, kdTo)) +
           next('sources', 'Sources', ksrc.size === 1 ? SRC_KINDS.find(x => x[0] === [...ksrc][0])[1] : sel(ksrc.size)) +
-          (ktab !== 'approved' && !qMode() ? next('asn', 'Assignee', kasn.size === 1 ? ({ me: 'Mine', none: 'Unassigned' })[[...kasn][0]] || [...kasn][0] : sel(kasn.size)) + next('prio', 'Priority', kprio.size === 1 ? PRIO_NAMES[[...kprio][0]] : sel(kprio.size)) : '');
+          (ktab !== 'approved' && !qMode() ? next('asn', 'Assignee', kasn.size === 1 ? ({ me: 'Assigned to me', none: 'Unassigned' })[[...kasn][0]] || [...kasn][0] : sel(kasn.size)) + next('prio', 'Priority', kprio.size === 1 ? PRIO_NAMES[[...kprio][0]] : sel(kprio.size)) : '');
       }
     }
     const tabKinds = gapTab ? [...kf].filter(k => ['gaps', 'gap', 'conflict'].includes(k)) : [];
-    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size + (kdate !== 'any' ? 1 : 0) + (STARF.on ? 1 : 0));
+    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size + (kdate !== 'any' ? 1 : 0) + (AUTOF.on && ktab === 'approved' ? 1 : 0) + (STARF.on ? 1 : 0) + (VALF.on ? 1 : 0));
     $('kfMenu').innerHTML = (html || '<p class="lfitem" style="cursor:default;color:var(--muted)">Nothing to filter here.</p>') +
       (active && fview === 'main' ? '<button type="button" class="lfclear" data-kfclear>Clear all</button>' : '');
     $('kfActive').hidden = !active;
-    $('kfActive').innerHTML = (STARF.on && !isN ? '<span class="lfchip">Starred<button type="button" data-unstarf aria-label="Remove Starred">×</button></span>' : '') + [...kf].filter(k => !tabKinds.includes(k)).map(k => '<span class="lfchip">' + esc(label(k)) + '<button type="button" data-unkind="' + k + '" aria-label="Remove ' + esc(label(k)) + '">×</button></span>').join('') +
+    $('kfActive').innerHTML = (AUTOF.on && !isN && ktab === 'approved' ? AUTO_CHIP : '') + (STARF.on && !isN ? '<span class="lfchip">Starred<button type="button" data-unstarf aria-label="Remove Starred">×</button></span>' : '') + (VALF.on && !isN ? '<span class="lfchip">Ending soon or ended<button type="button" data-unvalidf aria-label="Remove Ending soon or ended">×</button></span>' : '') + [...kf].filter(k => !tabKinds.includes(k)).map(k => '<span class="lfchip">' + esc(label(k)) + '<button type="button" data-unkind="' + k + '" aria-label="Remove ' + esc(label(k)) + '">×</button></span>').join('') +
       (isN ? '' : [...ktags].map(id => { const n = id === 'none' ? 'No tag' : tagOf(id).name; return '<span class="lfchip">' + esc(n) + '<button type="button" data-untag="' + id + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
         [...ksrc].map(k => { const n = SRC_KINDS.find(x => x[0] === k)[1]; return '<span class="lfchip">' + n + '<button type="button" data-unsrcf="' + k + '" aria-label="Remove ' + n + '">×</button></span>'; }).join('') +
-        [...kasn].map(k => { const n = ({ me: 'Mine', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
+        [...kasn].map(k => { const n = ({ me: 'Assigned to me', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
         [...kprio].sort((a, b) => b - a).map(lv => '<span class="lfchip">' + PRIO_NAMES[lv] + '<button type="button" data-unpriof="' + lv + '" aria-label="Remove ' + PRIO_NAMES[lv] + '">×</button></span>').join('') +
         (kdate !== 'any' ? '<span class="lfchip">' + esc(dateLbl(kdate, kdFrom, kdTo)) + '<button type="button" data-undatef aria-label="Remove date filter">×</button></span>' : '')) +
       (active > 1 ? '<button type="button" class="lfreset" data-kfclear>Reset</button>' : '');
@@ -5820,7 +6202,7 @@ function prioIc(p, cls) {
   // mentions of a gap: a quote mark with the count
   const mentBadge = (n) => '<span class="badge badge--ico badge--asked" tabindex="0" aria-label="' + n + (n === 1 ? ' mention' : ' mentions') + '" data-btip="Mentioned in ' + n + (n === 1 ? ' draft' : ' drafts') + '"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.25 5.75C5.9 6.6 4.5 8.4 4.5 11v2.25c0 .7.55 1.25 1.25 1.25h1.5c.7 0 1.25-.55 1.25-1.25v-1.5c0-.7-.55-1.25-1.25-1.25H4.6"/><path d="M15.25 5.75c-2.35.85-3.75 2.65-3.75 5.25v2.25c0 .7.55 1.25 1.25 1.25h1.5c.7 0 1.25-.55 1.25-1.25v-1.5c0-.7-.55-1.25-1.25-1.25H11.6"/></svg>' + n + '</span>';
   // badges on a draft row, like Oslo
-  function badges(i, noTag) {
+  function badges(i, noTag, inRow) {
     const ts = noTag ? [] : tagsOf(i).map(tagOf); let b = '';
     if (i.status === 'out') b += '<span class="badge badge--out"' + (i.outNote ? ' title="' + esc(i.outNote) + '"' : '') + '>Left out</span>';
     if (i.gap) b += '<span class="badge badge--gap" title="The draft says your documents don’t cover part of this question">Gap</span>';
@@ -5828,6 +6210,7 @@ function prioIc(p, cls) {
     if (i.fromGap) b += '<span class="badge badge--fromgap" title="Added as a question from a gap">From gap</span>';
     if (i.fromYou) b += '<span class="badge badge--fromgap" title="A question you added">From you</span>';
     if (i.status === 'human') b += (i.rejects > 2 ? '<span class="badge badge--amber">Rejected 3 times</span>' : NOSRC_BADGE) + (i.asked > 1 ? askedBadge(i.asked) : '');
+    if (i.auto && !inRow) b += autoBadge(trustNames(i.auto));
     if (i.edited) b += '<span class="badge badge--muted">Edited</span>';
     if (i.sop) b += '<span class="badge badge--sop" title="Linked to ' + esc(i.sop) + '">SOP</span>';
     if (false) b += '<span class="badge badge--asg" title="Asked ' + esc(i.assigned) + ' to review it"><i aria-hidden="true">' + ((n) => String(n).split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase())(i.assigned) + '</i>' + esc(i.assigned.split(' ')[0]) + '</span>';
@@ -5906,16 +6289,17 @@ function prioIc(p, cls) {
       if (k < 2 && (k < i.whys.length - 1 || i.redrafted)) E.push({ k: 'rewrite', t: new Date(+t + 2 * 6e4 + 14e3), what: 'Rewritten', who: 'Draft writer', note: 'redraft ' + (k + 1) + ' of 2' }); });
     if ((i.whys || []).length > 2 && i.status === 'human') E.push({ k: 'human', t: new Date(+new Date(i.whyAt[2] || made) + 1e3), what: 'Left for a human answer', who: 'lojo', note: 'Rejected three times' });
     if (i.status === 'out') E.push({ k: 'out', t: new Date(i.outAt || Date.now()), what: 'Left out', who: 'You', note: i.outNote || '' });
-    if (i.status === 'approved' && at && !isNaN(at)) E.push({ k: i.edited ? 'edit' : 'approve', t: at, what: i.edited ? 'Edited and approved' : 'Approved', who: i.kind === 'approved' ? 'Sadaf Farman' : 'You' });
+    if (i.auto) E.push({ k: 'approve', t: at, what: 'Approved automatically', who: 'lojo', note: trustNames(i.auto) + (i.auto.length > 1 ? ' are trusted sources' : ' is a trusted source') });
+    else if (i.status === 'approved' && at && !isNaN(at)) E.push({ k: i.edited ? 'edit' : 'approve', t: at, what: i.edited ? 'Edited and approved' : 'Approved', who: i.kind === 'approved' ? 'Sadaf Farman' : 'You' });
     return E.sort((a, b) => a.t - b.t);
   }
   function rowHtml(i) {
-    const side = i.status !== 'human', und = i.status === 'open' || i.status === 'human';
+    const side = i.status !== 'human' || foundSrc(i).length > 0 || inotes(i.id).length > 0, und = i.status === 'open' || i.status === 'human';
     if (!und) starUnset(i.id);
-    const [bm, bt] = splitTag(badges(i));
+    const [bm, bt] = splitTag(badges(i, false, true));
     return '<li class="item has-av' + (side ? ' has-side' : '') + sel(i.id) + (i.status === 'out' ? ' is-leftout' : '') + '" data-id="' + i.id + '" tabindex="0">' + (i.status === 'approved' ? rowApprover(approverOf(i)) : rowLead(reviewerOf(i))) +
       '<b>' + (i.fresh && !i.redrafting ? '<i class="kfresh" title="New draft, not opened yet" aria-label="New draft"></i>' : '') + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + bm + '</span>' + rowSub(evsOf(i), '') +
-      (side ? '<span class="rside">' + (und ? starBtn(i.id) : '') + (((i.fromGap || i.fromYou) && !i.draft) || i.redrafting ? '<span class="spin" style="width:16px;height:16px"' + (i.redrafting ? ' title="lojo is rewriting it" aria-label="Rewriting"' : '') + '></span>' : i.src ? kSrc(docN(i), 'the documents this draft is based on', i.id) : '') + bt + '</span>' : '') + '</li>';
+      (side ? '<span class="rside">' + inoteMark(i.id) + validMark(i.id) + (und ? starBtn(i.id) : '') + (((i.fromGap || i.fromYou) && !i.draft) || i.redrafting ? '<span class="spin" style="width:16px;height:16px"' + (i.redrafting ? ' title="lojo is rewriting it" aria-label="Rewriting"' : '') + '></span>' : i.src ? kSrc(docN(i), 'the documents this draft is based on', i.id) : i.status === 'human' && foundSrc(i).length ? kSrc(new Set(foundSrc(i).map(x => x.name)).size, 'where the question was found', i.id) : '') + bt + '</span>' : '') + '</li>';
   }
   const QST = { 'Draft in review': 'rev', 'Drafting': 'drafting', 'Nothing answers it yet': 'none', 'Failed': 'failed', 'retrying': 'drafting', 'Answered': 'done', 'Left out': 'out' };
   const qStateLabel = (q) => q.state === 'retrying' ? 'Drafting again' : q.state;
@@ -5924,6 +6308,16 @@ function prioIc(p, cls) {
     return '<li class="item has-av' + sel(q.id) + (q.state === 'Left out' ? ' is-leftout' : '') + '" data-id="' + q.id + '" tabindex="0">' + rowAv('question') + '<b>' + esc(q.text) + '</b>' +
       '<span class="meta">' + (q.origin === 'you' ? '<span class="badge badge--fromgap">From you</span>' : '') + (q.asked > 1 ? '<span class="badge badge--muted">Asked ' + q.asked + ' times</span>' : '') +
       (t ? '<span class="badge badge--tag">' + esc(t.name) + '</span>' : '') + '<span class="kqst kqst--' + (QST[q.state] || 'drafting') + '">' + esc(qStateLabel(q)) + '</span></span></li>';
+  }
+  let FQ = null;
+  const foundSrc = (i) => { if (i.sources && i.sources.length) return i.sources.map(s => ({ origin: ORIGIN[s.origin] || s.origin, name: s.title }));
+    if (!FQ) { FQ = {}; QS.forEach(q => { FQ[keyQ(q.text)] = FQ[keyQ(q.text)] || q; }); } return (FQ[keyQ(i.q)] || {}).sources || []; };
+  const foundList = (i) => foundSrc(i).filter((x, n, a) => a.findIndex(y => y.name === x.name) === n);
+  // an unanswered question opens ready to answer; what was typed stays with its question
+  const hText = {};
+  function foundHtml(i) {
+    const L = foundList(i); if (!L.length) return '';
+    return '<p class="seclbl" id="kSrcSec">Found in</p><div class="fnd">' + L.map((x, n) => '<button type="button" class="fnd__c" data-fsrc="' + (n + 1) + '" title="Read what it says">' + esc(x.origin) + ' · ' + esc(x.name) + '</button>').join('') + '</div>';
   }
   function qDetail(q) {
     const t = tagOf(SEED_IDS[q.tag]);
@@ -6190,7 +6584,7 @@ function prioIc(p, cls) {
 
   // the "Sources" link at the bottom of the panel (Drapewell and Oslo)
   window.srcLink = function (n, docs, attr, missing) {
-    return '<button type="button" class="ksrclink" id="kSrcSec" ' + attr + '><svg class="ksrclink__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg>' +
+    return '<button type="button" class="ksrclink" id="kSrcSec" ' + attr + '><svg class="srcic ksrclink__ic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
       '<span class="ksrclink__t"><b>' + n + ' source' + (n === 1 ? '' : 's') + '</b> from ' + docs + ' document' + (docs === 1 ? '' : 's') + (missing ? '<small>' + missing + ' cited source missing</small>' : '') + '</span>' +
       '<span class="ksrclink__go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>';
   };
@@ -6355,7 +6749,7 @@ function prioIc(p, cls) {
   const editFoot = (label, withSave) => '<div class="kact kacts"><button class="btn btn--primary btn--sm" type="submit" form="kWrite">' + label + ' <kbd>⌘↵</kbd></button>' +
     (withSave ? '<button class="btn btn--secondary btn--sm" type="button" data-a="savedraft" title="Save and keep it in Review (⌘S)">Save <kbd>⌘S</kbd></button>' : '') +
     '<button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel <kbd>Esc</kbd></button></div>';
-  const isEditing = () => mode === 'write';
+  const isEditing = () => mode === 'write' || (!mode && !!BY[ksel] && BY[ksel].status === 'human' && ktab === 'human');
   // ---- attachments, standards and languages on an answer ----
   S.stds = S.stds || [];
   S.langs = S.langs || ['fr', 'de'];
@@ -6434,12 +6828,7 @@ function prioIc(p, cls) {
     if (!ta.value.trim()) { toast('Write the answer first, then apply a standard'); ta.focus(); return; }
     eStd = name; attRedraw();
     const note = box.querySelector('.khw__note'); if (note) note.hidden = true;
-    ta.classList.add('is-busy'); box.classList.add('is-busy'); const t0 = Date.now();
-    const ai = await lojoAI({ action: 'refine', kind: 'standard', instruction: 'Rewrite this answer so it follows the team standard "' + name + '": its tone, structure and wording rules. Keep every fact.', text: ta.value });
-    const next = ai && ai.text ? ai.text : refineText('formal', ta.value);
-    await new Promise(r => setTimeout(r, Math.max(0, 900 - (Date.now() - t0))));
-    ta.classList.remove('is-busy'); box.classList.remove('is-busy'); box._own = true; lojoPut(ta, next); ta.dispatchEvent(new Event('input', { bubbles: true })); box._own = false; hwStep(box, 1);
-    if (note) { note.hidden = false; note.textContent = 'Rewritten to follow “' + name + '”. ' + (/Mac/.test(navigator.platform) ? '⌘Z' : 'Ctrl+Z') + ' undoes it.'; }
+    jobStart(ta, 'standard', 'Rewrite this answer so it follows the team standard "' + name + '": its tone, structure and wording rules. Keep every fact.');
   }
   window.kAttHw = (box, k) => {
     const m = box.querySelector('.khw__attm'), btn = box.querySelector('.khw__add');
@@ -6593,11 +6982,12 @@ function prioIc(p, cls) {
         (i.draft ? shownAnswer(i, 'Draft answer', i.draft) : '') +
         foot('<div class="kact"><button class="btn btn--primary btn--sm" data-a="bringback" type="button">Bring back to review</button></div>');
     } else if (i.status === 'human') {
-      h += '<div class="kpend">' + (i.rejects ? '<b>Rejected three times.</b> Write the answer yourself, or leave it out.' : '<b>Nothing answers it yet:</b> nothing in your documents answers this. Write the answer yourself, or leave it out.') + (i.asked > 1 ? ' Asked ' + i.asked + ' times.' : '') +
-        (i.assignedAt ? ' Assigned to ' + esc(i.assigned) + ' · ' + whenTxt(i.assignedAt) + '.' : '') + '<span class="kpend__n">Your answer is approved as soon as you save it.</span></div>' +
-        (isEditing() ? '<p class="seclbl">Your answer</p>' + editor(i, '', 'Write the answer customers will get') : '') +
+      h += '<div class="kpend kpend--no">' + (i.rejects ? 'Rejected three times. Write the answer yourself, or leave it out.' : 'Nothing answers it yet: nothing in your documents answers this. Write the answer yourself, or leave it out.') + (i.asked > 1 ? ' Asked ' + i.asked + ' times.' : '') +
+        (i.assignedAt ? ' Assigned to ' + esc(i.assigned) + ' · ' + whenTxt(i.assignedAt) + '.' : '') + '</div>' +
+        foundHtml(i) +
+        (isEditing() ? '<p class="seclbl">Your answer</p>' + editor(i, '', 'Write the answer as you would give it. Markdown works.') : '') +
         histHtml(i) +
-        foot(isEditing() ? editFoot('Save &amp; approve') : mode === 'leave' ? leaveForm() : '<div class="kact"><button class="btn btn--primary btn--sm" data-a="write" type="button">Write the answer <kbd>E</kbd></button><button class="ktextbtn" data-a="leave" type="button">Leave out</button></div>');
+        foot(mode === 'leave' ? leaveForm() : '<div class="kact kacts"><button class="btn btn--primary btn--sm" type="submit" form="kWrite" id="kHSave"' + ((hText[i.id] || '').trim() ? '' : ' disabled') + '>Save &amp; approve <kbd>⌘↵</kbd></button><button class="ktextbtn" data-a="leave" type="button">Leave out</button><span class="kfoot__n">Your answer is approved as soon as you save it.</span></div>');
     } else if (!i.draft) {
       h += '<p class="seclbl">Draft answer</p>' +
         (isEditing() ? editor(i, '', 'Write the answer customers will get') : '<div class="kpend"><span class="spin"></span> lojo is drafting it from your documents. It goes to a person only if nothing answers it.</div>') +
@@ -6617,6 +7007,7 @@ function prioIc(p, cls) {
     }
     setDetail(h);
     fitPanel();
+    if (i.status === 'human' && $('kAns')) $('kAns').value = hText[i.id] || '';
     if (isEditing()) fitEditor();
   }
   document.addEventListener('scroll', (e) => { const b = e.target; if (b && b.classList && b.classList.contains('kbody')) { b.classList.toggle('is-scrolled', b.scrollTop > 4); const q = b.querySelector(':scope > h2'); if (q) b.style.setProperty('--qh', q.offsetHeight + 'px'); } }, true);
@@ -6634,6 +7025,7 @@ function prioIc(p, cls) {
       '<svg class="kfs__out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button>';
     $('kDetail').innerHTML = '<div class="kbody">' + (at < 0 ? html : html.slice(0, at)) + '</div>' + (at < 0 ? '' : html.slice(at));
     rvCard($('kDetail'));
+    { const i = BY[ksel]; validDecor($('kDetail'), i && i.status === ktab && !i.redrafting && ktab !== 'needs' && !QBY[ksel] ? { id: i.id, status: i.status, text: i.status === 'approved' ? i.answer : i.draft } : null); inoteDecor($('kDetail'), i && i.status === ktab && !QBY[ksel] ? i.id : null); }
     fitActs();
   }
   // the action row stays on one line: buttons that don't fit move, last first, into a ⋯ menu (Approve always stays)
@@ -6690,7 +7082,7 @@ function prioIc(p, cls) {
   pop.className = 'ksrcpop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Sources'); pop.hidden = true;
   document.body.appendChild(pop);
   let popFor = null, popT = 0;
-  const srcList = (id) => { const i = BY[id]; if (i) return (i.sources || []).map(s => [ORIGIN[s.origin] || s.origin, s.title]); const x = NBY[id]; return x ? x.sources.map(s => [s.origin, s.name]) : []; };
+  const srcList = (id) => { const i = BY[id]; if (i) return foundSrc(i).map(s => [s.origin, s.name]); const x = NBY[id]; return x ? x.sources.map(s => [s.origin, s.name]) : []; };
   const POP_IC = {
     notion: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 16.5v-9l6 9v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     website: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
@@ -6757,7 +7149,27 @@ function prioIc(p, cls) {
       (x.c ? '<b>' + esc(x.c.title) + (x.c.heading ? ' · ' + esc(x.c.heading) : '') + '</b><q>' + inl(x.c.quote) + '</q>' : '<span> Says nothing about it.</span>') + '</div>').join('') +
       '<p class="kqnote">The closest passage from each source this draft didn’t quote. If one says something else, edit the answer or reject it with a reason.</p></div>'; };
   // all of the item's sources, grouped by document; a chip opens its details
+  function foundSays(i, x) {
+    const qw = owords(i.q), near = (L, t) => L.map(y => { let k = 0; owords(t(y)).forEach(w => { if (qw.has(w)) k++; }); return { y, k }; }).sort((a, c) => c.k - a.k).map(o => o.y);
+    if (/customer-questions/.test(x.name)) {   // a file of questions customers asked: the question is the content
+      const o = near(QS.filter(q => keyQ(q.text) !== keyQ(i.q) && (q.sources || []).some(s => s.name === x.name)), q => q.text).slice(0, 5);
+      return '<p class="seclbl">The question in this file</p><blockquote class="kdrw__q">“' + esc(i.q) + '”</blockquote><p class="kqnote">This file lists questions customers asked. It doesn’t hold the answers.</p>' +
+        (o.length ? '<p class="seclbl">Other questions in this file</p><ul class="fnd__l">' + o.map(q => '<li>' + esc(q.text) + '</li>').join('') + '</ul>' : ''); }
+    const seen = new Set(), P = []; ITEMS.forEach(it => (it.sources || []).forEach(s => { if (s.title === x.name && s.quote && !seen.has(s.quote)) { seen.add(s.quote); P.push(s); } }));
+    return P.length ? '<p class="seclbl">What it says</p><p class="kqnote">The passages closest to the question. None of them answers it.</p>' + near(P, s => s.quote + ' ' + (s.heading || '')).slice(0, 4).map(s => '<div class="fnd__p">' + (s.heading ? '<p class="kdrw__sec">Section · ' + esc(s.heading) + '</p>' : '') + '<blockquote class="kdrw__q">“' + inl(s.quote) + '”</blockquote></div>').join('')
+      : '<p class="kqnote">The text of this document isn’t in this prototype.</p>';
+  }
+  function openFound(n, from) {
+    const i = BY[ksel], L = i ? foundList(i) : [], x = L[n - 1]; if (!x) return;
+    drwAt = n; if (from) drwFrom = from;
+    const nb = (a, t, off, d) => '<button type="button" class="kdrw__nb" data-drw="' + a + '" aria-label="' + t + ' source"' + (off ? ' disabled' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>';
+    drw.querySelector('.kdrw__p').innerHTML = '<header class="kdrw__h"><b id="kdrwT">Found in</b><span class="spacer"></span>' + (L.length > 1 ? '<span class="kdrw__c">' + n + ' of ' + L.length + '</span>' + nb('prev', 'Previous', n < 2, 'm15 6-6 6 6 6') + nb('next', 'Next', n >= L.length, 'm9 6 6 6-6 6') : '') +
+      '<button type="button" class="kdrw__nb" data-drw="close" aria-label="Close">×</button></header>' +
+      '<div class="kdrw__for"><span>For the question</span><b>' + esc(i.q) + '</b></div><div class="kdrw__b"><span class="ksrc__o">' + esc(x.origin) + '</span><h3>' + esc(x.name) + '</h3>' + foundSays(i, x) + '</div>';
+    drw.hidden = false; document.body.classList.add('kdrw-on'); drw.querySelector('[data-drw="close"].kdrw__nb').focus();
+  }
   function openSources(from) {
+    if (BY[ksel] && BY[ksel].status === 'human') { openFound(1, from); return; }
     const i = BY[ksel]; if (!i || !i.sources || !i.sources.length) return;
     drwAt = null; if (from) drwFrom = from;
     const N = i.sources.length, docs = new Set(i.sources.map(s => s.title + '|' + s.origin)).size;
@@ -6765,13 +7177,14 @@ function prioIc(p, cls) {
     drw.querySelector('.kdrw__p').innerHTML =
       '<header class="kdrw__h"><b id="kdrwT">Sources</b><span class="kdrw__c">' + docsFrom(docs, [...new Set(i.sources.map(s => ORIGIN[s.origin] || s.origin))]) + (N > docs ? ' · ' + N + ' passages' : '') + '</span><span class="spacer"></span>' +
       '<button type="button" class="kdrw__nb" data-drw="close" aria-label="Close">×</button></header>' +
-      '<div class="kdrw__b"><p class="seclbl">For the question</p><p class="kdrw__qq" style="margin-bottom:18px">' + esc(i.q) + '</p>' +
+      '<div class="kdrw__for"><span>For the question</span><b>' + esc(i.q) + '</b></div><div class="kdrw__b">' +
       (miss.length ? '<p class="kmiss">The answer also cites source' + (miss.length > 1 ? 's ' + miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : ' ' + miss[0]) + ', which lojo didn’t include.</p>' : '') +
       srcPlain(srcRows(i)) + (i.status === 'open' ? otherHtml(i) : '') + '</div>';
     drw.hidden = false; document.body.classList.add('kdrw-on');
     drw.querySelector('.kdrw__nb[data-drw="close"]').focus();
   }
   function openSource(n, from) {
+    if (BY[ksel] && BY[ksel].status === 'human') { openFound(n, from); return; }
     const i = BY[ksel]; if (!i || !i.sources || !i.sources[n - 1]) return;
     drwAt = n; if (from) drwFrom = from;
     const s = i.sources[n - 1], N = i.sources.length, cited = (i.status === 'approved' ? i.answer : i.draft) || '';
@@ -6781,11 +7194,11 @@ function prioIc(p, cls) {
       '<button type="button" class="kdrw__nb" data-drw="prev" aria-label="Previous source"' + (n < 2 ? ' disabled' : '') + '>' + ARR(-1) + '</button>' +
       '<button type="button" class="kdrw__nb" data-drw="next" aria-label="Next source"' + (n >= N ? ' disabled' : '') + '>' + ARR(1) + '</button>' +
       '<button type="button" class="kdrw__nb" data-drw="close" aria-label="Close">×</button></header>' +
-      '<div class="kdrw__b"><span class="ksrc__o ksrc__o--' + esc(s.origin) + '">' + esc(ORIGIN[s.origin] || s.origin) + '</span>' +
+      '<div class="kdrw__for"><span>For the question</span><b>' + esc(i.q) + '</b></div><div class="kdrw__b"><span class="ksrc__o ksrc__o--' + esc(s.origin) + '">' + esc(ORIGIN[s.origin] || s.origin) + '</span>' +
       '<h3>' + esc(s.title) + '</h3>' + (s.heading ? '<p class="kdrw__sec">Section · ' + esc(s.heading) + '</p>' : '') +
       '<p class="seclbl">Quoted in this answer</p><blockquote class="kdrw__q">“' + inl(s.quote) + '”</blockquote>' +
       (new RegExp('\\[[^\\]]*\\b' + n + '\\b[^\\]]*\\]').test(cited) ? '' : '<p class="kqnote">The answer lists this source without pointing to a sentence.</p>') +
-      '<p class="seclbl">For the question</p><p class="kdrw__qq">' + esc(i.q) + '</p></div>';
+      '</div>';
     drw.hidden = false; document.body.classList.add('kdrw-on');
     drw.querySelector('.kdrw__back').focus();
   }
@@ -6797,10 +7210,11 @@ function prioIc(p, cls) {
     else if (a === 'prev') openSource(drwAt - 1); else if (a === 'next') openSource(drwAt + 1); });
   document.addEventListener('keydown', (e) => { if (drw.hidden) return;
     // Esc: details → list → closed
-    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); if (drwAt) drw.querySelector('[data-drw="list"]').click(); else closeSource(); }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); const lb = drw.querySelector('[data-drw="list"]'); if (drwAt && lb) lb.click(); else closeSource(); }
     else if (!drwAt) return;
     else if (e.key === 'ArrowLeft' && drwAt > 1) openSource(drwAt - 1);
-    else if (e.key === 'ArrowRight' && BY[ksel] && drwAt < BY[ksel].sources.length) openSource(drwAt + 1); }, true);
+    else if (e.key === 'ArrowRight' && BY[ksel] && drwAt < (BY[ksel].status === 'human' ? foundList(BY[ksel]) : BY[ksel].sources).length) openSource(drwAt + 1); }, true);
+  window.__kGo = (id) => { if (BY[id]) goReview(BY[id]); };
   function goReview(item) { ktab = item.status; ksel = item.id; ktags.clear(); syncTag(); kq = ''; $('kq').value = ''; kf.clear(); shown = PAGE; mode = null; draw(); }
   function gapAction(a) {
     const x = NBY[ksel]; if (!x) return;
@@ -6859,6 +7273,7 @@ function prioIc(p, cls) {
     if (e.target.closest('#kfMenu')) return;
     const sb = e.target.closest('.ksrcb'); if (sb) { goSources(sb.dataset.srcof); return; }
     const so2 = e.target.closest('[data-src]'); if (so2) { openSource(+so2.dataset.src, so2); return; }
+    const fs = e.target.closest('[data-fsrc]'); if (fs) { openFound(+fs.dataset.fsrc, fs); return; }
     const sl = e.target.closest('[data-srcs]'); if (sl) { openSources(sl); return; }
     if (e.target.closest('#kAddQ')) { addPop($('kAddFPop').hidden); return; }
     if (e.target.closest('#kAddFPop [data-addx]')) { addPop(false); $('kAddQ').focus(); return; }
@@ -6914,6 +7329,7 @@ function prioIc(p, cls) {
     if (name === 'tredit') { mode = 'writetr'; detail(); return; }
     if (name === 'tren') { klang = 'en'; try { localStorage.setItem('lojo.readLang', 'en'); } catch (err) {} detail(); return; }
     if (name === 'trok') { const t = (i.tr || {})[klang]; if (!t) return; change(i, { tr: Object.assign({}, i.tr, { [klang]: Object.assign({}, t, { ok: true }) }) }); detail(); toast('Marked as checked'); return; }
+    if (name === 'write' && i.status === 'human') { mode = null; if (!$('kAns')) detail(); $('kAns').focus(); return; }
     if (name === 'write') eAtt = null;
     if (name === 'approve') { const nx = nextAfter(i); change(i, { status: 'approved', answer: i.answer || i.draft, at: new Date().toISOString() }); ksel = nx; mode = null; draw(); toast('Approved'); celebrate(); }
     else if (name === 'undo') { change(i, { status: i.kind === 'human' ? 'human' : 'open', answer: i.kind === 'approved' ? i.answer : undefined, at: undefined }); ksel = null; mode = null; draw(); toast('Moved back'); }
@@ -7057,8 +7473,8 @@ function prioIc(p, cls) {
     else if (e.key === 'Escape') { e.preventDefault(); m.hidden = true; $('ksBtn').setAttribute('aria-expanded', 'false'); $('ksBtn').focus(); }
   });
   // + in the Inbox header: a popover to add a question
-  function addPop(open) { const p = $('kAddFPop'); p.hidden = !open; $('kAddQ').setAttribute('aria-expanded', open); if (open) { $('kAddT').value = ''; $('kAddT').focus(); } }
-  document.addEventListener('click', (e) => { const p = $('kAddFPop'); if (!p || p.hidden) return;
+  function addPop(open) { const p = $('kAddFPop'); if (!open) window.vrecDrop('kAddT'); p.hidden = !open; $('kAddQ').setAttribute('aria-expanded', open); if (open) { $('kAddT').value = ''; $('kAddT').focus(); } }
+  document.addEventListener('click', (e) => { const p = $('kAddFPop'); if (!p || p.hidden || window.vrecFor('kAddT') || e.target.closest('.toast')) return;
     if (!e.composedPath().some(n => n === p || n.id === 'kAddQ' || (n.dataset && n.dataset.q === 'addq'))) addPop(false); });
   root.addEventListener('keydown', (e) => { if (e.target.id !== 'kAddT') return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); addPop(false); $('kAddQ').focus(); }
@@ -7097,7 +7513,7 @@ function prioIc(p, cls) {
       const v = $('kAns').value.trim(); if (!v) { $('kAns').focus(); return; }
       if (eAtt) change(i, { att: eAtt.slice(), std: eStd || undefined });
       if (i.status === 'approved') { change(i, { answer: v, edited: true }); mode = null; draw(); toast('Updated. The new answer is live in Ask lojo.'); return; }
-      const nx = nextAfter(i);
+      const nx = nextAfter(i); delete hText[i.id];
       change(i, { status: 'approved', answer: v, edited: !!i.draft && v !== i.draft.trim(), at: new Date().toISOString() });
       mode = null; ksel = i.status === 'approved' && ktab !== 'approved' ? nx : null; draw(); toast('Answer saved and approved'); if (i.status === 'approved') celebrate();
     } else if (e.target.id === 'kSop') {
@@ -7118,7 +7534,7 @@ function prioIc(p, cls) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ksrcb')) { e.preventDefault(); e.stopPropagation(); goSources(e.target.dataset.srcof); return; }
     if (e.key === 'Enter' && e.target.matches('.item[data-id]')) e.target.click();
   });
-  root.addEventListener('input', (e) => { if (e.target.id === 'kAns') fitEditor(); });
+  root.addEventListener('input', (e) => { if (e.target.id !== 'kAns') return; fitEditor(); const i = BY[ksel]; if (i && i.status === 'human') { hText[i.id] = e.target.value; if ($('kHSave')) $('kHSave').disabled = !e.target.value.trim(); } });
   window.addEventListener('resize', fitPanel);
   // the header changes height once the web fonts load (and in full screen): measure again
   if (window.ResizeObserver) new ResizeObserver(() => fitPanel()).observe(root.querySelector('.head'));
@@ -7211,7 +7627,6 @@ const CONTEXT = {
 };
 const Q = (r) => allQuestions().find(q => q.id === r.qid).q;
 // gaps a draft leans on: a source quote mentions something no document explains
-const GAP_WORDS = { g1: /enterprise/i, g2: /chargeback fee/i, g3: /retention/i, g4: /onboarding manager/i, g5: /over the limit|requests per second|burst/i };
 const gapsOf = (r) => GAPS.filter(g => !ST.gaps[g.id] && r.src.some(s => GAP_WORDS[g.id].test(s[2])));
 const gapIn = (text, gs) => gs.find(g => GAP_WORDS[g.id].test(text));
 // arriving from an Insights gap: highlight every draft that leans on it
@@ -7292,12 +7707,12 @@ function renderTags() {
 }
 // Review tab menu: Questions › (drill-in with Back) + the other kinds
 function renderTagsQ() {
-  const base = DRAFTS.filter(inTab).filter(r => !lq || (Q(r) + ' ' + answerOf(r)).toLowerCase().includes(lq));
+  const base = DRAFTS.filter(inTab).filter(r => !lq || (Q(r) + ' ' + answerOf(r)).toLowerCase().includes(lq)).concat(tab === 'final' ? ownQs().map(ownR) : []);
   const all = allQuestions().filter(q => (!lq || q.q.toLowerCase().includes(lq)) && (!osrc.size || (q.docs || []).some(d => osrc.has(d))));
   const box = (attr, l, n, on, type, name) => '<label class="lfitem' + (n ? '' : ' is-zero') + '"><input type="' + (type || 'checkbox') + '" ' + (name ? 'name="' + name + '" ' : '') + attr + (on ? ' checked' : '') + '><span>' + esc(l) + '</span><em>' + n + '</em></label>';
   const next = (v, l, sum) => '<button type="button" class="lfnext lfnext--top" data-ofv="' + v + '"><span>' + l + '</span><em>' + esc(sum) + '</em>' + CHEV_R + '</button>';
   const back = (t) => '<div class="lfback"><button type="button" class="lfbackbtn" data-ofv="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Back</button><b>' + t + '</b></div>';
-  const docs = [...new Set(DRAFTS.filter(inTab).flatMap(r => r.src.map(x => x[0])))].filter(d => !CALLS[d] && DOCS.some(x => x.id === d));
+  const docs = [...new Set(DRAFTS.filter(inTab).concat(tab === 'final' ? ownQs().map(ownR) : []).flatMap(r => r.src.map(x => x[0])))].filter(d => !CALLS[d] && DOCS.some(x => x.id === d));
   const gk = ['gap', 'conflict'].filter(k => ltags.has(k)), sel = (n) => n ? n + ' selected' : 'All';
   let html;
   if (oview === 'questions' && tab === 'pending') {
@@ -7318,18 +7733,18 @@ function renderTagsQ() {
     html = back('Sources') + box('data-osrcall', 'All sources', base.length, !osrc.size) + docs.map(d => box('data-osrc-f="' + d + '"', docShort(d), base.filter(r => r.src.some(x => x[0] === d)).length, osrc.has(d))).join('');
   } else {
     oview = 'main';
-    html = (oqf ? '' : box('data-starf', 'Starred', base.filter(r => isStar(r.id)).length, STARF.on).replace('<span>Starred', '<span class="lfstar">' + STAR_IC + 'Starred')) + (tab === 'pending' ? next('questions', 'Questions', oqf ? OQF.find(x => x[0] === oqf)[1] : all.length) : '') +
+    html = (tab === 'approved' && !oqf ? box('data-autof', 'Approved automatically', base.filter(r => decision(r).auto).length, AUTOF.on).replace('<span>Approved', '<span class="lfstar lfstar--me">' + TRUST_IC + 'Approved') : '') + (oqf || tab === 'approved' ? '' : box('data-oasnf="me"', 'Assigned to me', base.filter(r => (ST.assigned || {})[r.id] === ME_NAME()).length, oasn.has('me')).replace('<span>Assigned', '<span class="lfstar lfstar--me">' + ME_IC + 'Assigned')) + (oqf ? '' : box('data-starf', 'Starred', base.filter(r => isStar(r.id)).length, STARF.on).replace('<span>Starred', '<span class="lfstar">' + STAR_IC + 'Starred')) + (oqf ? '' : box('data-validf', 'Ending soon or ended', base.filter(r => valAtt(r.id)).length, VALF.on).replace('<span>Ending', '<span class="lfstar lfstar--val">' + VAL_IC + 'Ending')) + (tab === 'pending' ? next('questions', 'Questions', oqf ? OQF.find(x => x[0] === oqf)[1] : all.length) : '') +
       next('sources', 'Sources', osrc.size === 1 ? docShort([...osrc][0]) : sel(osrc.size)) +
-      (oqf ? '' : next('oasn', 'Assignee', oasn.size === 1 ? ({ me: 'Mine', none: 'Unassigned' })[[...oasn][0]] || [...oasn][0] : sel(oasn.size)) + next('otags', 'Tags', otagf.size === 1 ? oTagName([...otagf][0]) : sel(otagf.size)) + next('prio', 'Priority', oprio.size === 1 ? PRIO_NAMES[[...oprio][0]] : sel(oprio.size)));
+      (oqf ? '' : next('oasn', 'Assignee', oasn.size === 1 ? ({ me: 'Assigned to me', none: 'Unassigned' })[[...oasn][0]] || [...oasn][0] : sel(oasn.size)) + next('otags', 'Tags', otagf.size === 1 ? oTagName([...otagf][0]) : sel(otagf.size)) + next('prio', 'Priority', oprio.size === 1 ? PRIO_NAMES[[...oprio][0]] : sel(oprio.size)));
   }
   const tabTags = typeof ogapTab !== 'undefined' && ogapTab ? [...ltags].filter(k => k === 'gap' || k === 'conflict') : [];
-  const active = ltags.size - tabTags.length + (oqf ? 1 : 0) + osrc.size + oprio.size + otagf.size + oasn.size + (STARF.on ? 1 : 0);
+  const active = ltags.size - tabTags.length + (oqf ? 1 : 0) + osrc.size + oprio.size + otagf.size + oasn.size + (AUTOF.on && tab === 'approved' ? 1 : 0) + (STARF.on ? 1 : 0) + (VALF.on ? 1 : 0);
   $('ltags').innerHTML = html + (active && oview === 'main' ? '<button type="button" class="lfclear" data-reset>Clear all</button>' : '');
   $('lfActive').hidden = !active;
-  $('lfActive').innerHTML = (STARF.on ? '<span class="lfchip">Starred<button type="button" data-unstarf aria-label="Remove Starred">×</button></span>' : '') + (oqf ? '<span class="lfchip">Questions: ' + OQF.find(x => x[0] === oqf)[1] + '<button type="button" data-unoq aria-label="Remove the questions filter">×</button></span>' : '') +
+  $('lfActive').innerHTML = (AUTOF.on && tab === 'approved' ? AUTO_CHIP : '') + (STARF.on ? '<span class="lfchip">Starred<button type="button" data-unstarf aria-label="Remove Starred">×</button></span>' : '') + (VALF.on ? '<span class="lfchip">Ending soon or ended<button type="button" data-unvalidf aria-label="Remove Ending soon or ended">×</button></span>' : '') + (oqf ? '<span class="lfchip">Questions: ' + OQF.find(x => x[0] === oqf)[1] + '<button type="button" data-unoq aria-label="Remove the questions filter">×</button></span>' : '') +
     [...ltags].filter(k => !tabTags.includes(k)).map(k => '<span class="lfchip">' + TAGS.find(t => t[0] === k)[1] + '<button type="button" data-untag="' + k + '" aria-label="Remove ' + TAGS.find(t => t[0] === k)[1] + '">×</button></span>').join('') +
     [...osrc].map(d => '<span class="lfchip">' + esc(docShort(d)) + '<button type="button" data-unosrc="' + d + '" aria-label="Remove ' + esc(docShort(d)) + '">×</button></span>').join('') +
-    [...oasn].map(k => { const n = ({ me: 'Mine', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unoasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
+    [...oasn].map(k => { const n = ({ me: 'Assigned to me', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unoasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
     [...otagf].map(t => '<span class="lfchip">' + esc(oTagName(t)) + '<button type="button" data-unotagf="' + t + '" aria-label="Remove ' + esc(oTagName(t)) + '">×</button></span>').join('') +
     [...oprio].sort((a, b) => b - a).map(lv => '<span class="lfchip">' + PRIO_NAMES[lv] + '<button type="button" data-unoprio="' + lv + '" aria-label="Remove ' + PRIO_NAMES[lv] + '">×</button></span>').join('') +
     (active > 1 ? '<button type="button" class="lfreset" data-reset>Reset</button>' : '');
@@ -7370,7 +7785,8 @@ function badges(r, inList) {
   if (r.conflict) b += '<span class="badge badge--amber">Sources disagree</span>';
   const gs = gapsOf(r); if (gs.length) b = '<span class="badge badge--gap" title="' + esc(gs.map(g => g.term).join(', ')) + '">Gap</span>' + b;
   if (fromGap(r.qid)) b += '<span class="badge badge--fromgap" title="Added as a question from a gap">From gap</span>';
-  if (d.by) b += '<span class="badge badge--muted">By ' + esc(d.by.split(' ')[0]) + '</span>';
+  if (d.auto) b += inList ? '' : autoBadge('Uploaded files');
+  else if (d.by) b += '<span class="badge badge--muted">By ' + esc(d.by.split(' ')[0]) + '</span>';
   if (d.edited) b += '<span class="badge badge--muted">Edited</span>';
   if (ST.sopLinks[r.id]) b += '<span class="badge badge--sop" title="Linked to ' + ST.sopLinks[r.id].sop + '">SOP</span>';
   // tags: up to two, then "+N"
@@ -7431,7 +7847,7 @@ function renderList() {
   }
   const fl = showFailed() ? failedQs() : [];
   const drafting = tab === 'pending' ? ST.extra.filter(q => q.drafting) : [];
-  const list = (ltags.size === 1 && ltags.has('failed')) ? [] : DRAFTS.filter(inTab).filter(r => (tab !== 'pending' || ogapTab || !(isGap(r) || r.conflict)) && tagOk(r) && (!osrc.size || r.src.some(x => osrc.has(x[0]))) && (!oprio.size || oprio.has(oPrioNow(r).lv)) && (!otagf.size || oTagsOf(r).some(t => otagf.has(t))) && oAsnOk(r) && starOk(r.id) && (!lq || (Q(r) + ' ' + answerOf(r)).toLowerCase().includes(lq)));
+  const list = (ltags.size === 1 && ltags.has('failed')) ? [] : DRAFTS.filter(inTab).filter(r => (tab !== 'pending' || ogapTab || !(isGap(r) || r.conflict)) && tagOk(r) && (!osrc.size || r.src.some(x => osrc.has(x[0]))) && (!oprio.size || oprio.has(oPrioNow(r).lv)) && (!otagf.size || oTagsOf(r).some(t => otagf.has(t))) && oAsnOk(r) && starOk(r.id) && valOk(r.id) && (!AUTOF.on || tab !== 'approved' || !!decision(r).auto) && (!lq || (Q(r) + ' ' + answerOf(r)).toLowerCase().includes(lq)));
   if (tab !== 'approved') list.sort((a, b) => oPrioNow(b).lv - oPrioNow(a).lv);
   if (fsel && !fl.some(q => q.id === fsel)) fsel = null;
   if (!list.length && !fsel && fl.length) fsel = fl[0].id;
@@ -7439,16 +7855,16 @@ function renderList() {
     return '<li class="item has-av is-failed' + (q.id === fsel ? ' is-sel' : '') + '" data-fq="' + q.id + '">' + rowAv('failed') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--q">Question</span>' + (q.gap ? '<span class="badge badge--fromgap">From gap</span>' : '') +
       '</span><span class="fstate">' + ((ST.draftFailed || {})[q.id] === 'retrying' ? 'Drafting again…' : 'Draft failed') + '<small>' + srcBadge(n) + '</small></span></li>'; }).join('');
   if (!list.some(r => r.id === sel)) { sel = list.length ? list[0].id : null; mode = 'view'; }
-  const oq = tab === 'final' ? ownQs() : [];
+  const oq = tab === 'final' ? ownQs().filter(q => { const w = ownR(q); return (!osrc.size || w.src.some(x => osrc.has(x[0]))) && (!oprio.size || oprio.has(oPrioNow(w).lv)) && (!otagf.size || oTagsOf(w).some(t => otagf.has(t))) && oAsnOk(w) && starOk(q.id); }).sort((a, c) => oPrioNow(ownR(c)).lv - oPrioNow(ownR(a)).lv) : [];
   if (osel && !oq.some(q => q.id === osel)) { osel = null; owrite = false; }
   if (tab === 'final' && !list.length && !osel && oq.length) osel = oq[0].id;
-  const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + rowLead((ST.assigned || {})[r.id]) + '' +
-    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + splitTag(badges(r, true))[0] + '</span><span class="rside">' + (['pending', 'final'].includes(decision(r).status) ? starBtn(r.id) : (starUnset(r.id), '')) + srcBadge(r.src.length) + splitTag(badges(r, true))[1] + '</span>' + rowSub(oEvs(r), '') + '</li>');
+  const rows = list.map(r => '<li class="item has-av has-side' + '' + (r.id === sel && !fsel && !osel ? ' is-sel' : '') + (hasHl(r) ? ' is-hl' : '') + '" data-id="' + r.id + '">' + (decision(r).auto ? rowApprover('lojo') : rowLead((ST.assigned || {})[r.id])) + '' +
+    '<b>' + (tab !== 'approved' ? prioIc(oPrioNow(r), 'prio--btn').replace('<span ', '<span data-orp="' + r.id + '" tabindex="0" ') : prioIc(oPrioNow(r))) + esc(Q(r)) + '</b><span class="meta">' + splitTag(badges(r, true))[0] + '</span><span class="rside">' + inoteMark(r.id) + validMark(r.id) + (['pending', 'final'].includes(decision(r).status) ? starBtn(r.id) : (starUnset(r.id), '')) + srcBadge(r.src.length) + splitTag(badges(r, true))[1] + '</span>' + rowSub(oEvs(r), '') + '</li>');
   rows.splice(Math.min(3, rows.length), 0, fhtml);
   drafting.slice().reverse().forEach(q => rows.unshift('<li class="item has-av has-side is-drafting" aria-busy="true">' + rowAv('question') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--fromgap">' + (q.gap ? 'From gap' : 'From you') + '</span></span><span class="rside"><span class="spin" style="width:10px;height:10px"></span> Drafting…</span></li>'));
   // questions no source answers: only a person can write these
-  oq.forEach(q => { const n = (ST.asks || {})[q.id];
-    rows.push('<li class="item has-av has-side' + (q.id === osel ? ' is-sel' : '') + '" data-oq="' + q.id + '">' + rowAv('question') + '<b>' + esc(q.q) + '</b><span class="meta"><span class="badge badge--muted">No source</span>' + (q.gap ? '<span class="badge badge--fromgap">From gap</span>' : '') + '</span><span class="rside">' + (n ? 'Asked ' + n + '×' : '') + '</span></li>'); });
+  oq.forEach(q => { const n = (ST.asks || {})[q.id], w = ownR(q);
+    rows.push('<li class="item has-av has-side' + (q.id === osel ? ' is-sel' : '') + '" data-oq="' + q.id + '">' + rowLead((ST.assigned || {})[q.id]) + '<b>' + prioIc(oPrioNow(w), 'prio--btn').replace('<span ', '<span data-orp="' + q.id + '" tabindex="0" ') + esc(q.q) + '</b><span class="meta">' + (w.src.length ? '' : '<span class="badge badge--muted">No source</span>') + '</span><span class="rside">' + inoteMark(q.id) + starBtn(q.id) + (n ? '<span data-ts="Asked ' + n + ' times">' + n + '×</span>' : '') + (w.src.length ? srcBadge(w.src.length) : '') + '</span>' + rowSub(oEvs(w), '') + '</li>'); });
   $('items').innerHTML = (list.length || fl.length || oq.length || drafting.length) ? rows.join('')
     : filterEmpty(oprio, oasn, lq || ltags.size || osrc.size || otagf.size) || ((lq || ltags.size || oprio.size || oasn.size || otagf.size) ? '<li class="empty"><b>Nothing matches.</b>Try other words or another filter.</li>'
     : '<li class="empty"><b>' + (tab === 'pending' ? 'Nothing to review.' : 'Nothing here yet.') + '</b>' + (tab === 'pending' ? 'The first batch is done.' : '') + '</li>');
@@ -7487,15 +7903,22 @@ function renderTriage() {
     ((q.docs || []).length ? '<p class="seclbl">Found in</p><div class="quotes" style="display:flex;flex-wrap:wrap;gap:6px">' + q.docs.map(d => srcChip(d, '')).join('') + '</div>' : '') +
     '<div class="acts"><button class="btn btn--primary" type="button" data-ta="yes">It matters</button><button class="btn btn--ghost" type="button" data-ta="no">Doesn’t matter</button>' + JK + '</div>';
 }
+const foundAt = (q) => { const g = q.gap && GAPS.find(x => x.id === q.gap); return g ? g.where : (q.docs || []).map(d => [d, '', '']); };
+const OWN = {};
+const ownR = (q) => { const r = OWN[q.id] = OWN[q.id] || { id: q.id, qid: q.id, own: true, src: foundAt(q) }; return r; };
+const oCur = () => { if (osel) { const q = allQuestions().find(x => x.id === osel); if (q) return ownR(q); } return DRAFTS.find(x => x.id === sel); };
+const oText = {};   // answers being typed, kept per question
 function renderOwn() {
   const q = allQuestions().find(x => x.id === osel), g = q.gap && GAPS.find(x => x.id === q.gap), n = (ST.asks || {})[q.id];
-  $('detail').innerHTML = '<div class="meta" style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge--muted">No source</span>' + (q.gap ? '<span class="badge badge--fromgap">From gap</span>' : '') + '</div><h2>' + esc(q.q) + '</h2>' +
-    '<div class="done-note no">' + (q.why ? esc(q.why) + ' Write the answer yourself, or upload a document that does.' : 'No source answers this yet. Write the answer yourself, or upload a document that does.') + '</div>' +
-    (n ? '<p class="gwhy">Asked ' + n + ' times in Ask lojo and email.</p>' : '') + (g ? '<p class="gwhy">' + esc(g.why) + '</p>' : '') +
-    (owrite ? '<p class="seclbl">Your answer</p><textarea class="text" id="oBox" style="min-height:130px;padding:12px 13px" placeholder="Write the answer as you would give it."></textarea>' + helpWrite('oBox') + '<div style="height:22px"></div>' : '') +
-    '<div class="acts">' + (owrite ? '<button class="btn btn--primary" type="button" data-oa="save">Save &amp; approve</button><button class="btn btn--ghost" type="button" data-oa="cancel">Cancel</button>'
-      : '<button class="btn btn--primary" type="button" data-oa="write">Write my own answer</button><button class="btn btn--secondary" type="button" data-oa="upload">Upload a document</button><button class="btn btn--ghost" type="button" data-oa="leave">Leave out</button>' + JK) + '</div>';
-  if (owrite) $('oBox').focus();
+  const F = foundAt(q), badges = (F.length ? '' : '<span class="badge badge--muted">No source</span>') + (q.gap ? '<span class="badge badge--fromgap">From gap</span>' : '');
+  $('detail').innerHTML = '<div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">' + badges + tlBtn(q.id) + '</div><h2>' + esc(q.q) + '</h2>' +
+    '<div class="done-note no"><span>' + esc(q.why || (g && g.why) || 'Nothing answers it yet: nothing in your documents answers this.') + ' Write the answer yourself, or upload a document that has it.' + (n ? ' Asked ' + n + ' times.' : '') + '</span></div>' +
+    (F.length ? '<p class="seclbl">Found in</p><div class="fnd">' + F.map(([d, loc], k) => '<button type="button" class="fnd__c" data-ofsrc="' + k + '" title="Read what it says">' + esc(docShort(d)) + (loc ? ' · ' + esc(loc) : '') + '</button>').join('') + '</div>' : '') +
+    '<p class="seclbl">Your answer</p><textarea class="text" id="oBox" aria-label="Your answer" style="min-height:130px;padding:12px 13px" placeholder="Write the answer as you would give it. Markdown works."></textarea>' + helpWrite('oBox') + '<div style="height:22px"></div>' +
+    '<div class="acts"><button class="btn btn--primary" type="button" data-oa="save" id="oOwnSave">Save &amp; approve</button><button class="btn btn--secondary" type="button" data-oa="upload">Upload a document</button><button class="btn btn--ghost" type="button" data-oa="leave">Leave out</button><span class="kfoot__n">Your answer is approved as soon as you save it.</span></div>';
+  TL[q.id] = oEvs(ownR(q));
+  const t = $('oBox'), id = osel, sync = () => { oText[id] = t.value; $('oOwnSave').disabled = !t.value.trim(); };
+  t.value = oText[id] || ''; sync(); t.addEventListener('input', sync);
 }
 // a call as one readable log: who, when, how long; only the turns lojo used, with a little context
 const CALLS = {
@@ -7576,11 +7999,12 @@ function oEvs(r) {
   const n = Math.max(0, DRAFTS.indexOf(r)), h = tsHash(r.id), d = decision(r), E = [];
   const made = new Date(Date.now() - (n * 41 + 9 + h % 23) * 6e4 - (h % 47) * 1e3);
   E.push({ k: 'found', t: new Date(made - (25 + h % 140) * 6e4), what: 'Question found', who: 'Question finder', note: 'In your documents' });
-  E.push({ k: 'draft', t: made, what: 'Drafted', who: 'Draft writer', note: tlN((r.src || []).length, 'document') });
+  if (r.own) { E[0].note = (r.src || []).length ? 'In your documents' : 'Asked in Ask lojo and email'; E.push({ k: 'human', t: made, what: 'Needs an answer', who: 'lojo', note: 'Nothing in your documents answers it' }); }
+  else E.push({ k: 'draft', t: made, what: 'Drafted', who: 'Draft writer', note: tlN((r.src || []).length, 'document') });
   const who = (ST.assigned || {})[r.id]; if (who) E.push({ k: 'assign', t: new Date(+made + (2 + h % 5) * 6e4), what: 'Assigned to ' + who, who: 'lojo' });
   if (d.redrafted) E.push({ k: 'rewrite', t: new Date(d.rts || +made + 36e5), what: 'Rewritten', who: 'Draft writer', note: d.reason || '' });
   if (d.status === 'final') E.push({ k: 'human', t: new Date(d.ts || +made + 2 * 36e5), what: d.own ? 'You chose to write it' : 'Sent to a person', who: d.own ? 'You' : 'lojo', note: d.reason || '' });
-  if (d.status === 'approved') E.push({ k: d.edited ? 'edit' : 'approve', t: new Date(d.ts || +made + (1 + h % 5) * 36e5), what: d.edited ? 'Edited and approved' : 'Approved', who: d.by || 'You' });
+  if (d.status === 'approved') E.push({ k: d.edited ? 'edit' : 'approve', t: new Date(d.ts || +made + (1 + h % 5) * 36e5), what: d.auto ? 'Approved automatically' : d.edited ? 'Edited and approved' : 'Approved', who: d.by || 'You', note: d.auto ? 'Uploaded files is a trusted source' : '' });
   return E.sort((a, b) => a.t - b.t);
 }
 function renderDetail() {
@@ -7605,7 +8029,7 @@ function renderDetail() {
   // G10: someone else decided this draft while it was open here
   if (other && d.status === 'pending') h += '<div class="other"><span class="av av--p ' + tone(other.by) + '">' + esc(other.by.charAt(0).toUpperCase()) + '</span><div><b>' + esc(other.by) + ' ' + esc(other.action) + ' this ' + esc(other.when) + '.</b>' +
     'Your screen was out of date, so nothing you do here will change it. Their decision stands.<div class="btns"><button class="btn btn--primary btn--sm" data-a="ackOther">Got it, next draft</button><button class="btn btn--ghost btn--sm" data-a="seeOther">See their version</button></div></div></div>';
-  if (d.status === 'approved') h += '<div class="done-note ok">✓ Approved' + (d.by ? ' by ' + esc(d.by) : '') + (d.at ? ' · ' + esc(d.at) : '') + '. It’s in the store and Ask lojo can use it.</div>';
+  if (d.status === 'approved') h += '<div class="done-note ok">✓ Approved' + (d.auto ? ' automatically' : '') + (d.by && !d.auto ? ' by ' + esc(d.by) : '') + (d.at ? ' · ' + esc(d.at) : '') + '. It’s in the store' + (validInfo(r.id).live ? ' and Ask lojo can use it' : '') + '.</div>';
   if (d.status === 'final') h += '<div class="done-note no">' + (d.own ? 'You’re writing this one yourself. Save to approve it, or leave it out.' : 'Sent to a person (' + esc(d.reason) + '). Write the answer yourself, or leave it out.') + '</div>';
   if (d.status === 'redrafting') {
     h += '<div class="answer" style="display:flex;gap:10px;align-items:center;color:var(--muted)"><span class="spin"></span>Writing it again with your reason: “' + esc(d.reason) + '”</div>';
@@ -7678,7 +8102,7 @@ function oGroups(rows) {
     '</div></li>').join('') + '</ul>';
 }
 function oLink(n, docs, flag) {
-  return '<button type="button" class="ksrclink" data-osrcs><svg class="ksrclink__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg>' +
+  return '<button type="button" class="ksrclink" data-osrcs><svg class="srcic ksrclink__ic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
     '<span class="ksrclink__t"><b>' + n + ' source' + (n === 1 ? '' : 's') + '</b> from ' + docs + ' document' + (docs === 1 ? '' : 's') + (flag ? '<small>Check the flagged ones</small>' : '') + '</span>' +
     '<span class="ksrclink__go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>';
 }
@@ -7686,7 +8110,6 @@ function oLink(n, docs, flag) {
 const O_FS = '<button class="kfs" type="button" data-ofs title="Full screen (F)" aria-label="Full screen"><svg class="kfs__in" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><svg class="kfs__out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button>';
 // ---- refine chips under a draft: quick rewrites in place, or send it back with a note ----
 const REFINES = [['formal', 'Formalize'], ['friendly', 'Friendly'], ['shorter', 'Shorten'], ['steps', 'As steps']];
-const REFINE_DONE = { formal: 'Made more formal', shorter: 'Made shorter', steps: 'Turned into steps', friendly: 'Made friendlier', grammar: 'Grammar fixed', polish: 'Polished' };
 const SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>';
 function editRefine(taId) {
   return '<div class="krefine krefine--edit" role="group" aria-label="Refine with lojo" data-ta="' + taId + '">' +
@@ -7694,21 +8117,117 @@ function editRefine(taId) {
     REFINES.map(([k, l]) => '<button type="button" class="krefine__c" data-refine="' + k + '">' + l + '</button>').join('') +
     '<p class="krefine__done" role="status" hidden></p></div>';
 }
-async function refineApply(row, kind, label) {
+// ---- lojo's changes run as jobs: the clicked button shows it, the row shows it, and you can leave while it works.
+// ST.jobs[question id] = { kind, instr, from, taId, st: 'busy' | 'ready', text, q, ws }. Nothing is saved to the answer until a person saves it.
+const JOB_W = { formal: ['Formalizing', 'Formalized'], friendly: ['Making it friendlier', 'Made friendlier'], shorter: ['Shortening', 'Shortened'], steps: ['Turning into steps', 'Turned into steps'], grammar: ['Fixing grammar', 'Grammar fixed'], polish: ['Polishing', 'Polished'], edit: ['Changing', 'Changed'], write: ['Writing', 'Written'], standard: ['Applying the standard', 'Standard applied'], redraft: ['Drafting again', 'Drafted again'] };
+const JOB_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+// Needs an answer: opening a question puts the cursor in its answer box, ready to type.
+// Only when another question opens, never on a redraw, and never away from a field, menu, dialog or panel in use. Esc goes back to the list.
+{
+  let at = null, due = 0;
+  const box = () => document.getElementById('kHSave') ? document.getElementById('kAns') : document.getElementById('oOwnSave') ? document.getElementById('oBox') : null;
+  const row = () => document.querySelector('#kItems > .item.is-sel, #items > .item.is-sel');
+  const look = () => { due = 0; const t = box(), r = row(), id = t && r ? r.dataset.id || r.dataset.oq : null;
+    if (!id) { at = null; return; } if (id === at) return; at = id;
+    const a = document.activeElement, busy = a && a !== document.body && a.matches('input,textarea,select,[contenteditable="true"]') || document.querySelector('dialog[open],.kdrw:not([hidden])') || a && a.closest('[role="menu"],[role="dialog"],[role="listbox"]');
+    if (busy || matchMedia('(pointer:coarse)').matches) return;
+    t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); };
+  const mo = new MutationObserver(() => { if (!due) due = setTimeout(look, 30); });
+  [document.getElementById('kr'), document.getElementById('detail')].forEach(x => { if (x) mo.observe(x, { childList: true, subtree: true }); });
+  document.addEventListener('keydown', (e) => { const t = e.key === 'Escape' && !e.defaultPrevented && box(); if (!t || e.target !== t) return; const r = row(); t.blur(); if (r) { if (!r.hasAttribute('tabindex')) r.tabIndex = -1; r.focus({ preventScroll: true }); } });
+}
+const JOB_TA = ['kAns', 'editBox', 'oBox', 'fBox'], JOB_CTL = {};
+const jobs = () => ST.jobs = ST.jobs || {};
+const jobRows = () => [...document.querySelectorAll('#kItems > .item, #items > .item')];
+const jobIdOf = (li) => li ? li.dataset.id || li.dataset.oq || li.dataset.fq || null : null;
+const jobCur = () => jobIdOf(jobRows().find(x => x.classList.contains('is-sel') && x.offsetParent));
+const jobTa = () => JOB_TA.map(x => document.getElementById(x)).find(x => x && x.offsetParent) || null;
+const jobPill = (ta) => document.querySelector('.khw[data-ta="' + ta.id + '"]');
+const jobUndo = () => (/Mac/.test(navigator.platform) ? '⌘Z' : 'Ctrl+Z') + ' undoes it.';
+function jobFallback(j) {
+  if (j.kind === 'standard') return refineText('formal', j.from);
+  if (j.kind === 'write') return writeFromNote(j.instr);
+  if (j.kind !== 'edit') return refineText(j.kind, j.from);
+  const hit = ASK_MAP.find(([re]) => re.test(j.instr));
+  return hit ? refineText(hit[1], j.from) : j.from.trim() + '\n\n' + refineText('grammar', j.instr.replace(/^(please\s+)?(also\s+)?(mention|add|say|include|tell (them|the customer)|note)( that)?\s+/i, ''));
+}
+// the list: the row says what lojo is doing, then that it's ready
+function jobPaint() {
+  jobRows().forEach(li => { const j = jobs()[jobIdOf(li)], s = li.querySelector('.rsub'); if (!s) return;
+    const k = j ? j.st + j.kind : ''; if ((li.dataset.job || '') === k) return;
+    if (!('sub' in li)) li.sub = s.innerHTML; li.dataset.job = k;
+    s.innerHTML = !j ? li.sub : j.st === 'busy' ? '<span class="rjob" role="status"><span class="spin"></span>' + JOB_W[j.kind][0] + '…</span>' : '<span class="rjob rjob--ready" role="status">' + JOB_OK + JOB_W[j.kind][1] + ' · ready to check</span>'; });
+}
+// the editor: the clicked button fills in, the others wait
+function jobUi(ta, j) {
+  const on = !!j, pill = jobPill(ta), row = document.querySelector('.krefine--edit[data-ta="' + ta.id + '"]');
+  ta.classList.toggle('is-busy', on); ta.readOnly = on;
+  if (pill) { pill.classList.toggle('is-busy', on); hwGoState(pill, on); pill._stop = on ? { abort: () => jobDrop(j.id) } : null; }
+  if (row) { row.classList.toggle('is-busy', on); row.querySelectorAll('[data-refine]').forEach(b => { const l = (REFINES.find(x => x[0] === b.dataset.refine) || [])[1], me = on && b.dataset.refine === j.kind;
+    b.classList.toggle('is-busy', me); b.classList.remove('is-done'); b.setAttribute('aria-pressed', String(me)); b.disabled = on && !me; b.innerHTML = me ? '<span class="spin"></span>' + JOB_W[j.kind][0] + '…' : l; });
+    if (on) row.querySelector('.krefine__done').hidden = true; }
+  const d = ta.closest('.detail, #kDetail') || document;
+  d.querySelectorAll('.kfoot button[type="submit"], .kfoot [data-a="save"], .kfoot [data-oa="save"], .kfoot [data-a="savedraft"], .kfoot [data-fa="save"]').forEach(b => { b.disabled = on || (['kHSave', 'oOwnSave'].includes(b.id) && !ta.value.trim()); });
+}
+function jobDrop(id) { if (JOB_CTL[id]) JOB_CTL[id].abort(); delete JOB_CTL[id]; delete jobs()[id]; save(); jobPaint(); }
+function jobApply(ta, j) {
+  jobUi(ta, null); const pill = jobPill(ta), row = document.querySelector('.krefine--edit[data-ta="' + ta.id + '"]');
+  if (pill) pill._own = true;
+  if (ta.value !== j.from) ta.value = j.from;   // so undo goes back to what was there
+  lojoPut(ta, j.text); ta.dispatchEvent(new Event('input', { bubbles: true })); if (pill) { pill._own = false; hwStep(pill, 1); }
+  const say = (j.err ? j.err + ' Used the simple built-in rewrite. ' : '') + JOB_W[j.kind][1] + '. Read it over; ' + jobUndo(), btn = row && row.querySelector('[data-refine="' + j.kind + '"]');
+  if (btn) { btn.classList.add('is-done'); btn.setAttribute('aria-pressed', 'true'); btn.innerHTML = JOB_OK + JOB_W[j.kind][1]; }
+  const n = btn ? row.querySelector('.krefine__done') : pill && pill.querySelector('.khw__note'); if (n) { n.hidden = false; n.textContent = say; }
+  delete jobs()[j.id]; delete JOB_CTL[j.id]; save(); jobPaint();
+}
+async function jobGo(j) {
+  const ctl = JOB_CTL[j.id] = new AbortController(), t0 = Date.now(), mine = () => JOB_CTL[j.id] === ctl && !ctl.signal.aborted;
+  const ai = await lojoAI(j.kind === 'edit' ? { action: 'edit', text: j.from, instruction: j.instr } : j.kind === 'write' ? { action: 'write', instruction: j.instr } : Object.assign({ action: 'refine', kind: j.kind, text: j.from }, j.instr ? { instruction: j.instr } : {}), ctl.signal);
+  const real = ai && ai.text;
+  await new Promise(x => setTimeout(x, Math.max(0, (real ? 600 : 3200) - (Date.now() - t0))));   // the built-in rewrite is instant: take the time lojo would
+  if (!mine()) return;
+  j.text = real || jobFallback(j); j.err = ai && ai.error || '';
+  const ta = jobCur() === j.id ? jobTa() : null;
+  if (ta) { jobApply(ta, j); return; }
+  if (jobCur() === j.id) { jobDrop(j.id); return; }   // the edit was cancelled
+  j.st = 'ready'; delete JOB_CTL[j.id]; save(); jobPaint(); jobToast(j, () => jobShow(j));
+}
+function jobStart(ta, kind, instr) {
+  const id = jobCur(); if (!id || !ta || jobs()[id]) return;
+  const li = jobRows().find(x => jobIdOf(x) === id), w = ST.workspaces.find(x => x.current), tb = document.querySelector('[data-rvv].is-on');
+  const j = jobs()[id] = { id, kind, instr: instr || '', from: ta.value, st: 'busy', t0: Date.now(), q: li.querySelector('b').textContent.trim(), ws: w ? w.slug : '', rvv: tb ? tb.dataset.rvv : '0' };
+  save(); jobUi(ta, j); jobPaint(); jobGo(j);
+}
+// a question with a job was opened: show the editor with the job's text
+function jobEnter(id) {
+  const j = jobs()[id]; if (!j || j.kind === 'redraft') return;
+  let ta = jobTa(); if (!ta) { const e = document.querySelector('#kDetail [data-a="write"], #detail [data-fa="write"], #detail [data-a="edit"]'); if (e) e.click(); ta = jobTa(); }
+  if (!ta) return;
+  if (j.st === 'ready') { jobApply(ta, j); return; }
+  ta.value = j.from; ta.dispatchEvent(new Event('input', { bubbles: true })); jobUi(ta, j);
+}
+let jobSel = null, jobT = 0;
+function jobSync() { clearTimeout(jobT); jobT = setTimeout(() => { jobPaint(); const id = jobCur(); if (id !== jobSel) { jobSel = id; if (id && jobs()[id]) jobEnter(id); } }, 30); }
+function jobShow(j) {
+  const go = () => { const li = jobRows().find(x => jobIdOf(x) === j.id); if (li) { if (!li.classList.contains('is-sel')) li.click(); else if (!jobTa()) jobSel = null; jobSync(); li.scrollIntoView({ block: 'nearest' }); } return !!li; };
+  if (go()) return; const t = document.querySelector('[data-rvv="' + j.rvv + '"]'); if (t) t.click();
+  setTimeout(() => { if (!go() && window.__kGo) window.__kGo(j.id); }, 80);
+}
+window.addEventListener('load', () => {
+  const W = ST.workspaces.find(x => x.current), ws = W ? W.slug : '';
+  ['kItems', 'items'].forEach(x => { const l = document.getElementById(x); if (l) new MutationObserver(jobSync).observe(l, { childList: true }); });
+  document.addEventListener('click', jobSync); document.addEventListener('keyup', jobSync);
+  // left the page while lojo worked: carry on
+  Object.values(jobs()).forEach(j => { if (j.ws !== ws) return; if (j.kind === 'redraft') { delete jobs()[j.id]; return; } if (j.st === 'busy') jobGo(j); else if (!j.text) j.text = jobFallback(j); });
+  jobSync(); const open = jobs()[new URLSearchParams(location.search).get('job')]; if (open) setTimeout(() => jobShow(open), 120);
+});
+// no saving half-way: the text on screen is still the old one
+document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && ['Enter', 's'].includes(e.key) && JOB_TA.includes(e.target.id) && e.target.classList.contains('is-busy')) { e.preventDefault(); e.stopImmediatePropagation(); toast('lojo is still working on it. You can save in a moment.'); } }, true);
+function jobUndone(ta) { document.querySelectorAll('.krefine--edit[data-ta="' + ta.id + '"] .is-done').forEach(b => { b.classList.remove('is-done'); b.setAttribute('aria-pressed', 'false'); b.textContent = (REFINES.find(x => x[0] === b.dataset.refine) || [])[1]; b.closest('.krefine').querySelector('.krefine__done').hidden = true; }); }
+document.addEventListener('input', (e) => { if (JOB_TA.includes(e.target.id) && e.inputType === 'historyUndo') jobUndone(e.target); });
+function refineApply(row, kind) {
   const ta = document.getElementById(row.dataset.ta); if (!ta || !ta.value.trim()) { if (ta) ta.focus(); return; }
-  if (row.classList.contains('is-busy')) return;
-  const btn = row.querySelector('[data-refine="' + kind + '"]');
-  const pill = document.querySelector('.khw[data-ta="' + row.dataset.ta + '"]');
-  row.classList.add('is-busy'); ta.classList.add('is-busy');
-  const started = Date.now();
-  const ai = await lojoAI({ action: 'refine', kind, text: ta.value });
-  const next = ai && ai.text ? ai.text : refineText(kind, ta.value);
-  await new Promise(r => setTimeout(r, Math.max(0, 600 - (Date.now() - started))));
-  row.classList.remove('is-busy'); ta.classList.remove('is-busy'); if (pill) pill._own = true;
-  lojoPut(ta, next);
-  ta.dispatchEvent(new Event('input', { bubbles: true })); if (pill) { pill._own = false; hwStep(pill, 1); }
-  const n = row.querySelector('.krefine__done'); n.hidden = false;
-  n.textContent = (ai && ai.error ? ai.error + ' Used the simple built-in rewrite. ' : '') + (label || REFINE_DONE[kind]) + '. Read it over; ' + (/Mac/.test(navigator.platform) ? '⌘Z' : 'Ctrl+Z') + ' undoes it.';
+  jobStart(ta, kind);
 }
 const KPLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const WAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.6 6.4-4-4L3 17v4h4L21.6 6.4Z"/><path d="m14 6 4 4"/><path d="M5 3v4M3 5h4M19 15v4M17 17h4"/></svg>';
@@ -7719,16 +8238,10 @@ const POLISH_MENU = [
   ['steps', 'As steps', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M4 6h1M4 12h1M4 18h1"/></svg>'],
 ];
 // Polish / menu: rewrite the answer in place; only the answer animates
-async function hwRefine(box, kind) {
+function hwRefine(box, kind) {
   const ta = document.getElementById(box.dataset.ta); if (!ta || !ta.value.trim() || ta.classList.contains('is-busy')) return;
   const note = box.querySelector('.khw__note'); if (note) note.hidden = true;
-  ta.classList.add('is-busy'); const started = Date.now();
-  const ai = await lojoAI({ action: 'refine', kind, text: ta.value });
-  const next = ai && ai.text ? ai.text : refineText(kind, ta.value);
-  await new Promise(r => setTimeout(r, Math.max(0, 600 - (Date.now() - started))));
-  ta.classList.remove('is-busy'); box._own = true; lojoPut(ta, next); ta.dispatchEvent(new Event('input', { bubbles: true })); box._own = false; hwStep(box, 1);
-  const done = { polish: 'Polished', formal: 'Made more formal', friendly: 'Made friendlier', shorter: 'Made shorter', steps: 'Turned into steps' }[kind];
-  if (note) { note.hidden = false; note.textContent = (ai && ai.error ? ai.error + ' Used the simple built-in rewrite. ' : '') + done + '. ' + (/Mac/.test(navigator.platform) ? '⌘Z' : 'Ctrl+Z') + ' undoes it.'; }
+  jobStart(ta, kind);
 }
 function hwMenu(box, open) { const m = box.querySelector('.khw__menu'), b = box.querySelector('.khw__more'); if (!m) return; m.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (open) m.querySelector('button').focus(); }
 document.addEventListener('click', (e) => { document.querySelectorAll('.khw__menu:not([hidden])').forEach(m => { if (!m.parentElement.contains(e.target)) hwMenu(m.closest('.khw'), false); }); });
@@ -7782,11 +8295,13 @@ const SPEECH_LANG = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', nl: 'nl-NL', es: 'e
   const fileIn = document.createElement('input'); fileIn.type = 'file'; fileIn.accept = 'audio/*'; fileIn.hidden = true; document.body.appendChild(fileIn);
   const inline = () => P && P.state !== 'denied';
   // what the recorder covers: the whole Describe bar, a short box, or the bottom strip of a big answer box
+  const fills = () => !!P.btn.closest('[data-mic-slot]');
   function host() { return P.btn.closest('.khw__bar') || P.box; }
   function place() {
     if (!P || pan.hidden) return;
     const r = host().getBoundingClientRect();
     if (inline()) {
+      if (fills()) { pan.style.left = r.left + 'px'; pan.style.top = r.top + 'px'; pan.style.width = r.width + 'px'; pan.style.height = r.height + 'px'; return; }
       const big = !P.btn.closest('.khw__bar') && BOXES[P.btn.dataset.micFor] === 'answer';
       const h = big ? 56 : Math.max(44, Math.min(r.height, 56));
       pan.style.left = r.left + 'px'; pan.style.width = r.width + 'px'; pan.style.height = h + 'px';
@@ -7809,6 +8324,7 @@ const SPEECH_LANG = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', nl: 'nl-NL', es: 'e
     if (!P) return;
     const st = P.state;
     pan.classList.toggle('is-inline', inline()); pan.classList.toggle('is-big', inline() && !P.btn.closest('.khw__bar') && BOXES[P.btn.dataset.micFor] === 'answer');
+    pan.classList.toggle('is-fill', inline() && fills());
     pan.dataset.state = st;
     let h = '';
     if (st === 'ask') {
@@ -7953,7 +8469,12 @@ const SPEECH_LANG = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', nl: 'nl-NL', es: 'e
     const me = P;
     setTimeout(() => { if (P !== me) return; put(SAMPLE[P.kind], '“' + (f.name.length > 28 ? f.name.slice(0, 27) + '…' : f.name) + '” transcribed (sample).'); }, 1400);
   });
-  pan.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) act(b.dataset.v); });
+  // the recorder sits outside the popover it records for, so its clicks must not count as "outside" and close it
+  pan.addEventListener('click', (e) => { e.stopPropagation(); const b = e.target.closest('[data-v]'); if (b) act(b.dataset.v); });
+  fileIn.addEventListener('click', (e) => e.stopPropagation());
+  // closing the popover drops the recording; a stray click outside must not
+  window.vrecFor = (id) => !!P && P.box.id === id;
+  window.vrecDrop = (id) => { if (window.vrecFor(id)) close(); };
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-mic]');
     if (b) { e.preventDefault(); e.stopPropagation(); if (P && P.btn === b) act('close'); else open(b); return; }
@@ -7972,6 +8493,9 @@ const SPEECH_LANG = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', nl: 'nl-NL', es: 'e
       ta.dataset.mic = '1';
       const w = document.createElement('span'); w.className = 'tamic' + (BOXES[id] === 'answer' ? '' : ' tamic--sm');
       ta.parentNode.insertBefore(w, ta); w.appendChild(ta);
+      // "Add a question" shows its mic as a labelled button in the action row
+      const slot = document.querySelector('[data-mic-slot="' + id + '"]');
+      if (slot) { w.classList.add('tamic--slot'); slot.innerHTML = MIC.replace('data-mic ', 'data-mic data-mic-for="' + id + '" ').replace(' aria-label="Dictate" data-mtip="Dictate"', '').replace('<span class="khw__micT" aria-hidden="true"></span>', '<span>Speak</span>'); return; }
       w.insertAdjacentHTML('beforeend', MIC.replace('data-mic ', 'data-mic data-mic-for="' + id + '" ').replace('aria-label="Dictate"', 'aria-label="' + ({ answer: 'Record the answer', question: 'Record the question', reject: 'Record what should change' })[BOXES[id]] + '"'));
     });
   }).observe(document.body, { childList: true, subtree: true });
@@ -8003,7 +8527,7 @@ function hwGoState(box, busy) {
 function hwStop(box) {
   const ta = document.getElementById(box.dataset.ta);
   if (box._stop) box._stop.abort(); box._stop = null;
-  box.classList.remove('is-busy'); if (ta) ta.classList.remove('is-busy'); hwGoState(box, false);
+  if (ta) jobUi(ta, null);
   const n = box.querySelector('.khw__note'); if (n) { n.hidden = false; n.textContent = 'Stopped. Your answer wasn’t changed.'; }
   const inp = box.querySelector('.khw__in'); if (inp) inp.focus();
 }
@@ -8012,27 +8536,8 @@ async function hwRun(box) {
   if (!ta) return; if (!v) { inp.focus(); box.classList.remove('is-empty'); void box.offsetWidth; box.classList.add('is-empty'); const n = box.querySelector('.khw__note'); if (n) { n.hidden = false; n.textContent = box.dataset.kind === 'edit' ? 'Type what to change first, for example “make it shorter”.' : 'Describe the answer first, for example “yes, we install on weekends”.'; } return; }
   if (box.classList.contains('is-busy')) return;
   const note = box.querySelector('.khw__note'); if (note) note.hidden = true;
-  const editing = !!ta.value.trim();
-  const stop = box._stop = new AbortController();
-  box.classList.add('is-busy'); ta.classList.add('is-busy'); hwGoState(box, true);
-  const started = Date.now();
-  const ai = await lojoAI(editing ? { action: 'edit', text: ta.value, instruction: v } : { action: 'write', instruction: v }, stop.signal);
-  if (stop.signal.aborted) return;
-  let next;
-  if (ai && ai.text) next = ai.text;
-  else {
-    // built-in stand-in (helper not running) or an error from the helper
-    const hit = editing && ASK_MAP.find(([re]) => re.test(v));
-    const add = (x) => refineText('grammar', x.replace(/^(please\s+)?(also\s+)?(mention|add|say|include|tell (them|the customer)|note)( that)?\s+/i, ''));
-    next = hit ? refineText(hit[1], ta.value) : editing ? ta.value.trim() + '\n\n' + add(v) : writeFromNote(v);
-    if (ai && ai.error && note) { note.hidden = false; note.textContent = ai.error + ' Used the simple built-in rewrite instead.'; }
-  }
-  await new Promise(r => setTimeout(r, Math.max(0, 600 - (Date.now() - started))));
-  if (stop.signal.aborted) return;
-  box._stop = null; box.classList.remove('is-busy'); ta.classList.remove('is-busy'); hwGoState(box, false);
-  box._own = true; lojoPut(ta, next); ta.dispatchEvent(new Event('input', { bubbles: true })); box._own = false;
-  hwStep(box, 1);
-  inp.value = ''; khwGrow(inp); inp.placeholder = 'Describe your answer'; inp.focus();
+  inp.value = ''; khwGrow(inp);
+  jobStart(ta, ta.value.trim() ? 'edit' : 'write', v);
 }
 document.addEventListener('click', (e) => {
   if (e.target.closest && e.target.closest('.khw') && !e.target.closest('[data-hw]') && !e.target.closest('.katt')) { e.stopPropagation(); return; }
@@ -8044,7 +8549,7 @@ document.addEventListener('click', (e) => {
   if (b.dataset.hw === 'more') { hwMenu(box, box.querySelector('.khw__menu').hidden); return; }
   if (b.dataset.hw === 'add' || /^(att|std):/.test(b.dataset.hw)) { if (window.kAttHw) window.kAttHw(box, b.dataset.hw); return; }
   if (b.dataset.hw.startsWith('r:')) { hwMenu(box, false); hwRefine(box, b.dataset.hw.slice(2)); return; }
-  if (ta && !b.disabled) { box._own = true; ta.focus(); document.execCommand(b.dataset.hw); box._own = false; hwStep(box, b.dataset.hw === 'undo' ? -1 : 2); }
+  if (ta && !b.disabled) { box._own = true; ta.focus(); document.execCommand(b.dataset.hw); box._own = false; hwStep(box, b.dataset.hw === 'undo' ? -1 : 2); if (b.dataset.hw === 'undo') jobUndone(ta); }
 }, true);
 // undo/redo look available only when there is something to step to
 function hwStep(box, k) {
@@ -8425,15 +8930,18 @@ function frameDetail() {
   while (d.firstChild) body.appendChild(d.firstChild);
   const acts = [...body.children].filter(c => c.classList.contains('acts'));
   const sl = body.querySelector('[data-osrcn]'), n = sl && +sl.dataset.osrcn;
-  const cr = DRAFTS.find(x => x.id === sel), live = cr && !fsel && !osel && tab !== 'needs' && decision(cr).status === 'pending' && body.querySelector('[data-osrcn], .acts');
+  const own = tab === 'final' && !!osel && !oAdd, cr = own ? oCur() : DRAFTS.find(x => x.id === sel), live = cr && !fsel && (own || !osel) && !oAdd && tab !== 'needs' && ['pending', 'final'].includes(decision(cr).status) && body.querySelector('[data-osrcn], .acts');
   const mrow = body.querySelector(':scope > .meta');
   if (live) (mrow || d).insertAdjacentHTML('beforeend', '<div class="kcorner' + (mrow ? ' kcorner--row' : '') + '">' + oPrioPicker(cr) + '<span class="kcorner__src"></span>' + oTagPicker(cr) + oAssignPicker(cr) + '</div>');
-  if (sl) (live ? (mrow || d).querySelector('.kcorner__src') : d).insertAdjacentHTML(live ? 'afterend' : 'beforeend', '<button type="button" class="ksrcbtn ksrcbtn--corner" data-osrcs title="Documents: open the list" aria-label="' + n + ' document' + (n === 1 ? '' : 's') + '. Open the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22H14"/></svg><span>' + n + '</span></button>');
+  if (own && live && cr.src.length) (mrow || d).querySelector('.kcorner__src').insertAdjacentHTML('afterend', '<button type="button" class="ksrcbtn ksrcbtn--corner" data-ofsrc="0" title="Where the question was found" aria-label="Found in ' + cr.src.length + ' document' + (cr.src.length === 1 ? '' : 's') + '. Read what they say"><svg class="srcic ksrcbtn__ic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>' + cr.src.length + '</span></button>');
+  if (sl) (live ? (mrow || d).querySelector('.kcorner__src') : d).insertAdjacentHTML(live ? 'afterend' : 'beforeend', '<button type="button" class="ksrcbtn ksrcbtn--corner" data-osrcs title="Documents: open the list" aria-label="' + n + ' document' + (n === 1 ? '' : 's') + '. Open the list"><svg class="srcic ksrcbtn__ic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>' + n + '</span></button>');
   d.appendChild(body);
   if (acts.length) { const f = document.createElement('div'); f.className = 'kfoot'; acts.forEach(a => f.appendChild(a)); d.appendChild(f);
     // Link to SOP floats above the action bar instead of opening inside the answer
     const sp = body.querySelector('#sopp'); if (sp) { const pop = document.createElement('div'); pop.className = 'ksoppop ksoppop--oslo'; pop.appendChild(sp); f.appendChild(pop); } }
   rvCard(d);
+  { const on = cr && !fsel && (own || !osel) && !oAdd && tab !== 'needs' && !(oqOn() && oqSel && !draftByQ(oqSel)), dc = on && !own ? decision(cr) : {};
+    validDecor(d, on && !dc.redrafting && ['pending', 'approved'].includes(dc.status) ? { id: cr.id, status: dc.status === 'approved' ? 'approved' : 'open', text: answerOf(cr) } : null); inoteDecor(d, on ? cr.id : null); }
   if (keepFocus && ae.isConnected) ae.focus({ preventScroll: true });
 }
 if (!window.DRAPEWELL_ON) {
@@ -8462,7 +8970,7 @@ if (!window.DRAPEWELL_ON) {
     oDrw.querySelector('.kdrw__p').innerHTML =
       '<header class="kdrw__h"><b id="odrwT">Sources</b><span class="kdrw__c">' + L.length + ' source' + (L.length === 1 ? '' : 's') + '</span><span class="spacer"></span>' +
       '<button type="button" class="kdrw__nb" data-odrw="close" aria-label="Close">×</button></header>' +
-      '<div class="kdrw__b"><p class="seclbl">For the question</p><p class="kdrw__qq" style="margin-bottom:18px">' + esc(Q(r)) + '</p>' +
+      '<div class="kdrw__for"><span>For the question</span><b>' + esc(Q(r)) + '</b></div><div class="kdrw__b">' +
       srcPlain(L.map(([doc, loc, text], n) => { const warn = r.conflict === doc, gw = !warn && gapIn(text, gs);
         return { key: doc, title: docShort(doc), n: n + 1, label: loc, attr: 'data-osrc="' + n + '"', cls: warn ? 'is-warn' : gw ? 'is-gap' : '',
           badge: warn ? '<span class="badge badge--amber">Conflicts</span>' : gw ? '<span class="badge badge--gap">Gap</span>' : '' }; })) + '</div>';
@@ -8481,29 +8989,45 @@ if (!window.DRAPEWELL_ON) {
       '<button type="button" class="kdrw__nb" data-odrw="prev" aria-label="Previous source"' + (n < 1 ? ' disabled' : '') + '>' + ARR(-1) + '</button>' +
       '<button type="button" class="kdrw__nb" data-odrw="next" aria-label="Next source"' + (n >= L.length - 1 ? ' disabled' : '') + '>' + ARR(1) + '</button>' +
       '<button type="button" class="kdrw__nb" data-odrw="close" aria-label="Close">×</button></header>' +
-      '<div class="kdrw__b">' + (warn ? '<span class="badge badge--amber">Conflicts</span>' : gw ? '<span class="badge badge--gap">Gap</span>' : '<span class="ksrc__o">Document</span>') +
+      '<div class="kdrw__for"><span>For the question</span><b>' + esc(Q(r)) + '</b></div><div class="kdrw__b">' + (warn ? '<span class="badge badge--amber">Conflicts</span>' : gw ? '<span class="badge badge--gap">Gap</span>' : '<span class="ksrc__o">Document</span>') +
       '<h3>' + esc(docShort(doc)) + '</h3><p class="kdrw__sec">' + esc(loc) + '</p>' +
       (warn ? '<p class="kqnote">This source disagrees with a newer one. Pick the right one in the panel.</p>' : gw ? '<p class="kqnote">It mentions something your documents never explain: ' + esc(gw.term) + '.</p>' : '') +
       '<p class="seclbl">Quoted in this answer</p><blockquote class="kdrw__q">“' + said + '”</blockquote>' +
       (ctx[0] || ctx[1] ? '<p class="seclbl">Full passage</p><div class="kdrw__full">' + esc(ctx[0]) + '<mark>' + esc(text) + '</mark>' + esc(ctx[1]) + '</div>' : '') +
-      '<p class="seclbl">For the question</p><p class="kdrw__qq">' + esc(Q(r)) + '</p></div>';
+      '</div>';
     oDrw.hidden = false; document.body.classList.add('kdrw-on');
     oDrw.querySelector('.kdrw__back').focus();
   }
-  function oClose() { if (oDrw.hidden) return; oDrw.hidden = true; document.body.classList.remove('kdrw-on'); if (oFrom && oFrom.isConnected) oFrom.focus(); }
+  // where an unanswered question was found, and what it says there
+  let oFd = false;
+  function oFound(n, from) {
+    const q = allQuestions().find(x => x.id === osel), L = q ? foundAt(q) : []; if (!L[n]) return;
+    oAt = n; oFd = true; if (from) oFrom = from;
+    const [doc, loc, text] = L[n], ctx = CONTEXT[doc + '|' + loc] || ['', ''];
+    const nb = (a, t, off, d) => '<button type="button" class="kdrw__nb" data-odrw="' + a + '" aria-label="' + t + ' source"' + (off ? ' disabled' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>';
+    oDrw.querySelector('.kdrw__p').innerHTML = '<header class="kdrw__h"><b id="odrwT">Found in</b><span class="spacer"></span>' + (L.length > 1 ? '<span class="kdrw__c">' + (n + 1) + ' of ' + L.length + '</span>' + nb('prev', 'Previous', n < 1, 'm15 6-6 6 6 6') + nb('next', 'Next', n >= L.length - 1, 'm9 6 6 6-6 6') : '') +
+      '<button type="button" class="kdrw__nb" data-odrw="close" aria-label="Close">×</button></header><div class="kdrw__for"><span>For the question</span><b>' + esc(q.q) + '</b></div><div class="kdrw__b"><span class="ksrc__o">Document</span><h3>' + esc(docShort(doc)) + '</h3>' + (loc ? '<p class="kdrw__sec">' + esc(loc) + '</p>' : '') +
+      (text ? '<p class="seclbl">What it says</p><blockquote class="kdrw__q">“' + esc(text) + '”</blockquote>' : '<p class="kqnote">The text of this document isn’t in this prototype.</p>') +
+      (ctx[0] || ctx[1] ? '<p class="seclbl">Full passage</p><div class="kdrw__full">' + esc(ctx[0]) + '<mark>' + esc(text) + '</mark>' + esc(ctx[1]) + '</div>' : '') +
+      '</div>';
+    oDrw.hidden = false; document.body.classList.add('kdrw-on'); oDrw.querySelector('.kdrw__nb[data-odrw="close"]').focus();
+  }
+  const oGo = (n) => oFd ? oFound(n) : oOpen(n);
+  function oClose() { oFd = false; if (oDrw.hidden) return; oDrw.hidden = true; document.body.classList.remove('kdrw-on'); if (oFrom && oFrom.isConnected) oFrom.focus(); }
   oDrw.addEventListener('click', (e) => {
     const c = e.target.closest('[data-osrc]'); if (c) { oOpen(+c.dataset.osrc); return; }
     const b = e.target.closest('[data-odrw]'); if (!b) return; const a = b.dataset.odrw;
     if (a === 'close') oClose(); else if (a === 'list') { const at = oAt; oOpenList(); const ch = oDrw.querySelector('[data-osrc="' + at + '"]'); if (ch) ch.focus(); }
-    else if (a === 'prev') oOpen(oAt - 1); else if (a === 'next') oOpen(oAt + 1); });
+    else if (a === 'prev') oGo(oAt - 1); else if (a === 'next') oGo(oAt + 1); });
   document.addEventListener('keydown', (e) => { if (oDrw.hidden) return;
-    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); if (oAt !== null) oDrw.querySelector('[data-odrw="list"]').click(); else oClose(); }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); if (oAt !== null && !oFd) oDrw.querySelector('[data-odrw="list"]').click(); else oClose(); }
     else if (oAt === null) e.stopImmediatePropagation();
-    else if (e.key === 'ArrowLeft' && oAt > 0) { e.stopImmediatePropagation(); oOpen(oAt - 1); }
-    else if (e.key === 'ArrowRight' && oAt < oList().length - 1) { e.stopImmediatePropagation(); oOpen(oAt + 1); }
+    else if (e.key === 'ArrowLeft' && oAt > 0) { e.stopImmediatePropagation(); oGo(oAt - 1); }
+    else if (e.key === 'ArrowRight' && (oFd || oAt < oList().length - 1)) { e.stopImmediatePropagation(); oGo(oAt + 1); }
     else e.stopImmediatePropagation(); }, true);
   document.querySelector('.wrap > .head [data-ofs]').addEventListener('click', () => $('fsBtn').click());
   $('detail').addEventListener('click', (e) => {
+    const of = e.target.closest('[data-ofsrc]'); if (of) { oFound(+of.dataset.ofsrc, of); return; }
     const b = e.target.closest('[data-osrc]'); if (b) { oOpen(+b.dataset.osrc, b); return; }
     const bl = e.target.closest('[data-osrcs]'); if (bl) { oOpenList(bl); return; }
 
@@ -8531,7 +9055,7 @@ function oPrioMenu(open, at) {
   if (open) { $('oPrioQ').value = ''; m.querySelectorAll('.kpm__o').forEach(x => x.hidden = false); oPAct = Math.max(0, oPOpts().findIndex(x => x.getAttribute('aria-selected') === 'true')); oPMark(); $('oPrioQ').focus(); }
 }
 function oSetPrio(lv) {
-  const r = DRAFTS.find(x => x.id === sel); if (!r) return;
+  const r = oCur(); if (!r) return;
   ST.prio = ST.prio || {}; if (lv == null) delete ST.prio[r.id]; else ST.prio[r.id] = lv; save();
   toast(lv == null ? 'Back to lojo’s priority: ' + PRIO_NAMES[oPrioNow(r).lv] : 'Priority: ' + PRIO_NAMES[lv]); render(); const b = $('oPrioBtn'); if (b) b.focus();
 }
@@ -8552,13 +9076,13 @@ function oSuggest(r) {
   return lead ? [{ x: lead, why: /review/i.test(lead.about || '') ? 'reviews drafts' : 'workspace admin' }] : [];
 }
 function oAssignPicker(r) {
-  const who = (ST.assigned || {})[r.id], sg = oSuggest(r), ppl = O_PEOPLE().filter(p => !sg.some(s => s.x.name === p.name));
+  const who = (ST.assigned || {})[r.id], todo = decision(r).status === 'final' || r.own ? 'answer it' : 'review it', sg = oSuggest(r), ppl = O_PEOPLE().filter(p => !sg.some(s => s.x.name === p.name));
   const PADD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>';
   const opt = (x, sub, cls) => '<button type="button" class="kasg__o' + (cls || '') + '" role="menuitemradio" aria-checked="' + (x.name === who) + '" data-oassign="' + esc(x.name) + '" data-find="' + esc((x.name + ' ' + (x.title || '')).toLowerCase()) + '"><span class="kasg__av">' + O_INI(x.name) + '</span>' +
     '<span class="kasg__t"><b>' + esc(x.name) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (x.name === who ? '<svg class="ktm__ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>' : '') + '</button>';
-  return '<div class="kasg"><button type="button" class="kasgbtn' + (who ? ' is-on' : '') + '" id="oAsgBtn" aria-haspopup="true" aria-expanded="false" title="' + (who ? 'Asked ' + esc(who) + ' to review it' : 'Ask someone to review it') + '">' +
+  return '<div class="kasg"><button type="button" class="kasgbtn' + (who ? ' is-on' : '') + '" id="oAsgBtn" aria-haspopup="true" aria-expanded="false" title="' + (who ? 'Asked ' + esc(who) + ' to ' + todo : 'Ask someone to ' + todo) + '">' +
     (who ? '<span class="kasg__lbl">Assigned</span><span class="kasg__n">' + esc(who.split(' ')[0]) + '</span><span class="kasg__av">' + O_INI(who) + '</span>' : PADD + '<span class="kasg__n">Assign</span>') + '</button>' +
-    '<div class="kasgmenu" id="oAsgMenu" role="menu" hidden><p class="ktm__h">Ask someone to review it</p>' +
+    '<div class="kasgmenu" id="oAsgMenu" role="menu" hidden><p class="ktm__h">Ask someone to ' + todo + '</p>' +
     '<label class="kasg__q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="oAsgQ" type="text" placeholder="Search by name or role" autocomplete="off" aria-label="Search people"></label>' +
     '<p class="kasg__none" hidden>No one matches.</p>' +
     (sg.length ? '<p class="kasg__sub">Suggested</p>' + sg.map(s => opt(s.x, (s.x.title || '') + ' · ' + s.why, ' kasg__o--sg')).join('') + '<div class="ktm__sep"></div><p class="kasg__sub">Everyone else</p>' : '') +
@@ -8612,7 +9136,7 @@ document.addEventListener('click', (e) => {
   if (ml) { oprio.clear(); if (ml.dataset.omlv !== 'all') oprio.add(+ml.dataset.omlv); oMeterOpen(false); refilter(); $('items').scrollTop = 0; toast(ml.dataset.omlv === 'all' ? 'Showing all priorities' : 'Showing ' + PRIO_NAMES[+ml.dataset.omlv] + ' only'); return; }
   if (e.target.closest('#oTagBtn')) { oTagMenu($('oTagMenu').hidden); return; }
   const tg = e.target.closest('[data-osettag]');
-  if (tg) { const r = DRAFTS.find(x => x.id === sel); if (!r) return; const id = tg.dataset.osettag, cur = oTagsOf(r), on = id && cur.includes(id);
+  if (tg) { const r = oCur(); if (!r) return; const id = tg.dataset.osettag, cur = oTagsOf(r), on = id && cur.includes(id);
     ST.otags = ST.otags || {}; ST.otags[r.id] = !id ? [] : on ? cur.filter(x => x !== id) : cur.concat(id); save();
     toast(!id ? 'Tags cleared' : (on ? 'Removed from ' : 'Added to ') + oTagName(id)); render(); frameDetail(); oTagMenu(true);
     const o = $('oTagMenu') && $('oTagMenu').querySelector('[data-osettag="' + id + '"]'); if (o) o.focus(); return; }
@@ -8621,13 +9145,13 @@ document.addEventListener('click', (e) => {
   const sp = e.target.closest('[data-osetprio]'); if (sp) { oSetPrio(+sp.dataset.osetprio); return; }
   if (e.target.closest('[data-oprioreset]')) { oSetPrio(null); return; }
   const rp = e.target.closest('[data-orp]');
-  if (rp) { e.stopPropagation(); e.preventDefault(); const id = rp.dataset.orp; if (sel !== id) { sel = id; fsel = null; osel = null; mode = 'view'; render(); frameDetail(); }
+  if (rp) { e.stopPropagation(); e.preventDefault(); const id = rp.dataset.orp; if (OWN[id]) { if (osel !== id) { osel = id; fsel = null; mode = 'view'; render(); frameDetail(); } } else if (sel !== id || osel) { sel = id; fsel = null; osel = null; mode = 'view'; render(); frameDetail(); }
     oPrioMenu(true, document.querySelector('#items [data-orp="' + id + '"]')); return; }
   if (e.target.closest('#oAsgBtn')) { oAsgMenu($('oAsgMenu').hidden); return; }
   if (e.target.closest('.kasg__q')) return;
   const as = e.target.closest('[data-oassign]');
-  if (as) { const r = DRAFTS.find(x => x.id === sel); if (!r) return; ST.assigned = ST.assigned || {}; const nm = as.dataset.oassign;
-    if (nm) ST.assigned[r.id] = nm; else delete ST.assigned[r.id]; save(); toast(nm ? 'Asked ' + nm + ' to review it. They get an email with the draft and its sources.' : 'Removed'); render(); }
+  if (as) { const r = oCur(); if (!r) return; ST.assigned = ST.assigned || {}; const nm = as.dataset.oassign;
+    if (nm) ST.assigned[r.id] = nm; else delete ST.assigned[r.id]; save(); toast(nm ? 'Asked ' + nm + (r.own || decision(r).status === 'final' ? ' to answer it. They get an email with the question' + (r.src.length ? ' and where it was found.' : '.') : ' to review it. They get an email with the draft and its sources.') : 'Removed'); render(); }
 }, true);
 document.addEventListener('keydown', (e) => {
   if (window.DRAPEWELL_ON) return;
@@ -8881,10 +9405,8 @@ $('detail').addEventListener('click', (e) => {
   const oa = e.target.closest('[data-oa]');
   if (oa) {
     const k2 = oa.dataset.oa;
-    if (k2 === 'write') { owrite = true; renderDetail(); }
-    if (k2 === 'cancel') { owrite = false; renderDetail(); }
     if (k2 === 'upload') location.href = 'sources.html?src=upload';
-    if (k2 === 'save') { const v = $('oBox').value.trim(); if (!v) { $('oBox').focus(); return; } ST.answered = ST.answered || {}; ST.answered[osel] = v; owrite = false; osel = null; save(); toast('Your answer is approved'); celebrate(); render(); }
+    if (k2 === 'save') { const v = $('oBox').value.trim(); if (!v) { $('oBox').focus(); return; } ST.answered = ST.answered || {}; ST.answered[osel] = v; delete oText[osel]; owrite = false; osel = null; save(); toast('Your answer is approved'); celebrate(); render(); }
     if (k2 === 'leave') { ST.matters[osel] = false; owrite = false; osel = null; save(); toast('Left out. It won’t be answered.'); render(); }
     return;
   }
@@ -8900,10 +9422,10 @@ $('detail').addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a);
 });
 // + in the Inbox header: a popover to add a question
-function oAddPop(open) { const p = $('oAddFPop'); p.hidden = !open; $('addQBtn').setAttribute('aria-expanded', open); if (open) { $('oAddT').value = ''; $('oAddT').focus(); } }
+function oAddPop(open) { const p = $('oAddFPop'); if (!open) window.vrecDrop('oAddT'); p.hidden = !open; $('addQBtn').setAttribute('aria-expanded', open); if (open) { $('oAddT').value = ''; $('oAddT').focus(); } }
 $('addQBtn').addEventListener('click', (e) => { e.stopPropagation(); oAddPop($('oAddFPop').hidden); });
 $('oAddFPop').addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('[data-addx]')) { oAddPop(false); $('addQBtn').focus(); } });
-document.addEventListener('click', () => { if (!$('oAddFPop').hidden) oAddPop(false); });
+document.addEventListener('click', (e) => { if (!$('oAddFPop').hidden && !window.vrecFor('oAddT') && !e.target.closest('.toast')) oAddPop(false); });
 $('oAddT').addEventListener('keydown', (e) => { e.stopPropagation();
   if (e.key === 'Escape') { e.preventDefault(); oAddPop(false); $('addQBtn').focus(); }
   else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('oAddF').requestSubmit(); } });
@@ -8925,6 +9447,7 @@ $('items').addEventListener('click', (e) => {
 const todayStr = () => new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
 $('lq').addEventListener('input', (e) => { lq = e.target.value.trim().toLowerCase(); sel = null; render(); });
 const refilter = () => { sel = null; fsel = null; nsel = null; fwrite = false; render(); };
+window.__validO = () => { render(); if (typeof renderTagsQ === 'function') renderTagsQ(); };
 window.__starO = () => { refilter(); if (typeof renderTagsQ === 'function') renderTagsQ(); };
 $('lfBtn').addEventListener('click', (e) => { e.stopPropagation(); const m = $('ltags'); oview = 'main'; renderTags(); m.hidden = !m.hidden; $('lfBtn').setAttribute('aria-expanded', !m.hidden); });
 $('ltags').addEventListener('change', (e) => {
@@ -8987,7 +9510,8 @@ document.addEventListener('keydown', (e) => {
     if (n) { mode = 'view'; n.click(); const s2 = document.querySelector('#items .item.is-sel'); if (s2) s2.scrollIntoView({ block: 'nearest' }); }
     return;
   }
-  if (k === 's' && r && mode === 'view' && ['pending', 'final'].includes(decision(r).status)) { e.preventDefault(); starToggle(r.id); return; }
+  if (k === 's' && osel) { e.preventDefault(); starToggle(osel); return; }
+    if (k === 's' && r && mode === 'view' && ['pending', 'final'].includes(decision(r).status)) { e.preventDefault(); starToggle(r.id); return; }
   const onDraft = r && !(tab === 'needs') && !(tab === 'final' && osel) && !needsPick(r);
   if (onDraft && decision(r).status === 'pending' && mode === 'view') {
     if (k === 'a') act('approve'); if (k === 'e') act('edit'); if (k === 'r') act('reject');

@@ -1510,6 +1510,11 @@ const QUESTIONS = [
   { id: 'q23', q: 'How long do we keep call recordings?', origin: 'you', docs: [], gap: 'g3' },
   { id: 'q24', q: 'How do customers contact support?', origin: 'faq', docs: ['d2'] },
   { id: 'q25', q: 'Où puis-je effectuer mes remboursements si je me rends dans une clinique vétérinaire ailleurs qu’à Dubaï ? (Par exemple à Abu Dhabi.)', origin: 'found', docs: ['d5'] },
+  // time-limited samples: a promotion, a season, stock, and an approved offer about to end
+  { id: 'q26', q: 'Is there a discount for new customers right now?', origin: 'found', docs: ['d1'] },
+  { id: 'q27', q: 'Do you have a Valentine’s offer?', origin: 'found', docs: ['d1'] },
+  { id: 'q28', q: 'Do new customers get a welcome kit?', origin: 'found', docs: ['d6'] },
+  { id: 'q29', q: 'Is the migration session free?', origin: 'found', docs: ['d6'] },
 ];
 
 // things the documents refer to but never explain
@@ -1580,6 +1585,18 @@ const DRAFTS = [
   { id: 'r17', qid: 'q24', src: [['d2', 'Contact us', 'Call +33 1 84 88 42 10, Monday to Friday 9:00–18:00 CET, or email support@oslo.com.']],
     draft: 'Customers can call support on +33 1 84 88 42 10 (Monday to Friday, 9:00–18:00 CET) or email support@oslo.com. Answers to common questions are at help.oslo.com.',
     redraft: 'Call +33 1 84 88 42 10, weekdays 9:00–18:00 CET, or email support@oslo.com. The help centre is at help.oslo.com.' },
+  { id: 'r19', qid: 'q26', src: [['d1', 'p. 12', 'Launch offer: 20% off the first year of Growth for new customers, until 31 January.']],
+    draft: 'Yes. New customers get **20% off** their first year on Growth. The offer runs until 31 January.',
+    redraft: 'Yes: 20% off the first year on Growth for new customers, until 31 January.' },
+  { id: 'r20', qid: 'q27', src: [['d1', 'p. 13', 'Valentine’s: from 1 to 14 February, refer a friend and both get one month free.']],
+    draft: 'Yes, every year. From 1 to 14 February, customers who refer a friend get one month free, and so does the friend.',
+    redraft: 'Yes. Every year from 1 to 14 February, refer a friend and you both get one month free.' },
+  { id: 'r21', qid: 'q28', src: [['d6', 'p. 8', 'Send the printed welcome kit to new customers while stock lasts.']],
+    draft: 'Yes. New customers get a printed welcome kit, while stock lasts.',
+    redraft: 'Yes, while stock lasts: every new customer is sent a printed welcome kit.' },
+  { id: 'r22', qid: 'q29', src: [['d6', 'p. 9', 'The 60-minute migration session is free during the current offer.']],
+    draft: 'Yes. New customers get a free 60-minute migration session during the current offer.',
+    redraft: 'Yes, the 60-minute migration session is free during the current offer.' },
 ];
 const draftByQ = (qid) => DRAFTS.find(d => d.qid === qid);
 
@@ -1939,6 +1956,8 @@ if (ST.workspaces) {
   if (!ST.workspaces.some(w => w.slug === 'oslo')) ST.workspaces.push({ id: 'w1', name: 'Oslo', slug: 'oslo', region: 'Europe · Frankfurt' });
   ST.workspaces = ST.workspaces.filter(w => w.slug === 'oslo' || w.slug === 'drapewell');
   if (!ST.workspaces.some(w => w.current)) ST.workspaces.find(w => w.slug === 'drapewell').current = true;
+  // ?ws=oslo opens that workspace, so a link can point at one draft (build.html?ws=oslo&sel=r19)
+  { const to = new URLSearchParams(location.search).get('ws'); if (ST.workspaces.some(w => w.slug === to)) ST.workspaces.forEach(w => { w.current = w.slug === to; }); }
   // people added to the seed later (Drapewell' team) join sessions from before
   if (ST.people) PEOPLE_SEED().filter(x => /^p([6-9]|10)$/.test(x.id) && !ST.people.some(p => p.id === x.id)).forEach(x => ST.people.push(x));
   // roles in removed workspaces go too; the old second workspace's roles move to Drapewell
@@ -1985,6 +2004,43 @@ const curWsId = () => ((ST.workspaces || []).find(w => w.current) || {}).id || '
 function prioRules(ws) { ST.prioRules = ST.prioRules || {}; const id = ws || curWsId(); if (!ST.prioRules[id]) ST.prioRules[id] = PRIO_DEFAULT(); return ST.prioRules[id]; }
 // High from `high` asks, Medium from `medium` (always below High)
 const prioCuts = () => { const R = prioRules(), H = Math.max(2, +R.high || 10); return { H, M: Math.max(1, Math.min(+R.medium || 3, H - 1)) }; };
+// ---------- Validity: when an approved answer may be used ----------
+// ST.valid[id]: nothing = always. until {from?, to} · yearly {from, to as MM-DD} · while {cond, owner, check}. Two rules per workspace (Settings › Time-limited answers).
+const VMON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const vPad = (n) => String(n).padStart(2, '0');
+const vIso = (d) => d.getFullYear() + '-' + vPad(d.getMonth() + 1) + '-' + vPad(d.getDate());
+const vDay = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+const vAdd = (iso, n) => { const d = vDay(iso); d.setDate(d.getDate() + n); return vIso(d); };
+const vDiff = (a, b) => Math.round((vDay(b) - vDay(a)) / 864e5);
+const vToday = () => vIso(new Date());
+// 02-29 falls back to 28 Feb in a short year
+const vOn = (y, md) => { const [m, d] = md.split('-').map(Number); return y + '-' + vPad(m) + '-' + vPad(Math.min(d, new Date(y, m, 0).getDate())); };
+const vShort = (iso) => { const [y, m, d] = iso.split('-').map(Number); return d + ' ' + VMON[m - 1] + (y !== new Date().getFullYear() && Math.abs(vDiff(vToday(), iso)) > 180 ? ' ' + y : ''); };
+const vMd = (md) => { const [m, d] = md.split('-').map(Number); return d + ' ' + VMON[m - 1]; };
+const validRules = () => Object.assign({ remind: 7, end: 'stop' }, (ST.validRules || {})[curWsId()]);
+function saveValidRules(r) { ST.validRules = ST.validRules || {}; ST.validRules[curWsId()] = r; save(); }
+// st: always · before (not started) · on · soon (the owner is asked) · ended · off (out of season) · due (check missed) · paused; live: may lojo use it today?
+function validInfo(id) {
+  const v = (ST.valid || {})[id]; if (!v) return { st: 'always', live: true };
+  const t = vToday(), R = validRules(), keep = R.end === 'keep';
+  const run = (end) => { const left = vDiff(t, end), ok = v.let === end; return { st: left <= R.remind && !ok ? 'soon' : 'on', live: true, left, end, ok }; };
+  if (v.k === 'until') {
+    if (v.from && t < v.from) return { st: 'before', live: false, next: v.from };
+    return t > v.to ? { st: 'ended', live: keep && v.let !== v.to, end: v.to } : run(v.to);
+  }
+  if (v.k === 'yearly') {
+    const md = t.slice(5), y = +t.slice(0, 4), wrap = v.to < v.from;
+    if (wrap ? md >= v.from || md <= v.to : md >= v.from && md <= v.to) return run(vOn(wrap && md >= v.from ? y + 1 : y, v.to));
+    return { st: 'off', live: false, next: vOn(md < v.from ? y : y + 1, v.from) };
+  }
+  if (v.off) return { st: 'paused', live: false };
+  const left = vDiff(t, v.check);
+  return { st: left < 0 ? 'due' : left <= R.remind ? 'soon' : 'on', live: left >= 0 || keep, left, end: v.check };
+}
+// sample internal note on an Oslo draft
+if (!ST.inotes) ST.inotes = { r8: [{ text: 'Finance is reviewing invoicing for Starter. Check with them before approving.', by: 'Sofie Berg', at: Date.now() - 3 * 36e5 }] };
+// sample: one approved Oslo offer that is about to end
+if (!ST.valid) { ST.valid = { r22: { k: 'until', to: vAdd(vToday(), 5) } }; if (!ST.decisions.r22) ST.decisions.r22 = { status: 'approved', at: 'Tue 29 Sep' }; }
 // Source priority (spec B6): 'together' (default) searches every source at once; 'order' drafts from the first ranked source that answers.
 // Sources left unranked are searched after, together. Set in Settings › Source priority; Sources and Review show it read-only.
 const SRC_META = { upload: ['Uploaded files', 'Documents you upload', 'U', '#6B6B6B'], agents: ['Agents’ replies', 'Replies your team already sent customers', 'A', '#7A5AF8'], notion: ['Notion', 'Pages & wikis', 'N', '#1A1A1A'], website: ['Website', 'Public web pages', 'W', '#3E6FA6'], gmail: ['Gmail', 'Email threads', 'G', '#C5221F'], ziwo: ['ZIWO', 'Call recordings', 'Z', '#0E9F6E'], slack: ['Slack', 'Channels & threads', 'S', '#4A154B'], respondio: ['respond.io', 'Customer chats', 'r', '#448AFF'], maqsam: ['Maqsam', 'Call recordings', 'M', '#0B7A75'], aircall: ['Aircall', 'Call recordings', 'A', '#00A67E'] };
@@ -1998,12 +2054,29 @@ function srcPrio() {
   const on = ST.srcPrioMode === 'order' && order.length > 0, nm = (id) => (pool.find(x => x.id === id) || { name: id }).name;
   return { on, order, pool, nm, rest: ids.filter(id => !order.includes(id)) };
 }
+const GAP_WORDS = { g1: /enterprise/i, g2: /chargeback fee/i, g3: /retention/i, g4: /onboarding manager/i, g5: /over the limit|requests per second|burst/i };
+const DRAFT_GAP_RE = /\b(no (documents?|sources?|information)\b|(the )?(documents?|sources?|records?|materials?) (do(es)? not|don.t|did not|never) (confirm|mention|specify|say|state|provide|cover|include|explain|list|define|detail)|not (specified|mentioned|stated|confirmed|provided|covered|defined|detailed) in the (provided )?(documents?|sources?)|no (specific|explicit) (information|mention|details?))/i;
+// Trusted sources: an answer is approved without a person only when every source it cites is trusted,
+// it doesn't rely on a gap, its sources agree, and nobody has rejected it. Kept per workspace.
+const TRUST_IC = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>';
+const trustBox = () => { const all = ST.trust = ST.trust || {}, w = curWsId(); return all[w] = all[w] || { on: {}, fill: {} }; };
+const trustOn = (id) => !!trustBox().on[id];
+const trustAll = (origins, map) => origins.length > 0 && origins.every(o => map[o]);
+function trustSet(id, on) { const T = trustBox(); if (on) T.on[id] = { by: ST.me || '', at: Date.now() }; else delete T.on[id]; save(); }
+const trustDw = () => ((ST.workspaces || []).find(w => w.current) || {}).slug === 'drapewell';
+const trustNames = (origins) => origins.map(o => (SRC_META[o] || [o])[0]).join(' and ');
+// Oslo drafts cite uploaded files only
+const trustOsloOk = (r) => !!(r && !r.own && r.draft && (r.src || []).length && !r.conflict && !GAPS.some(g => !ST.gaps[g.id] && r.src.some(x => GAP_WORDS[g.id].test(x[2]))));
 function savePrioRules(r, ws) { ST.prioRules = ST.prioRules || {}; ST.prioRules[ws || curWsId()] = r; save(); }
 // keywords match the start of a word: "refund" finds refunds and refunded
 const prioRe = (words) => { const w = String(words || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
   return w.length ? new RegExp('\\b(' + w.join('|') + ')', 'i') : null; };
 
-function decision(r) { return ST.decisions[r.id] || { status: 'pending' }; }
+function decision(r) {
+  if (ST.decisions[r.id]) return ST.decisions[r.id];
+  const f = !trustDw() && trustBox().fill.upload;
+  return f && trustOsloOk(r) ? { status: 'approved', auto: true, by: 'lojo', ts: f, at: 'today' } : { status: 'pending' };
+}
 function answerOf(r) { const d = decision(r); return d.answer || (d.pick && d.pick === r.conflict && r.alt) || (d.redrafted ? r.redraft : r.draft); }
 function allQuestions() { return QUESTIONS.concat(ST.extra); }
 // every time a question came in: channel (c chat, e email, k call, d documents), day in October, hour
@@ -2529,6 +2602,16 @@ function toastUndo(msg, undo) {
   t.querySelector('button').onclick = () => { t.classList.remove('show'); undo(); };
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 7000);
 }
+// lojo finished a change while you were elsewhere
+function jobToast(j, open) {
+  const t = $('toast'); t.classList.remove('is-err');
+  t.innerHTML = '<span>Ready to check: ' + esc(j.q.length > 46 ? j.q.slice(0, 45).trim() + '…' : j.q) + '</span><button type="button" class="toast__undo">Open</button>';
+  t.classList.add('show'); t.querySelector('button').onclick = () => { t.classList.remove('show'); open(); };
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 7000);
+}
+// on every other page: the Inbox carries on by itself
+window.addEventListener('load', () => { if (/build\.html$/.test(location.pathname)) return;
+  Object.values(ST.jobs || {}).forEach(j => { if (j.st !== 'busy') return; setTimeout(() => { j.st = 'ready'; save(); jobToast(j, () => { location.href = 'build.html?ws=' + j.ws + '&job=' + encodeURIComponent(j.id); }); }, Math.max(400, 3200 - (Date.now() - j.t0))); }); });
 function toastError(msg, retry) {
   const t = $('toast');
   t.innerHTML = '<span>' + esc(msg) + '</span>' + (retry ? '<button type="button">Try again</button>' : '');
@@ -2846,7 +2929,7 @@ if (document.body.dataset.persona !== 'super') {
 (function askLojo() {
   const fab = $('fab'); if (!fab) return;
   const panel = $('askp'), log = $('askLog'), host = $('askHost'), isPage = !!host;
-  const store = () => DRAFTS.filter(r => decision(r).status === 'approved').map(r => ({ r, q: allQuestions().find(q => q.id === r.qid).q, a: answerOf(r) }));
+  const store = () => DRAFTS.filter(r => decision(r).status === 'approved' && validInfo(r.id).live).map(r => ({ r, q: allQuestions().find(q => q.id === r.qid).q, a: answerOf(r) }));
   // on the Ask lojo page the same assistant sits in the page instead of floating
   if (isPage) { host.appendChild(panel); panel.classList.add('is-page'); panel.hidden = false; fab.hidden = true; }
   const scroll = () => { log.scrollTop = log.scrollHeight; };
@@ -2897,7 +2980,7 @@ if (document.body.dataset.persona !== 'super') {
       const ws = q.match(/write (?:the |an? )?sop (?:for|on|about) (.+)/i);
       if (ws && window.LOJO_ROLE !== 'viewer') {
         const t = ws[1].replace(/[.?!]+$/, '');
-        const rids = DRAFTS.filter(r => decision(r).status === 'approved').map(r => [r.id, score(t, allQuestions().find(x => x.id === r.qid).q + ' ' + answerOf(r)).c]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+        const rids = DRAFTS.filter(r => decision(r).status === 'approved' && validInfo(r.id).live).map(r => [r.id, score(t, allQuestions().find(x => x.id === r.qid).q + ' ' + answerOf(r)).c]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
         if (!rids.length) { mood('curious', 2400); say('bot am--miss', '<div class="miss"><b>No approved answer covers “' + esc(t) + '” yet</b><p>Every step of an SOP needs a source. Approve an answer about it in Build first.</p></div>'); return; }
         const me = ST.people.find(p => p.id === ROLE_PERSON[window.LOJO_ROLE || 'admin']);
         const sop = draftSop({ title: t.charAt(0).toUpperCase() + t.slice(1), rids, from: 'ask', by: me ? me.name : 'You' }); save();
