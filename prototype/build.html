@@ -97,8 +97,8 @@
 :root[data-theme="dark"] .kvid__bar i{background:#0F1011}
 :root[data-theme="dark"] .khw .khw__go.is-stop::before{background:#0F1011}
 :root[data-theme="dark"] .kcount--nav > span{background:rgba(255,255,255,.04)}
-:root[data-theme="dark"] .bk[aria-checked="true"]::after{border:2px solid #23252A}
-:root[data-theme="dark"] .bktags__box--all::after{border:2px solid #23252A}
+:root[data-theme="dark"] .bk[aria-checked="true"]::after{border:2px solid #23252A;border-top:0;border-right:0}
+:root[data-theme="dark"] .bktags__box--all::after{border:2px solid #23252A;border-top:0;border-right:0}
 :root[data-theme="dark"] .bktags__box--some::after{background:#0F1011}
 :root[data-theme="dark"] .prio__sq{fill:var(--color-bg-action,#EE8FA0)}
 :root[data-theme="dark"] .kcal__sum span{background:var(--bg-soft,#161718)}
@@ -3527,6 +3527,26 @@
   :root[data-theme="dark"] .agrp.run{color:#F3A5B4}
   :root[data-theme="dark"] .meav{background:rgba(228,90,114,.16);color:#F3A5B4}
   :root[data-theme="dark"] .send{background:#F7F8F8;color:#08090A}
+  /* Inbox: tag pills, approved tint, selection bar, list divider */
+  :root[data-theme="dark"] #kItems > .item.item > .rside .badge--tags,:root[data-theme="dark"] #items > .item.item > .rside .badge--tags{--chip:#26272B}
+  :root[data-theme="dark"] #kItems > .item.item.is-sel > .rside .badge--tags,:root[data-theme="dark"] #items > .item.item.is-sel > .rside .badge--tags,:root[data-theme="dark"] #kItems > .item.item:hover > .rside .badge--tags,:root[data-theme="dark"] #items > .item.item:hover > .rside .badge--tags{--chip:#3A3B40}
+  :root[data-theme="dark"] .detail.is-approved{--kbg:#0F1714}
+  :root[data-theme="dark"] .badge--sop{background:rgba(110,160,220,.16);color:#9CC0EC}
+  :root[data-theme="dark"] .bkbar{background:#2A2B30;color:#F7F8F8;box-shadow:0 0 0 1px #3A3B40,0 18px 36px -12px rgba(0,0,0,.8)}
+  :root[data-theme="dark"] .rvsplit:hover::before,:root[data-theme="dark"] .rvsplit.is-drag::before,:root[data-theme="dark"] .rvsplit:focus-visible::before{background:#5A5C63}
+  /* peach and rose chips on Knowledge, Roles and Emails; switches */
+  :root[data-theme="dark"] .rocard__ic,:root[data-theme="dark"] .rolec__ic{background:rgba(255,177,153,.14);color:#FFC7B2}
+  :root[data-theme="dark"] .kr__st--drf{background:rgba(228,90,114,.16);color:#F3A5B4}
+  :root[data-theme="dark"] .elist a[aria-current="true"]{background:rgba(255,177,153,.14)}
+  :root[data-theme="dark"] .elist a[aria-current="true"] b{color:#FFC7B2}
+  :root[data-theme="dark"] .srsw[aria-checked="false"] i{background:#3A3B40}
+  :root[data-theme="dark"] .srsw i::after{background:#F7F8F8}
+  :root[data-theme="dark"] .mail2{color:#F7F8F8}
+  :root[data-theme="dark"] .mail2 :is(p,ul){color:#D0D6E0}
+  :root[data-theme="dark"] .mail2 :is(.small,.chip2 em){color:#8A8F98}
+  :root[data-theme="dark"] .mail2 .box{background:#1C1D1F}
+  :root[data-theme="dark"] .mail2 .cta{background:#2A2B30;color:#F7F8F8}
+  :root[data-theme="dark"] .mail2 .chip2{border-color:#2E3035}
 </style>
 </head>
 <body data-persona="admin">
