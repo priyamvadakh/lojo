@@ -554,7 +554,7 @@ function render() {
     $('stackN').textContent = c.pending; $('stack').hidden = false; stackCycle();
     $('nextSub').textContent = 'Approve, edit, or reject with a reason; a rejected draft is written again up to twice.';
     $('nextCta').innerHTML = 'Start reviewing <span class="ar">→</span>'; $('nextCta').href = 'build.html';
-  } else if (human) next('Answer <span class="num">' + human + '</span> question' + (human > 1 ? 's' : '') + ' yourself', 'Nothing in your documents answers them, or their drafts were rejected three times.', 'Write the answers', 'build.html?tab=final');
+  } else if (human) next('Answer <span class="num">' + human + '</span> question' + (human > 1 ? 's' : '') + ' yourself', 'Nothing in your documents answers them, or their drafts were rejected three times.', 'Write the answers', 'build.html?tab=final&write=1');
   else if (setupLeft) next('Finish setting up your loop', 'Pick up where you left off. Each step shows what is still missing.', 'Continue setup', 'onboarding.html?resume=1');
   else if (reading) next('<span class="num">' + reading + '</span> document' + (reading > 1 ? 's are' : ' is') + ' being read', 'Questions are found and drafted as soon as each one is indexed.', 'See the documents', 'sources.html');
   else next('Try the chat', 'Everything waiting on you is done. Ask it questions: it answers only from what you approved.', 'Open the chat', 'chat.html');
@@ -2608,8 +2608,8 @@ function renderQDetail(x) {
   if (s === 'ok') { side = '<h4>The approved answer</h4><div class="ans md">' + md(answerOf(r)) + '</div><a class="btn btn--secondary" href="' + buildHref(q) + '">Open in Build</a>'; primary = '<a class="btn--go btn--ink" href="' + buildHref(q) + '">Edit in Build →</a>'; }
   else if (failed) { side = '<h4>Drafting failed</h4><p>' + esc(failed) + '</p><a class="btn btn--secondary" href="' + buildHref(q) + '">Open in Build</a>'; primary = '<a class="btn--go" href="' + buildHref(q) + '">Try again in Build →</a>'; }
   else if (r) { side = '<h4>A draft is waiting in Build</h4><p>“' + esc(answerOf(r).replace(/[#*_>]+/g, '').slice(0, 150)) + (answerOf(r).length > 150 ? '…' : '') + '”</p><a class="btn btn--secondary" href="' + buildHref(q) + '">Open in Build</a>'; primary = '<a class="btn--go" href="' + buildHref(q) + '">Review the draft →</a>'; }
-  else if (q.docs && q.docs.length) { side = '<h4>Your documents cover this</h4><p>Lojo can draft it from ' + esc(q.docs.map(docShort).join(', ')) + '. Check it in Build before it goes live.</p><a class="btn btn--secondary" href="' + buildHref(q) + '">Open in Build</a>'; primary = '<a class="btn--go" href="' + buildHref(q) + '">Write an answer →</a>'; }
-  else { side = '<h4>Nothing in your documents answers this yet</h4><p>Write an answer once and Lojo reuses it every time the question comes up.</p><a class="btn btn--secondary" href="' + buildHref(q) + '">Open in Build</a>'; primary = '<a class="btn--go" href="' + buildHref(q) + '">Write an answer →</a>'; }
+  else if (q.docs && q.docs.length) { side = '<h4>Your documents cover this</h4><p>Lojo can draft it from ' + esc(q.docs.map(docShort).join(', ')) + '. Check it in Build before it goes live.</p><a class="btn btn--secondary" href="' + buildHref(q) + '">Open in Build</a>'; primary = '<a class="btn--go" href="' + buildHref(q) + '&write=1">Write an answer →</a>'; }
+  else { side = '<h4>Nothing in your documents answers this yet</h4><p>Write an answer once and Lojo reuses it every time the question comes up.</p><a class="btn btn--secondary" href="' + buildHref(q) + '">Open in Build</a>'; primary = '<a class="btn--go" href="' + buildHref(q) + '&write=1">Write an answer →</a>'; }
   $('qDetail').innerHTML = '<article class="dcard"><div class="dbody"><div class="dtop"><div><h2>' + esc(q.q) + '</h2><p class="dsub">Last asked ' + ago(last) + '</p>' + pill + '</div>' +
     '<div class="dnum"><b>' + x.list.length + '</b><span>times ' + RANGES[qRange].now + '</span></div></div>' + merge + dotsFor(x.list, qRange) +
     '<div class="dsplit"><div><h4>How people asked it</h4>' + askedList(q, x.list, qMore) + '</div><div class="sidebox">' + side + '</div></div></div>' +
@@ -2685,7 +2685,7 @@ function renderGDetail(x) {
     const gap = x.q.gap && GAPS.find(g => g.id === x.q.gap);
     body = dotsFor(x.list, 'month') + '<div class="dsplit"><div><h4>How people asked it</h4>' + askedList(x.q, x.list, true) + '</div><div class="sidebox"><h4>Nothing answers this yet</h4><p>' +
       (gap ? 'Your documents mention the ' + esc(gap.term.toLowerCase()) + ' but never give it. ' : 'No document covers it. ') + 'Write the answer once and lojo reuses it.</p></div></div>';
-    primary = '<a class="btn--go btn--ink" href="' + buildHref(x.q) + '">Write an answer in Build ↗</a>';
+    primary = '<a class="btn--go btn--ink" href="' + buildHref(x.q) + '&write=1">Write an answer in Build ↗</a>';
   } else {
     const r = draftByQ(x.qid);
     body = '<div class="dsec"><h4>The answer they got</h4><p style="margin-bottom:10px">Approved answer to “' + esc(x.q.q) + '”</p><div class="quote md">' + md(answerOf(r)) + '</div></div>' +
@@ -3957,13 +3957,13 @@ REVIEW = dict(
   .kedit__box{position:relative}
   .kedit__box .kedit__ta{padding-bottom:34px!important}
   .kedit__box .kedit__hint{position:absolute;right:12px;bottom:9px;margin:0;padding:2px 8px;border-radius:6px;background:var(--panel);font-size:.72rem;color:var(--color-text-tertiary);pointer-events:none}
-  #kAns,#editBox,#fBox,#oBox{overflow:hidden;resize:none;max-height:none!important}
+  #kAns,#kTr,#editBox,#fBox,#oBox{overflow:hidden;resize:none;max-height:none!important}
   /* edge-to-edge edit: the answer is edited in place across the whole panel, no box around it */
   .kedit__box,.detail #editBox,.detail #fBox,.detail #oBox{margin-left:-26px;margin-right:-26px}
-  #kAns,#editBox,#fBox,#oBox{display:block;width:calc(100% + 0px);border:0!important;border-top:1px solid var(--list-line)!important;border-bottom:1px solid var(--list-line)!important;border-radius:0!important;
+  #kAns,#kTr,#editBox,#fBox,#oBox{display:block;width:calc(100% + 0px);border:0!important;border-top:1px solid var(--list-line)!important;border-bottom:1px solid var(--list-line)!important;border-radius:0!important;
     background:var(--panel)!important;padding:18px 26px!important;box-shadow:none!important;font-size:.92rem;line-height:1.7}
   .detail #editBox,.detail #fBox,.detail #oBox{width:calc(100% + 52px)}
-  #kAns:focus,#editBox:focus,#fBox:focus,#oBox:focus{border-color:var(--list-line)!important;box-shadow:none!important;outline:none;background:var(--panel)!important}
+  #kAns:focus,#kTr:focus,#editBox:focus,#fBox:focus,#oBox:focus{border-color:var(--list-line)!important;box-shadow:none!important;outline:none;background:var(--panel)!important}
   .kedit__box #kAns{padding-bottom:40px!important}
   .kedit__box .kedit__hint{right:26px;bottom:12px}
   .detail .assist .abtn.ai{display:none}
@@ -4129,6 +4129,10 @@ REVIEW = dict(
   /* answer language */
   .klang .kpriobtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .klangmenu{width:290px}
+  .kedlang{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+  .kedlang > .seclbl{margin:0}
+  .kedlang__n{margin:-12px 0 14px;font-size:.8rem;color:var(--muted)}
+  .kedlang__n:empty{display:none}
   .kstick.kstick--lang{position:relative!important}
   .kstick--lang > .klang--read{position:absolute;top:5px;right:14px;z-index:5}
   .klang--read .kpriobtn{height:28px;padding:0 10px;gap:6px;background:transparent;border:1px solid var(--line);font-size:.76rem;text-transform:none;letter-spacing:0}
@@ -4261,6 +4265,27 @@ REVIEW = dict(
   /* Draft again: a common action on every draft, both workspaces */
   .kredo{display:inline-flex;align-items:center;gap:6px}
   .kredo svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  /* lojo is rewriting: a line running around the answer box, the 3D logo beside its title, the old draft faded under a sweep,
+     and a shimmering line in the footer that says what it is doing */
+  .detail > .lwk{position:absolute;inset:0;pointer-events:none}   /* marks the panel as working */
+  /* the 3D logo (design-system/brand/logo-3d) sits beside "Redrafting…" while lojo writes */
+  .seclbl:has(> .lwkm){display:flex!important;align-items:center;gap:6px}
+  .lwkm{display:inline-block;width:34px;height:34px;margin:-10px 0 -10px -4px;flex:none}
+  .lwkm img{display:block;width:100%;height:100%}
+  .detail .kstick .answer.is-rewriting{opacity:.42;-webkit-mask:linear-gradient(100deg,#000 35%,rgba(0,0,0,.25) 50%,#000 65%);mask:linear-gradient(100deg,#000 35%,rgba(0,0,0,.25) 50%,#000 65%);-webkit-mask-size:300% 100%;mask-size:300% 100%;animation:lwkSweep 1.8s linear infinite;user-select:none}
+  @keyframes lwkSweep{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+  .lwks{--lwk-dim:#A39A96;display:flex;align-items:center;gap:12px;min-height:34px;min-width:0;max-width:calc(100% - 70px);font-size:.9rem}
+  .lwks__t{display:grid;flex:none;font-weight:600}
+  .lwks__t i{grid-area:1/1;font-style:normal;white-space:nowrap;opacity:0;color:transparent;background:linear-gradient(90deg,var(--lwk-dim) 35%,var(--color-text-primary) 50%,var(--lwk-dim) 65%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:lwkShine 1.8s linear infinite,lwkStep 50s linear both;animation-delay:0s,var(--lwk,0s)}
+  .lwks__t i:nth-child(2){animation-name:lwkShine,lwkStep2}
+  .lwks__t i:nth-child(3){animation-name:lwkShine,lwkStep3}
+  @keyframes lwkShine{to{background-position:0 0}}
+  @keyframes lwkStep{0%,24%{opacity:1}25%,100%{opacity:0}}
+  @keyframes lwkStep2{0%,24.5%{opacity:0}25.5%,60%{opacity:1}61%,100%{opacity:0}}
+  @keyframes lwkStep3{0%,60.5%{opacity:0}61.5%,100%{opacity:1}}
+  .lwks__why{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.84rem}
+  @media (max-width:1000px){.detail:has(> .lwk){position:relative}.lwks__why{display:none}}
+  @media (prefers-reduced-motion:reduce){.detail .kstick .answer.is-rewriting{animation:none}.lwks__t i{animation:none;color:var(--muted);background:none}.lwks__t i:nth-child(3){opacity:1}}
   .detail .kstick .answer.kredraft{flex:0 0 auto!important}
   .answer.kredraft{display:flex;align-items:center;justify-content:center;gap:10px;min-height:220px;color:var(--muted);font-weight:600;max-width:none!important}
   /* + buttons carry their label: "Add question" pill */
@@ -4770,6 +4795,17 @@ REVIEW = dict(
   .kact{display:flex;gap:8px;flex-wrap:wrap}
   .krej{display:grid;gap:8px;margin-top:14px}
   .krej[hidden]{display:none}
+  /* a popover above the Reject button (placed by rejPlace); the page behind is dimmed and can't be used */
+  .rejdlg{overflow:visible;position:fixed;margin:0;width:min(400px,calc(100vw - 24px));border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -24px rgba(36,26,20,.5);transform-origin:var(--rejx,40px) 100%;animation:rejIn .16s ease-out}
+  .rejdlg::after{content:"";position:absolute;left:calc(var(--rejx,40px) - 7px);bottom:-7px;width:13px;height:13px;transform:rotate(45deg);background:inherit;border:solid var(--line);border-width:0 1px 1px 0}
+  .rejdlg .dlg__b{padding:16px 18px 18px}
+  .rejdlg h3{font-size:1rem;margin-bottom:12px}
+  @keyframes rejIn{from{opacity:0;transform:translateY(6px) scale(.98)}}
+  @media (prefers-reduced-motion:reduce){.rejdlg{animation:none}}
+  .rejdlg .krej,.rejdlg .reject{margin:0!important;padding:0;background:none}
+  .rejdlg .krej__n,.rejdlg .reject .sub{margin:0;font-size:.8rem}
+  .rejdlg .kact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .rejdlg::backdrop{background:rgba(36,26,20,.22)}
   .krej textarea{min-height:80px;resize:vertical}
   .krej__n{margin:0;font-size:.78rem;line-height:1.45;color:var(--muted)}
   .badge--out{background:rgba(36,26,20,.07);color:var(--muted);font-weight:600}
@@ -5047,6 +5083,14 @@ REVIEW = dict(
   .qcard__meta .badge{text-transform:none!important;letter-spacing:0!important;font-weight:500!important;background:#F2F2F2;color:#6A6B6D;height:24px;padding:0 9px;border-radius:7px;font-size:.74rem;font-weight:600;text-transform:none;letter-spacing:0}
   .qcard .kstick{position:static!important;margin:0;padding:6px 18px 14px;border-radius:14px;background:#F7F7F7}
   .qcard .kstick .qcard__h{position:static!important;display:inline-flex;align-items:center;gap:6px;margin:6px 0 6px!important;padding:0!important;background:none!important;font:600 .86rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--ink-2,#1A1C1F);cursor:pointer;border:0!important;box-shadow:none!important}
+  /* the answer box has a hairline border; while lojo rewrites it, a rose line runs around it */
+  .detail .qcard .kstick{border:1px solid #E3E1E0!important}
+  :root[data-theme="dark"] .detail .qcard .kstick{border-color:#2E2F33!important}
+  .detail .kbody .qcard .kstick:has(> .is-rewriting){position:relative!important;top:auto!important;border-color:#F7C3CC!important}
+  :root[data-theme="dark"] .detail .kbody .qcard .kstick:has(> .is-rewriting){border-color:#4A2A31!important}
+  .khist2__v{margin:4px 0 0;color:var(--muted);font-size:.84rem}
+  .qcard .kstick:has(> .is-rewriting)::before{content:"";position:absolute;inset:-1.5px;padding:2px;border-radius:15.5px;pointer-events:none;background:conic-gradient(from var(--khwa),transparent 0 52%,#FFD9D1 64%,#FFB199 78%,#C63C54 99%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:khwspin 3.2s linear infinite}
+  @media (prefers-reduced-motion:reduce){.qcard .kstick:has(> .is-rewriting)::before{animation:none;background:#E45A72}}
   .qcard__chev{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
   .qcard .kstick .answer,.detail .qcard .kstick .answer{max-width:none;margin:0;padding:4px 0 0!important;border:0!important;background:none!important;box-shadow:none!important}
   .qcard .kstick.is-shut .answer{display:none}
@@ -5179,7 +5223,37 @@ const RVV = [['To review', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20
   ['Left out', '<svg class="rvic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.75" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 14.5l9-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>']];
 document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() !== 'm' || e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable],dialog,[role="menu"],[role="dialog"]'))) return; const h = rvHook(); if (h && document.querySelector('.rvbar')) { e.preventDefault(); h.toggle('me'); rvSync(); } });   // M: only what's assigned to me
 const ME_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
-const rvHook = () => window.DRAPEWELL_ON ? window.__kQuick : window.__oQuick;
+// lojo rewriting a draft, shared by both workspaces: { fx: marks the panel as working, status: the footer line }.
+// The 3D logo sits in the page from the start, so it is loaded and keeps swaying when the panel re-draws; CSS shows it while .lwk is there
+const LWK_M = '<picture class="lwkm" aria-hidden="true"><source media="(prefers-reduced-motion:reduce)" srcset="assets/lojo-3d-still.webp"><img src="assets/lojo-3d-loop.webp" alt=""></picture>';
+new Image().src = 'assets/lojo-3d-loop.webp';   // ready before the first rewrite
+// the reject popover sits just above its button (or above the footer's left side when the button is folded into ⋯)
+function rejPlace() {
+  const d = document.querySelector('.rejdlg[open]'); if (!d) return;
+  const foot = d.closest('.detail').querySelector('.kfoot'), F = (foot || d.closest('.detail')).getBoundingClientRect();
+  let b = [...document.querySelectorAll('.detail .kfoot [data-a="reject"]')].map(x => x.getBoundingClientRect()).find(x => x.width); if (!b) b = { left: F.left + 26, width: 60, top: F.top + 14 };
+  const x = Math.max(12, Math.min(b.left - 16, innerWidth - d.offsetWidth - 12));
+  d.style.left = x + 'px'; d.style.top = Math.max(12, b.top - d.offsetHeight - 12) + 'px'; d.style.setProperty('--rejx', (b.left + b.width / 2 - x) + 'px');
+}
+window.addEventListener('resize', rejPlace);
+// a click outside closes it, unless a note has been started
+document.addEventListener('mousedown', (e) => {
+  const d = e.target; if (!d.classList || !d.classList.contains('rejdlg')) return;
+  const q = d.getBoundingClientRect(); if (e.clientX >= q.left && e.clientX <= q.right && e.clientY >= q.top && e.clientY <= q.bottom) return;
+  const n = d.querySelector('textarea'); if (n && n.value.trim()) { n.focus(); e.preventDefault(); return; }
+  d.querySelector('[data-a="cancel"]').click();
+});
+const WORK_MS = 50000, workAt = {};
+function lojoWork(id, why) {
+  const now = Date.now(); if (!workAt[id] || now - workAt[id] > WORK_MS) workAt[id] = now;
+  const t = 'style="--lwk:-' + (now - workAt[id]) + 'ms"';
+  return {
+    fx: '<div class="lwk" data-work="' + esc(id) + '" aria-hidden="true" ' + t + '></div>',
+    status: '<div class="lwks" role="status" aria-label="lojo is writing this draft again" ' + t + '><span class="lwks__t" aria-hidden="true"><i>' + (why ? 'Reading your reason…' : 'Reading the question…') + '</i><i>Checking your documents again…</i><i>Writing the new draft…</i></span>' +
+      (why ? '<span class="lwks__why" title="' + esc(why) + '">' + esc(why) + '</span>' : '') + '</div>',
+  };
+}
+const rvHook = () => window.INBOX_ON ? window.__kQuick : window.__oQuick;
 function rvToolbar() {
   document.querySelectorAll('.rv > .list:not([data-tb])').forEach(list => {
     const row = list.querySelector(':scope > .ktabrow'), lh = list.querySelector(':scope > .lhead'), lf = list.querySelector(':scope > .lfind');
@@ -5471,7 +5545,7 @@ function validGuess(text) {
   if (m) { const md = mon(m[2]) + '-' + vPad(m[1]), y = new Date().getFullYear(); let to = vOn(m[3] ? +m[3] : y, md); if (!m[3] && to < vToday()) to = vOn(y + 1, md); return to < vToday() ? null : { k: 'until', to }; }
   return null;
 }
-const vRedraw = () => { const f = window.DRAPEWELL_ON ? window.__starD : window.__validO; if (f) f(); };
+const vRedraw = () => { const f = window.INBOX_ON ? window.__starD : window.__validO; if (f) f(); };
 let vCur = null;   // the answer open in the detail panel
 function validSet(id, v, msg) {
   ST.valid = ST.valid || {}; ST.validNo = ST.validNo || {};
@@ -5505,7 +5579,7 @@ function validDecor(box, it) {
     else if (n.st === 'off' || n.st === 'before') say('<b>' + (n.st === 'off' ? 'Out of season' : 'Not started') + '.</b> lojo uses it from ' + vShort(n.next) + '.', b('change', 'Change dates', 1));
   }
 }
-const vPeople = () => (ST.people || []).filter(p => p.status === 'member' && (!p.ws || !Object.keys(p.ws).length || p.ws[window.DRAPEWELL_ON ? 'w8' : 'w1'])).map(p => p.name);
+const vPeople = () => (ST.people || []).filter(p => p.status === 'member' && (!p.ws || !Object.keys(p.ws).length || p.ws[curWsId()])).map(p => p.name);
 function vClose(back) { const p = document.querySelector('.vpop'); if (!p) return; p.remove(); const b = document.querySelector('.vchip[data-vopen]'); if (b) { b.setAttribute('aria-expanded', 'false'); if (back) b.focus(); } }
 function vOpen(id, init) {
   vClose(); if (typeof tsHide === 'function') tsHide();
@@ -5655,21 +5729,22 @@ function prioIc(p, cls) {
   return '<span class="' + c + '" title="' + esc(tip) + '" role="img" aria-label="Priority: ' + esc(tip) + '">' + svg + '</span>';
 }
 
-// ---------- Drapewell workspace: its own Review, from the live POC ----------
-// Laid out like Oslo's Review: Review · Needs you · Human · Approved.
+// ---------- The Inbox: one template, the same in every workspace ----------
+// Its data comes from inboxLoad() in shell.py; nothing below may depend on which workspace is open.
+// (The older Oslo-only Inbox further down no longer shows anywhere.)
+// Drapewell's
 // Data: assets/drapewell-review.js (drafts) and assets/drapewell-questions.js (questions and gaps),
-// made by _src/drapewell.py from _src/data/. Loaded only when Drapewell is the current workspace.
+// made by _src/drapewell.py from _src/data/.
 (function () {
-  const cur = (ST.workspaces || []).find(w => w.current);
-  if (!cur || cur.slug !== 'drapewell') return;
-  window.DRAPEWELL_ON = true;
+  const cur = curWs(), DW = cur.slug === 'drapewell', WS = esc(cur.name);
+  window.INBOX_ON = true;
   document.querySelectorAll('.wrap > .head, #fromIns, .wrap > .rv').forEach(el => { el.hidden = true; el.style.display = 'none'; });
-  document.title = 'Review · Drapewell · lojo';
+  document.title = 'Review · ' + cur.name + ' · lojo';
   const root = $('kr'); root.hidden = false;
   // skeleton of the inbox while the data loads
   const sk = (cls, st) => '<i class="skel ' + cls + '" style="' + (st || '') + '"></i>';
   const skRow = (w) => '<li class="ksk__row">' + sk('skel--circle', 'width:22px;height:22px;flex:none') + '<span style="flex:1">' + sk('skel--line', 'width:' + w + '%') + sk('skel--line', 'width:' + (w - 30) + '%') + sk('skel--pill', 'width:86px;height:18px') + '</span></li>';
-  root.innerHTML = '<div class="ksk" role="status" aria-label="Loading Drapewell">' +
+  root.innerHTML = '<div class="ksk" role="status" aria-label="Loading ' + WS + '">' +
     '<div class="ksk__head">' + sk('skel--line', 'width:90px;height:10px') + sk('skel--title', 'width:140px;height:28px') + '</div>' +
     '<div class="ksk__grid"><section class="ksk__list"><div class="ksk__lh">' + sk('skel--title', 'width:200px') + sk('skel--circle', 'width:30px;height:30px;margin:0') + '</div>' +
     '<div class="ksk__band">' + sk('skel--pill', 'height:36px') + '<div style="display:flex;gap:6px;margin-top:12px">' + sk('skel--pill', 'width:88px;margin:0') + sk('skel--pill', 'width:72px;margin:0') + sk('skel--pill', 'width:86px;margin:0') + '</div></div>' +
@@ -5677,20 +5752,11 @@ function prioIc(p, cls) {
     '<section class="ksk__det"><div class="ksk__lh">' + sk('skel--pill', 'width:80px;height:22px;margin:0') + sk('skel--pill', 'width:110px;margin:0') + '</div>' +
     '<div style="position:relative;padding:24px 26px">' + sk('skel--title', 'width:70%;height:22px') + '<div style="height:18px"></div>' + [96, 90, 94, 72, 88, 60].map(w => sk('skel--line', 'width:' + w + '%')).join('') +
     '<div class="ksk__load"><span class="lojo-load"><span class="lojo-load__c"><span class="spin"></span></span>Loading your inbox…</span></div></div></section></div></div>';
-  let left = 2;
-  ['drapewell-review.js', 'drapewell-questions.js'].forEach(f => {
-    const s = document.createElement('script');
-    s.src = 'assets/' + f + '?v=__DWV__';   // a new build of the data gets a new URL, so no stale copy is used
-    s.onload = () => { if (!--left) start(window.DRAPEWELL_REVIEW, window.DRAPEWELL_QUESTIONS); };
-    s.onerror = () => { root.innerHTML = '<p class="kempty">Couldn’t load the Drapewell data. Reload to try again.</p>'; };
-    document.head.appendChild(s);
-  });
+  inboxLoad(start, () => { root.innerHTML = '<p class="kempty">Couldn’t load the ' + WS + ' data. Reload to try again.</p>'; });
 
   function start(DATA, QDATA) {
   // ---- tags and saved changes (session storage, like the rest of the prototype) ----
-  const SEED_IDS = { 'Post-installation': 't-post', 'Pre-installation': 't-pre', 'Pre-payment': 't-pay' };
-  const SK = 'lojo-drapewell-v4';
-  const seed = () => ({ v: 4, tags: DATA.tags.map(t => ({ id: SEED_IDS[t.name], name: t.name, description: t.description, created_at: '2026-10-01T09:00:00Z' })), ov: {}, gov: {}, qov: {}, added: [], n: 1 });
+  const SEED_IDS = inboxTagIds(DATA), SK = inboxKey(cur), seed = () => inboxSeed(DATA);
   let S; try { S = JSON.parse(sessionStorage.getItem(SK)); } catch (e) {}
   if (!S || S.v !== 4) S = seed();
   const keep = () => { try { sessionStorage.setItem(SK, JSON.stringify(S)); } catch (e) {} };
@@ -5701,15 +5767,15 @@ function prioIc(p, cls) {
 
   // drafts: status open (Review) | approved | human
   const ITEMS = [].concat(
-    DATA.review.map(r => ({ id: r.id, kind: 'review', q: r.question, src: r.sources, draft: r.answerMd, sources: r.citations, tag_id: SEED_IDS[r.tag] || null, status: 'open' })),
+    DATA.review.map(r => Object.assign({ id: r.id, kind: 'review', q: r.question, src: r.sources, draft: r.answerMd, sources: r.citations, tag_id: SEED_IDS[r.tag] || null, status: 'open', now: r.now }, r.x)),
     DATA.approved.map(r => ({ id: r.id, kind: 'approved', q: r.question, src: r.sources.length, sources: r.sources, answer: r.answerMd, at: r.approvedAt, tag_id: SEED_IDS[r.tag] || null, status: 'approved' })),
-    DATA.human.map(r => ({ id: r.id, kind: 'human', q: r.question, src: 0, asked: r.asked, tag_id: SEED_IDS[r.tag] || null, status: 'human' }))
+    DATA.human.map(r => Object.assign({ id: r.id, kind: 'human', q: r.question, src: 0, asked: r.asked, tag_id: SEED_IDS[r.tag] || null, status: 'human', now: r.now }, r.x))
   );
   // questions added from a gap go to the top of Review while lojo drafts them
   S.added.forEach(a => ITEMS.unshift(Object.assign({ kind: 'review', src: 0, sources: [], tag_id: null, status: 'open' }, a)));
-  ITEMS.forEach(i => { i.tag_set_by = i.tag_set_by || 'lojo'; i.gap = !!(i.draft && GAP_RE.test(i.draft)); Object.assign(i, S.ov[i.id] || {}); });
+  ITEMS.forEach(i => { i.tag_set_by = i.tag_set_by || 'lojo'; i.gap = 'gap' in i ? i.gap : !!(i.draft && GAP_RE.test(i.draft)); Object.assign(i, S.ov[i.id] || {}, i.now || {}); });
   { const F = trustBox().fill;   // approved by lojo: every source it cites is trusted. A person's own decision always wins.
-    ITEMS.forEach(i => { if (i.kind !== 'review' || i.status !== 'open' || i.gap || i.conflict || i.rejects || !i.draft || (S.ov[i.id] || {}).status) return;
+    ITEMS.forEach(i => { if (i.kind !== 'review' || i.status !== 'open' || i.gap || i.conflict || i.rejects || !i.draft || i.dec || (S.ov[i.id] || {}).status) return;
       const o = [...new Set((i.sources || []).map(x => x.origin))]; if (trustAll(o, F)) Object.assign(i, { status: 'approved', answer: i.answer || i.draft, auto: o, by: 'lojo', at: new Date(Math.max(...o.map(k => F[k]))).toISOString() }); }); }
   const BY = Object.fromEntries(ITEMS.map(i => [i.id, i]));
   // sorting: lojo's queue order (first = newest), how often customers ask it, and how many sources it has
@@ -5717,15 +5783,17 @@ function prioIc(p, cls) {
   const ASKED = {};
   QDATA.questions.forEach(q => { const k = q.text.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase(); ASKED[k] = Math.max(ASKED[k] || 0, q.asked || 1); });
   const askedOf = (i) => i.asked || ASKED[i.q.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase()] || 1;
-  const change = (i, patch) => { if (i.auto && patch.status) { delete i.auto; delete i.by; } Object.assign(i, patch); S.ov[i.id] = Object.assign(S.ov[i.id] || {}, patch); keep(); };
+  const change = (i, patch) => { if (i.auto && patch.status) { delete i.auto; delete i.by; } Object.assign(i, patch); S.ov[i.id] = Object.assign(S.ov[i.id] || {}, patch); keep(); if (DATA.sync) DATA.sync('draft', i, patch); };
+  // what a finished rewrite changes: the new text, with the old one kept in History
+  const redone = (i) => Object.assign({ redrafting: false, redrafted: true }, i.again && i.draft !== i.again ? { draft: i.again, vers: (i.vers || []).concat(i.draft) } : {});
   // a reload in the middle of a rewrite: treat it as finished rather than spinning forever
-  ITEMS.forEach(i => { if (i.redrafting) change(i, { redrafting: false, rejecting: false, redrafted: true }); });
+  ITEMS.forEach(i => { if (i.redrafting) change(i, Object.assign(redone(i), { rejecting: false })); });
 
   // Needs you: open gaps and drafts that failed (from the Questions & gaps export)
-  const GS = QDATA.gaps.map(g => Object.assign({}, g, S.gov[g.id] || {}));
+  const GS = QDATA.gaps.map(g => Object.assign({}, g, g.live ? {} : S.gov[g.id] || {}));
   // every question from the Questions & gaps export (Filter → Questions); the failed ones also show in Needs you
   S.addedQ = S.addedQ || [];
-  const QS = QDATA.questions.map(q => Object.assign({ origin: 'found', orig: q.state }, q, S.qov[q.id] || {}));
+  const QS = QDATA.questions.map(q => Object.assign({ origin: 'found', orig: q.state }, q, q.live ? {} : S.qov[q.id] || {}));
   S.addedQ.forEach(q => QS.unshift(Object.assign({}, q, S.qov[q.id] || {})));
   QS.forEach((q, n) => { q.ord = n; });
   const QBY = Object.fromEntries(QS.map(q => [q.id, q]));
@@ -5736,8 +5804,8 @@ function prioIc(p, cls) {
   const failNow = () => FAILED.filter(q => q.state === 'Failed' || q.state === 'retrying');
   const nextTry = () => { const now = Date.now(); if (!S.failAt || S.failAt < now) { S.failAt = now + 10 * 60e3; keep(); } return S.failAt; };
   const hhmm = (t) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  const gset = (g, patch) => { Object.assign(g, patch); S.gov[g.id] = Object.assign(S.gov[g.id] || {}, patch); keep(); };
-  const qset = (q, patch) => { Object.assign(q, patch); S.qov[q.id] = Object.assign(S.qov[q.id] || {}, patch); keep(); };
+  const gset = (g, patch) => { Object.assign(g, patch); S.gov[g.id] = Object.assign(S.gov[g.id] || {}, patch); keep(); if (DATA.sync) DATA.sync('gap', g, patch); };
+  const qset = (q, patch) => { Object.assign(q, patch); S.qov[q.id] = Object.assign(S.qov[q.id] || {}, patch); keep(); if (DATA.sync) DATA.sync('question', q, patch); };
   // a reload in the middle of a retry: it finished
   FAILED.forEach(q => { if (q.state === 'retrying') qset(q, { state: 'Draft in review' }); });
   // try failed drafts again: they draft for a moment, then go to To review
@@ -5791,14 +5859,16 @@ function prioIc(p, cls) {
 
   // ---- tab, tag and item in the URL (?tab=needs&tag=pre-payment&q=g-12) ----
   const params = new URLSearchParams(location.search);
-  let ktab = TABS.some(t => t[0] === params.get('tab')) || params.get('tab') === 'out' ? params.get('tab') : 'open';
+  let ktab = TABS.some(t => t[0] === params.get('tab')) || params.get('tab') === 'out' ? params.get('tab') : params.get('tab') === 'final' ? 'human' : 'open';
   let gapTab = false;
   let ktag = 'all';                // 'all', or 'sel' when tags are ticked in Filter (ktags)
   const ktags = new Set();
   const syncTag = () => { ktag = ktags.size ? 'sel' : 'all'; };
   const fromSlug = (v) => v === 'no-tag' ? 'none' : ((S.tags.find(t => slug(t.name) === v) || {}).id || 'all');
   if (params.get('tag')) { params.get('tag').split(',').forEach(v => { const id = fromSlug(v); if (id !== 'all') ktags.add(id); }); syncTag(); }
-  let ksel = params.get('q') || null;
+  let ksel = params.get('q') || params.get('sel') || null;
+  if (ksel && !BY[ksel] && BY['h-' + ksel]) ksel = 'h-' + ksel;
+  if (ksel && !BY[ksel] && QBY['q-' + ksel]) ksel = 'q-' + ksel;
   // the Not written yet group can be folded away; remembered on this device
   let khideFail = false; try { khideFail = localStorage.getItem('lojo.hideNotWritten') === '1'; } catch (e) {}
   const RJ = ['Wrong answer', 'Outdated source', 'Missing detail'];   // reject reasons (the spec's three); the note is optional
@@ -5817,7 +5887,7 @@ function prioIc(p, cls) {
     const set = (k, v) => v ? u.searchParams.set(k, v) : u.searchParams.delete(k);
     set('tab', ktab === 'open' ? '' : ktab);
     set('tag', ktab === 'needs' || !ktags.size ? '' : [...ktags].map(id => id === 'none' ? 'no-tag' : slug(tagOf(id).name)).join(','));
-    set('q', ksel || '');
+    set('q', ksel || ''); ['sel', 'gap', 'edit', 'sop', 'fq', 'kind'].forEach(k => u.searchParams.delete(k));   // used once, on arrival
     set('sort', ktab !== 'needs' && ksort && ksort === sortNow() && ksort !== defSort(ktab) ? ksort : '');
     history.replaceState(null, '', u);
   }
@@ -5881,7 +5951,7 @@ function prioIc(p, cls) {
   // Questions view: All · Needs you · From you · Left out
   const QF = [['all', 'All'], ['needs', 'Needs you'], ['you', 'From you'], ['out', 'Left out']];
   let qf = 'all';
-  const qOk = (q, f) => f === 'all' || (f === 'needs' ? (q.state === 'Nothing answers it yet' || q.state === 'Draft in review') : f === 'you' ? q.origin === 'you' : q.state === 'Left out');
+  const qOk = (q, f) => f === 'all' || (f === 'needs' ? (q.state === 'Nothing answers it yet' || q.state === 'Draft in review' || q.state === 'Needs your call') : f === 'you' ? q.origin === 'you' : q.state === 'Left out');
   const qTagOk = (q, f) => f === 'all' || (f === 'sel' ? ktags.has(tagKey(SEED_IDS[q.tag])) : f === 'none' ? !tagOf(SEED_IDS[q.tag]) : SEED_IDS[q.tag] === f);
   const qSearch = (q) => !kq || keyQ(q.text + ' ' + q.sources.map(x => x.name).join(' ')).includes(kq);
   const QSORT = { new: (a, b) => a.ord - b.ord, old: (a, b) => b.ord - a.ord, asked: (a, b) => (b.asked || 1) - (a.asked || 1) || a.ord - b.ord,
@@ -5948,7 +6018,7 @@ function prioIc(p, cls) {
     '<div class="meter kmeter" id="kMeter" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" title="Progress by priority"><em class="kmeter__lv" id="kMLv" hidden></em><b id="kCount"></b><span>reviewed</span><div class="bar"><i id="kBar"></i></div></div>' +
     '<div class="kmm" id="kMM" role="menu" aria-label="Progress by priority" hidden></div></div>' +
     '<div class="rv"><section class="card list" aria-label="Inbox">' +
-    '<div class="lhead"><h2 id="kInboxT">Inbox</h2><div class="kaddpop" id="kAddFPop" role="dialog" aria-label="Add a question" hidden><form id="kAddF"><p class="kaddpop__h">Add a question</p><p class="kaddpop__n">lojo drafts it from your documents, with sources. It goes to a person only if nothing answers it.</p><textarea class="text" id="kAddT" aria-label="Question" placeholder="Type or say it. For example: Do you install curtains on weekends?"></textarea><div class="kaddpop__a"><button class="btn btn--primary btn--sm" type="submit">Add question <kbd>⌘↵</kbd></button><button class="btn btn--ghost btn--sm" type="button" data-addx>Cancel</button><span class="kaddpop__mic" data-mic-slot="kAddT"></span></div></form></div><button class="lhead__add lhead__add--label" id="kAddQ" type="button" data-tip="Add a question" data-key="N" aria-label="Add a question" aria-keyshortcuts="N" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add question</span></button></div>' +
+    '<div class="lhead"><h2 id="kInboxT">Inbox</h2><div class="kaddpop" id="kAddFPop" role="dialog" aria-label="Add a question" hidden><form id="kAddF"><p class="kaddpop__h">Add a question</p><p class="kaddpop__n">lojo drafts it from your documents, with sources. It goes to a person only if nothing answers it.</p><textarea class="text" id="kAddT" aria-label="Question" placeholder="Type or say it. For example: Are you open on weekends?"></textarea><div class="kaddpop__a"><button class="btn btn--primary btn--sm" type="submit">Add question <kbd>⌘↵</kbd></button><button class="btn btn--ghost btn--sm" type="button" data-addx>Cancel</button><span class="kaddpop__mic" data-mic-slot="kAddT"></span></div></form></div><button class="lhead__add lhead__add--label" id="kAddQ" type="button" data-tip="Add a question" data-key="N" aria-label="Add a question" aria-keyshortcuts="N" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add question</span></button></div>' +
     '<div class="lfind"><div class="lfrow">' +
     '<label class="lfsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="text" id="kq" type="search" placeholder="Search drafts  ( / )" aria-label="Search" autocomplete="off"></label>' +
     '<div class="kpill" role="toolbar" aria-label="Sort and filter">' +
@@ -6073,10 +6143,13 @@ function prioIc(p, cls) {
     ids.forEach(id => { rewIds.add(id); change(BY[id], { redrafting: true, rejecting: true }); });
     setTimeout(() => {
       const done = ids.filter(id => BY[id] && BY[id].redrafting);
-      done.forEach(id => change(BY[id], { redrafting: false, rejecting: false, redrafted: true, fresh: id !== ksel }));
-      if (!done.length) return; draw();
+      done.forEach(id => change(BY[id], Object.assign(redone(BY[id]), { rejecting: false, fresh: id !== ksel })));
+      if (!done.length) return;
+      // writing somewhere else meanwhile: leave that box alone, only settle the rows
+      if (!done.includes(ksel) && ($('kAns') || $('kTr') || mode)) done.forEach(id => document.querySelectorAll('#kItems .item[data-id="' + id + '"] .spin, #kItems .item[data-id="' + id + '"] .badge--rew').forEach(x => x.remove()));
+      else redrawKeep();
       toast(done.length === 1 ? 'Rewritten. Check the new draft before you approve.' : fmt(done.length) + ' drafts rewritten. Check them before you approve.');
-    }, 2200);
+    }, WORK_MS);
   }
   // "29 Nov, 13:58" (today: "today, 13:58")
   const whenTxt = (iso) => { const d = new Date(iso); if (isNaN(d)) return ''; const t = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
@@ -6088,24 +6161,25 @@ function prioIc(p, cls) {
   function histHtml(i) {
     const w = i.whys || [], at = i.whyAt || [], L = [];
     w.forEach((why, n) => {
-      L.push([n ? (n === 1 ? 'Rewritten draft, rejected' : 'Redrafted twice, rejected') : 'Previous draft, rejected', why, at[n]]);
+      L.push([n ? (n === 1 ? 'Rewritten draft, rejected' : 'Redrafted twice, rejected') : 'Previous draft, rejected', why, at[n], (i.vers || [])[n]]);
       if (n < 2) L.push(['Sent back to be written again', n ? 'redraft 2 of 2' : 'redraft 1 of 2', at[n]]);
     });
     if (i.redrafted && w.length && w.length < 3 && i.status === 'open') L.push([w.length > 1 ? 'Redrafted twice' : 'Rewritten draft', 'waiting in Review', '']);
     if (w.length > 2 && i.status === 'human') L.push(['Left for a human answer', 'rejected three times', at[2]]);
     if (i.status === 'approved' && i.edited) L.push(['Edited and approved', i.kind === 'approved' ? 'by Sadaf Farman' : 'by you', i.at]);
     if (!L.length) return '';
-    return '<details class="khist2"><summary>History <em>' + L.length + '</em></summary><ol>' + L.map(([a, b, t]) => '<li><b>' + esc(a) + '</b><span>' + esc(b) + '</span>' + (t ? '<time>' + esc(whenTxt(t)) + '</time>' : '') + '</li>').join('') + '</ol></details>';
+    return '<details class="khist2"><summary>History <em>' + L.length + '</em></summary><ol>' + L.map(([a, b, t, v]) => '<li><b>' + esc(a) + '</b><span>' + esc(b) + '</span>' + (t ? '<time>' + esc(whenTxt(t)) + '</time>' : '') + (v ? '<p class="khist2__v">“' + inl(v) + '”</p>' : '') + '</li>').join('') + '</ol></details>';
   }
   const REJ_WARN = [
     'lojo writes it again, using your reason. A draft is rewritten up to twice.',
     'This draft was already rewritten once. lojo writes it again one more time, using your reason.',
     'This draft was already rewritten twice. Rejecting it again leaves it for a human answer.'];
   function rejForm(i) {
-    const open = mode === 'reject' ? '' : ' hidden', n = Math.min(2, i.rejects || 0);
-    return '<form class="krej' + (n >= 2 ? ' krej--last' : '') + '" id="kRej"' + open + '><label class="seclbl" for="kWhyRB">Reason</label>' + rselHtml('kWhyR', RJ) +
+    if (mode !== 'reject') return '';
+    const n = Math.min(2, i.rejects || 0);   // a popup: detail() opens it with showModal, so the page behind can't be used
+    return '<dialog class="dlg rejdlg" id="kRejDlg" aria-labelledby="kRejH"><div class="dlg__b"><h3 id="kRejH">Reject this draft</h3><form class="krej' + (n >= 2 ? ' krej--last' : '') + '" id="kRej"><label class="seclbl" for="kWhyRB">Reason</label>' + rselHtml('kWhyR', RJ) +
       '<textarea class="text" id="kWhy" placeholder="What should change? (optional)"></textarea><p class="krej__n">' + REJ_WARN[n] + '</p>' +
-      '<div class="kact"><button class="btn btn--primary btn--sm" type="submit">' + (n >= 2 ? 'Reject' : 'Reject &amp; rewrite') + '</button><button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel</button></div></form>';
+      '<div class="kact"><button class="btn btn--primary btn--sm" type="submit">' + (n >= 2 ? 'Reject' : 'Reject &amp; rewrite') + '</button><button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel</button></div></form></div></dialog>';
   }
   // Something else: the comment becomes required, and its placeholder says so
   document.addEventListener('change', (e) => {
@@ -6143,7 +6217,7 @@ function prioIc(p, cls) {
       '<b>' + (i.fresh && !i.redrafting ? '<i class="kfresh" title="New draft, not opened yet" aria-label="New draft"></i>' : '') + (i.status !== 'approved' ? prioIc(prioOf(i), 'prio--btn').replace('<span ', '<span data-rp="' + i.id + '" tabindex="0" ') : prioIc(prioOf(i))) + esc(i.q) + '</b><span class="meta">' + bm + '</span>' + rowSub(evsOf(i), '') +
       (side ? '<span class="rside">' + inoteMark(i.id) + validMark(i.id) + (und ? starBtn(i.id) : '') + (((i.fromGap || i.fromYou) && !i.draft) || i.redrafting ? '<span class="spin" style="width:16px;height:16px"' + (i.redrafting ? ' title="lojo is rewriting it" aria-label="Rewriting"' : '') + '></span>' : i.src ? kSrc(docN(i), 'the documents this draft is based on', i.id) : i.status === 'human' && foundSrc(i).length ? kSrc(new Set(foundSrc(i).map(x => x.name)).size, 'where the question was found', i.id) : '') + bt + '</span>' : '') + '</li>';
   }
-  const QST = { 'Draft in review': 'rev', 'Drafting': 'drafting', 'Nothing answers it yet': 'none', 'Failed': 'failed', 'retrying': 'drafting', 'Answered': 'done', 'Left out': 'out' };
+  const QST = { 'Draft in review': 'rev', 'Drafting': 'drafting', 'Nothing answers it yet': 'none', 'Needs your call': 'none', 'Failed': 'failed', 'retrying': 'drafting', 'Answered': 'done', 'Left out': 'out' };
   const qStateLabel = (q) => q.state === 'retrying' ? 'Drafting again' : q.state;
   function qCard(q) {
     const t = tagOf(SEED_IDS[q.tag]);
@@ -6167,6 +6241,7 @@ function prioIc(p, cls) {
     if (q.state === 'Draft in review') act = draftOf(q, 'open') ? '<button class="btn btn--primary btn--sm" type="button" data-q="review">Review the draft</button>' : '<p class="kqnote">Its draft isn’t in the Review list yet.</p>';
     else if (q.state === 'Nothing answers it yet') act = draftOf(q, 'human') ? '<button class="btn btn--primary btn--sm" type="button" data-q="human">Write the answer</button>' : '<p class="kqnote">Nothing in your documents answers it yet.</p>';
     else if (q.state === 'Answered') act = draftOf(q, 'approved') ? '<button class="btn btn--primary btn--sm" type="button" data-q="view">View answer</button>' : '<p class="kqnote">Answered.</p>';
+    else if (q.state === 'Needs your call') act = '<button class="btn btn--primary btn--sm" type="button" data-q="yes">Yes, draft it</button><button class="ktextbtn" type="button" data-q="no">Leave out</button><span class="kfoot__n">Is this a question you answer?</span>';
     else if (q.state === 'Left out') act = '<button class="btn btn--primary btn--sm" type="button" data-q="back">Bring back</button>' + (q.outNote ? '<p class="kqnote" style="margin:0">Note: ' + esc(q.outNote) + '</p>' : '');
     else act = '<p class="kqnote" style="margin:0"><span class="spin"></span> lojo is drafting it from its sources.</p>';
     return '<div class="khead"><div class="meta">' + (q.origin === 'you' ? '<span class="badge badge--fromgap">From you</span>' : '<span class="badge badge--muted">Found in documents</span>') +
@@ -6178,11 +6253,11 @@ function prioIc(p, cls) {
   }
   const addQForm = () => '<div class="khead"><div class="meta"><span class="badge badge--fromgap">New question</span></div></div><h2>Add a question</h2>' +
     '<p class="kqnote">lojo drafts it from your documents, with sources, and it lands at the top of Review. It goes to a person only if nothing answers it.</p>' +
-    '<form class="krej" id="kQAdd"><label class="seclbl" for="kQText">Question</label><textarea class="text" id="kQText" placeholder="For example: Do you install curtains on weekends?"></textarea></form>' +
+    '<form class="krej" id="kQAdd"><label class="seclbl" for="kQText">Question</label><textarea class="text" id="kQText" placeholder="For example: Are you open on weekends?"></textarea></form>' +
     foot('<div class="kact kacts"><button class="btn btn--primary btn--sm" type="submit" form="kQAdd">Add question</button><button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel</button></div>');
   // a question you add (or a gap you turn into one): it's drafted at the top of Review, and listed under From you
   function addYouQuestion(text, fromGap) {
-    const id = 'rv-you-' + (S.n++), it = { id, q: text, fromGap: !!fromGap, fromYou: !fromGap };
+    const id = (DW ? 'rv-you-' : 'rv-you-' + cur.id + '-') + (S.n++), it = { id, q: text, fromGap: !!fromGap, fromYou: !fromGap };
     S.added.push(it);
     const item = Object.assign({ kind: 'review', src: 0, sources: [], tag_id: null, status: 'open', tag_set_by: 'lojo', gap: false, ord: -1e6 - S.n }, it);
     ITEMS.unshift(item); BY[id] = item; REVQ = null;
@@ -6231,8 +6306,8 @@ function prioIc(p, cls) {
     clear: () => { const b = document.createElement('button'); b.dataset.kfclear = ''; b.hidden = true; $('kfActive').append(b); b.click(); b.remove(); },
   };
   window.__kBulk = {
-    ok: (id) => !!BY[id] && BY[id].status === 'open' && !!BY[id].draft && !BY[id].redrafting,
-    all: () => (window.__kList || []).filter(x => BY[x.id] && BY[x.id].status === 'open' && BY[x.id].draft).map(x => x.id),
+    ok: (id) => !!BY[id] && BY[id].status === 'open' && !!BY[id].draft && !BY[id].redrafting && !BY[id].conflict,
+    all: () => (window.__kList || []).filter(x => BY[x.id] && BY[x.id].status === 'open' && BY[x.id].draft && !BY[x.id].conflict).map(x => x.id),
     approve: (ids) => { const now = new Date().toISOString(); ids.forEach(id => { const i = BY[id]; change(i, { status: 'approved', answer: i.answer || i.draft, at: now }); }); ksel = null; draw(); },
     snapshot: (ids) => ids.map(id => ({ id, status: BY[id].status, answer: BY[id].answer, at: BY[id].at })),
     restore: (snap) => { snap.forEach(x => change(BY[x.id], { status: x.status, answer: x.answer, at: x.at })); draw(); },
@@ -6255,7 +6330,7 @@ function prioIc(p, cls) {
     linkSop: (ids, name) => { if (!S.sops.includes(name)) S.sops.push(name); let step = ITEMS.filter(x => x.sop === name).length;
       ids.forEach(id => { const i = BY[id]; if (i.sop !== name) change(i, { sop: name, sopStep: ++step }); }); draw(); },
     redraft: (ids) => { ids.forEach(id => change(BY[id], { redrafting: true })); draw();
-      setTimeout(() => { ids.forEach(id => change(BY[id], { redrafting: false, redrafted: true })); draw(); toast(fmt(ids.length) + ' new draft' + (ids.length === 1 ? '' : 's') + ' ready. Check them before you approve.'); }, 2200); },
+      setTimeout(() => { ids.forEach(id => change(BY[id], redone(BY[id]))); draw(); toast(fmt(ids.length) + ' new draft' + (ids.length === 1 ? '' : 's') + ' ready. Check them before you approve.'); }, 2200); },
   };
   function draw() {
     if (!kPosRaf) kPosRaf = requestAnimationFrame(kPos);   // the pill shows the rows on screen after every redraw
@@ -6278,7 +6353,7 @@ function prioIc(p, cls) {
       $('kInboxT').innerHTML = '<span class="lhead__n" title="' + fmt(n) + '">' + short(n) + '</span> ' + esc(T[n === 1 ? 0 : 1]); }
     TABS.forEach(([k, l]) => { const n = tabCount(k), el = $('kN-' + k); el.textContent = short(n); el.title = fmt(n); el.closest('.tab').setAttribute('aria-label', l + ', ' + fmt(n)); });
     { const n = count('out', ktag), el = $('kN-out'); if (el) { el.textContent = short(n); el.title = fmt(n); el.closest('.tab').setAttribute('aria-label', 'Left out, ' + fmt(n)); } }
-    // the sidebar badge counts Drapewell' queue, not Oslo's
+    // the sidebar badge counts this workspace's queue
     const nb = $('navReview'); if (nb) { const n = reviewCount('all'); nb.textContent = short(n); nb.title = fmt(n) + ' to review'; nb.hidden = false; }
     { const gn = GS.filter(g => g.state !== 'dismissed' && g.state !== 'asked').length + ITEMS.filter(i => i.status === 'open' && (i.gap || i.conflict)).length; const ge = $('kN-gaps'); if (ge) { ge.textContent = short(gn); ge.title = fmt(gn); } }
     $('kTabs').querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.hasAttribute('data-kgaps') ? gapTab : (!gapTab && b.dataset.k === ktab)));
@@ -6295,6 +6370,11 @@ function prioIc(p, cls) {
     }
     drawFilter();
     let html = '', ids = [];
+    // a new workspace, before its first source: one clear next step
+    if (DATA.empty && !ITEMS.length) { const go = (cur.made ? 'onboarding.html?new=' + encodeURIComponent(cur.name) + '&id=' + cur.id : 'sources.html');
+      $('kItems').innerHTML = '<li class="empty"><b>No drafts yet</b>Add a source, or add a question with +.</li>'; window.__kList = []; ksel = null; syncUrl();
+      if (mode === 'addq') detail(); else setDetail('<div class="kempty"><h2 style="margin:0 0 8px">' + WS + ' is ready</h2><p style="margin:0 0 16px">Add your documents. lojo finds the questions they answer, and the drafts land here to review.</p><a class="btn btn--primary btn--sm" href="' + go + '">Add documents</a></div>');
+      return; }
     if (ktab === 'needs') {
       const rows = needRows(true), GRP = { gap: 'Gaps that need a source', failed: 'Drafts that failed' };
       ids = rows.map(r => r[1].id);
@@ -6441,11 +6521,12 @@ function prioIc(p, cls) {
     return '';
   }
   // Link to SOP: this answer becomes a step in an SOP (Drapewell has none yet, so the first one is made here)
-  S.sops = S.sops || [];
+  S.sops = [...new Set((DATA.sops || []).map(x => x[0]).concat(S.sops || []))];
+  const sopN = (n) => Math.max(((DATA.sops || []).find(x => x[0] === n) || [0, 0])[1], ITEMS.filter(x => x.sop === n).length);
   const sopForm = (i) => '<form class="krej" id="kSop"><label class="seclbl" for="' + (S.sops.length ? 'kSopSel' : 'kSopNew') + '">Link to SOP</label>' +
     '<p class="kqnote">This answer becomes a step in the SOP. Its rule stays in the answer and isn’t copied.' + (i.sop ? ' Linked now to <b>' + esc(i.sop) + '</b>.' : '') + '</p>' +
     (S.sops.length ? '<select class="text" id="kSopSel">' + S.sops.map(n => '<option' + (n === i.sop ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '<option value="">New SOP…</option></select>' : '') +
-    '<input class="text" id="kSopNew" placeholder="New SOP name, such as Rescheduling an installation" autocomplete="off"' + (S.sops.length ? ' hidden' : '') + '>' +
+    '<input class="text" id="kSopNew" placeholder="New SOP name, such as Rescheduling a visit" autocomplete="off"' + (S.sops.length ? ' hidden' : '') + '>' +
     '<div class="kact"><button class="btn btn--primary btn--sm" type="submit">Link</button><button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel</button></div></form>';
   // Link to SOP floats above the action bar, anchored to its button
   // Link to SOP, Oslo's design: A · add to an existing SOP / B · build a new one (from approved answers only)
@@ -6490,7 +6571,7 @@ function prioIc(p, cls) {
     setTimeout(() => { if (!ksopBusy) return;
       const me = (ST.people || []).find(p => p.id === ROLE_PERSON[window.LOJO_ROLE || 'admin']);
       const sop = draftSop({ title: t, rids: [], fmt: ksopFmt, from: 'answers', by: me ? me.name : 'You', steps: steps.slice(0, 8),
-        sec: { purpose: 'Answer “' + i.q + '” the same way every time.', scope: 'Drapewell customers who ask about this. Anything else goes to a person.', prereq: 'Access to the Drapewell booking calendar and the customer’s order.', refs: 'Approved answers: ' + rs.map(x => x.q).join(' · ') } });
+        sec: { purpose: 'Answer “' + i.q + '” the same way every time.', scope: cur.name + ' customers who ask about this. Anything else goes to a person.', prereq: DW ? 'Access to the Drapewell booking calendar and the customer’s order.' : 'Access to the customer’s account.', refs: 'Approved answers: ' + rs.map(x => x.q).join(' · ') } });
       sop.nAns = rs.length; sop.hist = [['0.1', 'Today', 'lojo', 'Drafted from ' + rs.length + ' answer' + (rs.length === 1 ? '' : 's')]];
       if (!S.sops.includes(sop.title)) S.sops.push(sop.title);
       rs.forEach((x, k) => change(x, { sop: sop.title, sopStep: k + 1 }));
@@ -6500,11 +6581,11 @@ function prioIc(p, cls) {
   function kSopPanel(i) {
     if (!ksopTab) ksopTab = S.sops.length ? 'map' : 'new';
     let b;
-    if (ksopTab === 'map') b = S.sops.length ? '<ul class="sopm">' + S.sops.map((n, k) => { const st = ITEMS.filter(x => x.sop === n).length;
+    if (ksopTab === 'map') b = S.sops.length ? '<ul class="sopm">' + S.sops.map((n, k) => { const st = sopN(n);
         return '<li' + (k === 0 ? ' class="is-top"' : '') + '><span><span class="t">' + esc(n) + '</span><small>' + plural(st, 'step') + (st ? ' · this answer becomes step ' + (i.sop === n ? i.sopStep : st + 1) : '') + '</small></span>' +
           (i.sop === n ? '<span class="badge badge--ok">Linked</span>' : '<button class="btn ' + (k === 0 ? 'btn--primary' : 'btn--secondary') + ' btn--sm" type="button" data-ksopl="' + esc(n) + '">Link</button>') + '</li>'; }).join('') + '</ul>' +
         '<p class="sub" style="margin:12px 0 0">None of these? <a href="#" data-ksopt="new">Build a new SOP</a></p>'
-      : '<div class="empty" style="padding:18px"><b>No SOP in Drapewell yet.</b>Build the first one around this answer.<div style="margin-top:12px"><button class="btn btn--primary btn--sm" type="button" data-ksopt="new">Build a new SOP</button></div></div>';
+      : '<div class="empty" style="padding:18px"><b>No SOP in ' + WS + ' yet.</b>Build the first one around this answer.<div style="margin-top:12px"><button class="btn btn--primary btn--sm" type="button" data-ksopt="new">Build a new SOP</button></div></div>';
     else b = i.status !== 'approved'
       ? '<p class="sub" style="margin:0">Approve this answer first: an SOP is built from approved answers only, so every step has a source.</p>'
       : kSopNewHtml(i);
@@ -6520,10 +6601,10 @@ function prioIc(p, cls) {
     change(i, { sop: name, sopStep: step }); mode = null; ksopTab = null; draw(); toast('Linked to ' + name + ', step ' + step);
   }
   const leaveForm = () => '<form class="krej" id="kLeave"><label class="seclbl" for="kLeaveWhy">Why is it left out? (optional)</label>' +
-    '<textarea class="text" id="kLeaveWhy" placeholder="Such as: we don’t sell window tinting"></textarea><p class="krej__n">Not a question you answer. It is never drafted again and stays out of the chat.</p>' +
+    '<textarea class="text" id="kLeaveWhy" placeholder="Such as: we don’t sell this"></textarea><p class="krej__n">Not a question you answer. It is never drafted again and stays out of the chat.</p>' +
     '<div class="kact"><button class="btn btn--primary btn--sm" type="submit">Leave out</button><button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel</button></div></form>';
   // Ask someone to review it: the workspace's members, like the live app
-  const PEOPLE = () => (ST.people || []).filter(p => p.status === 'member' && (!p.ws || !Object.keys(p.ws).length || p.ws.w8));
+  const PEOPLE = () => (ST.people || []).filter(p => p.status === 'member' && (!p.ws || !Object.keys(p.ws).length || (p.ws[cur.id] && p.ws[cur.id] !== 'viewer')));   // Viewers can't review
   // suggest who should review: what people said they do, against the question, its tag and its area
   const STEM = (w) => w.replace(/ies$/, 'y').replace(/(ing|ed|es|s)$/, '');
   const WORDS = (t) => (String(t || '').toLowerCase().match(/[a-z]{4,}/g) || []);
@@ -6543,7 +6624,7 @@ function prioIc(p, cls) {
     const HINT = { 'Refunds & payments': 'refund', 'Warranty & repairs': 'warranty', 'Legal & complaints': 'complaint', 'Safety': 'complaint', 'Pricing & quotes': 'price', 'Delivery & installation': 'install', 'Product info': 'fabric', 'Security & data': 'security' }[p.area];
     const byArea = HINT ? PEOPLE().filter(x => (x.title + ' ' + (x.about || '')).toLowerCase().includes(HINT)) : [];
     if (byArea.length) return [{ x: byArea[0], w: [], n: 1, why: 'handles ' + p.area.toLowerCase() }];
-    const adm = PEOPLE().find(x => x.ws && x.ws.w8 === 'admin') || PEOPLE()[0];
+    const adm = PEOPLE().find(x => x.ws && x.ws[cur.id] === 'admin') || PEOPLE()[0];
     return adm ? [{ x: adm, w: [], n: 0, why: 'workspace admin' }] : [];
   }
   // every draft has a reviewer: the one a person asked, else lojo's closest match (spec: "there is always a closest one")
@@ -6750,17 +6831,38 @@ function prioIc(p, cls) {
   const trOf = (i, l, text) => { const t = (i.tr || {})[l]; return t ? Object.assign({ fresh: t.of === hsh(text || '') }, t) : null; };
   const trBusy = {}, trFail = {};
   const langMenu = (open) => { const m = $('kLangMenu'), b = $('kLangBtn'); if (!m) return; m.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (open) { const f = m.querySelector('[aria-selected="true"]'); if (f) f.focus(); } };
-  function langPicker(i, text) {
+  // editing in more than one language: unsaved text per language, kept while you switch
+  let eBuf = {}, eBase = {};
+  const savedEn = (i) => (i.status === 'approved' ? i.answer : i.draft) || '';
+  const enNow = (i) => eBuf.en != null ? eBuf.en : savedEn(i);
+  const editStart = () => { eBuf = {}; eBase = {}; eAtt = null; };
+  const stashEdit = () => { const a = $('kAns'), b = $('kTr'); if (a) eBuf.en = a.value; else if (b && !b.disabled) eBuf[klang] = b.value; };
+  // translations changed in this edit, ready to save next to the English text they belong to
+  const trEdited = (i, en) => { const tr = Object.assign({}, i.tr); Object.keys(eBuf).forEach(l => { const v = (eBuf[l] || '').trim(); if (l !== 'en' && v && v !== (eBase[l] || '').trim()) tr[l] = { text: v, of: hsh(en), ok: true }; }); return tr; };
+  const enEdited = (i) => (eBuf.en != null && eBuf.en.trim() !== savedEn(i).trim()) || (!!eAtt && eFor === i.id && (JSON.stringify(eAtt) !== JSON.stringify(i.att || []) || (eStd || null) !== (i.std || null)));
+  const editLbl = (i, txt) => '<div class="kedlang"><p class="seclbl">' + txt + '</p>' + langPicker(i, enNow(i), true) + '</div>';
+  // first time in this language: lojo translates it, then you edit it
+  async function trPrefill(i, l) {
+    const ta = $('kTr'); ta.disabled = true; ta.placeholder = 'Translating from English…';
+    const out = await kTranslate(enNow(i), l, LANGS[l]), now = $('kTr');
+    if (out && eBuf[l] == null) eBuf[l] = eBase[l] = out;
+    if (now !== ta) return;   // moved on while it was translating
+    ta.disabled = false; ta.placeholder = 'Write the answer in ' + LANGS[l]; ta.value = eBuf[l] || ''; fitTr();
+    if (!out) $('kTrNote').textContent = 'Automatic translation isn’t available here. Write the ' + LANGS[l] + ' answer yourself.';
+    const m = $('kLangMenu'); if (!m || m.hidden) ta.focus();
+  }
+  function fitTr() { const x = $('kTr'); if (!x) return; x.style.height = 'auto'; x.style.height = Math.max(160, x.scrollHeight + 2) + 'px'; }
+  function langPicker(i, text, ed) {
     const row = (l) => {
       const t = l === 'en' ? null : trOf(i, l, text);
       const st = l === 'en' ? 'Original' : !t ? 'Translated when you open it' : !t.fresh ? 'Out of date · updates when you open it' : t.ok ? 'Checked by a person' : 'Auto-translated';
       return '<button type="button" class="kpm__o klang__o" role="option" aria-selected="' + (l === klang) + '" data-lang="' + l + '"><span class="klang__c">' + l.toUpperCase() + '</span><span>' + LANGS[l] + '<small>' + st + '</small></span>' + (l === klang ? '<svg class="kpm__ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>' : '') + '</button>';
     };
     const more = Object.keys(LANGS).filter(l => l !== 'en' && !S.langs.includes(l));
-    return '<div class="kprio klang klang--read"><button type="button" class="kpriobtn" id="kLangBtn" aria-haspopup="true" aria-expanded="false" title="Read this answer in another language" aria-label="Read in: ' + LANGS[klang] + '">' + AT_IC.globe + '<span>' + (klang === 'en' ? 'Translate' : LANGS[klang]) + '</span><svg class="klang__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
-      '<div class="kpriomenu klangmenu" id="kLangMenu" role="dialog" aria-label="Read in" hidden><p class="klang__h">Read this answer in</p><div class="kpm__list" role="listbox">' + ['en'].concat(S.langs).map(row).join('') + '</div>' +
+    return '<div class="kprio klang klang--read"><button type="button" class="kpriobtn" id="kLangBtn" aria-haspopup="true" aria-expanded="false" data-cur="' + klang + '" title="' + (ed ? 'Edit this answer in another language' : 'Read this answer in another language') + '" aria-label="' + (ed ? 'Editing in: ' : 'Read in: ') + LANGS[klang] + '">' + AT_IC.globe + '<span>' + (klang === 'en' && !ed ? 'Translate' : LANGS[klang]) + '</span><svg class="klang__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
+      '<div class="kpriomenu klangmenu" id="kLangMenu" role="dialog" aria-label="' + (ed ? 'Edit in' : 'Read in') + '" hidden><p class="klang__h">' + (ed ? 'Edit this answer in' : 'Read this answer in') + '</p><div class="kpm__list" role="listbox">' + ['en'].concat(S.langs).map(row).join('') + '</div>' +
       (more.length ? '<details class="klang__more"><summary>Other languages</summary><div class="klang__add">' + more.map(l => '<button type="button" data-lang="' + l + '"' + (l === klang ? ' aria-pressed="true"' : '') + '>' + LANGS[l] + '</button>').join('') + '</div></details>' : '') +
-      '<p class="klang__note">Only changes what you read. Customers get answers in the languages set in Settings.</p></div></div>';
+      '<p class="klang__note">' + (ed ? 'Your unsaved text is kept when you switch.' : 'Only changes what you read. Customers get answers in the languages set in Settings.') + '</p></div></div>';
   }
   async function trOne(i, l, text) {
     const fk = i.id + '|' + l; if (trBusy[fk]) return; trBusy[fk] = true;
@@ -6800,18 +6902,20 @@ function prioIc(p, cls) {
       ((i.sources || []).length ? '<button type="button" class="ksrcbtn" data-srcs title="Documents: open the list" aria-label="' + plural(docN(i), 'document') + '. Open the list"><svg class="srcic ksrcbtn__ic" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.25 7.37927C3.25 5.34699 5.03294 3.77564 7.04911 4.03103C8.73562 4.24465 10 5.67929 10 7.37927V14.1248C10 14.6269 10 14.878 9.94767 15.0846C9.79356 15.6932 9.31836 16.1684 8.70978 16.3225C8.50315 16.3748 8.2521 16.3748 7.75 16.3748C6.7458 16.3748 6.2437 16.3748 5.83044 16.2702C4.61328 15.9619 3.66288 15.0115 3.35465 13.7944C3.25 13.3811 3.25 12.879 3.25 11.8748V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 7.37927C10 5.67929 11.2644 4.24465 12.9509 4.03103C14.9671 3.77564 16.75 5.34699 16.75 7.37927V11.8748C16.75 12.879 16.75 13.3811 16.6453 13.7944C16.3371 15.0115 15.3867 15.9619 14.1696 16.2702C13.7563 16.3748 13.2542 16.3748 12.25 16.3748C11.7479 16.3748 11.4968 16.3748 11.2902 16.3225C10.6816 16.1684 10.2064 15.6932 10.0523 15.0846C10 14.878 10 14.6269 10 14.1248V7.37927Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>' + docN(i) + '</span></button>' : '') +
       (i.status !== 'approved' ? prioPicker(i) : '') + tagPicker(i) + (TL[i.id] = evsOf(i), tlBtn(i.id)) + (i.status === 'open' || i.status === 'human' ? assignPicker(i) : '') + '</div>' +
       '<h2>' + esc(i.q) + (i.status !== 'approved' ? (aiArea(i.q), prioLine(prioOf(i), i._p)) : '') + '</h2>' +
-      (i.gap && i.status === 'open' ? '<p class="kgap">🧩 The draft says your documents don’t cover part of this question. Add a source, or edit the answer yourself.</p>' : '');
+      (i.gap && i.status === 'open' ? '<p class="kgap">🧩 ' + ((i.gapNames || []).length ? 'This draft mentions something no document explains: <b>' + esc(i.gapNames.join(', ')) + '</b>.' : 'The draft says your documents don’t cover part of this question.') + ' Add a source, or edit the answer yourself.</p>' : '');
     if (mode === 'writetr' && klang !== 'en') {
-      const src = (i.status === 'approved' ? i.answer : i.draft) || '', t = trOf(i, klang, src);
-      h += '<p class="seclbl">Editing the ' + LANGS[klang] + ' answer</p><form class="kedit" id="kTrW"><div class="kedit__box"><textarea class="text kedit__ta" id="kTr" aria-label="' + LANGS[klang] + ' answer" placeholder="Write the answer in ' + LANGS[klang] + '">' + esc(t ? t.text : '') + '</textarea></div></form>' +
-        '<details class="ktr__src" open><summary>English original</summary><div class="answer">' + answerHtml(i, src) + '</div></details>' +
-        foot('<div class="kact kacts"><button class="btn btn--primary btn--sm" type="submit" form="kTrW">Save translation</button><button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel <kbd>Esc</kbd></button></div>');
-      setDetail(h); fitPanel();
-      const ta = $('kTr'); if (ta) { ta.style.height = Math.max(160, ta.scrollHeight + 2) + 'px'; ta.focus(); }
+      const src = enNow(i), t = trOf(i, klang, src); if (t && eBase[klang] == null) eBase[klang] = t.text;
+      const val = eBuf[klang] != null ? eBuf[klang] : t ? t.text : null;
+      h += editLbl(i, 'Editing the ' + LANGS[klang] + ' answer') + '<form class="kedit" id="kTrW"><div class="kedit__box"><textarea class="text kedit__ta" id="kTr" dir="auto" lang="' + klang + '" aria-label="' + LANGS[klang] + ' answer" aria-describedby="kTrNote" placeholder="Write the answer in ' + LANGS[klang] + '">' + esc(val || '') + '</textarea></div></form>' +
+        '<p class="kedlang__n" id="kTrNote" role="status">' + (t && !t.fresh ? 'The English answer changed after this was translated. Check that it still matches.' : '') + '</p>' +
+        '<details class="ktr__src" open><summary>English original' + (enEdited(i) ? ' · with your unsaved changes' : '') + '</summary><div class="answer">' + answerHtml(i, src) + '</div></details>' +
+        foot('<div class="kact kacts"><button class="btn btn--primary btn--sm" type="submit" form="kTrW">Save translation <kbd>⌘↵</kbd></button><button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel <kbd>Esc</kbd></button></div>');
+      setDetail(h); fitPanel(); fitTr();
+      if (val == null && src) trPrefill(i, klang); else $('kTr').focus();
       return;
     }
     if (i.status === 'approved') {
-      h += (isEditing() ? '<p class="seclbl">Editing the approved answer</p>' + editor(i, i.answer, 'Write the answer customers will get')
+      h += (isEditing() ? (i.answer ? editLbl(i, 'Editing the approved answer') : '<p class="seclbl">Editing the approved answer</p>') + editor(i, enNow(i), 'Write the answer customers will get')
           : i.answer ? shownAnswer(i, 'Approved answer' + (i.at ? ' <span class="kwhen">· ' + when(i.at) + '</span>' : ''), i.answer) + attStrip(i.att, i.std, false)
           : '<p class="seclbl">Approved answer</p><div class="kpend">Draft answer with ' + plural(i.src, 'document') + ' — approved here in the prototype.</div>') +
         sopLine(i) + sourcesHtml(i, i.answer) + (isEditing() ? '' : histHtml(i)) +
@@ -6834,10 +6938,15 @@ function prioIc(p, cls) {
       h += '<p class="seclbl">Draft answer</p>' +
         (isEditing() ? editor(i, '', 'Write the answer customers will get') : '<div class="kpend"><span class="spin"></span> lojo is drafting it from your documents. It goes to a person only if nothing answers it.</div>') +
         foot(isEditing() ? editFoot('Save &amp; approve', true) : '<div class="kact"><button class="btn btn--secondary btn--sm" data-a="write" type="button">Write the answer <kbd>E</kbd></button></div>');
+    } else if (i.conflict && i.cf && !i.redrafting && !isEditing()) {
+      h += shownAnswer(i, 'Draft answer', i.draft) + '<p class="seclbl" style="margin-top:18px">Sources disagree. Which one is right?</p><div class="vs">' + ['nw', 'old'].map(k => { const c = i.cf[k], o = k === 'old';
+        return '<div class="quote' + (o ? ' is-warn' : '') + '"><div class="qtop"><b>' + esc(c.title) + '</b><em>' + esc(c.loc) + '</em>' + (o ? '<span class="badge badge--amber">Older</span>' : '<span class="badge badge--ok">Newer</span>') + '</div><p>“' + esc(c.text) + '”</p>' +
+          '<button class="btn btn--secondary btn--sm" type="button" data-a="use-' + k + '">Use this source</button></div>'; }).join('') + '</div>' + sourcesHtml(i, i.draft) +
+        foot('<div class="kact kacts"><button class="btn btn--danger btn--sm" type="button" data-a="retireold">Retire the old one</button><span class="kfoot__n">' + esc(i.cf.old.title) + ' stops being used for drafts and Ask lojo.</span></div>');
     } else {
-      h += (isEditing() ? '<p class="seclbl">Editing the answer</p>' + editor(i, i.draft, 'Write the answer customers will get') : (i.redrafting ? '<div class="kstick"><p class="seclbl">Draft answer</p><div class="answer kredraft" role="status"><span class="lojo-load"><span class="lojo-load__c"><span class="spin"></span></span>' + (i.rejecting ? 'Writing it again with your reason…' : 'lojo is drafting it again from your documents…') + '</span></div></div>' : shownAnswer(i, i.redrafted ? 'Redrafted answer' : 'Draft answer', i.draft) + attStrip(i.att, i.std, false))) +
+      h += (isEditing() ? editLbl(i, 'Editing the answer') + editor(i, enNow(i), 'Write the answer customers will get') : (i.redrafting ? '<div class="kstick"><p class="seclbl">' + LWK_M + 'Redrafting…</p><div class="answer md is-rewriting" inert>' + answerHtml(i, i.draft) + '</div></div>' : shownAnswer(i, i.redrafted ? 'Redrafted answer' : 'Draft answer', i.draft) + attStrip(i.att, i.std, false))) +
         sopLine(i) + sourcesHtml(i, i.draft) + (isEditing() ? '' : histHtml(i)) +
-        foot(isEditing() ? editFoot('Save &amp; approve', true) : mode === 'leave' ? leaveForm() :
+        foot(isEditing() ? editFoot('Save &amp; approve', true) : i.redrafting ? lojoWork(i.id, i.rejecting && (i.whys || []).slice(-1)[0]).status : mode === 'leave' ? leaveForm() :
           // one line: compact buttons, room on the right for the chat button
           '<div class="kact kacts kacts--one"><button class="btn btn--primary btn--sm" data-a="approve" type="button" title="Approve (A)">Approve <kbd>A</kbd></button>' +
           '<button class="btn btn--secondary btn--sm" data-a="write" type="button" title="Edit the answer (E)">Edit <kbd>E</kbd></button>' +
@@ -6848,7 +6957,9 @@ function prioIc(p, cls) {
           rejForm(i));
     }
     setDetail(h);
+    if (i.status === 'open' && i.redrafting) { mode = null; $('kDetail').insertAdjacentHTML('beforeend', lojoWork(i.id).fx); }
     fitPanel();
+    { const rd = $('kRejDlg'); if (rd && !rd.open) { rd.showModal(); rejPlace(); } }
     if (i.status === 'human' && $('kAns')) $('kAns').value = hText[i.id] || '';
     if (isEditing()) fitEditor();
   }
@@ -7083,8 +7194,9 @@ function prioIc(p, cls) {
       const a = qa.dataset.q, q = QBY[ksel];
       if (a === 'addq') { $('kfMenu').hidden = true; $('kfBtn').setAttribute('aria-expanded', 'false'); fview = 'main'; addPop(true); return; }
       if (!q) return;
+      if (a === 'yes' || a === 'no') { qset(q, { state: a === 'yes' ? 'Drafting' : 'Left out' }); toast(a === 'yes' ? 'lojo is drafting it.' : 'Left out'); draw(); return; }
       if (a === 'review') return goReview(draftOf(q, 'open'));
-      if (a === 'human') return goReview(draftOf(q, 'human'));
+      if (a === 'human') { goReview(draftOf(q, 'human')); const t = $('kAns'); if (t) t.focus(); return; }   // ready to type
       if (a === 'view') return goReview(draftOf(q, 'approved'));
       if (a === 'back') {
         const it = draftOf(q, 'out');
@@ -7140,7 +7252,9 @@ function prioIc(p, cls) {
     if (e.target.closest('[data-stdx]')) { eStd = null; attRedraw(); return; }
     const vp = e.target.closest('[data-vid]'); if (vp) { const it = BY[ksel]; if (!it) return; const ed = isEditing() && eAtt, a = (ed ? eAtt : it.att || [])[+vp.dataset.vid]; if (a) vidPlay(a, ed ? $('kAns').value : (it.status === 'approved' ? it.answer : it.draft)); return; }
     if (e.target.closest('#kLangBtn')) { langMenu($('kLangMenu').hidden); return; }
-    const lg = e.target.closest('[data-lang]'); if (lg) { klang = lg.dataset.lang; try { localStorage.setItem('lojo.readLang', klang); } catch (err) {} mode = null; detail(); const b = $('kLangBtn'); if (b) b.focus(); return; }
+    const lg = e.target.closest('[data-lang]'); if (lg) { const ed = mode === 'write' || mode === 'writetr'; if (ed) stashEdit(); klang = lg.dataset.lang; try { localStorage.setItem('lojo.readLang', klang); } catch (err) {}
+      if (ed) { mode = klang === 'en' ? 'write' : 'writetr'; detail(); const a = $('kAns') || $('kTr'); if (a && !a.disabled) a.focus(); return; }
+      mode = null; detail(); const b = $('kLangBtn'); if (b) b.focus(); return; }
     const la = e.target.closest('[data-addlang]'); if (la) { S.langs.push(la.dataset.addlang); keep(); klang = la.dataset.addlang; mode = null; detail(); toast(LANGS[klang] + ' added. lojo translates every answer into it.'); return; }
     if (e.target.closest('.klangmenu')) return;
     if (e.target.closest('#kPrioBtn')) { prioMenu($('kPrioMenu').hidden); return; }
@@ -7167,12 +7281,20 @@ function prioIc(p, cls) {
   function act(name) {
     if (name === 'cancel') { mode = null; detail(); return; }
     const i = BY[ksel]; if (!i) return;
+    if (i.redrafting && name !== 'preview') return;   // lojo is writing it: nothing to decide yet
+    if (i.conflict && i.cf && ['approve', 'write', 'reject', 'sop', 'redraft'].includes(name)) { toast('Pick the source that’s right first.'); return; }
+    if (/^use-|^retireold$/.test(name)) { const k = name === 'use-old' ? 'old' : 'nw', c = i.cf[k];
+      change(i, { conflict: false, picked: c.doc, draft: k === 'old' && i.cf.alt ? i.cf.alt : i.draft }); i._t = null; delete i._p;
+      if (name === 'retireold') { ST.retired = ST.retired || {}; ST.retired[i.cf.old.doc] = true; save(); }
+      gapTab = false; goReview(i); toast(name === 'retireold' ? i.cf.old.title + ' retired. You can restore it in Sources.' : 'Using ' + c.title + '. The draft follows it.'); return; }
     if (name === 'preview') { preview(i); return; }
-    if (name === 'tredit') { mode = 'writetr'; detail(); return; }
+    if (name === 'tredit') { editStart(); mode = 'writetr'; detail(); return; }
     if (name === 'tren') { klang = 'en'; try { localStorage.setItem('lojo.readLang', 'en'); } catch (err) {} detail(); return; }
     if (name === 'trok') { const t = (i.tr || {})[klang]; if (!t) return; change(i, { tr: Object.assign({}, i.tr, { [klang]: Object.assign({}, t, { ok: true }) }) }); detail(); toast('Marked as checked'); return; }
     if (name === 'write' && i.status === 'human') { mode = null; if (!$('kAns')) detail(); $('kAns').focus(); return; }
-    if (name === 'write') eAtt = null;
+    if (name === 'write') editStart();
+    // Edit opens the language you are reading
+    if (name === 'write' && klang !== 'en' && savedEn(i)) { mode = 'writetr'; detail(); return; }
     if (name === 'approve') { const nx = nextAfter(i); change(i, { status: 'approved', answer: i.answer || i.draft, at: new Date().toISOString() }); ksel = nx; mode = null; draw(); toast('Approved'); celebrate(); }
     else if (name === 'undo') { change(i, { status: i.kind === 'human' ? 'human' : 'open', answer: i.kind === 'approved' ? i.answer : undefined, at: undefined }); ksel = null; mode = null; draw(); toast('Moved back'); }
     else if (name === 'bringback') { const lq = questionOf(i), nx = nextAfter(i); change(i, { status: 'open', outNote: undefined }); if (lq) qset(lq, { state: 'Draft in review', outNote: undefined }); ksel = nx; mode = null; draw();
@@ -7181,9 +7303,9 @@ function prioIc(p, cls) {
     else if (name === 'reject') { if (i.status !== 'open' || !i.draft || i.redrafting) return; mode = 'reject'; detail(); $('kWhyRB').focus(); }
     else if (name === 'redraft') {   // resubmit to lojo for drafting (prototype: a fresh draft comes back after a moment)
       if (i.redrafting) return; change(i, { redrafting: true }); detail(); toast('Sent back to lojo to draft again');
-      setTimeout(() => { change(i, { redrafting: false, redrafted: true }); if (ksel === i.id) detail(); toast('New draft ready. Check it before you approve.'); }, 1800);
+      setTimeout(() => { change(i, redone(i)); if (ksel === i.id) detail(); toast('New draft ready. Check it before you approve.'); }, WORK_MS);
     }
-    else if (name === 'write') { mode = 'write'; detail(); const t = $('kAns'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
+    else if (name === 'write') { if (!savedEn(i)) klang = 'en'; mode = 'write'; detail(); const t = $('kAns'); t.focus(); t.setSelectionRange(0, 0); }   // at the start: the end of a long answer is hidden under Resources
     else if (name === 'sop') { mode = 'sop'; ksopTab = null; ksopFmt = null; ksopRel = null; ksopBusy = false; ksopStage = 0; detail(); const f = root.querySelector('.ksoppop [aria-selected="true"]'); if (f) f.focus(); }
     else if (name === 'leave') { mode = 'leave'; detail(); $('kLeaveWhy').focus(); }
     else if (name === 'savedraft') {
@@ -7191,7 +7313,7 @@ function prioIc(p, cls) {
       if (!v) { if (t) t.focus(); return; }
       const changed = v !== (i.draft || '').trim();
       i._t = null;   // search text changes with the draft
-      change(i, { draft: v, edited: !!i.edited || (changed && !!i.draft), att: (eAtt || []).slice(), std: eStd || undefined });
+      change(i, { draft: v, edited: !!i.edited || (changed && !!i.draft), att: (eAtt || []).slice(), std: eStd || undefined, tr: trEdited(i, v) });
       mode = null; draw(); toast(changed ? 'Saved. It stays in Review until you approve it.' : 'No changes to save');
     }
     else if (name === 'reassign') { mode = 'assign'; detail(); $('kWho').focus(); }
@@ -7217,6 +7339,7 @@ function prioIc(p, cls) {
     const amo = $('kAsgMenu'); if (amo && !amo.hidden) return;
     if (!$('ksMenu').hidden) return;
     if (document.body.classList.contains('kdrw-on')) return;
+    if (e.key !== 'Escape' && document.querySelector('dialog[open]')) return;   // the page behind a popup takes no keys
     const tg = e.target;
     if (tg && tg.closest && tg.closest('input,textarea,select')) { if (e.key === 'Escape' && mode) { act('cancel'); } return; }
     const k = e.key.toLowerCase();
@@ -7349,11 +7472,15 @@ function prioIc(p, cls) {
       mode = null; draw();
     } else if (e.target.id === 'kTrW') {
       const v = $('kTr').value.trim(); if (!v) { $('kTr').focus(); return; }
-      const src = (i.status === 'approved' ? i.answer : i.draft) || '';
-      change(i, { tr: Object.assign({}, i.tr, { [klang]: { text: v, of: hsh(src), ok: true } }) }); mode = null; detail(); toast(LANGS[klang] + ' answer saved');
+      const src = enNow(i).trim(), l = klang, open = enEdited(i); eBuf[l] = v;
+      change(i, { tr: Object.assign(trEdited(i, open ? src : savedEn(i)), { [l]: { text: v, of: hsh(open ? src : savedEn(i)), ok: true } }) });
+      // English changes are still open: go back to them, they need their own save
+      if (open) { eBase = {}; eBuf = { en: eBuf.en }; klang = 'en'; try { localStorage.setItem('lojo.readLang', 'en'); } catch (err) {} mode = 'write'; detail(); $('kAns').focus(); toast(LANGS[l] + ' answer saved. Your English changes aren’t saved yet.'); return; }
+      mode = null; detail(); toast(LANGS[l] + ' answer saved');
     } else if (e.target.id === 'kWrite') {
       const v = $('kAns').value.trim(); if (!v) { $('kAns').focus(); return; }
       if (eAtt) change(i, { att: eAtt.slice(), std: eStd || undefined });
+      if (mode === 'write') change(i, { tr: trEdited(i, v) });
       if (i.status === 'approved') { change(i, { answer: v, edited: true }); mode = null; draw(); toast('Updated. The new answer is live in Ask lojo.'); return; }
       const nx = nextAfter(i); delete hText[i.id];
       change(i, { status: 'approved', answer: v, edited: !!i.draft && v !== i.draft.trim(), at: new Date().toISOString() });
@@ -7365,11 +7492,11 @@ function prioIc(p, cls) {
       const step = i.sop === name ? i.sopStep : ITEMS.filter(x => x.sop === name).length + 1;
       change(i, { sop: name, sopStep: step }); mode = null; draw(); toast('Linked to ' + name + ', step ' + step);
     } else if (e.target.id === 'kLeave') {
-      const nx = nextAfter(i);
+      const nx = nextAfter(i), was = i.status;
       change(i, { status: 'out', outAt: new Date().toISOString(), outNote: $('kLeaveWhy').value.trim() || undefined });
       const lq = questionOf(i); if (lq) qset(lq, { state: 'Left out', outNote: i.outNote });   // listed under Questions → Left out
       ksel = nx; mode = null; draw();
-      toastUndo('Left out · find it under Left out', () => { change(i, { status: 'open', outNote: undefined }); if (lq) qset(lq, { state: 'Draft in review', outNote: undefined }); ksel = i.id; draw(); toast('Brought back'); });
+      toastUndo('Left out · find it under Left out', () => { change(i, { status: was, outNote: undefined }); if (lq) qset(lq, { state: was === 'human' ? 'Nothing answers it yet' : 'Draft in review', outNote: undefined }); ksel = i.id; draw(); toast('Brought back'); });
     }
   });
   root.addEventListener('keydown', (e) => {
@@ -7382,6 +7509,8 @@ function prioIc(p, cls) {
   if (window.ResizeObserver) new ResizeObserver(() => fitPanel()).observe(root.querySelector('.head'));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPanel);
   new MutationObserver(() => requestAnimationFrame(fitPanel)).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  root.addEventListener('input', (e) => { if (e.target.id === 'kTr') fitTr(); });
+  root.addEventListener('keydown', (e) => { if (e.target.id === 'kTr' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('kTrW').requestSubmit(); } });
   root.addEventListener('keydown', (e) => {
     if (e.target.id !== 'kAns' || !(e.metaKey || e.ctrlKey)) return;
     if (e.key === 'Enter') { e.preventDefault(); $('kWrite').requestSubmit(); }
@@ -7429,10 +7558,25 @@ function prioIc(p, cls) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('kfMenu').hidden && fview !== 'main') { const from = fview; fview = 'main'; drawFilter(); const f = $('kfMenu').querySelector('[data-fview="' + from + '"]'); if (f) f.focus(); return; }
     if (e.key === 'Escape' && !$('kfMenu').hidden) { $('kfMenu').hidden = true; $('kfBtn').setAttribute('aria-expanded', 'false'); $('kfBtn').focus(); } });
 
+  if (params.get('write')) setTimeout(() => {   // arriving to write an answer: open the first one that needs it, ready to type
+    if (!$('kAns') && ktab === 'human') { const row = [...document.querySelectorAll('#kItems .item[data-id]')].find(x => (BY[x.dataset.id] || {}).status === 'human'), it = row ? BY[row.dataset.id] : ITEMS.find(i => i.status === 'human'); if (it) { ksel = it.id; draw(); } }
+    const t = $('kAns'); if (t) t.focus();
+  }, 0);
   ITEMS.filter(i => (i.fromGap || i.fromYou) && i.status === 'open' && !i.draft).forEach(i => settle(i, 600));
   // tags are added, renamed and removed in Settings → Tags (settings.html#tags)
 
+  // links from other pages: a gap, questions that need you, a failed draft, a new SOP, or straight into editing
+  { const gid = params.get('gap'), openGaps = () => { gapTab = true; ktab = 'open'; ['gaps', 'gap', 'conflict'].forEach(k => kf.add(k)); };
+    const askQ = QBY[ksel] && !BY[ksel];
+    if (gid) { openGaps(); const it = ITEMS.find(i => i.status === 'open' && (i.gapIds || []).includes(gid)); ksel = it ? it.id : 'g-' + gid; }
+    else if (params.get('kind') === 'gap') openGaps();
+    else if (params.get('kind') === 'triage') { ktab = 'open'; kf.add('question'); qf = 'needs'; const q = QS.find(x => x.state === 'Needs your call'); if (q) ksel = q.id; }
+    else if (params.get('fq')) { ktab = 'human'; ksel = 'q-' + params.get('fq'); }
+    else if (askQ) { ktab = 'open'; kf.add('question'); qf = 'all'; }
+    else if (BY[ksel] && BY[ksel].status === 'open' && isGapItem(BY[ksel])) openGaps(); }
   draw();
+  if (params.get('edit') && BY[ksel]) act('write');
+  if (params.get('sop') === 'new') { if (!BY[ksel]) { const it = ITEMS.find(i => i.status === 'approved' && !i.sop); if (it) { ktab = 'approved'; ksel = it.id; draw(); } } if (BY[ksel]) { act('sop'); ksopTab = 'new'; detail(); } }
   }
 })();
 let tab = 'pending', sel = null, mode = 'view', linking = false, refs = [];
@@ -7515,7 +7659,7 @@ const osrc = new Set();   // Filter → Sources: documents a draft cites
 // priority (Linear-style), scored by lojo; the list is ordered by it
 const oprio = new Set(), otagf = new Set(), oasn = new Set();   // Filter → Priority, Tags, Assignee ('me', 'none' or a name)
 const oAsnOk = (r) => { const a = (ST.assigned || {})[r.id]; return !oasn.size || [...oasn].some(k => k === 'me' ? a && a === ME_NAME() : k === 'none' ? !a : a === k); };
-if (!window.DRAPEWELL_ON) window.__prioRefresh = (text) => { DRAFTS.forEach(r => { if (aiKey(Q(r)) === aiKey(text)) delete r._p; }); if (mode === 'view') render(); };
+if (!window.INBOX_ON) window.__prioRefresh = (text) => { DRAFTS.forEach(r => { if (aiKey(Q(r)) === aiKey(text)) delete r._p; }); if (mode === 'view') render(); };
 const oPrio = (r) => { if (!r._p) r._p = lojoPrio(Q(r), { asked: asksFor(r.qid).length }); return r._p; };
 const OQF = [['all', 'All'], ['needs', 'Needs you'], ['you', 'From you'], ['out', 'Left out']];
 function oqState(q) {
@@ -7863,7 +8007,7 @@ function renderDetail() {
   const d = decision(r), ans = answerOf(r);
   $('detail').classList.toggle('is-approved', d.status === 'approved');
   TL[r.id] = oEvs(r);
-  let h = '<div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">' + badges(r) + tlBtn(r.id) + '</div><h2>' + esc(Q(r)) + (d.status === 'pending' ? ((window.DRAPEWELL_ON || aiArea(Q(r))), prioLine(oPrioNow(r), oPrio(r))) : '') + '</h2>';
+  let h = '<div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">' + badges(r) + tlBtn(r.id) + '</div><h2>' + esc(Q(r)) + (d.status === 'pending' ? ((window.INBOX_ON || aiArea(Q(r))), prioLine(oPrioNow(r), oPrio(r))) : '') + '</h2>';
   const other = ST.others && ST.others[r.id], gs = gapsOf(r);
   // the answer relies on something the documents never explain: check it before approving
   if (gs.length && d.status !== 'approved') h += '<div class="gapnote">' + gs.map(g => '<div class="g' + (g.id === HL_GAP ? ' is-hl' : '') + '"><div><b>' + (g.id === HL_GAP ? 'From Insights · ' : 'Relies on a gap · ') + esc(g.term) + '.</b>' + esc(g.why) + ' Check this answer doesn’t rely on it.' +
@@ -7874,7 +8018,7 @@ function renderDetail() {
   if (d.status === 'approved') h += '<div class="done-note ok">✓ Approved' + (d.auto ? ' automatically' : '') + (d.by && !d.auto ? ' by ' + esc(d.by) : '') + (d.at ? ' · ' + esc(d.at) : '') + '. It’s in the store' + (validInfo(r.id).live ? ' and Ask lojo can use it' : '') + '.</div>';
   if (d.status === 'final') h += '<div class="done-note no">' + (d.own ? 'You’re writing this one yourself. Save to approve it, or leave it out.' : 'Sent to a person (' + esc(d.reason) + '). Write the answer yourself, or leave it out.') + '</div>';
   if (d.status === 'redrafting') {
-    h += '<div class="answer" style="display:flex;gap:10px;align-items:center;color:var(--muted)"><span class="spin"></span>Writing it again with your reason: “' + esc(d.reason) + '”</div>';
+    h += '<div class="kstick"><p class="seclbl">' + LWK_M + 'Redrafting…</p><div class="answer md is-rewriting" inert>' + md(ans) + '</div></div>';
   } else if (mode === 'edit') {
     // writing an answer: start from a document, a link, or an AI draft from what you attach and what's approved
     const scratch = d.status === 'final' && !d.answer;
@@ -7886,7 +8030,7 @@ function renderDetail() {
       (refs.length ? '<div class="arefs">' + refs.map((x, i) => '<span class="aref">' + (x.kind === 'link' ? AIC.link : AIC.doc) + esc(x.name) + '<button type="button" data-rm="' + i + '" aria-label="Remove">×</button></span>').join('') + '</div>' : '') +
       '<div style="height:22px"></div>';
   } else {
-    if (d.redrafting) h += '<div class="kstick"><p class="seclbl">Draft answer</p><div class="answer kredraft" role="status"><span class="lojo-load"><span class="lojo-load__c"><span class="spin"></span></span>lojo is drafting it again from your documents…</span></div></div>';
+    if (d.redrafting) h += '<div class="kstick"><p class="seclbl">' + LWK_M + 'Redrafting…</p><div class="answer md is-rewriting" inert>' + md(ans) + '</div></div>';
     else h += '<div class="kstick"><p class="seclbl">' + (d.status === 'approved' ? 'Approved answer' : d.redrafted ? 'Rewritten draft' : 'Draft answer') + '</p><div class="answer">' + md(ans) + '</div></div>';
     const ln = ST.sopLinks[r.id], ls = ln && sopById(ln.sop);
     if (ls) h += '<div class="soplink">' + SOPIC + '<span>Step ' + (ln.step + 1) + ' of <a href="sops.html?id=' + ls.id + '&amp;step=' + ln.step + '">' + esc(ls.title) + '</a></span><span class="sid">' + ls.id + '</span></div>';
@@ -7903,15 +8047,15 @@ function renderDetail() {
   h += (Object.keys(calls).length ? '<div class="kevid"><p class="seclbl">Where it came from <span class="kevid__n">' + Object.keys(calls).length + '</span></p><div class="quotes">' + Object.keys(calls).map((k, n) => callLog(k, n === 0)).join('') + '</div></div>' : '') +
     (oSrc.length ? '<span hidden data-osrcn="' + oSrc.length + '"></span>' : '');
   if (mode === 'reject') {
-    h += '<div class="reject"><label class="seclbl" for="why" style="margin:0">Reason</label><select class="text" id="why">' + REASONS.map(x => '<option>' + x + '</option>').join('') + '</select>' +
+    h += '<dialog class="dlg rejdlg" id="oRejDlg" aria-labelledby="oRejH"><div class="dlg__b"><h3 id="oRejH">Reject this draft</h3><div class="reject"><label class="seclbl" for="why" style="margin:0">Reason</label><select class="text" id="why">' + REASONS.map(x => '<option>' + x + '</option>').join('') + '</select>' +
       '<textarea class="text" id="note" placeholder="What should change? (optional)" style="min-height:70px"></textarea>' +
-      '<p class="sub">Rewrite: lojo writes it again using your reason. Send to Human: it waits in Human for a person to answer.</p></div>';
+      '<p class="sub">Rewrite: lojo writes it again using your reason. Send to Human: it waits in Human for a person to answer.</p></div>' +
+      '<div class="kact"><button class="btn btn--primary btn--sm" type="button" data-a="confirm">Reject &amp; rewrite</button><button class="btn btn--secondary btn--sm" type="button" data-a="tohuman">Send to Human</button><button class="btn btn--ghost btn--sm" type="button" data-a="cancel">Cancel</button></div></div></dialog>';
   }
   let acts = '';
-  if (d.status === 'redrafting') acts = '';
+  if (d.status === 'redrafting' || d.redrafting) acts = lojoWork(r.id, d.status === 'redrafting' && d.reason).status;
   else if (mode === 'edit' && d.status === 'final') acts = '<button class="btn btn--primary" data-a="save">Save &amp; approve</button><button class="btn btn--ghost" data-a="leave">Leave out</button><span class="spacer"></span><span class="sub">Your answer is approved as soon as you save it.</span>';
   else if (mode === 'edit') acts = '<button class="btn btn--primary" data-a="save">' + (d.status === 'approved' ? 'Update' : 'Save &amp; approve') + '</button><button class="btn btn--ghost" data-a="cancel">Cancel</button>';
-  else if (mode === 'reject') acts = '<button class="btn btn--primary" data-a="confirm">Reject &amp; rewrite</button><button class="btn btn--secondary" data-a="tohuman">Send to Human</button><button class="btn btn--ghost" data-a="cancel">Cancel</button>';
   else if (d.status === 'pending' && ST.others && ST.others[r.id]) acts = '';
   else if (needsPick(r)) {
     const old = r.src.find(x => x[0] === r.conflict), nw = r.src.find(x => x[0] !== r.conflict);
@@ -7927,7 +8071,7 @@ function renderDetail() {
   if (acts) h += '<div class="acts">' + acts + '' + '</div>';
   $('detail').innerHTML = h;
   if (sopOpen && sopFocus) { sopFocus = false; const p = $('sopp'); if (p) { p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const f = p.querySelector('[data-sopl], #sopT'); if (f) f.focus({ preventScroll: true }); } }
-  if (mode === 'edit') { const t = $('editBox'); if (typed !== null) { t.value = typed; typed = null; } t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
+  if (mode === 'edit') { const t = $('editBox'), kept = typed !== null; if (kept) { t.value = typed; typed = null; } t.focus(); const at = kept ? t.value.length : 0; t.setSelectionRange(at, at); }   // a fresh edit starts at the top, where the cursor shows
 }
 // the side panel's source list (Oslo and Drapewell): one row per source, in order, no grouping
 function srcPlain(rows) {
@@ -8114,7 +8258,7 @@ const SPEECH_LANG = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', nl: 'nl-NL', es: 'e
     write: 'Say installation takes two to four hours per room, and that the fitters clean up afterwards.',
   };
   // the draft's language (the EN chip in the draft header), so an Arabic draft is dictated in Arabic
-  const lang = () => { const b = document.getElementById('kLangBtn'); const k = b && (b.dataset.lang || b.textContent.trim().slice(0, 2).toLowerCase()); return SPEECH_LANG[k] || navigator.language || 'en-US'; };
+  const lang = () => { const b = document.getElementById('kLangBtn'); const k = b && (b.dataset.cur || b.textContent.trim().slice(0, 2).toLowerCase()); return SPEECH_LANG[k] || navigator.language || 'en-US'; };
   const join = (a, b) => (a && b && !/\s$/.test(a) ? a + ' ' : a) + b;
   const targetOf = (b) => b.dataset.micFor ? document.getElementById(b.dataset.micFor) : b.closest('.khw').querySelector('.khw__in');
   const kindOf = (b) => b.dataset.micFor ? BOXES[b.dataset.micFor] || 'answer' : b.closest('.khw[data-kind="edit"]') ? 'edit' : 'write';
@@ -8290,6 +8434,7 @@ const SPEECH_LANG = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', nl: 'nl-NL', es: 'e
     P = { btn: b, box: targetOf(b), kind: kindOf(b), ms: 0, finalText: '', interim: '' };
     b.classList.add('is-rec'); b.setAttribute('aria-pressed', 'true');
     const w = b.closest('.khw, .tamic'); if (w) w.classList.add('is-rec', 'is-recbar');
+    (b.closest('dialog[open]') || document.body).appendChild(pan);   // inside a popup, or it can't be clicked
     pan.hidden = false; record();
   }
   function restart(sample) { discard(); Object.assign(P, { ms: 0, finalText: '', interim: '', media: null, chunks: [], sample: false, words: null, wi: 0, noSpeech: false, why: '', lv: [] }); record(sample); }
@@ -8318,7 +8463,7 @@ const SPEECH_LANG = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', nl: 'nl-NL', es: 'e
   window.vrecFor = (id) => !!P && P.box.id === id;
   window.vrecDrop = (id) => { if (window.vrecFor(id)) close(); };
   document.addEventListener('click', (e) => {
-    const b = e.target.closest && e.target.closest('[data-mic]');
+    const b = e.target.closest && e.target.closest('button[data-mic]');   // the boxes carry data-mic too
     if (b) { e.preventDefault(); e.stopPropagation(); if (P && P.btn === b) act('close'); else open(b); return; }
     if (P && P.state === 'denied' && !pan.contains(e.target) && e.target !== fileIn) close();
   }, true);
@@ -8334,7 +8479,10 @@ const SPEECH_LANG = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', nl: 'nl-NL', es: 'e
       const ta = document.getElementById(id); if (!ta || ta.dataset.mic) return;
       ta.dataset.mic = '1';
       const w = document.createElement('span'); w.className = 'tamic' + (BOXES[id] === 'answer' ? '' : ' tamic--sm');
+      // moving the box drops its focus: put the cursor back where it was
+      const had = document.activeElement === ta, at = [ta.selectionStart, ta.selectionEnd];
       ta.parentNode.insertBefore(w, ta); w.appendChild(ta);
+      if (had) { ta.focus({ preventScroll: true }); ta.setSelectionRange(at[0], at[1]); }
       // "Add a question" shows its mic as a labelled button in the action row
       const slot = document.querySelector('[data-mic-slot="' + id + '"]');
       if (slot) { w.classList.add('tamic--slot'); slot.innerHTML = MIC.replace('data-mic ', 'data-mic data-mic-for="' + id + '" ').replace(' aria-label="Dictate" data-mtip="Dictate"', '').replace('<span class="khw__micT" aria-hidden="true"></span>', '<span>Speak</span>'); return; }
@@ -8557,7 +8705,7 @@ document.addEventListener('keydown', (e) => {
 }, true);
 (function bulk() {
   let all = false, confirmApprove = false, menu = null; const picked = new Set();   // menu: 'tag' | 'prio' | null
-  const api = () => window.DRAPEWELL_ON ? window.__kBulk : window.__oBulk;
+  const api = () => window.INBOX_ON ? window.__kBulk : window.__oBulk;
   const list = () => [...document.querySelectorAll('.list')].find(x => x.offsetParent);
   const fmtN = (n) => n >= 1000 ? (Math.round(n / 100) / 10).toString().replace(/\.0$/, '') + 'K' : String(n);
   const ids = () => all ? api().all() : [...picked].filter(id => api().ok(id));
@@ -8781,12 +8929,13 @@ function frameDetail() {
   if (acts.length) { const f = document.createElement('div'); f.className = 'kfoot'; acts.forEach(a => f.appendChild(a)); d.appendChild(f);
     // Link to SOP floats above the action bar instead of opening inside the answer
     const sp = body.querySelector('#sopp'); if (sp) { const pop = document.createElement('div'); pop.className = 'ksoppop ksoppop--oslo'; pop.appendChild(sp); f.appendChild(pop); } }
+  if (body.querySelector('.is-rewriting') && cr) d.insertAdjacentHTML('beforeend', lojoWork(cr.id).fx);
   rvCard(d);
   { const on = cr && !fsel && (own || !osel) && !oAdd && tab !== 'needs' && !(oqOn() && oqSel && !draftByQ(oqSel)), dc = on && !own ? decision(cr) : {};
     validDecor(d, on && !dc.redrafting && ['pending', 'approved'].includes(dc.status) ? { id: cr.id, status: dc.status === 'approved' ? 'approved' : 'open', text: answerOf(cr) } : null); inoteDecor(d, on ? cr.id : null); }
-  if (keepFocus && ae.isConnected) ae.focus({ preventScroll: true });
+  { const rd = d.querySelector('#oRejDlg'); if (rd && !rd.open) { rd.showModal(); rejPlace(); $('why').focus(); } else if (keepFocus && ae.isConnected) ae.focus({ preventScroll: true }); }
 }
-if (!window.DRAPEWELL_ON) {
+if (!window.INBOX_ON) {
   new MutationObserver(frameDetail).observe($('detail'), { childList: true });
   // the SOP popover closes on a click outside it
   document.addEventListener('click', (e) => { if (!sopOpen) return; const p = e.composedPath();
@@ -8967,7 +9116,7 @@ document.addEventListener('input', (e) => {
   m.querySelectorAll('.kasg__sub, .kasgmenu > .ktm__sep').forEach(x => x.hidden = !!v); m.querySelector('.kasg__none').hidden = n > 0;
 });
 document.addEventListener('click', (e) => {
-  if (window.DRAPEWELL_ON) return;
+  if (window.INBOX_ON) return;
   const path = e.composedPath();
   if (!path.some(n => n.classList && (n.classList.contains('kprio') || (n.dataset && n.dataset.orp)))) oPrioMenu(false);
   if (!path.some(n => n.classList && n.classList.contains('kasg'))) oAsgMenu(false);
@@ -8996,7 +9145,7 @@ document.addEventListener('click', (e) => {
     if (nm) ST.assigned[r.id] = nm; else delete ST.assigned[r.id]; save(); toast(nm ? 'Asked ' + nm + (r.own || decision(r).status === 'final' ? ' to answer it. They get an email with the question' + (r.src.length ? ' and where it was found.' : '.') : ' to review it. They get an email with the draft and its sources.') : 'Removed'); render(); }
 }, true);
 document.addEventListener('keydown', (e) => {
-  if (window.DRAPEWELL_ON) return;
+  if (window.INBOX_ON) return;
   if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-orp]')) { e.preventDefault(); e.target.click(); return; }
   const pm = $('oPrioMenu');
   if (pm && !pm.hidden) {
@@ -9159,7 +9308,8 @@ function next() {
 }
 // the agent's rewrite, faked with a short wait
 function finishRewrite(id) {
-  setTimeout(() => { const x = ST.decisions[id]; if (!x || x.status !== 'redrafting') return; x.status = 'pending'; x.redrafted = (x.redrafted || 0) + 1; save(); if (sel === id || tab === 'pending') render(); toast('Rewritten once. Have another look.'); }, 1500);
+  setTimeout(() => { const x = ST.decisions[id]; if (!x || x.status !== 'redrafting') return; x.status = 'pending'; x.redrafted = (x.redrafted || 0) + 1; save(); const ae = document.activeElement, busy = sel !== id && (mode !== 'view' || (ae && /^(TEXTAREA|INPUT)$/.test(ae.tagName)));   // writing somewhere else: leave it alone
+    if (!busy && (sel === id || tab === 'pending')) render(); toast('Rewritten once. Have another look.'); }, WORK_MS);
 }
 function act(a) {
   const r = DRAFTS.find(x => x.id === sel); if (!r) return;
@@ -9168,7 +9318,7 @@ function act(a) {
   if (a === 'approve') { d.status = 'approved'; d.at = today; d.ts = Date.now(); toast('Approved'); celebrate(); mode = 'view'; save(); next(); }
   if (a === 'redraft') {   // resubmit to lojo for drafting
     if (d.redrafting) return; d.redrafting = true; save(); renderDetail(); toast('Sent back to lojo to draft again');
-    setTimeout(() => { d.redrafting = false; if (r.redraft) d.redrafted = true; save(); if (sel === r.id) renderDetail(); toast('New draft ready. Check it before you approve.'); }, 1800);
+    setTimeout(() => { d.redrafting = false; if (r.redraft) d.redrafted = true; save(); if (sel === r.id) renderDetail(); toast('New draft ready. Check it before you approve.'); }, WORK_MS);
     return;
   }
   if (a === 'ackOther' || a === 'seeOther') {
@@ -9319,7 +9469,9 @@ $('detail').addEventListener('click', (e) => { const a = e.target.closest('[data
   const go = (t) => document.querySelector('#rtabs .tab[data-f="' + t + '"]').click();
   if (a.dataset.oqa === 'back') { ST.matters[q.id] = true; save(); toast('Brought back'); render(); }
   else if (a.dataset.oqa === 'needs') go('needs');
-  else if (a.dataset.oqa === 'human') go('final'); });
+  else if (a.dataset.oqa === 'human') { go('final'); const r = draftByQ(q.id); if (r) sel = r.id; else osel = q.id; render(); focusWrite(); } });
+// Write the answer: the box is open with the cursor in it
+function focusWrite() { const t = $('oBox') || $('editBox'); if (t) { t.focus(); return; } const b = document.querySelector('#detail [data-a="edit"]'); if (b) b.click(); }
 $('ltags').addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('[data-reset]')) { ltags.clear(); if (ogapTab) { ltags.add('gap'); ltags.add('conflict'); } osrc.clear(); oprio.clear(); otagf.clear(); oasn.clear(); oqf = null; oqSel = null; refilter(); } });
 $('lfActive').addEventListener('click', (e) => { const u = e.target.closest('[data-untag]'); if (u) { ltags.delete(u.dataset.untag); refilter(); } if (e.target.closest('[data-reset]')) { oqf = null; oqSel = null; ltags.clear(); if (ogapTab) { ltags.add('gap'); ltags.add('conflict'); } refilter(); } });
 document.addEventListener('click', (e) => { if (!e.target.closest('.lfdrop')) { $('ltags').hidden = true; $('lfBtn').setAttribute('aria-expanded', 'false'); } });
@@ -9344,7 +9496,8 @@ document.addEventListener('keydown', (e) => {
   if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey) return;
   if (e.key.toLowerCase() === 'f') { setFs(!document.body.classList.contains('is-fs')); return; }
   if (e.key === 'Escape' && document.body.classList.contains('is-fs') && mode === 'view' && !document.querySelector('dialog[open]')) { setFs(false); return; }
-  if (window.DRAPEWELL_ON) return;   // Drapewell has its own Review and keys
+  if (window.INBOX_ON) return;   // Drapewell has its own Review and keys
+  if (e.key !== 'Escape' && document.querySelector('dialog[open]')) return;
   const k = e.key.toLowerCase(), r = DRAFTS.find(x => x.id === sel);
   if (k === 'j' || k === 'k') {
     const its = [...document.querySelectorAll('#items .item')], i = its.findIndex(x => x.classList.contains('is-sel'));
@@ -9378,6 +9531,11 @@ if (RP.get('edit')) mode = 'edit';
 // open a tab directly, e.g. from the dashboard
 if (RP.get('fq')) nsel = 'failed:' + RP.get('fq');
 if (['pending', 'approved', 'final'].includes(RP.get('tab'))) { tab = RP.get('tab'); document.querySelectorAll('#rtabs .tab').forEach(x => x.setAttribute('aria-selected', x.dataset.f === tab)); }
+// arriving to write an answer: open it in Human, ready to type
+if (RP.get('write')) {
+  if (RP.get('q') && ownQs().some(q => q.id === RP.get('q'))) { tab = 'final'; osel = RP.get('q'); document.querySelectorAll('#rtabs .tab').forEach(x => x.setAttribute('aria-selected', x.dataset.f === tab)); }
+  if (tab === 'final') setTimeout(focusWrite, 0);
+}
 // from an Insights gap: open the first pending draft that leans on it
 if (RP.get('gap') && !RP.get('sel')) { const gr = DRAFTS.find(r => decision(r).status === 'pending' && gapsOf(r).some(g => g.id === RP.get('gap'))); if (gr) sel = gr.id; }
 if (RP.get('sel')) { sel = RP.get('sel'); const sr = DRAFTS.find(x => x.id === sel); if (sr) { const s = decision(sr).status; tab = s === 'redrafting' ? 'pending' : (s === 'approved' || s === 'final') ? s : 'pending'; document.querySelectorAll('#rtabs .tab').forEach(x => x.setAttribute('aria-selected', x.dataset.f === tab)); } if (RP.get('full')) { const r = DRAFTS.find(x => x.id === sel); if (r) openFull.add(r.src[0][0] + '|' + r.src[0][1]); } }
@@ -12618,7 +12776,7 @@ ST.archived = ST.archived || {}; ST.vis = ST.vis || {}; ST.trs = ST.trs || {}; S
 function entries() {
   const out = [];
   DRAFTS.forEach((r, i) => {
-    const d = decision(r), q = allQuestions().find(x => x.id === r.qid), s = d.status;
+    const d = decision(r), q = allQuestions().find(x => x.id === r.qid), s = d.status; if (s === 'out') return;
     const state = s === 'approved' ? 'Published' : (s === 'final' || r.conflict) ? 'Needs review' : 'Draft';
     const doc = r.src[0][0];
     out.push({ id: r.id, kind: 'answer', state, title: q.q, body: answerOf(r), src: r.src, space: SPACE(doc), type: TYPE(doc), conn: CONN(doc),
@@ -13870,33 +14028,28 @@ const ME = ST.people.find(p => p.id === ({ admin: 'p1', editor: 'p2', viewer: 'p
 const NAVS = [
   ['YOU', [['profile', 'Profile'], ['shortcuts', 'Keyboard shortcuts']]],
 ];
-// Drapewell: Workspace → Tags. The Review page reads the same saved tags (session storage lojo-drapewell-v4).
-const KWS = (ST.workspaces || []).find(w => w.current);
-const IS_K = !!KWS && KWS.slug === 'drapewell';
+// Workspace → Tags: the Inbox reads the same saved tags (session storage, inboxKey)
+const KWS = curWs();
 // workspace settings are for Admins; Editors and Viewers keep their own Profile and shortcuts
-if (ROLE === 'admin') NAVS.push(['WORKSPACE', [['audience', 'Who uses this knowledge?'], ['priority', 'Priority'], ['timelimits', 'Time-limited answers'], ['languages', 'Translations']].concat(IS_K ? [['tags', 'Tags']] : [])]);
+if (ROLE === 'admin') NAVS.push(['WORKSPACE', [['audience', 'Who uses this knowledge?'], ['priority', 'Priority'], ['timelimits', 'Time-limited answers'], ['languages', 'Translations'], ['tags', 'Tags']]]);
 ST.audience = ST.audience || 'both';
 ST.langs = ST.langs || ['en'];
-const KSK = 'lojo-drapewell-v4', KSEED = { 'Post-installation': 't-post', 'Pre-installation': 't-pre', 'Pre-payment': 't-pay' };
-let KS = null, KDATA = null, kEdit = null, kRm = null;
+const KSK = inboxKey(KWS);
+let KSEED = {}, KS = null, KDATA = null, kEdit = null, kRm = null;
 const kKeep = () => { try { sessionStorage.setItem(KSK, JSON.stringify(KS)); } catch (e) {} };
 function kLoad() {
   if (KDATA) return Promise.resolve();
-  return new Promise((res, rej) => {
-    const s = document.createElement('script'); s.src = 'assets/drapewell-review.js?v=__DWV__';
-    s.onload = () => {
-      KDATA = window.DRAPEWELL_REVIEW;
-      try { KS = JSON.parse(sessionStorage.getItem(KSK)); } catch (e) {}
-      if (!KS || KS.v !== 4) KS = { v: 4, tags: KDATA.tags.map(t => ({ id: KSEED[t.name], name: t.name, description: t.description, created_at: '2026-10-01T09:00:00Z' })), ov: {}, gov: {}, qov: {}, added: [], n: 1 };
-      res();
-    };
-    s.onerror = rej; document.head.appendChild(s);
-  });
+  return new Promise((res, rej) => inboxLoad((DATA) => {
+    KDATA = DATA; KSEED = inboxTagIds(DATA);
+    try { KS = JSON.parse(sessionStorage.getItem(KSK)); } catch (e) {}
+    if (!KS || KS.v !== 4) KS = inboxSeed(DATA);
+    res();
+  }, rej));
 }
 // answers under a tag: the tag from the data, unless a reviewer changed it on the Review page
 function kCount(id) {
   let n = 0;
-  [].concat(KDATA.review, KDATA.approved, KDATA.human).forEach(r => { const o = KS.ov[r.id]; const ids = o && o.tag_ids ? o.tag_ids : [o && 'tag_id' in o ? o.tag_id : (KSEED[r.tag] || null)]; if (ids.includes(id)) n++; });
+  [].concat(KDATA.review, KDATA.approved, KDATA.human).forEach(r => { const o = KS.ov[r.id]; const ids = o && o.tag_ids ? o.tag_ids : r.x && r.x.tag_ids ? r.x.tag_ids : [o && 'tag_id' in o ? o.tag_id : (KSEED[r.tag] || null)]; if (ids.includes(id)) n++; });
   (KS.added || []).forEach(a => { const o = KS.ov[a.id]; if (o && (o.tag_ids || [o.tag_id]).includes(id)) n++; });
   return n;
 }
@@ -13909,11 +14062,11 @@ function kCheck(f, except) {
   const btn = f.querySelector('[type="submit"]'); btn.disabled = !name || !desc || isDup;
   return !btn.disabled;
 }
-const kAuto = (t) => Object.values(KSEED).includes(t.id);   // made by lojo from the data: grey, no colour to pick
+const kAuto = (t) => KWS.slug === 'drapewell' && Object.values(KSEED).includes(t.id);   // made by lojo from the data: grey, no colour to pick
 const kSwatches = (on) => '<div class="ktsw" role="radiogroup" aria-label="Colour">' + TAG_COLORS.map(([k, hex, l]) =>
   '<label class="ktsw__o" title="' + l + '"><input type="radio" name="color" value="' + k + '"' + (k === on ? ' checked' : '') + '><i style="--tc:' + hex + '"></i><span class="vh">' + l + '</span></label>').join('') + '</div>';
 function kTagsPane() {
-  if (!KDATA) { kLoad().then(() => { if (cur === 'tags') render(); }); return '<h2>Tags</h2><div role="status" aria-label="Loading the Drapewell tags" style="display:grid;gap:12px;margin-top:16px">' + [60, 48, 54, 40].map(w => '<div style="display:flex;align-items:center;gap:12px"><i class="skel skel--circle" style="width:10px;height:10px;flex:none"></i><i class="skel skel--line" style="width:' + w + '%;margin:0"></i></div>').join('') + '</div>'; }
+  if (!KDATA) { kLoad().then(() => { if (cur === 'tags') render(); }); return '<h2>Tags</h2><div role="status" aria-label="Loading the tags" style="display:grid;gap:12px;margin-top:16px">' + [60, 48, 54, 40].map(w => '<div style="display:flex;align-items:center;gap:12px"><i class="skel skel--circle" style="width:10px;height:10px;flex:none"></i><i class="skel skel--line" style="width:' + w + '%;margin:0"></i></div>').join('') + '</div>'; }
   const n = (x) => x.toLocaleString('en-US');
   return '<h2>Tags</h2><p>lojo puts each answer under one tag, by the tag’s description, so reviewers can keep to theirs. A reviewer can change it; lojo then leaves it alone.</p>' +
     (KS.tags.length ? '<ul class="ktlist">' + KS.tags.map(t => {
@@ -13953,7 +14106,7 @@ const PANES = {
     '<div class="prov"><small>Shown on answers you approve</small><b id="pfProv"></b></div>' +
     '<div><button class="btn btn--primary" type="button" data-save="profile">Save</button></div>',
 };
-if (IS_K) PANES.tags = kTagsPane;
+PANES.tags = kTagsPane;
 // Workspace → Priority: by how often customers asked. Two numbers; everything below Medium is Low
 PANES.priority = () => {
   const { H, M } = prioCuts();
@@ -14030,7 +14183,7 @@ function render() {
   nav(); $('spane').innerHTML = PANES[cur]();
   if (cur === 'profile') prov();
 }
-if (IS_K) {
+{
   $('spane').addEventListener('input', (e) => { const f = e.target.closest('.ktform'); if (f && cur === 'tags') kCheck(f, f.dataset.edit); });
   $('spane').addEventListener('click', (e) => {
     const b = e.target.closest('[data-tx]'); if (!b || cur !== 'tags') return;

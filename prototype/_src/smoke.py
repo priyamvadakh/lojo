@@ -19,9 +19,10 @@ SEED_OS = "{ id: 'w8', name: 'Drapewell', slug: 'drapewell', region: 'Europe · 
 # page, workspace, JS expression that must be true once the page has settled
 CHECKS = [
     ('build.html', 'drapewell', "document.querySelectorAll('#kItems .item[data-id]').length > 10"),
-    ('build.html', 'oslo', "document.querySelectorAll('#items .item[data-id]').length > 3"),
+    ('build.html', 'oslo', "document.querySelectorAll('#kItems .item[data-id]').length > 3"),
     ('settings.html', 'drapewell', "!!document.querySelector('#snav a[href=\"#priority\"]')"),
     ('settings.html', 'oslo', "!!document.querySelector('#snav a[href=\"#priority\"]')"),
+    ('settings.html', 'oslo', "!!document.querySelector('#snav a[href=\"#tags\"]')"),
     ('sources.html', 'drapewell', "document.querySelectorAll('.sitem').length > 0"),
     ('dashboard.html', 'drapewell', "!!document.querySelector('.side')"),
 ]
