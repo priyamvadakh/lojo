@@ -1787,7 +1787,9 @@ function sourceLabel() {
   return 'Connected app';
 }
 // workspace exists, so they can leave setup and come back to it from the dashboard
+const WS_ID = new URLSearchParams(location.search).get('id');   // created from the workspace menu
 $('skipSetup').addEventListener('click', () => {
+  try { sessionStorage.setItem('lojo-onboarding', JSON.stringify({ workspace: $('wsName').textContent, wsId: WS_ID, queue: [] })); } catch (e) {}
   try { sessionStorage.setItem('lojo-setup-skipped', JSON.stringify({ workspace: $('wsName').textContent })); } catch (e) {}
   location.href = 'dashboard.html?as=admin';
 });
@@ -1797,7 +1799,9 @@ $('finish').addEventListener('click', () => {
     workspace: $('wsName').textContent, user: user.name, source: sourceLabel(),
     docs: sourceDocs().length, passages: $('stPassages').textContent, found: S.seedCount || 0,
     approved: approvedItems().map(i => ({ q: i.q, answer: i.answer })),
-    queue: S.queue.map(i => ({ q: i.q, status: i.status, noSource: !!i.noSource, from: i.from, risk: i.risk, srcCount: i.src.length })),
+    wsId: WS_ID,
+    queue: S.queue.map(i => ({ q: i.q, status: i.status, noSource: !!i.noSource, from: i.from, risk: i.risk, srcCount: i.src.length, draft: i.draft, redraft: i.redraft, answer: i.answer,
+      src: i.src.map(id => { const p = P(id); return p ? { title: docName(p.doc), loc: p.loc, text: p.text } : null; }).filter(Boolean) })),
   };
   try {
     sessionStorage.setItem('lojo-onboarding', JSON.stringify(handoff));
@@ -1849,7 +1853,11 @@ if (IN_APP) {
 renderLoop();
 document.body.classList.add('intro');
 setTimeout(() => document.body.classList.remove('intro'), 1800);
-if (!IN_APP && INSIDE.has('resume')) {
+if (!IN_APP && INSIDE.get('new')) {   // the workspace was just created from the menu: start at Source
+  const ws = INSIDE.get('new');
+  $('wsName').textContent = ws; $('wsInput').value = ws; setupTitle(ws);
+  S.ws = true; S.reached = 2; $('skipSetup').hidden = false; go(2);
+} else if (!IN_APP && INSIDE.has('resume')) {
   let ws = 'Oslo'; try { ws = JSON.parse(sessionStorage.getItem('lojo-setup-skipped')).workspace || ws; } catch (e) {}
   $('wsName').textContent = ws; $('wsInput').value = ws; setupTitle(ws);
   S.ws = true; S.reached = 2; $('skipSetup').hidden = false; renderLoop();

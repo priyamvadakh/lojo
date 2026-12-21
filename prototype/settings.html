@@ -1432,6 +1432,26 @@
   :root[data-theme="dark"] .agrp.run{color:#F3A5B4}
   :root[data-theme="dark"] .meav{background:rgba(228,90,114,.16);color:#F3A5B4}
   :root[data-theme="dark"] .send{background:#F7F8F8;color:#08090A}
+  /* Inbox: tag pills, approved tint, selection bar, list divider */
+  :root[data-theme="dark"] #kItems > .item.item > .rside .badge--tags,:root[data-theme="dark"] #items > .item.item > .rside .badge--tags{--chip:#26272B}
+  :root[data-theme="dark"] #kItems > .item.item.is-sel > .rside .badge--tags,:root[data-theme="dark"] #items > .item.item.is-sel > .rside .badge--tags,:root[data-theme="dark"] #kItems > .item.item:hover > .rside .badge--tags,:root[data-theme="dark"] #items > .item.item:hover > .rside .badge--tags{--chip:#3A3B40}
+  :root[data-theme="dark"] .detail.is-approved{--kbg:#0F1714}
+  :root[data-theme="dark"] .badge--sop{background:rgba(110,160,220,.16);color:#9CC0EC}
+  :root[data-theme="dark"] .bkbar{background:#2A2B30;color:#F7F8F8;box-shadow:0 0 0 1px #3A3B40,0 18px 36px -12px rgba(0,0,0,.8)}
+  :root[data-theme="dark"] .rvsplit:hover::before,:root[data-theme="dark"] .rvsplit.is-drag::before,:root[data-theme="dark"] .rvsplit:focus-visible::before{background:#5A5C63}
+  /* peach and rose chips on Knowledge, Roles and Emails; switches */
+  :root[data-theme="dark"] .rocard__ic,:root[data-theme="dark"] .rolec__ic{background:rgba(255,177,153,.14);color:#FFC7B2}
+  :root[data-theme="dark"] .kr__st--drf{background:rgba(228,90,114,.16);color:#F3A5B4}
+  :root[data-theme="dark"] .elist a[aria-current="true"]{background:rgba(255,177,153,.14)}
+  :root[data-theme="dark"] .elist a[aria-current="true"] b{color:#FFC7B2}
+  :root[data-theme="dark"] .srsw[aria-checked="false"] i{background:#3A3B40}
+  :root[data-theme="dark"] .srsw i::after{background:#F7F8F8}
+  :root[data-theme="dark"] .mail2{color:#F7F8F8}
+  :root[data-theme="dark"] .mail2 :is(p,ul){color:#D0D6E0}
+  :root[data-theme="dark"] .mail2 :is(.small,.chip2 em){color:#8A8F98}
+  :root[data-theme="dark"] .mail2 .box{background:#1C1D1F}
+  :root[data-theme="dark"] .mail2 .cta{background:#2A2B30;color:#F7F8F8}
+  :root[data-theme="dark"] .mail2 .chip2{border-color:#2E3035}
 </style>
 </head>
 <body data-persona="admin">
@@ -1574,6 +1594,11 @@ const QUESTIONS = [
   { id: 'q23', q: 'How long do we keep call recordings?', origin: 'you', docs: [], gap: 'g3' },
   { id: 'q24', q: 'How do customers contact support?', origin: 'faq', docs: ['d2'] },
   { id: 'q25', q: 'Où puis-je effectuer mes remboursements si je me rends dans une clinique vétérinaire ailleurs qu’à Dubaï ? (Par exemple à Abu Dhabi.)', origin: 'found', docs: ['d5'] },
+  // time-limited samples: a promotion, a season, stock, and an approved offer about to end
+  { id: 'q26', q: 'Is there a discount for new customers right now?', origin: 'found', docs: ['d1'] },
+  { id: 'q27', q: 'Do you have a Valentine’s offer?', origin: 'found', docs: ['d1'] },
+  { id: 'q28', q: 'Do new customers get a welcome kit?', origin: 'found', docs: ['d6'] },
+  { id: 'q29', q: 'Is the migration session free?', origin: 'found', docs: ['d6'] },
 ];
 
 // things the documents refer to but never explain
@@ -1644,6 +1669,18 @@ const DRAFTS = [
   { id: 'r17', qid: 'q24', src: [['d2', 'Contact us', 'Call +33 1 84 88 42 10, Monday to Friday 9:00–18:00 CET, or email support@oslo.com.']],
     draft: 'Customers can call support on +33 1 84 88 42 10 (Monday to Friday, 9:00–18:00 CET) or email support@oslo.com. Answers to common questions are at help.oslo.com.',
     redraft: 'Call +33 1 84 88 42 10, weekdays 9:00–18:00 CET, or email support@oslo.com. The help centre is at help.oslo.com.' },
+  { id: 'r19', qid: 'q26', src: [['d1', 'p. 12', 'Launch offer: 20% off the first year of Growth for new customers, until 31 January.']],
+    draft: 'Yes. New customers get **20% off** their first year on Growth. The offer runs until 31 January.',
+    redraft: 'Yes: 20% off the first year on Growth for new customers, until 31 January.' },
+  { id: 'r20', qid: 'q27', src: [['d1', 'p. 13', 'Valentine’s: from 1 to 14 February, refer a friend and both get one month free.']],
+    draft: 'Yes, every year. From 1 to 14 February, customers who refer a friend get one month free, and so does the friend.',
+    redraft: 'Yes. Every year from 1 to 14 February, refer a friend and you both get one month free.' },
+  { id: 'r21', qid: 'q28', src: [['d6', 'p. 8', 'Send the printed welcome kit to new customers while stock lasts.']],
+    draft: 'Yes. New customers get a printed welcome kit, while stock lasts.',
+    redraft: 'Yes, while stock lasts: every new customer is sent a printed welcome kit.' },
+  { id: 'r22', qid: 'q29', src: [['d6', 'p. 9', 'The 60-minute migration session is free during the current offer.']],
+    draft: 'Yes. New customers get a free 60-minute migration session during the current offer.',
+    redraft: 'Yes, the 60-minute migration session is free during the current offer.' },
 ];
 const draftByQ = (qid) => DRAFTS.find(d => d.qid === qid);
 
@@ -1997,12 +2034,14 @@ function load() {
   return SEED();
 }
 let ST = load();
-// only two workspaces now: Oslo and Drapewell (sessions from before keep working)
+// the two sample workspaces are always there; the ones you create (made) join them
 if (ST.workspaces) {
   if (!ST.workspaces.some(w => w.slug === 'drapewell')) ST.workspaces.push({ id: 'w8', name: 'Drapewell', slug: 'drapewell', region: 'Europe · Frankfurt' });
   if (!ST.workspaces.some(w => w.slug === 'oslo')) ST.workspaces.push({ id: 'w1', name: 'Oslo', slug: 'oslo', region: 'Europe · Frankfurt' });
-  ST.workspaces = ST.workspaces.filter(w => w.slug === 'oslo' || w.slug === 'drapewell');
+  ST.workspaces = ST.workspaces.filter(w => w.slug === 'oslo' || w.slug === 'drapewell' || w.made);
   if (!ST.workspaces.some(w => w.current)) ST.workspaces.find(w => w.slug === 'drapewell').current = true;
+  // ?ws=oslo opens that workspace, so a link can point at one draft (build.html?ws=oslo&sel=r19)
+  { const to = new URLSearchParams(location.search).get('ws'); if (ST.workspaces.some(w => w.slug === to)) { ST.workspaces.forEach(w => { w.current = w.slug === to; }); try { sessionStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} } }
   // people added to the seed later (Drapewell' team) join sessions from before
   if (ST.people) PEOPLE_SEED().filter(x => /^p([6-9]|10)$/.test(x.id) && !ST.people.some(p => p.id === x.id)).forEach(x => ST.people.push(x));
   // roles in removed workspaces go too; the old second workspace's roles move to Drapewell
@@ -2014,6 +2053,21 @@ if (ST.workspaces) {
 (ST.xdocs || []).forEach(d => { if (!DOCS.some(x => x.id === d.id)) DOCS.push(d); });
 (ST.xdrafts || []).forEach(d => { if (!DRAFTS.some(x => x.id === d.id)) DRAFTS.push(d); });
 ST.people = ST.people || PEOPLE_SEED();
+// a new workspace: it opens with WS_TEMPLATE (same Inbox, starter tags, default rules) and you as its Admin
+function wsMake(name) {
+  const base = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'workspace'; let slug = base, n = 2;
+  while (ST.workspaces.some(w => w.slug === slug)) slug = base + '-' + n++;
+  const w = { id: 'w' + Date.now().toString(36), name, slug, region: 'Europe · Frankfurt', made: true };
+  ST.workspaces.push(w); if (ST.people[0]) (ST.people[0].ws = ST.people[0].ws || {})[w.id] = 'admin';
+  return w;
+}
+const wsOpen = (w) => ST.workspaces.forEach(x => { x.current = x.id === w.id; });
+// setup (onboarding.html) hands over the workspace's name and the drafts made there
+try { const h = JSON.parse(sessionStorage.getItem('lojo-onboarding'));
+  if (h && h.workspace) { sessionStorage.removeItem('lojo-onboarding');
+    const w = ST.workspaces.find(x => x.id === h.wsId) || ST.workspaces.find(x => x.name.toLowerCase() === h.workspace.toLowerCase()) || wsMake(h.workspace); wsOpen(w);
+    if (w.made && (h.queue || []).length) { ST.wsData = ST.wsData || {}; ST.wsData[w.id] = h.queue; }
+    sessionStorage.setItem(KEY, JSON.stringify(ST)); } } catch (e) {}
 ST.companies = ST.companies || COMPANIES_SEED();
 ST.staff = ST.staff && ST.staff.every(x => x.state) ? ST.staff : STAFF_SEED();
 ST.support = ST.support || SUPPORT_SEED();
@@ -2049,6 +2103,43 @@ const curWsId = () => ((ST.workspaces || []).find(w => w.current) || {}).id || '
 function prioRules(ws) { ST.prioRules = ST.prioRules || {}; const id = ws || curWsId(); if (!ST.prioRules[id]) ST.prioRules[id] = PRIO_DEFAULT(); return ST.prioRules[id]; }
 // High from `high` asks, Medium from `medium` (always below High)
 const prioCuts = () => { const R = prioRules(), H = Math.max(2, +R.high || 10); return { H, M: Math.max(1, Math.min(+R.medium || 3, H - 1)) }; };
+// ---------- Validity: when an approved answer may be used ----------
+// ST.valid[id]: nothing = always. until {from?, to} · yearly {from, to as MM-DD} · while {cond, owner, check}. Two rules per workspace (Settings › Time-limited answers).
+const VMON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const vPad = (n) => String(n).padStart(2, '0');
+const vIso = (d) => d.getFullYear() + '-' + vPad(d.getMonth() + 1) + '-' + vPad(d.getDate());
+const vDay = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+const vAdd = (iso, n) => { const d = vDay(iso); d.setDate(d.getDate() + n); return vIso(d); };
+const vDiff = (a, b) => Math.round((vDay(b) - vDay(a)) / 864e5);
+const vToday = () => vIso(new Date());
+// 02-29 falls back to 28 Feb in a short year
+const vOn = (y, md) => { const [m, d] = md.split('-').map(Number); return y + '-' + vPad(m) + '-' + vPad(Math.min(d, new Date(y, m, 0).getDate())); };
+const vShort = (iso) => { const [y, m, d] = iso.split('-').map(Number); return d + ' ' + VMON[m - 1] + (y !== new Date().getFullYear() && Math.abs(vDiff(vToday(), iso)) > 180 ? ' ' + y : ''); };
+const vMd = (md) => { const [m, d] = md.split('-').map(Number); return d + ' ' + VMON[m - 1]; };
+const validRules = () => Object.assign({ remind: 7, end: 'stop' }, (ST.validRules || {})[curWsId()]);
+function saveValidRules(r) { ST.validRules = ST.validRules || {}; ST.validRules[curWsId()] = r; save(); }
+// st: always · before (not started) · on · soon (the owner is asked) · ended · off (out of season) · due (check missed) · paused; live: may lojo use it today?
+function validInfo(id) {
+  const v = (ST.valid || {})[id]; if (!v) return { st: 'always', live: true };
+  const t = vToday(), R = validRules(), keep = R.end === 'keep';
+  const run = (end) => { const left = vDiff(t, end), ok = v.let === end; return { st: left <= R.remind && !ok ? 'soon' : 'on', live: true, left, end, ok }; };
+  if (v.k === 'until') {
+    if (v.from && t < v.from) return { st: 'before', live: false, next: v.from };
+    return t > v.to ? { st: 'ended', live: keep && v.let !== v.to, end: v.to } : run(v.to);
+  }
+  if (v.k === 'yearly') {
+    const md = t.slice(5), y = +t.slice(0, 4), wrap = v.to < v.from;
+    if (wrap ? md >= v.from || md <= v.to : md >= v.from && md <= v.to) return run(vOn(wrap && md >= v.from ? y + 1 : y, v.to));
+    return { st: 'off', live: false, next: vOn(md < v.from ? y : y + 1, v.from) };
+  }
+  if (v.off) return { st: 'paused', live: false };
+  const left = vDiff(t, v.check);
+  return { st: left < 0 ? 'due' : left <= R.remind ? 'soon' : 'on', live: left >= 0 || keep, left, end: v.check };
+}
+// sample internal note on an Oslo draft
+if (!ST.inotes) ST.inotes = { r8: [{ text: 'Finance is reviewing invoicing for Starter. Check with them before approving.', by: 'Sofie Berg', at: Date.now() - 3 * 36e5 }] };
+// sample: one approved Oslo offer that is about to end
+if (!ST.valid) { ST.valid = { r22: { k: 'until', to: vAdd(vToday(), 5) } }; if (!ST.decisions.r22) ST.decisions.r22 = { status: 'approved', at: 'Tue 29 Sep' }; }
 // Source priority (spec B6): 'together' (default) searches every source at once; 'order' drafts from the first ranked source that answers.
 // Sources left unranked are searched after, together. Set in Settings › Source priority; Sources and Review show it read-only.
 const SRC_META = { upload: ['Uploaded files', 'Documents you upload', 'U', '#6B6B6B'], agents: ['Agents’ replies', 'Replies your team already sent customers', 'A', '#7A5AF8'], notion: ['Notion', 'Pages & wikis', 'N', '#1A1A1A'], website: ['Website', 'Public web pages', 'W', '#3E6FA6'], gmail: ['Gmail', 'Email threads', 'G', '#C5221F'], ziwo: ['ZIWO', 'Call recordings', 'Z', '#0E9F6E'], slack: ['Slack', 'Channels & threads', 'S', '#4A154B'], respondio: ['respond.io', 'Customer chats', 'r', '#448AFF'], maqsam: ['Maqsam', 'Call recordings', 'M', '#0B7A75'], aircall: ['Aircall', 'Call recordings', 'A', '#00A67E'] };
@@ -2062,12 +2153,29 @@ function srcPrio() {
   const on = ST.srcPrioMode === 'order' && order.length > 0, nm = (id) => (pool.find(x => x.id === id) || { name: id }).name;
   return { on, order, pool, nm, rest: ids.filter(id => !order.includes(id)) };
 }
+const GAP_WORDS = { g1: /enterprise/i, g2: /chargeback fee/i, g3: /retention/i, g4: /onboarding manager/i, g5: /over the limit|requests per second|burst/i };
+const DRAFT_GAP_RE = /\b(no (documents?|sources?|information)\b|(the )?(documents?|sources?|records?|materials?) (do(es)? not|don.t|did not|never) (confirm|mention|specify|say|state|provide|cover|include|explain|list|define|detail)|not (specified|mentioned|stated|confirmed|provided|covered|defined|detailed) in the (provided )?(documents?|sources?)|no (specific|explicit) (information|mention|details?))/i;
+// Trusted sources: an answer is approved without a person only when every source it cites is trusted,
+// it doesn't rely on a gap, its sources agree, and nobody has rejected it. Kept per workspace.
+const TRUST_IC = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>';
+const trustBox = () => { const all = ST.trust = ST.trust || {}, w = curWsId(); return all[w] = all[w] || { on: {}, fill: {} }; };
+const trustOn = (id) => !!trustBox().on[id];
+const trustAll = (origins, map) => origins.length > 0 && origins.every(o => map[o]);
+function trustSet(id, on) { const T = trustBox(); if (on) T.on[id] = { by: ST.me || '', at: Date.now() }; else delete T.on[id]; save(); }
+const trustDw = () => ((ST.workspaces || []).find(w => w.current) || {}).slug === 'drapewell';
+const trustNames = (origins) => origins.map(o => (SRC_META[o] || [o])[0]).join(' and ');
+// Oslo drafts cite uploaded files only
+const trustOsloOk = (r) => !!(r && !r.own && r.draft && (r.src || []).length && !r.conflict && !GAPS.some(g => !ST.gaps[g.id] && r.src.some(x => GAP_WORDS[g.id].test(x[2]))));
 function savePrioRules(r, ws) { ST.prioRules = ST.prioRules || {}; ST.prioRules[ws || curWsId()] = r; save(); }
 // keywords match the start of a word: "refund" finds refunds and refunded
 const prioRe = (words) => { const w = String(words || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
   return w.length ? new RegExp('\\b(' + w.join('|') + ')', 'i') : null; };
 
-function decision(r) { return ST.decisions[r.id] || { status: 'pending' }; }
+function decision(r) {
+  if (ST.decisions[r.id]) return ST.decisions[r.id];
+  const f = !trustDw() && trustBox().fill.upload;
+  return f && trustOsloOk(r) ? { status: 'approved', auto: true, by: 'lojo', ts: f, at: 'today' } : { status: 'pending' };
+}
 function answerOf(r) { const d = decision(r); return d.answer || (d.pick && d.pick === r.conflict && r.alt) || (d.redrafted ? r.redraft : r.draft); }
 function allQuestions() { return QUESTIONS.concat(ST.extra); }
 // every time a question came in: channel (c chat, e email, k call, d documents), day in October, hour
@@ -2080,6 +2188,103 @@ const ASKED = {
 };
 const ASKS = Object.fromEntries(Object.entries(ASKED).map(([id, v]) => [id, v.split(' ').map(t => { const [d, h] = t.slice(1).split('.'); return { ch: t[0], at: new Date(2026, 9, +d, +h) }; })]));
 const asksFor = (id) => (ASKS[id] || []).concat(...Object.keys(ST.merged || {}).filter(k => ST.merged[k] === id).map(k => ASKS[k] || []));
+// ---------- One Inbox for every workspace ----------
+// WS_TEMPLATE is what a new workspace starts with. The Inbox itself (build.py, "The Inbox") is the same code everywhere:
+// inboxLoad() gives it a workspace's data, always in the same shape. Change the Inbox once and every workspace has it.
+const WS_TEMPLATE = {
+  tags: [   // a question goes under the first one that fits
+    { id: 'tp-bill', name: 'Orders & billing', color: 'green', description: 'Orders, invoices, payments, cancellations and refunds.', re: /invoice|refund|pay(ment)?\b|billing|cancel|order|chargeback/i },
+    { id: 'tp-acc', name: 'Account & security', color: 'violet', description: 'Signing in, users, data and security.', re: /\bsso|saml|okta|sign|login|password|security|\bdata\b|export|encrypt/i },
+    { id: 'tp-buy', name: 'Before buying', color: 'blue', description: 'Products, plans, prices, quotes and offers.', re: /price|pricing|cost|\bplan|discount|offer|quote|trial|product/i },
+    { id: 'tp-use', name: 'Getting started', color: 'amber', description: 'Setting up and using what they bought.', re: /set ?up|start|onboard|install|how do|how to|use\b/i },
+  ],
+};
+const OSLO_TAGS = [   // claims before billing: a vet bill is a claim
+  { id: 'ot4', name: 'Claims', description: 'Vet bills and claims.', re: /vet|clinic|claim|bill\b/i },
+  { id: 'ot1', name: 'Billing', description: 'Invoices, refunds, chargebacks and payments.', re: /invoice|refund|rembours|chargeback|pay(ment)?\b|billing/i },
+  { id: 'ot2', name: 'Plans & access', description: 'Plans, tiers, SSO, onboarding and limits.', re: /\bplan|sso|saml|okta|onboard|rate limit|enterprise|growth|scale|starter/i },
+  { id: 'ot3', name: 'Data & security', description: 'Where data lives, exports and security.', re: /\bdata\b|security|export|stored|gdpr/i },
+];
+const DW_TAG_IDS = { 'Post-installation': 't-post', 'Pre-installation': 't-pre', 'Pre-payment': 't-pay' };
+const curWs = () => (ST.workspaces || []).find(w => w.current) || {};
+const inboxKey = (w) => w.slug === 'drapewell' ? 'lojo-drapewell-v4' : 'lojo-inbox-' + w.id;
+const tagFor = (tags, q) => (tags.find(t => t.re.test(q)) || {}).name || null;
+// tag name -> id in a workspace's data
+const inboxTagIds = (DATA) => Object.fromEntries(DATA.tags.map(t => [t.name, t.id || DW_TAG_IDS[t.name]]));
+const inboxSeed = (DATA) => ({ v: 4, tags: DATA.tags.map(t => ({ id: t.id || DW_TAG_IDS[t.name], name: t.name, color: t.color, description: t.description, created_at: '2026-10-01T09:00:00Z' })), ov: {}, gov: {}, qov: {}, added: [], n: 1 });
+function inboxLoad(done, fail) {
+  const w = curWs();
+  if (w.slug !== 'drapewell') { setTimeout(() => { const d = w.slug === 'oslo' ? osloInbox() : madeInbox(w); done(d.review, d.questions); }, 0); return; }
+  let left = 2;
+  ['drapewell-review.js', 'drapewell-questions.js'].forEach(f => {
+    const s = document.createElement('script'); s.src = 'assets/' + f + '?v=3fd45309';   // a new build of the data gets a new URL, so no stale copy is used
+    s.onload = () => { if (!--left) done(window.DRAPEWELL_REVIEW, window.DRAPEWELL_QUESTIONS); }; s.onerror = fail; document.head.appendChild(s);
+  });
+}
+// Oslo: its drafts, questions and gaps live in the shared state, which the Dashboard, Knowledge and Distribute read too.
+// x: fields the Inbox takes as they are · now: what the shared state says today, which wins over the Inbox's own copy
+function osloInbox() {
+  const qs = allQuestions(), F = ST.draftFailed || {}, A = ST.answered || {}, name = (id) => (docById(id) || { name: id }).name, textOf = (id) => (qs.find(q => q.id === id) || { q: '' }).q;
+  const asked = (id) => Math.max((ST.asks || {})[id] || 0, asksFor(id).length, 1);
+  const iso = (d) => { if (d.ts) return new Date(d.ts).toISOString(); const t = new Date(String(d.at || '').replace(/^[A-Za-z]{3} /, '') + ' 2026'); return isNaN(t) ? undefined : t.toISOString(); };
+  const ST_OF = { pending: 'open', redrafting: 'open', approved: 'approved', final: 'human', out: 'out' };
+  const review = DRAFTS.map(r => {
+    const own = ST.decisions[r.id], d = own || { status: 'pending' }, q = textOf(r.qid), status = ST_OF[d.status] || 'open';
+    const gaps = GAPS.filter(g => !ST.gaps[g.id] && r.src.some(s => GAP_WORDS[g.id].test(s[2]))), sop = ST.sopLinks[r.id] && sopById(ST.sopLinks[r.id].sop);
+    const old = r.conflict && r.src.find(s => s[0] === r.conflict), nw = r.conflict && r.src.find(s => s[0] !== r.conflict), quote = (s) => ({ doc: s[0], title: docShort(s[0]), loc: s[1], text: s[2] });
+    const whys = (d.history || []).length ? d.history.map(h => h.reason) : d.redrafted && d.reason ? [d.reason] : [];
+    const x = { qid: r.qid, dec: !!own, gap: gaps.length > 0, gapNames: gaps.map(g => g.term), gapIds: gaps.map(g => g.id), again: r.redraft, redrafted: !!d.redrafted, edited: !!d.edited,
+      rejects: d.redrafted === true ? 1 : d.redrafted || 0, whys, whyAt: whys.map((y, n) => new Date(Date.now() - (whys.length - n) * 5 * 36e5).toISOString()), vers: (d.history || []).length ? d.history.map(h => h.text) : d.prev ? [d.prev] : [], at: status === 'approved' ? iso(d) : undefined, by: d.by };
+    if (old && nw && !d.pick) Object.assign(x, { conflict: true, cf: { nw: quote(nw), old: quote(old), alt: r.alt } });
+    if (sop) Object.assign(x, { sop: sop.title, sopStep: (ST.sopLinks[r.id].step || 0) + 1 });
+    if ((ST.prio || {})[r.id] != null) x.prio = ST.prio[r.id];
+    if ((ST.assigned || {})[r.id]) x.assigned = ST.assigned[r.id];
+    if ((ST.otags || {})[r.id]) x.tag_ids = ST.otags[r.id];
+    return { id: r.id, question: q, sources: r.src.length, tag: tagFor(OSLO_TAGS, q), answerMd: d.pick && d.pick === r.conflict && r.alt ? r.alt : d.redrafted ? r.redraft : r.draft, x,
+      now: Object.assign({ status }, status === 'approved' ? { answer: answerOf(r) } : {}),
+      citations: r.src.map(([doc, loc, text], n) => ({ n: n + 1, title: name(doc), origin: 'upload', heading: loc, quote: text })) };
+  });
+  // nothing in the documents answers these: a person writes the answer
+  const human = qs.filter(q => !(q.docs || []).length && !q.drafting).map(q => ({ id: 'h-' + q.id, question: q.q, asked: asked(q.id), tag: tagFor(OSLO_TAGS, q.q),
+    x: { qid: q.id }, now: A[q.id] ? { status: 'approved', answer: A[q.id] } : { status: matters(q) === false ? 'out' : 'human' } }));
+  const stateOf = (q) => { const r = DRAFTS.find(x => x.qid === q.id), s = r && decision(r).status;
+    return r ? ({ approved: 'Answered', final: 'Nothing answers it yet', out: 'Left out' })[s] || 'Draft in review' : F[q.id] && matters(q) !== false ? 'Failed' : matters(q) === false ? 'Left out' : matters(q) === null ? 'Needs your call'
+      : (q.docs || []).length || q.drafting ? 'Drafting' : A[q.id] ? 'Answered' : 'Nothing answers it yet'; };
+  return {
+    review: { tags: OSLO_TAGS, review, approved: [], human, sync: osloSync, sops: ST.sops.filter(s => s.from !== 'external' && s.status !== 'retired').map(s => [s.title, s.steps.length]) },
+    questions: { questions: qs.map(q => ({ id: 'q-' + q.id, text: q.q, state: stateOf(q), live: true, asked: asked(q.id), tag: tagFor(OSLO_TAGS, q.q), origin: q.origin === 'you' ? 'you' : 'found', sources: (q.docs || []).map(d => ({ origin: 'Uploaded', name: name(d) })) })),
+      gaps: GAPS.map(g => ({ id: 'g-' + g.id, topic: g.term, why: g.why, mentions: g.where.length, live: true, doc: (ST.gapDocs || {})[g.id], state: ST.gaps[g.id] ? 'dismissed' : (ST.gapDocs || {})[g.id] ? 'reading' : (ST.gapAsked || {})[g.id] ? 'asked' : 'open' })) },
+  };
+}
+// a change in Oslo's Inbox goes back to the shared state, so the other pages stay in step
+function osloSync(kind, x, patch) {
+  const has = (...k) => k.some(n => n in patch), id = x.id.replace(/^[hqg]-/, '');
+  if (kind === 'gap') { if (!has('state')) return; if (patch.state === 'dismissed') ST.gaps[id] = true; if (patch.state === 'asked') (ST.gapAsked = ST.gapAsked || {})[id] = true; if (patch.state === 'reading') (ST.gapDocs = ST.gapDocs || {})[id] = patch.doc; }
+  else if (kind === 'question') { if (!/^q-q/.test(x.id) || !has('state')) return; if (x.orig === 'Failed' && patch.state === 'Draft in review') delete ST.draftFailed[id];
+    if (x.orig === 'Needs your call') ST.matters[id] = patch.state !== 'Left out'; }
+  else if (x.kind === 'human') { if (!/^h-/.test(x.id) || !has('status', 'answer')) return; ST.answered = ST.answered || {};
+    if (x.status === 'approved') ST.answered[id] = x.answer; else delete ST.answered[id];
+    if (x.status === 'out') ST.matters[id] = false; else if (ST.matters[id] === false) delete ST.matters[id]; }
+  else { if (!x.qid) return;
+    if (has('sop')) { const s = ST.sops.find(z => z.title === x.sop); if (s) ST.sopLinks[x.id] = { sop: s.id, step: Math.max(0, (x.sopStep || 1) - 1) }; }
+    if (has('status', 'answer', 'rejects', 'redrafted', 'picked')) { const d = ST.decisions[x.id] = Object.assign({}, ST.decisions[x.id]);
+      d.status = ({ approved: 'approved', human: 'final', out: 'out' })[x.status] || 'pending';
+      if (x.status === 'approved') { d.answer = x.answer; d.edited = !!x.edited; if (has('status')) { d.ts = Date.now(); d.at = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); d.by = ME_NAME(); } } else { delete d.answer; delete d.ts; }
+      if (x.redrafted) d.redrafted = x.rejects || 1; if ((x.whys || []).length) { d.reason = x.whys[x.whys.length - 1]; d.history = x.whys.map((reason, n) => ({ text: (x.vers || [])[n] || '', reason })); }
+      if (x.picked) d.pick = x.picked; } }
+  save();
+}
+// a workspace you created: the drafts from its setup, or an empty Inbox
+function madeInbox(w) {
+  const rows = ((ST.wsData || {})[w.id] || []).map((r, n) => Object.assign({ id: w.id + '-' + (n + 1), question: r.q, tag: tagFor(WS_TEMPLATE.tags, r.q) }, { r })), U = (s) => ({ origin: 'Uploaded', name: s.title });
+  const at = new Date().toISOString(), hum = (r) => r.status !== 'approved' && (r.noSource || r.status === 'final');
+  return {
+    review: { tags: WS_TEMPLATE.tags, approved: [], sops: [], empty: !rows.length, human: rows.filter(x => hum(x.r)).map(x => ({ id: x.id, question: x.question, asked: 1, tag: x.tag })),
+      review: rows.filter(x => !hum(x.r)).map(x => ({ id: x.id, question: x.question, tag: x.tag, sources: (x.r.src || []).length, answerMd: x.r.draft || x.r.answer, citations: (x.r.src || []).map((s, n) => ({ n: n + 1, title: s.title, origin: 'upload', heading: s.loc, quote: s.text })),
+        x: Object.assign({ again: x.r.redraft }, x.r.status === 'approved' ? { status: 'approved', answer: x.r.answer || x.r.draft, at } : {}) })) },
+    questions: { gaps: [], questions: rows.map(x => ({ id: 'q-' + x.id, text: x.question, asked: 1, tag: x.tag, sources: (x.r.src || []).map(U), state: x.r.status === 'approved' ? 'Answered' : hum(x.r) ? 'Nothing answers it yet' : 'Draft in review' })) },
+  };
+}
 function matters(q) { return q.id in ST.matters ? ST.matters[q.id] : true; }
 function counts() {
   const qs = allQuestions();
@@ -2593,6 +2798,16 @@ function toastUndo(msg, undo) {
   t.querySelector('button').onclick = () => { t.classList.remove('show'); undo(); };
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 7000);
 }
+// lojo finished a change while you were elsewhere
+function jobToast(j, open) {
+  const t = $('toast'); t.classList.remove('is-err');
+  t.innerHTML = '<span>Ready to check: ' + esc(j.q.length > 46 ? j.q.slice(0, 45).trim() + '…' : j.q) + '</span><button type="button" class="toast__undo">Open</button>';
+  t.classList.add('show'); t.querySelector('button').onclick = () => { t.classList.remove('show'); open(); };
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 7000);
+}
+// on every other page: the Inbox carries on by itself
+window.addEventListener('load', () => { if (/build\.html$/.test(location.pathname)) return;
+  Object.values(ST.jobs || {}).forEach(j => { if (j.st !== 'busy') return; setTimeout(() => { j.st = 'ready'; save(); jobToast(j, () => { location.href = 'build.html?ws=' + j.ws + '&job=' + encodeURIComponent(j.id); }); }, Math.max(400, 3200 - (Date.now() - j.t0))); }); });
 function toastError(msg, retry) {
   const t = $('toast');
   t.innerHTML = '<span>' + esc(msg) + '</span>' + (retry ? '<button type="button">Try again</button>' : '');
@@ -2770,7 +2985,7 @@ if (document.body.dataset.persona !== 'super') {
 
   // every workspace's demo data (Oslo and Drapewell), not who is signed in or view preferences
   $('resetDemo').addEventListener('click', () => {
-    try { [KEY, 'lojo-drapewell-v4', 'lojo-ai-areas'].forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
+    try { [KEY, 'lojo-drapewell-v4', 'lojo-ai-areas'].concat(Object.keys(sessionStorage).filter(k => k.startsWith('lojo-inbox-'))).forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
     location.reload();
   });
   // G21 / G23: workspaces in the account menu
@@ -2835,7 +3050,8 @@ if (document.body.dataset.persona !== 'super') {
   $('wsNew').addEventListener('submit', (e) => {
     e.preventDefault(); const v = $('wsNewName').value.trim(); if (!v) { $('wsNewName').focus(); return; }
     if (wsDupCheck()) { $('wsNewName').focus(); return; }
-    toast('Creating ' + v + '…'); setTimeout(() => location.href = 'onboarding.html', 700);
+    const w = wsMake(v); wsOpen(w); save();
+    toast('Creating ' + v + '…'); setTimeout(() => location.href = 'onboarding.html?new=' + encodeURIComponent(v) + '&id=' + w.id, 700);
   });
   $('mePop').addEventListener('click', (e) => e.stopPropagation());
   $('orgPop').addEventListener('click', (e) => e.stopPropagation());
@@ -2849,7 +3065,8 @@ if (document.body.dataset.persona !== 'super') {
       try { sessionStorage.setItem('lojo-switching', w.name); } catch (err) {}
       let pl = $('pgLoad'); if (!pl) { pl = document.createElement('div'); pl.className = 'pgload'; pl.id = 'pgLoad'; pl.setAttribute('role', 'status');
         pl.innerHTML = '<span class="lojo-load"><span class="lojo-load__c"><img class="pgload__logo" src="assets/lojo-cloud-mark.svg" alt=""></span><span>Opening ' + esc(w.name) + '…</span></span>'; document.body.appendChild(pl); }
-      setTimeout(() => location.reload(), 350);
+      // the address may point at a draft (or a workspace) that isn't in the one you're opening
+      setTimeout(() => { history.replaceState(null, '', location.pathname + location.hash); location.reload(); }, 350);
       return;
     }
     const b = e.target.closest('[data-del]'); if (!b) return;
@@ -2910,7 +3127,7 @@ if (document.body.dataset.persona !== 'super') {
 (function askLojo() {
   const fab = $('fab'); if (!fab) return;
   const panel = $('askp'), log = $('askLog'), host = $('askHost'), isPage = !!host;
-  const store = () => DRAFTS.filter(r => decision(r).status === 'approved').map(r => ({ r, q: allQuestions().find(q => q.id === r.qid).q, a: answerOf(r) }));
+  const store = () => DRAFTS.filter(r => decision(r).status === 'approved' && validInfo(r.id).live).map(r => ({ r, q: allQuestions().find(q => q.id === r.qid).q, a: answerOf(r) }));
   // on the Ask lojo page the same assistant sits in the page instead of floating
   if (isPage) { host.appendChild(panel); panel.classList.add('is-page'); panel.hidden = false; fab.hidden = true; }
   const scroll = () => { log.scrollTop = log.scrollHeight; };
@@ -2961,7 +3178,7 @@ if (document.body.dataset.persona !== 'super') {
       const ws = q.match(/write (?:the |an? )?sop (?:for|on|about) (.+)/i);
       if (ws && window.LOJO_ROLE !== 'viewer') {
         const t = ws[1].replace(/[.?!]+$/, '');
-        const rids = DRAFTS.filter(r => decision(r).status === 'approved').map(r => [r.id, score(t, allQuestions().find(x => x.id === r.qid).q + ' ' + answerOf(r)).c]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+        const rids = DRAFTS.filter(r => decision(r).status === 'approved' && validInfo(r.id).live).map(r => [r.id, score(t, allQuestions().find(x => x.id === r.qid).q + ' ' + answerOf(r)).c]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
         if (!rids.length) { mood('curious', 2400); say('bot am--miss', '<div class="miss"><b>No approved answer covers “' + esc(t) + '” yet</b><p>Every step of an SOP needs a source. Approve an answer about it in Build first.</p></div>'); return; }
         const me = ST.people.find(p => p.id === ROLE_PERSON[window.LOJO_ROLE || 'admin']);
         const sop = draftSop({ title: t.charAt(0).toUpperCase() + t.slice(1), rids, from: 'ask', by: me ? me.name : 'You' }); save();
@@ -3118,33 +3335,28 @@ const ME = ST.people.find(p => p.id === ({ admin: 'p1', editor: 'p2', viewer: 'p
 const NAVS = [
   ['YOU', [['profile', 'Profile'], ['shortcuts', 'Keyboard shortcuts']]],
 ];
-// Drapewell: Workspace → Tags. The Review page reads the same saved tags (session storage lojo-drapewell-v4).
-const KWS = (ST.workspaces || []).find(w => w.current);
-const IS_K = !!KWS && KWS.slug === 'drapewell';
+// Workspace → Tags: the Inbox reads the same saved tags (session storage, inboxKey)
+const KWS = curWs();
 // workspace settings are for Admins; Editors and Viewers keep their own Profile and shortcuts
-if (ROLE === 'admin') NAVS.push(['WORKSPACE', [['audience', 'Who uses this knowledge?'], ['priority', 'Priority'], ['languages', 'Translations']].concat(IS_K ? [['tags', 'Tags']] : [])]);
+if (ROLE === 'admin') NAVS.push(['WORKSPACE', [['audience', 'Who uses this knowledge?'], ['priority', 'Priority'], ['timelimits', 'Time-limited answers'], ['languages', 'Translations'], ['tags', 'Tags']]]);
 ST.audience = ST.audience || 'both';
 ST.langs = ST.langs || ['en'];
-const KSK = 'lojo-drapewell-v4', KSEED = { 'Post-installation': 't-post', 'Pre-installation': 't-pre', 'Pre-payment': 't-pay' };
-let KS = null, KDATA = null, kEdit = null, kRm = null;
+const KSK = inboxKey(KWS);
+let KSEED = {}, KS = null, KDATA = null, kEdit = null, kRm = null;
 const kKeep = () => { try { sessionStorage.setItem(KSK, JSON.stringify(KS)); } catch (e) {} };
 function kLoad() {
   if (KDATA) return Promise.resolve();
-  return new Promise((res, rej) => {
-    const s = document.createElement('script'); s.src = 'assets/drapewell-review.js?v=3fd45309';
-    s.onload = () => {
-      KDATA = window.DRAPEWELL_REVIEW;
-      try { KS = JSON.parse(sessionStorage.getItem(KSK)); } catch (e) {}
-      if (!KS || KS.v !== 4) KS = { v: 4, tags: KDATA.tags.map(t => ({ id: KSEED[t.name], name: t.name, description: t.description, created_at: '2026-10-01T09:00:00Z' })), ov: {}, gov: {}, qov: {}, added: [], n: 1 };
-      res();
-    };
-    s.onerror = rej; document.head.appendChild(s);
-  });
+  return new Promise((res, rej) => inboxLoad((DATA) => {
+    KDATA = DATA; KSEED = inboxTagIds(DATA);
+    try { KS = JSON.parse(sessionStorage.getItem(KSK)); } catch (e) {}
+    if (!KS || KS.v !== 4) KS = inboxSeed(DATA);
+    res();
+  }, rej));
 }
 // answers under a tag: the tag from the data, unless a reviewer changed it on the Review page
 function kCount(id) {
   let n = 0;
-  [].concat(KDATA.review, KDATA.approved, KDATA.human).forEach(r => { const o = KS.ov[r.id]; const ids = o && o.tag_ids ? o.tag_ids : [o && 'tag_id' in o ? o.tag_id : (KSEED[r.tag] || null)]; if (ids.includes(id)) n++; });
+  [].concat(KDATA.review, KDATA.approved, KDATA.human).forEach(r => { const o = KS.ov[r.id]; const ids = o && o.tag_ids ? o.tag_ids : r.x && r.x.tag_ids ? r.x.tag_ids : [o && 'tag_id' in o ? o.tag_id : (KSEED[r.tag] || null)]; if (ids.includes(id)) n++; });
   (KS.added || []).forEach(a => { const o = KS.ov[a.id]; if (o && (o.tag_ids || [o.tag_id]).includes(id)) n++; });
   return n;
 }
@@ -3157,11 +3369,11 @@ function kCheck(f, except) {
   const btn = f.querySelector('[type="submit"]'); btn.disabled = !name || !desc || isDup;
   return !btn.disabled;
 }
-const kAuto = (t) => Object.values(KSEED).includes(t.id);   // made by lojo from the data: grey, no colour to pick
+const kAuto = (t) => KWS.slug === 'drapewell' && Object.values(KSEED).includes(t.id);   // made by lojo from the data: grey, no colour to pick
 const kSwatches = (on) => '<div class="ktsw" role="radiogroup" aria-label="Colour">' + TAG_COLORS.map(([k, hex, l]) =>
   '<label class="ktsw__o" title="' + l + '"><input type="radio" name="color" value="' + k + '"' + (k === on ? ' checked' : '') + '><i style="--tc:' + hex + '"></i><span class="vh">' + l + '</span></label>').join('') + '</div>';
 function kTagsPane() {
-  if (!KDATA) { kLoad().then(() => { if (cur === 'tags') render(); }); return '<h2>Tags</h2><div role="status" aria-label="Loading the Drapewell tags" style="display:grid;gap:12px;margin-top:16px">' + [60, 48, 54, 40].map(w => '<div style="display:flex;align-items:center;gap:12px"><i class="skel skel--circle" style="width:10px;height:10px;flex:none"></i><i class="skel skel--line" style="width:' + w + '%;margin:0"></i></div>').join('') + '</div>'; }
+  if (!KDATA) { kLoad().then(() => { if (cur === 'tags') render(); }); return '<h2>Tags</h2><div role="status" aria-label="Loading the tags" style="display:grid;gap:12px;margin-top:16px">' + [60, 48, 54, 40].map(w => '<div style="display:flex;align-items:center;gap:12px"><i class="skel skel--circle" style="width:10px;height:10px;flex:none"></i><i class="skel skel--line" style="width:' + w + '%;margin:0"></i></div>').join('') + '</div>'; }
   const n = (x) => x.toLocaleString('en-US');
   return '<h2>Tags</h2><p>lojo puts each answer under one tag, by the tag’s description, so reviewers can keep to theirs. A reviewer can change it; lojo then leaves it alone.</p>' +
     (KS.tags.length ? '<ul class="ktlist">' + KS.tags.map(t => {
@@ -3201,7 +3413,7 @@ const PANES = {
     '<div class="prov"><small>Shown on answers you approve</small><b id="pfProv"></b></div>' +
     '<div><button class="btn btn--primary" type="button" data-save="profile">Save</button></div>',
 };
-if (IS_K) PANES.tags = kTagsPane;
+PANES.tags = kTagsPane;
 // Workspace → Priority: by how often customers asked. Two numbers; everything below Medium is Low
 PANES.priority = () => {
   const { H, M } = prioCuts();
@@ -3235,6 +3447,19 @@ PANES.priority = () => {
   });
   document.addEventListener('keydown', (e) => { if (cur === 'priority' && e.key === 'Enter' && e.target.matches && e.target.matches('#prHigh, #prMed')) { const b = pane().querySelector('[data-pr-save]'); if (!b.disabled) b.click(); } });
 }
+// Workspace → Time-limited answers: the two defaults behind "Valid" in Review. Both apply at once
+PANES.timelimits = () => {
+  const R = validRules(), o = (v, l, cur) => '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + l + '</option>';
+  return '<h2>Time-limited answers</h2><p>Some answers are only true for a while: a promotion, a season, or while stock lasts. Reviewers set the dates on each answer in Review. These defaults apply to all of them, at once.</p>' +
+    '<div class="fld"><label for="vrRemind">Ask the owner before it ends</label><select class="text" id="vrRemind">' + [1, 3, 7, 14, 30].map(n => o(n, n + ' day' + (n === 1 ? '' : 's') + ' before', R.remind)).join('') + '</select></div>' +
+    '<div class="fld"><label for="vrEnd">If nobody replies by the end</label><select class="text" id="vrEnd">' + o('stop', 'Stop using the answer', R.end) + o('keep', 'Keep using it, and flag it in Review', R.end) + '</select></div>' +
+    '<p class="pr-note">Seasonal answers always stop after their last day, and come back the next year.</p>' +
+    '<a class="ktback" href="build.html">← Back to Review</a>';
+};
+document.addEventListener('change', (e) => {
+  if (cur !== 'timelimits' || !e.target.matches || !e.target.matches('#vrRemind, #vrEnd')) return;
+  saveValidRules({ remind: +document.getElementById('vrRemind').value, end: document.getElementById('vrEnd').value }); toast('Saved.');
+});
 // Who uses this knowledge? Applies at once: it decides which found questions are kept
 const AUD = [['customers', 'Customers', 'Keeps the questions a customer would ask. Internal questions are hidden.'], ['team', 'Our team', 'Keeps the questions an employee would ask, customers’ questions included.'], ['both', 'Both', 'Keeps customers’ and the team’s questions. New workspaces start here.']];
 PANES.audience = () => '<h2>Who uses this knowledge?</h2><p>lojo keeps the questions these people would ask. A change applies at once.</p>' +
@@ -3265,7 +3490,7 @@ function render() {
   nav(); $('spane').innerHTML = PANES[cur]();
   if (cur === 'profile') prov();
 }
-if (IS_K) {
+{
   $('spane').addEventListener('input', (e) => { const f = e.target.closest('.ktform'); if (f && cur === 'tags') kCheck(f, f.dataset.edit); });
   $('spane').addEventListener('click', (e) => {
     const b = e.target.closest('[data-tx]'); if (!b || cur !== 'tags') return;
