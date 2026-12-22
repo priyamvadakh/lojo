@@ -1936,9 +1936,11 @@ function matters(q) { return q.id in ST.matters ? ST.matters[q.id] : true; }
 function counts() {
   const qs = allQuestions();
   const st = DRAFTS.map(r => decision(r).status);
+  // a wiped document is gone for good, so it no longer counts anywhere
+  const kept = DOCS.filter(d => !(ST.wiped || {})[d.id]);
   return {
-    docs: DOCS.length, pages: DOCS.reduce((a, d) => a + d.pages, 0),
-    passages: DOCS.reduce((a, d) => a + Math.round(d.pages * 4.6), 0),
+    docs: kept.length, pages: kept.reduce((a, d) => a + d.pages, 0),
+    passages: kept.reduce((a, d) => a + Math.round(d.pages * 4.6), 0),
     questions: qs.length, needCall: qs.filter(q => matters(q) === null).length,
     gaps: GAPS.filter(g => !ST.gaps[g.id]).length,
     drafts: DRAFTS.length, approved: st.filter(s => s === 'approved').length,

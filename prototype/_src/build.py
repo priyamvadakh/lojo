@@ -1215,6 +1215,39 @@ DOCUMENTS = dict(
   .synced{display:grid;gap:8px;margin-top:16px}
   .synced .file{grid-template-columns:36px minmax(0,1fr) auto auto}
   @media (max-width:760px){.scope-detail{grid-template-columns:1fr}.fdetail{padding-left:0}}
+  /* Wipe: the one action that can't be undone, set apart from the everyday ones */
+  .drisk{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-2)}
+  .drisk span{flex:1;min-width:0;font-size:.82rem;color:var(--muted)}
+  .drisk b{display:block;color:var(--ink);font-weight:600}
+  .dwipe{color:var(--error);opacity:1}
+  /* Disconnect and Wipe: a pair after a divider. Disconnect is neutral, Wipe is red */
+  .kact{display:inline-flex;align-items:center;gap:6px;padding-left:10px;margin-left:4px;border-left:1px solid var(--line-2)}
+  .kact .btn{display:inline-flex;align-items:center;gap:6px}
+  .kact__i{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .kact__off{color:var(--ink)}
+  .kact__wipe{color:var(--error);border-color:rgba(198,69,69,.35)}
+  .kact__wipe:hover{background:rgba(198,69,69,.08);border-color:var(--error)}
+  h3 .kact{margin-left:8px;font-weight:600}
+  .kact--doc{padding-left:0;margin-left:0;border-left:0}
+  .kact [data-tip]{position:relative}
+  .kact [data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:max-content;max-width:260px;padding:8px 11px;border-radius:9px;background:var(--color-bg-inverse,var(--ink));color:var(--color-text-inverse,#fff);font:500 .76rem/1.45 var(--body);text-align:left;white-space:normal;pointer-events:none;opacity:0;transform:translateY(-3px);transition:opacity .12s ease,transform .12s ease}
+  .kact [data-tip]:hover::after,.kact [data-tip]:focus-visible::after{opacity:1;transform:none;transition-delay:.25s}
+  @media (prefers-reduced-motion:reduce){.kact [data-tip]::after{transition:none}}
+  /* the wipe: clean surface follows a red squeegee from left to right */
+  .wipefx{position:fixed;z-index:60;pointer-events:none;overflow:hidden;border-radius:10px;transition:opacity .25s ease}
+  .wipefx.is-out{opacity:0}
+  .wipefx__clean{position:absolute;inset:0 auto 0 0;width:0;background:var(--wbg,var(--panel));animation:wipeClean .8s cubic-bezier(.65,0,.35,1) forwards}
+  .wipefx__bar{position:absolute;top:-4px;bottom:-4px;left:0;width:7px;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent 30%),var(--error);box-shadow:-18px 0 22px -4px rgba(198,69,69,.28),0 0 0 1px rgba(198,69,69,.25);animation:wipeBar .8s cubic-bezier(.65,0,.35,1) forwards}
+  .wipefx__t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font:600 .86rem/1 var(--body);color:var(--muted);opacity:0;animation:wipeTxt .3s ease .78s forwards}
+  .wipefx__t::before{content:"";width:16px;height:16px;border-radius:50%;background:rgba(198,69,69,.12);box-shadow:inset 0 0 0 1.5px var(--error)}
+  @keyframes wipeClean{to{width:100%}}
+  @keyframes wipeBar{0%{left:-8px;transform:skewX(-8deg)}85%{opacity:1}100%{left:100%;opacity:0;transform:skewX(-8deg)}}
+  @keyframes wipeTxt{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+  .kcon.is-off .kcon__t b,.gm-card.is-off .gm-id b{color:var(--muted)}
+  .kcon.is-off .sico,.gm-card.is-off .gm-av{opacity:.5}
+  .kcon__off{margin:0 0 8px}
+  #riskDlg .text{margin-top:2px}
+  @media (max-width:760px){.drisk{flex-wrap:wrap}.kcon{flex-wrap:wrap}.kcon__a{flex-wrap:wrap}.kact{padding-left:0;margin-left:0;border-left:0}}
 """,
   body=r"""
     <div class="head">
@@ -1354,10 +1387,13 @@ LOGO.respondio = '<image href="assets/logo-respondio.svg" x="0" y="0" width="24"
 LOGO.maqsam = '<image href="assets/logo-maqsam.png" x="1" y="1" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="inset(0 round 5px)"/>';
 ST.apps = ST.apps || {};
 ST.kapps = ST.kapps || {}; ST.kconn = ST.kconn || {};
+// kgone['source|connection'] = 'off' (disconnected: what it read stays) or 'wiped' (deleted for good); kdrop: a built-in source whose last connection was wiped
+ST.kgone = ST.kgone || {}; ST.kdrop = ST.kdrop || {}; ST.wiped = ST.wiped || {};
 const KURT_ON = { notion: 1, website: 1, respondio: 1 };
 const isKurt = () => ((ST.workspaces || []).find(w => w.current) || {}).slug === 'drapewell';
 const wsName = () => ((ST.workspaces || []).find(w => w.current) || {}).name || 'Oslo';
-const appOn = (id) => isKurt() ? !!(KURT_ON[id] || ST.kapps[id]) : !!ST.apps[id];
+const appOn = (id) => isKurt() ? !!((KURT_ON[id] && !ST.kdrop[id]) || ST.kapps[id]) : !!ST.apps[id];
+const gone = (sid, name) => ST.kgone[sid + '|' + name];
 const setApp = (id, on) => { const o = isKurt() ? ST.kapps : ST.apps; if (on) o[id] = true; else delete o[id]; save(); };
 // name, length, passages, questions found, state; names match the ZIWO list in the source detail
 const ZIWO_CALLS = [['Inbound call · Emmanuel · 25 Sep', '7 min', 9, 1, 'analysed'], ['Inbound call · Emmanuel · 19 Aug', '13 min', 14, 1, 'analysed'], ['Outbound call · Maria · 12 Aug', '7 min', 8, 1, 'analysed'], ['Inbound call · Emmanuel · 2 Oct', '4 min', 5, 0, 'ready']];
@@ -1393,7 +1429,7 @@ const docRow = (o) => '<tr class="drow' + (o.cls || '') + '" data-st="' + (o.st 
   '<td class="tacts">' + (o.acts || '') + '</td></tr>' + (o.detail ? '<tr class="ddetail"><td colspan="6">' + o.detail + '</td></tr>' : '');
 function render() {
   const docx = ST.docx || [];
-  const live = DOCS.filter(d => !ST.retired[d.id]).length + extra.length + docx.filter(d => d.status !== 'retired').length;
+  const live = DOCS.filter(d => !ST.retired[d.id] && !ST.wiped[d.id]).length + extra.length + docx.filter(d => d.status !== 'retired').length;
   $('nDocs').textContent = live;
   $('nConn').textContent = APPS.filter(a => appOn(a.id)).length;
   const c = counts();
@@ -1411,7 +1447,7 @@ function render() {
   });
   extra.forEach(f => rows.push(docRow({ ext: f.ext, name: f.name, st: f.done ? 'done' : 'run', stage: f.stage, pages: f.done ? f.pages : undefined, passages: f.done ? f.passages : undefined })));
   DOCS.forEach(d => {
-    if (ST.retired[d.id]) return;
+    if (ST.retired[d.id] || ST.wiped[d.id]) return;
     const ext = d.name.split('.').pop(), n = Math.round(d.pages * 4.6), qs = qsFor(d.id);
     let detail = '';
     if (open === d.id) {
@@ -1419,17 +1455,20 @@ function render() {
       const ps = hit.concat(all.filter(p => !hit.includes(p))).slice(0, 3);
       detail = '<div class="fdetail"><p class="sub" style="margin:6px 0 2px">Sample passages</p>' +
         (ps.length ? ps.map(p => '<div class="passage"><em>' + esc(p.loc) + '</em>' + esc(p.text) + '</div>').join('') : '<p class="sub">No passages sampled yet.</p>') +
-        (qs.length ? '<p class="sub" style="margin:10px 0 6px">Questions found here</p><div class="chips">' + qs.map(q => '<a class="chip" href="insights.html#questions">' + esc(q.q) + '</a>').join('') + '</div>' : '') + '</div>';
+        (qs.length ? '<p class="sub" style="margin:10px 0 6px">Questions found here</p><div class="chips">' + qs.map(q => '<a class="chip" href="insights.html#questions">' + esc(q.q) + '</a>').join('') + '</div>' : '') +
+        // Wipe sits apart from Retire and Download: it is the one action that can't be undone
+        '<div class="drisk"><span><b>Wipe this document</b>Delete it for good, with everything that came from it. Retire keeps it and can be undone.</span><span class="kact kact--doc"><button class="btn btn--danger btn--sm kact__wipe" type="button" data-wipe="' + d.id + '" aria-label="Wipe ' + esc(d.name) + '"' + ktip('wipedoc') + '>' + 'Wipe document</button></span></div></div>';
     }
     rows.push(docRow({ id: d.id, cls: ' is-row' + (open === d.id ? ' is-open' : ''), ext, name: d.name, badge: d.faq ? ' <span class="badge badge--info">Your help pages</span>' : '',
       pages: d.pages, passages: n, qs: qs.length, st: 'done',
       acts: '<button class="btn btn--ghost dlbtn" data-dl="' + d.id + '" title="Download" aria-label="Download ' + esc(d.name) + '">' + DL_ICON + '</button><button class="btn btn--ghost" data-retire="' + d.id + '">Retire</button>', detail }));
   });
   // G4: retired documents stay listed, greyed, and can be restored
-  DOCS.filter(d => ST.retired[d.id]).forEach(d => rows.push(docRow({ cls: ' is-retired', ext: d.name.split('.').pop(), name: d.name, st: 'ret', pages: d.pages, why: '<span class="why mute">Retired just now by Eric Ouisse</span>',
-    acts: '<button class="btn btn--secondary" data-restore="' + d.id + '" data-base="1">Restore</button>' })));
+  const wipeBtn = (id, name) => '<span class="kact kact--doc"><button class="btn btn--danger btn--sm kact__wipe" type="button" data-wipe="' + id + '" aria-label="Wipe ' + esc(name) + '"' + ktip('wipedoc') + '>' + 'Wipe</button></span>';
+  DOCS.filter(d => ST.retired[d.id] && !ST.wiped[d.id]).forEach(d => rows.push(docRow({ cls: ' is-retired', ext: d.name.split('.').pop(), name: d.name, st: 'ret', pages: d.pages, why: '<span class="why mute">Retired just now by Eric Ouisse</span>',
+    acts: '<button class="btn btn--secondary" data-restore="' + d.id + '" data-base="1">Restore</button>' + wipeBtn(d.id, d.name) })));
   docx.filter(d => d.status === 'retired').forEach(d => rows.push(docRow({ cls: ' is-retired', ext: d.ext, name: d.name, st: 'ret', why: '<span class="why mute">' + esc(d.retiredNote) + '</span>',
-    acts: '<button class="btn btn--secondary" data-restore="' + d.id + '">Restore</button>' })));
+    acts: '<button class="btn btn--secondary" data-restore="' + d.id + '">Restore</button>' + wipeBtn(d.id, d.name) })));
   // ZIWO calls: transcripts split by speaker, read like documents
   if (appOn('ziwo') && !isKurt()) ZIWO_CALLS.forEach(([n, mins, ps, qn, st]) => rows.push(docRow({ ext: 'call', name: n, pages: undefined, passages: ps, qs: qn, st: st === 'ready' ? 'wait' : 'done',
     why: '<span class="why mute">ZIWO · ' + mins + (st === 'ready' ? ' · waiting to be analysed' : '') + '</span>' })));
@@ -1456,7 +1495,7 @@ $('apps').addEventListener('click', (e) => {
 });
 // ---- connect an app (spec C5): each app has its own step, then lojo reads it
 const ADD_MORE = { website: 'Add another website', notion: 'Connect another workspace', gmail: 'Add another address', slack: 'Connect another Slack workspace', ziwo: 'Add another account', respondio: 'Add another account', maqsam: 'Add another account' };
-const readHosts = () => (isKurt() ? ['drapewell.co'] : ['help.oslo.com', 'oslo.com']).concat((ST.kconn.website || []).map(c => c.name));
+const readHosts = () => (!appOn('website') ? [] : (isKurt() ? ['drapewell.co'] : ['help.oslo.com', 'oslo.com']).filter(h => gone('website', h) !== 'wiped')).concat((ST.kconn.website || []).map(c => c.name));
 const wUnder = () => (document.querySelector('[name=wScope]:checked') || {}).value === 'under';
 const CAPPS = {
   notion: { auth: 'Connect Notion', authNote: 'Notion opens its own page picker. Share the pages lojo may read.', who: 'Notion',
@@ -1533,7 +1572,9 @@ $('cForm').addEventListener('submit', (e) => {
 function connected(id, conn, msg) {
   const tc = $(id === 'website' ? 'wForm' : id === 'ziwo' ? 'zForm' : 'cForm').querySelector('[data-trchk]');
   if (tc) { if (tc.checked !== trustOn(id)) trustSet(id, tc.checked); if (tc.checked) msg += ' Trusted: answers that come only from it are approved automatically.'; }
-  setApp(id, true); ST.kconn[id] = (ST.kconn[id] || []).concat(Object.assign({ acts: ['Sync again'] }, conn)); save();
+  // connecting a disconnected one again is a reconnect; a wiped one stays wiped
+  if (gone(id, conn.name) === 'off') delete ST.kgone[id + '|' + conn.name];
+  setApp(id, true); ST.kconn[id] = (ST.kconn[id] || []).concat(Object.assign({ acts: ['Sync again'], own: 1 }, conn)); save();
   dlg.close(); srcSel = id; ST.srcSel = id; save(); render(); toast(msg);
 }
 // website: check the address, then show pages being read
@@ -1562,7 +1603,7 @@ $('zForm').addEventListener('submit', (e) => {
   $('zGo').disabled = true; $('zGo').innerHTML = '<span class="spin" style="width:12px;height:12px;margin-right:6px"></span>Connecting…';
   setTimeout(() => { $('zForm').hidden = true; $('apps').hidden = false; $('zGo').textContent = 'Connect ZIWO'; connected('ziwo', { name: acc, meta: ['Call recordings · reading the calls…'] }, 'ZIWO connected. Reading the calls…'); }, 1100);
 });
-$('synced').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; setApp(b.dataset.off, false); render(); toast('Disconnected. Documents already indexed stay until you retire them.'); });
+$('synced').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; setApp(b.dataset.off, false); render(); toast('Disconnected. What lojo already read stays until you wipe it.'); });
 // full-screen documents log with search, status and type filters
 const DV_ST = [['all', 'All'], ['fail', 'Failed'], ['run', 'Processing'], ['wait', 'Waiting'], ['done', 'Indexed'], ['ret', 'Retired']];
 const DV_TYPE = { pdf: 'Uploads', docx: 'Uploads', doc: 'Uploads', md: 'Uploads', txt: 'Uploads', call: 'ZIWO', slack: 'Slack', gmail: 'Gmail', web: 'Website', website: 'Website', notion: 'Notion', ziwo: 'ZIWO' };
@@ -1610,16 +1651,57 @@ $('docRows').addEventListener('click', (e) => {
     save(); render(); toast('Restored. Its passages are used for drafts again.');
   }
   if (b.dataset.retire) confirmRetire(b.dataset.retire);
+  if (b.dataset.wipe) confirmWipeDoc(b.dataset.wipe);
   if (b.dataset.dl) { const d = docById(b.dataset.dl); downloadDoc(d.name, passagesFor(d.id).map(p => p.loc + '\n' + p.text).join('\n\n')); }
 });
+// Disconnect, Retire and Wipe follow one rule: Disconnect and Retire keep what lojo has and can be undone; Wipe deletes it for good.
+// Both risky actions confirm and say what is lost; Wipe also asks for the name to be typed.
+function riskDlg(o) {   // { title, body: [html], name (typed to confirm, Wipe only), go, onGo }
+  let d = $('riskDlg');
+  if (!d) { d = document.createElement('dialog'); d.id = 'riskDlg'; d.className = 'dlg'; d.setAttribute('aria-labelledby', 'riskH'); document.body.appendChild(d); }
+  const wipe = !!o.name;
+  d.innerHTML = '<form id="riskF" novalidate><div class="dlg__b"><h3 id="riskH">' + esc(o.title) + '</h3>' + o.body.map(p => '<p>' + p + '</p>').join('') +
+    (wipe ? '<label for="riskIn">Type ' + esc(o.name) + ' to confirm</label><input class="text" id="riskIn" autocomplete="off" spellcheck="false" aria-describedby="riskH">' : '') +
+    '</div><div class="dlg__f"><button class="btn btn--secondary" type="button" data-rx>Cancel</button><button class="btn ' + (wipe ? 'btn--danger' : 'btn--primary') + '" type="submit" id="riskGo"' + (wipe ? ' disabled' : '') + '>' + esc(o.go) + '</button></div></form>';
+  const inp = $('riskIn'), go = $('riskGo');
+  if (inp) inp.addEventListener('input', () => { go.disabled = inp.value.trim() !== o.name; });
+  d.querySelector('[data-rx]').onclick = () => d.close();
+  $('riskF').onsubmit = (e) => { e.preventDefault(); if (go.disabled) return; d.close(); o.onGo(); };
+  d.showModal(); (inp || go).focus();
+}
+// after a risky action redraws the panel, put the focus somewhere sensible
+const focusPanel = () => { const h = document.querySelector('#srcHead h2'); if (h) { h.tabIndex = -1; h.focus(); } };
+// Wipe's moment: a red squeegee sweeps across what's being wiped and leaves it clean, then it's gone
+function wipeAway(els, done) {
+  els = els.filter(Boolean);
+  if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+  const r = els.map(e => e.getBoundingClientRect()), box = { top: Math.min(...r.map(x => x.top)), left: Math.min(...r.map(x => x.left)), right: Math.max(...r.map(x => x.right)), bottom: Math.max(...r.map(x => x.bottom)) };
+  let bg = 'transparent', n = els[0]; while (n && (bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)')) { bg = getComputedStyle(n).backgroundColor; n = n.parentElement; }
+  const o = document.createElement('div'); o.className = 'wipefx'; o.setAttribute('aria-hidden', 'true');
+  Object.assign(o.style, { top: box.top + 'px', left: box.left + 'px', width: (box.right - box.left) + 'px', height: (box.bottom - box.top) + 'px', '--wbg': bg });
+  o.innerHTML = '<i class="wipefx__clean"></i><i class="wipefx__bar"></i><span class="wipefx__t">Wiped for good</span>';
+  document.body.appendChild(o);
+  setTimeout(() => { done(); o.classList.add('is-out'); setTimeout(() => o.remove(), 260); }, 1250);
+}
+function confirmWipeDoc(id) {
+  const docx = ST.docx || [], base = docById(id), up = !base && docx.find(x => x.id === id), name = (base || up || {}).name; if (!name) return;
+  const qs = base ? qsFor(id).length : 0;
+  riskDlg({ title: 'Wipe ' + name + '?', name, go: 'Wipe',
+    body: ['lojo deletes it for good, with everything that came from it: its passages' + (qs ? ', the ' + qs + ' question' + (qs === 1 ? '' : 's') + ' found only there' : ', questions found only there') + ', and their answers, approved or not.',
+      'Answers that also used other documents are drafted again without it. This cannot be undone.'],
+    onGo: () => { const b = document.querySelector('#docRows [data-wipe="' + id + '"]'), tr = b && b.closest('tr'), row = tr && tr.classList.contains('ddetail') ? tr.previousElementSibling : tr;
+      wipeAway([row, row && row.nextElementSibling && row.nextElementSibling.classList.contains('ddetail') ? row.nextElementSibling : null], () => {
+        if (base) { ST.wiped[id] = true; delete ST.retired[id]; } else ST.docx = docx.filter(x => x.id !== id);
+        open = null; save(); render(); focusPanel(); toast(name + ' wiped, with everything that came from it.'); }); } });
+}
 function confirmRetire(id) {
   const d = docById(id), qs = qsFor(id).length;
   let dlg = $('retDlg');
   if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'retDlg'; dlg.className = 'dlg'; document.body.appendChild(dlg); }
   dlg.innerHTML = '<form method="dialog"><div class="dlg__b"><h3>Retire ' + esc(d.name) + '?</h3>' +
-    '<p>Retire a document when it’s out of date. Its passages stop being used for new drafts and Ask lojo. It stays listed here, and you can restore it.</p>' +
+    '<p>Retire a document when it’s out of date. Its passages stop being used for new drafts and Ask lojo. Nothing is deleted: it stays listed here, and you can restore it. To delete it for good, wipe it.</p>' +
     (qs ? '<div class="warn" style="background:rgba(217,154,43,.1);color:#7A5710">' + qs + ' question' + (qs === 1 ? '' : 's') + ' cite this document. Approved answers that rely on it are sent back to Build.</div>' : '') +
-    '</div><div class="dlg__f"><button class="btn btn--secondary" value="cancel">Cancel</button><button class="btn btn--danger" type="button" id="retGo">Retire document</button></div></form>';
+    '</div><div class="dlg__f"><button class="btn btn--secondary" value="cancel">Cancel</button><button class="btn btn--primary" type="button" id="retGo">Retire document</button></div></form>';
   dlg.showModal();
   $('retGo').onclick = () => { ST.retired[id] = true; save(); dlg.close(); open = null; render(); toast(d.name + ' retired'); };
 }
@@ -1714,11 +1796,14 @@ function withAdded(list) {
     list.push({ id: a.id, name: a.name, sub: a.kind + ' · ' + add.length + ' connected', icon: '<span class="sico" style="color:' + a.color + '"><svg viewBox="0 0 24 24" fill="currentColor">' + LOGO[a.id] + '</svg></span>', state: 'ok',
       line: (add[0] ? add[0].name + ' · ' : '') + 'connected just now', conn: 'Connected', connS: 'Connected by you · just now. lojo only reads.', fresh: 'Reading now', freshS: 'Checked for changes every hour.', contrib: 'Reading…', contribS: 'Questions show up in Insights as they’re found.',
       supplies: a.kind + ', read like documents.', next: 'Nothing to do. lojo keeps it in sync.', add: ADD_MORE[a.id] || 'Add another', conns: add, items: [] }); });
-  return list;
+  // a disconnected connection stays, marked; a wiped one is gone, and a source with nothing left leaves the list.
+  // Connections added here (own) are removed from ST.kconn when wiped, so a new one with the same name isn't hidden.
+  list.forEach(x => { if (x.conns) x.conns = x.conns.filter(c => c.own || gone(x.id, c.name) !== 'wiped'); });
+  return list.filter(x => !x.conns || x.conns.length);
 }
 function sources() {
   if (SRC_KURT) return withAdded(kurtSources());
-  const docx = ST.docx || [], failed = docx.filter(d => d.status === 'failed').length, live = DOCS.filter(d => !ST.retired[d.id]).length + extra.length + docx.filter(d => d.status !== 'retired').length;
+  const docx = ST.docx || [], failed = docx.filter(d => d.status === 'failed').length, live = DOCS.filter(d => !ST.retired[d.id] && !ST.wiped[d.id]).length + extra.length + docx.filter(d => d.status !== 'retired').length;
   const c = counts();
   const list = [{ id: 'upload', name: 'Uploaded documents', sub: 'Upload · PDF, DOCX, Markdown, TXT', icon: '<span class="sico doc">' + DOCICO + '</span>', state: failed ? 'warn' : 'ok',
     line: (failed ? failed + ' couldn’t be processed · ' : '') + live + ' documents', conn: 'Connected', connS: 'Files you upload are read straight away.', fresh: failed ? failed + ' document couldn’t be processed' : 'Indexed today',
@@ -1890,14 +1975,54 @@ function renderSources() {
   if (s.id === 'gmail' && !isKurt()) { renderGmail(); return; }
   if (s.conns) {
     $('appBody').innerHTML = '<div class="kcon__h"><h3>' + esc(s.id === 'website' ? 'Websites' : s.name) + '</h3><button class="btn btn--secondary btn--sm" type="button" data-kcon-add="' + esc(s.add) + '">+ ' + esc(s.add) + '</button></div>' +
-      s.conns.map(c => '<div class="kcon">' + s.icon + '<div class="kcon__t"><b>' + (c.href ? '<a href="' + esc(c.href) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>' : esc(c.name)) + '</b>' +
-        c.meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</div><div class="kcon__a">' +
-        c.acts.map(a => '<button class="btn btn--secondary btn--sm" type="button" data-kcon-act="' + esc(a) + '" data-kcon-n="' + esc(c.name) + '">' + esc(a) + '</button>').join('') +
-        '<button class="btn btn--ghost btn--sm" type="button" data-kcon-act="Disconnect" data-kcon-n="' + esc(c.name) + '">Disconnect</button></div></div>').join('');
+      s.conns.map(c => { const off = gone(s.id, c.name) === 'off', kb = (a, cls) => '<button class="btn ' + cls + ' btn--sm" type="button" data-kcon-act="' + esc(a) + '" data-kcon-n="' + esc(c.name) + '">' + esc(a) + '</button>';
+        return '<div class="kcon' + (off ? ' is-off' : '') + '">' + s.icon + '<div class="kcon__t"><b>' + (c.href ? '<a href="' + esc(c.href) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>' : esc(c.name)) + (off ? ' <span class="pstage is-wait">Disconnected</span>' : '') + '</b>' +
+          (off ? '<span>' + OFF_NOTE + '</span>' : c.meta.map(m => '<span>' + esc(m) + '</span>').join('')) + '</div><div class="kcon__a">' +
+          (off ? '' : c.acts.map(a => kb(a, 'btn--secondary')).join('')) + riskBtns(s.id, c.name, off) + '</div></div>'; }).join('');
     return;
   }
-  if (s.id !== 'upload') $('appBody').innerHTML = '<h3>What’s synced<span class="spacer"></span><button class="btn btn--ghost btn--sm" type="button" data-off="' + s.id + '">Disconnect</button></h3>' +
-    s.items.map(([n, st]) => '<div class="sirow"><span>' + esc(n) + '</span><em>' + esc(st) + '</em><span class="pstage ' + (/couldn|changed/.test(st) ? 'is-fail' : /awaiting|running|ready/.test(st) ? 'is-wait' : 'is-done') + '">' + (/couldn|changed/.test(st) ? 'Needs attention' : /awaiting|running/.test(st) ? 'Waiting' : /ready/.test(st) ? 'Ready' : 'Synced') + '</span></div>').join('');
+  if (s.id !== 'upload') { const off = gone(s.id, s.name) === 'off';
+    $('appBody').innerHTML = '<h3>What’s synced<span class="spacer"></span>' + (off ? '<span class="pstage is-wait">Disconnected</span>' : '') + riskBtns(s.id, s.name, off) + '</h3>' +
+    (off ? '<p class="sub kcon__off">' + OFF_NOTE + '</p>' : '') +
+    s.items.map(([n, st]) => '<div class="sirow"><span>' + esc(n) + '</span><em>' + esc(st) + '</em><span class="pstage ' + (/couldn|changed/.test(st) ? 'is-fail' : /awaiting|running|ready/.test(st) ? 'is-wait' : 'is-done') + '">' + (/couldn|changed/.test(st) ? 'Needs attention' : /awaiting|running/.test(st) ? 'Waiting' : /ready/.test(st) ? 'Ready' : 'Synced') + '</span></div>').join(''); }
+}
+// Disconnect keeps what lojo read; Wipe deletes it. They sit together, after a divider, each with its own look; both confirm first
+const OFF_NOTE = 'lojo stopped reading it. What it already read stays, and answers keep using it.';
+const KI_PLUG = '<svg class="kact__i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/></svg>';
+// Wipe uses the bin icon every .btn--danger already draws (design system), so it isn't added here
+// what each one does, on hover and on keyboard focus; screen readers get the same words through aria-describedby
+const KTIP = { off: 'Stops reading it. What lojo already read stays, and answers keep using it. You can reconnect it later.',
+  on: 'lojo starts reading it again and catches up on what changed.',
+  wipe: 'Deletes it for good, with every document it read and the questions and answers that came only from it. This can’t be undone.',
+  wipedoc: 'Deletes this document for good, with its passages and the questions and answers that came only from it. This can’t be undone.' };
+document.body.insertAdjacentHTML('beforeend', Object.entries(KTIP).map(([k, t]) => '<span class="sr-only" id="ktip-' + k + '">' + t + '</span>').join(''));
+const ktip = (k) => ' data-tip="' + KTIP[k] + '" aria-describedby="ktip-' + k + '"';
+function riskBtns(sid, n, off) {
+  return '<span class="kact">' + (off
+      ? '<button class="btn btn--secondary btn--sm kact__on" type="button" data-kcon-act="Reconnect" data-kcon-n="' + esc(n) + '" aria-label="Reconnect ' + esc(n) + '"' + ktip('on') + '>' + KI_PLUG + 'Reconnect</button>'
+      : '<button class="btn btn--secondary btn--sm kact__off" type="button" data-kcon-act="Disconnect" data-kcon-n="' + esc(n) + '" aria-label="Disconnect ' + esc(n) + '"' + ktip('off') + '>' + KI_PLUG + 'Disconnect</button>') +
+    '<button class="btn btn--danger btn--sm kact__wipe" type="button" data-kwipe="' + esc(n) + '" data-sid="' + esc(sid) + '" aria-label="Wipe ' + esc(n) + '"' + ktip('wipe') + '>' + 'Wipe</button></span>';
+}
+function confirmWipeConn(sid, name) {
+  const pub = !!(ST.pub && ST.pub.on);
+  riskDlg({ title: 'Wipe ' + name + '?', name, go: 'Wipe',
+    body: ['lojo stops reading it and deletes it for good, with every document it read and everything that came from them: questions found only there, their answers, approved or not' + (pub ? ', and their pages in Notion.' : '.'),
+      'Answers that also used other sources are drafted again without it. Past chat replies stay. This cannot be undone.'],
+    onGo: () => { const b = [...document.querySelectorAll('#appBody [data-kwipe]')].find(x => x.dataset.kwipe === name);
+      wipeAway([b && (b.closest('.kcon, .gm-card') || $('appBody'))], () => {
+      const s = sources().find(x => x.id === sid), add = ST.kconn[sid] || [];
+      if (add.some(c => c.name === name)) ST.kconn[sid] = add.filter(c => c.name !== name); else ST.kgone[sid + '|' + name] = 'wiped';
+      if (sid === 'gmail' && ST.gmail) ST.gmail.accounts = ST.gmail.accounts.filter(a => a.email !== name);
+      // the last connection of a source: the source leaves the list
+      const last = !s || !s.conns || !s.conns.some(c => c.name !== name);
+      if (last && !(sid === 'gmail' && ST.gmail && ST.gmail.accounts.length)) { if (isKurt()) { delete ST.kapps[sid]; if (KURT_ON[sid]) ST.kdrop[sid] = 1; } else delete ST.apps[sid]; if (!s || !s.conns) delete ST.kgone[sid + '|' + name]; srcSel = null; ST.srcSel = null; }
+      save(); render(); focusPanel(); toast(name + ' wiped, with everything that came from it.');
+    }); } });
+}
+function confirmDisconnect(sid, name) {
+  riskDlg({ title: 'Disconnect ' + name + '?', go: 'Disconnect',
+    body: ['lojo stops reading it. Everything it already read stays, and answers keep using it.', 'You can reconnect it later. To delete what it read, wipe it.'],
+    onGo: () => { ST.kgone[sid + '|' + name] = 'off'; save(); render(); focusPanel(); toast(name + ' disconnected. What it read stays until you wipe it.'); } });
 }
 // ---------- Gmail: one card per address; pick labels, then lojo reads them
 ST.gmail = ST.gmail || { open: true, accounts: [{ id: 'g1', email: 'support@oslo.com', docs: 31, fresh: 16, at: '23 Oct, 00:42',
@@ -1907,13 +2032,14 @@ function renderGmail() {
   const G = ST.gmail;
   $('appBody').innerHTML = '<div class="gm-h"><h3>Gmail</h3><button class="btn btn--secondary btn--sm" type="button" data-gm="add">+ Add another address</button></div>' +
     G.accounts.map(a => {
-      const reading = gRead && gRead.id === a.id, open = G.open === a.id || G.open === true;
+      const off = gone('gmail', a.email) === 'off', reading = gRead && gRead.id === a.id, open = !off && (G.open === a.id || G.open === true);
       const on = a.labels.filter(l => l[1]), total = on.reduce((n, l) => n + l[2], 0), done = reading ? gRead.done.length : 0;
-      return '<div class="gm-card"><div class="gm-top"><span class="gm-av">M</span><div class="gm-id"><b>' + esc(a.email) + '</b><span>' +
-        (reading ? 'Reading ' + on.length + ' label' + (on.length === 1 ? '' : 's') + '…' : a.docs + ' documents · ' + a.fresh + ' new · synced ' + esc(a.at)) + '</span></div>' +
+      return '<div class="gm-card' + (off ? ' is-off' : '') + '"><div class="gm-top"><span class="gm-av">M</span><div class="gm-id"><b>' + esc(a.email) + (off ? ' <span class="pstage is-wait">Disconnected</span>' : '') + '</b><span>' +
+        (off ? OFF_NOTE : reading ? 'Reading ' + on.length + ' label' + (on.length === 1 ? '' : 's') + '…' : a.docs + ' documents · ' + a.fresh + ' new · synced ' + esc(a.at)) + '</span></div>' +
+        (off ? riskBtns('gmail', a.email, true) + '</div>' :
         '<button class="btn btn--secondary btn--sm" type="button" data-gm="sync" data-a="' + a.id + '"' + (reading ? ' disabled' : '') + '>Sync again</button>' +
-        '<button class="btn btn--secondary btn--sm' + (open ? ' is-on' : '') + '" type="button" data-gm="labels" data-a="' + a.id + '">Labels</button>' +
-        '<button class="btn btn--ghost btn--sm" type="button" data-gm="retire" data-a="' + a.id + '">Retire</button></div>' +
+        '<button class="btn btn--secondary btn--sm' + (open ? ' is-on' : '') + '" type="button" data-gm="labels" data-a="' + a.id + '" aria-expanded="' + open + '">Labels</button>' +
+        riskBtns('gmail', a.email, false) + '</div>') +
         (reading ? '<div class="gm-bar"><i style="width:' + Math.round(done / on.length * 100) + '%"></i></div>' : '') +
         (open ? '<p class="gm-note">Choose the labels to read. lojo reads their threads from the last 12 months, up to 200, and PDF, DOCX, TXT and MD attachments.</p>' +
           '<div class="gm-labels">' + a.labels.map(([n, chk, t], i) => {
@@ -1937,7 +2063,6 @@ $('srcDet').addEventListener('click', (e) => {
   const G = ST.gmail, a = G.accounts.find(x => x.id === b.dataset.a), k = b.dataset.gm;
   if (k === 'labels') { G.open = G.open === a.id || G.open === true ? null : a.id; save(); renderGmail(); }
   if (k === 'add') { openAdd('connect'); startConnect('gmail'); }
-  if (k === 'retire') { G.accounts = G.accounts.filter(x => x !== a); save(); renderGmail(); toast(a.email + ' retired. What it already gave lojo stays.'); }
   if (k === 'sync') { b.disabled = true; b.innerHTML = '<span class="spin"></span>Syncing…'; setTimeout(() => { a.at = 'just now'; a.fresh = 0; save(); renderGmail(); toast(a.email + ' is up to date'); }, 1400); }
   if (k === 'read') {
     // read each ticked label in turn, then show what came in
@@ -1954,7 +2079,6 @@ $('srcDet').addEventListener('click', (e) => {
   if (e.target.closest('[data-upload]')) { openAdd('docs'); return; }
   const sy = e.target.closest('[data-sync]');
   if (sy) { sy.disabled = true; sy.innerHTML = '<span class="spin" style="width:12px;height:12px"></span> Syncing…'; setTimeout(() => { ST.synced = ST.synced || {}; ST.synced[srcSel] = true; save(); if (APPINFO[srcSel]) { APPINFO[srcSel].state = 'ok'; APPINFO[srcSel].fresh = 'Synced just now'; APPINFO[srcSel].items = APPINFO[srcSel].items.map(([n, st]) => [n, /changed/.test(st) ? 'synced' : st]); delete APPINFO[srcSel].next; } renderSources(); toast('Synced'); }, 1400); }
-  const off = e.target.closest('[data-off]'); if (off) { setApp(off.dataset.off, false); srcSel = 'upload'; render(); renderSources(); toast('Disconnected. Knowledge already imported stays until you retire it.'); }
 });
 // Add source: the same Documents / Connect choice as setup, in a popup
 const dlg = $('addDlg');
@@ -2016,7 +2140,11 @@ $('addSrc').addEventListener('click', () => openAdd('docs'));
 $('srcAddBtn').addEventListener('click', () => openAdd('connect'));
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-kcon-act]'), b = e.target.closest('[data-kcon-add]');
-  if (a) toast(a.dataset.kconAct === 'Sync again' ? 'Syncing ' + a.dataset.kconN + '…' : a.dataset.kconAct === 'Disconnect' ? 'In this prototype, ' + a.dataset.kconN + ' stays connected.' : a.dataset.kconAct + ': opens the page picker in the full build.');
+  const w = e.target.closest('[data-kwipe]'); if (w) { confirmWipeConn(w.dataset.sid, w.dataset.kwipe); return; }
+  if (a) { const act = a.dataset.kconAct, n = a.dataset.kconN;
+    if (act === 'Disconnect') confirmDisconnect(srcSel, n);
+    else if (act === 'Reconnect') { delete ST.kgone[srcSel + '|' + n]; save(); render(); focusPanel(); toast(n + ' reconnected. lojo is catching up now.'); }
+    else toast(act === 'Sync again' ? 'Syncing ' + n + '…' : act + ': opens the page picker in the full build.'); }
   if (b) { openAdd('connect'); startConnect(srcSel); }
 });
 const srcMenu = (which, on) => { const m = $(which === 'f' ? 'srcFMenu' : 'srcSMenu'), b = $(which === 'f' ? 'srcFBtn' : 'srcSBtn'); m.hidden = !on; b.setAttribute('aria-expanded', String(on)); };
