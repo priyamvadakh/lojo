@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "rm -rf _site && npm run build-storybook -- --output-dir _site/storybook && cp -R index.html assets prototype .nojekyll _site/ && rm -rf _site/prototype/_src",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "chromatic": "chromatic"
