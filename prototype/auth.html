@@ -6,6 +6,7 @@
 <title>lojo</title>
 <link rel="icon" type="image/png" href="assets/lojo-icon.svg">
 <script type="module" src="assets/vercel-toolbar.js"></script>
+<script src="assets/lojo-ds-seed.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -226,6 +227,21 @@
   .card .ico-c.is-logo img{width:64px;height:64px;border-radius:22%;animation:breathe 1.6s ease-in-out infinite}
   @keyframes breathe{50%{transform:scale(.92);opacity:.8}}
   .stack{display:grid;gap:12px}
+  /* first sign-in, Admin: approve the design system lojo read from the company website */
+  .card.is-wide{width:min(620px,100%)}
+  .bq{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 20px;text-align:left;background:#fff;color:#1E2328;box-shadow:0 18px 40px -28px rgba(0,0,0,.35)}
+  .bq__top{display:flex;align-items:center;gap:10px;height:52px;padding:0 18px;border-bottom:1px solid rgba(0,0,0,.07)}
+  .bq__top img{height:26px;max-width:140px}
+  .bq__top span{font-size:.78rem;font-weight:600;color:#6B7280;padding-left:10px;border-left:1px solid rgba(0,0,0,.12)}
+  .bq__hero{padding:30px 24px 28px;background:color-mix(in srgb,var(--p) 12%,#fff);color:var(--tx,#1A2626);text-align:center}
+  .bq__h{margin:0 0 16px;font-family:var(--hf);font-weight:700;font-size:1.7rem;letter-spacing:-.01em;line-height:1.1}
+  .bq__q{display:flex;align-items:center;gap:8px;max-width:400px;margin:0 auto;height:46px;padding:0 5px 0 16px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);border-radius:var(--r);color:#6B7280;font-size:.88rem}
+  .bq__q span{flex:1;text-align:left}
+  .bq__q em{font-style:normal;height:36px;padding:0 18px;display:grid;place-items:center;background:var(--btn);color:var(--btnt);border-radius:calc(var(--r) - 3px);font-weight:700;font-size:.84rem}
+  .bq__say{padding:16px 22px 18px}
+  .bq__say small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin-bottom:4px}
+  .bq__say p{margin:0;font-family:var(--hf);font-size:1.02rem;line-height:1.4}
+  .bq__from{font-size:.78rem;color:var(--muted);text-align:center;margin:14px auto 0;max-width:46ch}
   .row-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
   .row-btns .btn{flex:1 1 160px}
   .back{display:block;text-align:center;margin-top:18px;font-size:.88rem}
@@ -387,7 +403,28 @@
           $('f').onsubmit = (e) => { e.preventDefault(); const other = $('pos').value === 'other', pos = (other ? $('posOther').value : $('pos').value).trim();
           try { sessionStorage.setItem('lojo-profile', JSON.stringify({ email, title: pos, about: $('about').value.trim() })); } catch (err) {}
           (e.submitter || $('f').querySelector('button')).classList.add('is-loading');
-          setTimeout(() => go('loading', '&next=' + encodeURIComponent(P.get('next') || 'dashboard.html')), 600); }; } };
+          const nx = '&next=' + encodeURIComponent(P.get('next') || 'dashboard.html');
+          // the brand is checked later in Settings → Brand, so sign-in goes straight on
+          setTimeout(() => go('loading', nx), 600); }; } };
+    },
+    // first sign-in, Admin only: lojo read the website the super admin added on the invitation
+    brand: () => {
+      const S = DS_SEED, C = {}, logo = 'data:image/svg+xml,' + encodeURIComponent(DS_LOGO); Object.keys(S.colors).forEach(k => { C[k] = S.colors[k][0]; });
+      const RAD = { square: '4px', soft: '10px', round: '999px' }, FONT = { serif: "Georgia,'Times New Roman',serif", sans: "Geist,system-ui,sans-serif" };
+      const pv = '<div class="bq" style="--p:' + C.primary + ';--a:' + C.accent + ';--btn:' + C.button + ';--btnt:' + C.buttonText + ';--r:' + RAD[S.corners[0]] + ';--hf:' + FONT[S.head[0]] + '" aria-label="Your Help Center with the brand lojo found">' +
+        '<div class="bq__top"><img src="' + logo + '" alt="' + esc(S.name) + ' logo"><span>Help Center</span></div>' +
+        '<div class="bq__hero"><p class="bq__h">How can we help?</p><div class="bq__q"><span>Search or ask anything…</span><em>Ask</em></div></div>' +
+        '<div class="bq__say"><small>In your words</small><p>“' + esc(S.says[0][0]) + '”</p></div></div>';
+      return { title: 'Is this you?', html: '<h2>Is this you?</h2><p class="lead">lojo read <b>' + esc(S.site) + '</b>. This is how your Help Center and articles will look and sound.</p>' + pv +
+        '<div class="row-btns"><button class="btn btn--secondary" type="button" id="bqNo">Not quite</button><button class="btn btn--primary" type="button" id="bqOk">Looks like us</button></div>' +
+        '<p class="bq__from">Not quite? Fix it later on your Help Center page, where you can see it. Sadaf Farman added this website when inviting your company.</p>',
+        init: () => {
+          $('card').classList.add('is-wide'); $('bqOk').focus();
+          const nx = '&next=' + encodeURIComponent(P.get('next') || 'onboarding.html');
+          const done = (ok) => { try { sessionStorage.setItem('lojo-ds-first', JSON.stringify({ ok, check: ok ? 'yes' : 'no', by: user.name })); } catch (e) {} go('loading', nx); };
+          $('bqOk').onclick = () => done(true);
+          $('bqNo').onclick = () => done(false);
+        } };
     },
     // G24
     details: () => ({ title: 'Your details', html: icon('user') + '<h2>Your details</h2><p class="lead">First time here. Add your last name so your team can see who approved what.</p>' +

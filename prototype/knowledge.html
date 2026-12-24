@@ -66,6 +66,18 @@
 :root[data-theme="dark"] .toast.is-err{background:#1C1D1F}
 :root[data-theme="dark"] .kview{background:#1C1D1F}
 :root[data-theme="dark"] .kview em{color:#EE8FA0}
+:root[data-theme="dark"] .kw__hc:hover{background:var(--hover,#161718)}
+:root[data-theme="dark"] .kw__views{background:#1C1D1F}
+:root[data-theme="dark"] .kw__cnote{background:#1C1D1F}
+:root[data-theme="dark"] .kwc__crumb span{background:color-mix(in srgb,var(--ds-p) 10%,#0F1011)}
+:root[data-theme="dark"] .kwc__ok{background:#0F1011}
+:root[data-theme="dark"] .kwc__num{background:color-mix(in srgb,var(--ds-p) 12%,#0F1011)}
+:root[data-theme="dark"] .kwc sup a{background:color-mix(in srgb,var(--ds-p) 10%,#0F1011)}
+:root[data-theme="dark"] .kwc__media{background:color-mix(in srgb,var(--ds-a) 14%,#0F1011)}
+:root[data-theme="dark"] .kwc__srcs li > span{background:#0F1011}
+:root[data-theme="dark"] .kwc__faq details{background:#0F1011}
+:root[data-theme="dark"] .kwc__q{background:color-mix(in srgb,var(--ds-p) 12%,#0F1011)}
+:root[data-theme="dark"] .kwc__fb > button,:root[data-theme="dark"] .kwc__rs button{background:#0F1011}
 :root[data-theme="dark"] .kw__bar.has-next{background:#1C1D1F}
 :root[data-theme="dark"] .kw__t:hover{background:#161718}
 :root[data-theme="dark"] .kw__t[aria-current="page"]{background:#1C1D1F}
@@ -81,6 +93,9 @@
 :root[data-theme="dark"] .xpop__call{background:var(--bg-soft,#1C1D1F)}
 :root[data-theme="dark"] .xpop__row:hover,:root[data-theme="dark"] .xpop__row:focus-visible{background:var(--bg-soft,#1C1D1F)}
 :root[data-theme="dark"] .xpop__ic{background:var(--panel,#0F1011)}
+:root[data-theme="dark"] .wpop__seg{background:var(--bg-soft,#1C1D1F)}
+:root[data-theme="dark"] .wpop__seg button[aria-selected=true]{background:var(--panel,#0F1011)}
+:root[data-theme="dark"] .wpop__on{background:#232427}
 :root[data-theme="dark"] .kitem.is-sel{background:#161718}
 :root[data-theme="dark"] main.wrap:has(> .klib) > .head .fsbtn{background:#1C1D1F}
 :root[data-theme="dark"] .ktab{border:1px dashed #23252A;background:#0F1011;color:#B4BCD0}
@@ -107,6 +122,11 @@
 :root[data-theme="dark"] .klib .ktabs .ktab span{color:#62666D}
 :root[data-theme="dark"] .klib__h h2,:root[data-theme="dark"] .kover__h{color:#F3A5B4}
 :root[data-theme="dark"] .kstatus.ok{background:#232427}
+:root[data-theme="dark"] .dsfaq--boxes.dsfaq.dsfaq details{background:#0F1011}
+:root[data-theme="dark"] .dsfaq--filled.dsfaq.dsfaq details{background:color-mix(in srgb,var(--fq-a,#888) 16%,#0F1011)}
+:root[data-theme="dark"] .dsfaq--filled.dsfaq.dsfaq details[open]{background:color-mix(in srgb,var(--fq-a,#888) 22%,#0F1011)}
+:root[data-theme="dark"] .dsfaq--chevron.dsfaq.dsfaq summary i{background:color-mix(in srgb,var(--fq-p) 12%,#0F1011)}
+:root[data-theme="dark"] .dsfaq--filled.dsfaq--chevron.dsfaq summary i::before{border-color:#23252A}
 
   :root{
     /* lojo colour tokens (Figma: Light.tokens.json). Dark values: theme.py. */
@@ -1190,6 +1210,99 @@
   .kview em{font-style:normal;font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#A82E45}
   body.is-wiki .ksec,body.is-wiki .klib,body.is-wiki .kover,body.is-wiki .rocard,body.is-wiki #kHeadBtns,body.is-wiki .stools{display:none!important}
   body:not(.is-wiki) #kwiki{display:none}
+  /* the three views of a page (LOJ-170): Page for the team, Article and FAQ for customers */
+  .kw__vbar{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0 0 10px}
+  .kw__hc{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;font-size:.8rem;font-weight:600;color:var(--ink);text-decoration:none}
+  .kw__hc:hover{background:var(--hover,#F5F5F5)}
+  .kw__hc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .kw__views{display:flex;width:max-content;padding:3px;border-radius:999px;background:#F2F2F2}
+  .kw__views button{height:28px;padding:0 13px;border:0;border-radius:999px;background:none;font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer}
+  .kw__views button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(36,26,20,.14)}
+  .kw__see{border:0;background:none;padding:0;font:inherit;font-size:.84rem;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .kw__cnote{clear:both;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:#F6F6F7;font-size:.82rem;color:var(--muted);margin-bottom:14px}
+  .kw__cnote svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9}
+  .kw__cnote span{flex:1;min-width:220px}.kw__cnote b{color:var(--ink)}
+  .kw__cnote a{font-weight:600;color:var(--ink)}
+  .kwc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--ds-bg);color:var(--ds-t);font-family:var(--ds-bf);box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -28px rgba(20,14,10,.25)}
+  .kwc__top{display:flex;align-items:center;gap:12px;padding:14px 28px;background:var(--ds-bg);border-bottom:1px solid rgba(0,0,0,.06)}
+  .kwc__top img{height:26px}.kwc__top > b{font-family:var(--ds-hf);font-size:1.05rem}
+  .kwc__top > span{font-size:.8rem;font-weight:700;color:var(--ds-p);padding-left:12px;border-left:1px solid rgba(0,0,0,.12)}
+  .kwc__srch{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 12px;min-width:200px;border-radius:999px;background:rgba(0,0,0,.04);font-style:normal;font-size:.8rem;opacity:.75}
+  .kwc__srch svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+  .kwc__hero{position:relative;padding:34px 40px 30px;background:linear-gradient(135deg,color-mix(in srgb,var(--ds-p) 14%,var(--ds-bg)),color-mix(in srgb,var(--ds-a) 22%,var(--ds-bg)));overflow:hidden}
+  .kwc__hero::after{content:'';position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ds-a) 45%,transparent),transparent 70%);pointer-events:none}
+  .kwc__crumb{position:relative;display:flex;gap:8px;margin:0 0 12px;font-size:.74rem;font-weight:700;letter-spacing:.04em;color:var(--ds-p)}
+  .kwc__crumb span{padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--ds-p) 10%,#fff)}
+  .kwc__crumb span:first-child{background:none;padding-left:0;opacity:.7}.kwc__crumb span:first-child::after{content:'›';margin-left:8px}
+  .kwc h1,.kwc h2,.kwc h3{font-family:var(--ds-hf)!important}
+  .kwc h1{position:relative;font-size:2.1rem;line-height:1.15;margin:0 0 10px;color:var(--ds-t);letter-spacing:-.01em;max-width:640px}
+  .kwc__lede{position:relative;font-size:1.05rem;margin:0;opacity:.85;max-width:600px;line-height:1.55}
+  .kwc__meta{position:relative;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.78rem;margin:16px 0 0;opacity:.85}
+  .kwc__meta > span:not(.kwc__ok){opacity:.7}
+  .kwc__ok{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;background:#fff;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .kwc__ok svg{width:16px;height:16px;padding:2px;border-radius:50%;background:var(--ds-p);color:#fff;box-sizing:border-box}
+  /* plain article header: no tint or glow, so it sits in any page of the Help Center */
+  .kwc__hero{background:var(--ds-bg);padding:32px 40px 26px;border-bottom:1px solid rgba(0,0,0,.07)}
+  .kwc__hero::after{content:none}
+  .kwc__crumb{font-weight:500;letter-spacing:0;font-size:.8rem;color:inherit;opacity:.7}
+  .kwc__crumb span,.kwc__crumb span:first-child{padding:0;background:none;opacity:1}
+  .kwc__ok{padding:0;background:none;box-shadow:none;font-weight:500}
+  .kwc__ok svg{background:none;color:var(--ds-p);padding:0}
+  .kwc__in{padding:30px 40px 30px}
+  .kwc__grid{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:40px;align-items:start}
+  .kwc__body{max-width:680px}
+  .kwc__toc{position:sticky;top:16px;display:grid;gap:2px;padding-left:14px;border-left:2px solid rgba(0,0,0,.07);font-size:.8rem}
+  .kwc__toc b{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;opacity:.55;margin-bottom:6px}
+  .kwc__toc span{padding:4px 0;opacity:.7;margin-left:-16px;padding-left:14px;border-left:2px solid transparent}
+  .kwc__toc span.on{opacity:1;font-weight:600;color:var(--ds-p);border-left-color:var(--ds-p)}
+  .kwc__sec + .kwc__sec{margin-top:26px;padding-top:24px;border-top:1px solid rgba(0,0,0,.06)}
+  .kwc h2{display:flex;align-items:center;gap:12px;font-size:1.25rem;margin:0 0 10px;color:var(--ds-t)}
+  .kwc__num{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:var(--ds-r);background:color-mix(in srgb,var(--ds-p) 12%,#fff);color:var(--ds-p);font:700 .82rem var(--ds-bf)}
+  .kwc__sec p{margin:0;line-height:1.7;font-size:.98rem}
+  .kwc a,.kwc a.wl{color:var(--ds-p);font-weight:600}
+  .kwc sup a{display:inline-grid;place-items:center;min-width:16px;height:16px;margin-left:2px;border-radius:5px;background:color-mix(in srgb,var(--ds-p) 10%,#fff);text-decoration:none;font-size:.64rem}
+  .kwc__media{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:10px 16px 10px 10px;border-radius:var(--ds-r);background:color-mix(in srgb,var(--ds-a) 14%,#fff);border:1px solid rgba(0,0,0,.06);font-size:.86rem;max-width:360px}
+  .kwc__media > span:last-child{display:grid}
+  .kwc__media b{font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;opacity:.6}
+  .kwc__play{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:calc(var(--ds-r) * .8);background:var(--ds-btn);color:var(--ds-btnt)}
+  .kwc__play svg{width:16px;height:16px}
+  .kwc__srcs{margin-top:30px;padding:16px 18px;border-radius:14px;background:rgba(0,0,0,.025)}
+  .kwc__srcs h3{font-size:.86rem;margin:0 0 8px}
+  .kwc__srcs ol{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.82rem}
+  .kwc__srcs li{display:flex;align-items:center;gap:8px}
+  .kwc__srcs li > span{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#fff;font-size:.66rem;font-weight:700;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+  .kwc__srcs small{opacity:.55}
+  .kwc--faq .kwc__in{max-width:780px}
+  .kwc__faq{display:grid;gap:10px}
+  .kwc__faq details{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:var(--ds-r);transition:box-shadow .15s,border-color .15s}
+  .kwc__faq details:hover{border-color:color-mix(in srgb,var(--ds-p) 35%,transparent)}
+  .kwc__faq details[open]{border-color:color-mix(in srgb,var(--ds-p) 45%,transparent);box-shadow:0 10px 28px -18px color-mix(in srgb,var(--ds-p) 70%,transparent)}
+  .kwc__faq summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:600;display:flex;align-items:center;gap:14px;font-family:var(--ds-hf);font-size:1.02rem}
+  .kwc__faq summary::-webkit-details-marker{display:none}
+  .kwc__q{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--ds-p) 12%,#fff);color:var(--ds-p);font:700 .78rem var(--ds-bf)}
+  .kwc__faq details[open] .kwc__q{background:var(--ds-p);color:#fff}
+  .kwc__qt{flex:1}
+  .kwc__faq summary i{width:9px;height:9px;flex:none;margin-right:4px;border-right:2px solid var(--ds-p);border-bottom:2px solid var(--ds-p);transform:rotate(45deg);transition:transform .15s}
+  .kwc__faq details[open] summary i{transform:rotate(-135deg)}
+  .kwc__faq details > div{padding:0 18px 18px 60px;line-height:1.65;font-size:.94rem;opacity:.9}
+  .kwc__cta{display:flex;align-items:center;gap:16px;margin-top:20px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--ds-p) 10%,#fff),color-mix(in srgb,var(--ds-a) 18%,#fff))}
+  .kwc__cta div{flex:1;display:grid;gap:2px}.kwc__cta b{font-family:var(--ds-hf);font-size:1rem}.kwc__cta span{font-size:.84rem;opacity:.75}
+  .kwc__cta .kwc__btn{height:40px;padding:0 20px;cursor:default}
+  .kwc__seo{font-size:.76rem;opacity:.55;margin:14px 0 0}
+  .kwc__empty{opacity:.7}
+  .kwc__fb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid rgba(0,0,0,.08);font-size:.88rem;font-weight:600}
+  .kwc__fb > button,.kwc__rs button{height:32px;padding:0 16px;border-radius:999px;border:1px solid rgba(0,0,0,.14);background:#fff;font:inherit;font-weight:500;font-size:.82rem;cursor:pointer;color:var(--ds-t)}
+  .kwc__fb > button:hover,.kwc__rs button:hover{border-color:var(--ds-p);color:var(--ds-p)}
+  .kwc__fb.is-no{display:grid;gap:10px;align-items:start}
+  .kwc__rs{display:flex;gap:8px;flex-wrap:wrap}
+  .kwc__rs button[aria-pressed="true"]{background:var(--ds-p);border-color:var(--ds-p);color:#fff}
+  .kwc__fb textarea{font:inherit;font-weight:400;font-size:.86rem;padding:8px 10px;border-radius:10px;border:1px solid rgba(0,0,0,.14);resize:vertical;max-width:460px}
+  .kwc__fba{display:flex;gap:8px}
+  .kwc__btn{height:32px;padding:0 16px;border:0;border-radius:var(--ds-r);background:var(--ds-btn);color:var(--ds-btnt);font:inherit;font-weight:600;font-size:.84rem;cursor:pointer}
+  .kwc__btn:disabled{opacity:.45;cursor:not-allowed}
+  .kwc__ghost{height:32px;padding:0 12px;border:0;background:none;font:inherit;font-size:.84rem;cursor:pointer;color:var(--ds-t);opacity:.75}
+  @media (max-width:1100px){.kwc__grid{grid-template-columns:1fr}.kwc__toc{display:none}.kwc__srch{display:none}}
+  .kwc__fb.is-sent{opacity:.8}
   .kw{display:grid;gap:16px}
   .kw__bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
   .kw__bar.has-next{border-color:rgba(63,111,166,.35);background:#F5F9FD}
@@ -1339,6 +1452,22 @@
   #kExport{display:inline-flex;align-items:center;gap:6px}
   #kExport .xup{width:15px;height:15px}
   .xpop__on{color:#1E7A5C;font-weight:600}
+  .wpop{width:400px}
+  .wpop__cp{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:8px;background:rgba(0,0,0,.06);font:600 .78rem var(--body)}
+  .wpop__cp svg{width:14px!important;height:14px!important}
+  .wpop .xpop__row:hover .wpop__cp{background:rgba(0,0,0,.1)}
+  .wpop__seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:12px;border-radius:12px;background:var(--bg-soft,#F2F2F2)}
+  .wpop__seg button{height:34px;border:1px solid transparent;border-radius:9px;background:none;font:600 .86rem var(--body);color:var(--muted);cursor:pointer}
+  .wpop__seg button[aria-selected=true]{background:var(--panel,#fff);color:var(--ink);border-color:#9DB8E0;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .wpop__ch{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:3px}
+  .wpop__ch li{font-size:.78rem;color:var(--muted);padding-left:14px;position:relative}
+  .wpop__ch li::before{content:'';position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:50%;background:#3F6FA6}
+  .wpop__ch b{color:var(--ink);font-weight:600}
+  .wpop__on{font-size:.74rem;font-weight:600;color:#1E7A5C;background:#E6F4EE;padding:2px 8px;border-radius:99px}
+  .wpop .xpop__row:is(div){cursor:default}
+  .wpop .xpop__row:is(div):hover{background:none}
+  .wpop .xpop__go{display:flex;justify-content:flex-end;white-space:nowrap}
+  .wpop .xpop__row{grid-template-columns:40px 1fr auto}
   .nhead{display:flex;align-items:center;gap:10px}.nhead .nlogo{width:22px;height:22px}
 
   .kstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
@@ -1684,6 +1813,44 @@
   .nerr{margin:10px 0 0;color:var(--danger,#B3261E);font-size:.84rem}
   .npub{display:grid;gap:8px;margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--bg-soft);font-size:.86rem}
   .npub b{font-size:.9rem}
+
+  .dsfaq.dsfaq.dsfaq{display:grid;gap:var(--sp-2,8px);border:0}
+  .dsfaq.dsfaq.dsfaq details{margin:0;border:0;border-radius:var(--fq-r,12px);background:transparent;box-shadow:none;transition:background .15s,border-color .15s}
+  .dsfaq.dsfaq.dsfaq summary{display:flex;align-items:center;gap:16px;min-height:0;padding:var(--sp-3,14px) var(--sp-4,18px);list-style:none;cursor:pointer;font-family:var(--fq-hf,inherit);font-weight:600;font-size:1rem;color:var(--fq-t,inherit);border-radius:inherit}
+  .dsfaq.dsfaq.dsfaq summary::-webkit-details-marker{display:none}
+  .dsfaq.dsfaq.dsfaq summary > span:not(.kwc__q){flex:1;min-width:0}
+  .dsfaq.dsfaq.dsfaq summary:hover > span{color:var(--fq-p)}
+  .dsfaq.dsfaq.dsfaq summary:focus-visible{outline:2px solid var(--fq-p);outline-offset:2px}
+  .dsfaq.dsfaq.dsfaq .kwc__q{display:none}
+  .dsfaq.dsfaq.dsfaq details > :not(summary){padding:0 var(--sp-4,18px) var(--sp-4,18px);line-height:1.6;font-size:.94rem;opacity:1}
+  .dsfaq.dsfaq.dsfaq details > :not(summary) p{margin:0 0 8px}
+  /* lines: a rule between questions */
+  .dsfaq--lines.dsfaq.dsfaq{gap:0;border-top:1px solid color-mix(in srgb,var(--fq-t,#000) 12%,transparent)}
+  .dsfaq--lines.dsfaq.dsfaq details{border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--fq-t,#000) 12%,transparent)}
+  .dsfaq--lines.dsfaq.dsfaq summary{padding-left:4px;padding-right:4px}
+  .dsfaq--lines.dsfaq.dsfaq details > :not(summary){padding-left:4px;padding-right:4px}
+  /* boxes: a white card per question */
+  .dsfaq--boxes.dsfaq.dsfaq details{background:#fff;border:1px solid color-mix(in srgb,var(--fq-t,#000) 12%,transparent)}
+  .dsfaq--boxes.dsfaq.dsfaq details[open]{border-color:color-mix(in srgb,var(--fq-p) 45%,transparent)}
+  /* filled: each question on a tint of the accent colour, as on the website */
+  .dsfaq--filled.dsfaq.dsfaq details{background:color-mix(in srgb,var(--fq-a,#888) 16%,#fff)}
+  .dsfaq--filled.dsfaq.dsfaq details[open]{background:color-mix(in srgb,var(--fq-a,#888) 22%,#fff)}
+  /* the icon on the right */
+  .dsfaq.dsfaq.dsfaq summary i{position:relative;display:block;flex:none;width:30px;height:30px;margin:0;border:0;border-radius:50%;transform:none;transition:transform .2s ease,background .15s}
+  .dsfaq--chevron.dsfaq.dsfaq summary i{background:color-mix(in srgb,var(--fq-p) 12%,#fff)}
+  .dsfaq--filled.dsfaq--chevron.dsfaq summary i{background:var(--fq-a,var(--fq-p))}
+  .dsfaq--chevron.dsfaq.dsfaq summary i::before{content:'';position:absolute;left:50%;top:45%;width:7px;height:7px;border-right:2px solid var(--fq-p);border-bottom:2px solid var(--fq-p);transform:translate(-50%,-50%) rotate(45deg)}
+  .dsfaq--filled.dsfaq--chevron.dsfaq summary i::before{border-color:#fff}
+  .dsfaq--chevron.dsfaq.dsfaq details[open] summary i{transform:rotate(180deg)}
+  .dsfaq--chevron.dsfaq.dsfaq summary i::before{background:none;border-radius:0}
+  .dsfaq--chevron.dsfaq.dsfaq summary i::after{content:none}
+  .dsfaq--plus.dsfaq.dsfaq summary i{width:18px;height:18px;border-radius:0;background:none}
+  .dsfaq--plus.dsfaq.dsfaq summary i::before,.dsfaq--plus.dsfaq.dsfaq summary i::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:2px;border:0;border-radius:1px;background:var(--fq-p);transform:translate(-50%,-50%)}
+  .dsfaq--plus.dsfaq.dsfaq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+  .dsfaq--plus.dsfaq.dsfaq details[open] summary i{transform:rotate(45deg)}
+  /* where the colours come from on each page */
+  .kwc .dsfaq{--fq-p:var(--ds-p);--fq-a:var(--ds-a);--fq-r:min(var(--ds-r),18px);--fq-hf:var(--ds-hf);--fq-t:var(--ds-t)}
+  .pv__site .dsfaq{--fq-p:var(--hc);--fq-a:var(--hacc,var(--hc));--fq-r:min(var(--hr,12px),18px);--fq-hf:var(--hfont,inherit);--fq-t:var(--htx,#1A2626)}
 
   :root[data-theme="dark"]{
     /* lojo colour tokens, dark (Figma: Dark.tokens.json); --ink, --panel, --line… follow them */
@@ -2122,7 +2289,7 @@ const PEOPLE_SEED = () => [
   { id: 'p5', name: 'Erik Nilsen', email: 'erik@oslo.com', ws: { w1: 'viewer' }, status: 'invited', sent: '5 hours ago' },
 ];
 const COMPANIES_SEED = () => [
-  { id: 'c1', name: 'Oslo', domain: 'oslo.com', admin: 'Eric Ouisse', email: 'eric@oslo.com', ws: ['Oslo', 'Oslo — Sandbox'], users: 5, status: 'active', since: '9 Sep' },
+  { id: 'c1', name: 'Oslo', domain: 'oslo.com', site: 'osloinsurance.pet', admin: 'Eric Ouisse', email: 'eric@oslo.com', ws: ['Oslo', 'Oslo — Sandbox'], users: 5, status: 'active', since: '9 Sep' },
   { id: 'c2', name: 'Fjord Health', domain: 'fjordhealth.no', admin: 'Ingrid Solberg', email: 'ingrid@fjordhealth.no', ws: ['Clinics', 'Patient services'], users: 4, status: 'active', since: '21 Aug' },
   { id: 'c3', name: 'Aurora Energy', domain: 'auroraenergy.no', admin: 'Lena Berg', email: 'lena.berg@auroraenergy.no', ws: ['Customer care', 'Field', 'Billing', 'Trading', 'HR'], users: 5, status: 'active', since: '2 Jul' },
   { id: 'c4', name: 'Halvorsen Legal', domain: 'halvorsen.law', admin: 'Martin Halvorsen', email: 'martin@halvorsen.law', ws: [], users: 0, status: 'invited', sent: '20 hours ago' },
@@ -2403,6 +2570,49 @@ function load() {
   return SEED();
 }
 let ST = load();
+// the Oslo workspace is a pet insurer in the UAE: same ids, its own documents, questions and answers
+if ((ST.workspaces || []).some(w => w.current && w.slug === 'oslo')) {
+  const OD = { d1: ['Plans and prices 2026.pdf', 14], d2: ['Help Center export.md', 62], d3: ['Claims guide.pdf', 6], d4: ['Cancellation and refunds policy.docx', 4], d5: ['Sales call notes — Q3.docx', 22],
+    d6: ['Welcome pack.pdf', 9], d7: ['Policy wording 2026.pdf', 11], d8: ['Vet network list.md', 8], d9: ['Payments FAQ.docx', 5], d10: ['Pre-existing conditions guide.docx', 7] };
+  DOCS.forEach(d => { if (OD[d.id]) { d.name = OD[d.id][0]; d.pages = OD[d.id][1]; } });
+  const OQ = { q1: 'Is dental cleaning covered on the Plus plan?', q2: 'How long do I have to cancel for a full refund?', q3: 'What does the Basic plan cover?', q4: 'How do I make a claim?',
+    q5: 'Can I move from Basic to Plus in the middle of the year?', q6: 'What does a new member get in the welcome pack?', q7: 'Which payment methods can I use?', q8: 'Can I pay monthly?',
+    q9: 'Which vets can I visit?', q10: 'What if my vet is not in the network?', q11: 'Are pre-existing conditions covered?', q12: 'How long is the waiting period?',
+    q13: 'Is my pet covered when we travel outside the UAE?', q14: 'Up to what age can I insure my pet?', q15: 'Can I see my policy documents online?', q16: 'Do I get money back if I cancel an annual plan?',
+    q17: 'Is there a discount for a second pet?', q18: 'How fast are claims paid?', q19: 'How do I reset my password in the Oslo app?', q20: 'Can I change the email on my policy?',
+    q21: 'Do you cover exotic pets like rabbits?', q22: 'What is the excess on the Premium plan?', q23: 'How long do you keep my pet’s medical records?', q24: 'How do I contact Oslo?',
+    q26: 'Is there a discount for new members right now?', q27: 'Do you have a Ramadan offer?', q28: 'Do new members get a free pet ID tag?', q29: 'Is the first vet check-up free?' };
+  QUESTIONS.forEach(q => { if (OQ[q.id]) q.q = OQ[q.id]; });
+  const OG = { g1: ['The Premium plus add-on', 'Mentioned, but no document says what it adds or what it costs.'], g2: ['Premium excess', 'Both documents say an excess applies. Neither gives the amount.'],
+    g3: ['Medical records retention', 'The retention period is referred to but is not in the documents.'], g4: ['Claims team response time', 'The response time is never stated.'], g5: ['Out-of-network limit', 'The limit for vets outside the network is never given.'] };
+  GAPS.forEach(g => { if (OG[g.id]) { g.term = OG[g.id][0]; g.why = OG[g.id][1]; g.where = g.where.map(w => [w[0], w[1], g.term + ' is mentioned here without details.']); } });
+  const OR = {
+    r1: [[['d1', 'p. 4', 'Plus and Premium cover one dental cleaning a year, up to AED 500.'], ['d5', 'Call, 12 Aug', 'Told the customer Plus covers dental cleaning.'], ['d2', 'Dental · 9 months old', 'Dental cleaning is only on Premium.']],
+      'Yes. Plus and Premium cover one dental cleaning a year, up to AED 500. The Help Center still says Premium only; that page is 9 months old and conflicts with the 2026 plans.', 'Yes. Plus and Premium cover one dental cleaning a year, up to AED 500. Basic does not cover dental care.', 'No. Dental cleaning is only on the Premium plan.'],
+    r2: [[['d4', '§2', 'Members can cancel within 14 days for a full refund. After that, refunds cover the unused months.']], '14 days for a full refund. After that, you get back the unused months.', 'Cancel within 14 days of buying for a full refund. After 14 days you get back the unused months only.'],
+    r3: [[['d1', 'p. 2', 'Basic covers accidents and illness up to AED 10,000 a year. No dental or routine care.']], 'Accidents and illness, up to AED 10,000 a year.', 'Basic covers accidents and illness up to AED 10,000 a year. Routine care and dental are on Plus and Premium.'],
+    r4: [[['d3', 'pp. 2–4', 'Pay the vet, then upload a photo of the paid invoice in the Oslo app with your pet’s name and the reason for the visit.']], 'Pay the vet, then upload the paid invoice in the Oslo app.', '1. Pay the vet. 2. Open the Oslo app and tap Claim. 3. Upload a photo of the paid invoice and add your pet’s name and the reason for the visit.'],
+    r5: [[['d1', 'p. 6', 'Upgrades start straight away and are charged from that day. Downgrades apply at renewal.']], 'Yes. The upgrade starts straight away and you pay the difference from that day.', 'Yes. Moving up to Plus starts straight away and you pay the difference from that day. Moving down waits for your renewal.'],
+    r6: [[['d6', 'p. 1', 'New members get a welcome call, a pet ID tag and the Oslo app with their policy inside.']], 'A welcome call, a pet ID tag and your policy in the Oslo app.', 'Every new member gets a short welcome call, a pet ID tag and their policy in the Oslo app.'],
+    r7: [[['d9', '§1', 'We accept Visa, Mastercard, Apple Pay and bank transfer.']], 'Visa, Mastercard, Apple Pay and bank transfer.', 'You can pay by Visa, Mastercard or Apple Pay, or by bank transfer.'],
+    r8: [[['d9', '§4', 'Monthly payments are available on all plans at no extra cost.'], ['d1', 'p. 5', 'Annual payment saves 10%.']], 'Yes, on every plan. Paying for the year saves 10%.', 'Yes, every plan can be paid monthly at no extra cost. Paying for the whole year saves 10%.'],
+    r9: [[['d8', 'Network', 'Any licensed vet clinic in the UAE. 140 clinics bill Oslo directly.']], 'Any licensed vet in the UAE. 140 clinics bill Oslo directly.', 'You can visit any licensed vet in the UAE. At 140 network clinics you don’t pay at all: they bill Oslo directly.'],
+    r10: [[['d8', 'Outside the network', 'Pay the clinic yourself and claim in the app. You are paid back within 3 working days.']], 'Pay the clinic, then claim in the app. You are paid back within 3 working days.', 'You pay the clinic yourself, then claim in the Oslo app. The money is back in your account within 3 working days.'],
+    r11: [[['d10', '§2', 'Conditions that showed signs before the policy started are not covered.']], 'No. Conditions that showed signs before your policy started are not covered.', 'No. Anything that showed signs before your policy started isn’t covered. New conditions after that are.'],
+    r12: [[['d10', '§4', 'Illness cover starts after 14 days. Accidents are covered from day one.']], '14 days for illness. Accidents are covered from day one.', 'Accidents are covered from the first day. Illness is covered after a 14-day waiting period.'],
+    r13: [[['d7', 'p. 3', 'Cover applies in the GCC for trips of up to 30 days.']], 'Yes, in the GCC, for trips of up to 30 days.', 'Yes, anywhere in the GCC for trips of up to 30 days.'],
+    r14: [[['d7', 'p. 2', 'Dogs and cats can join from 8 weeks up to 8 years old, and stay covered for life.']], 'From 8 weeks to 8 years old to join. Cover then continues for life.', 'Your dog or cat can join from 8 weeks up to 8 years old. Once in, they stay covered for life.'],
+    r15: [[['d7', 'p. 8', 'Members can see and download their policy in the Oslo app under Documents.'], ['d2', 'Your policy', 'All documents are in the app.']], 'Yes. Open the Oslo app and go to Documents.', 'Yes. In the Oslo app, go to Documents to see or download your policy.'],
+    r16: [[['d4', '§3', 'Annual plans cancelled after 14 days are refunded for whole unused months.'], ['d9', '§2', 'Annual plans renew unless cancelled 14 days before.']], 'Within 14 days: a full refund. After that, whole unused months.', 'Cancel within 14 days for a full refund. Later, you get back whole unused months. Annual plans renew unless you cancel 14 days before.'],
+    r17: [[['d2', 'Contact us', 'Call 800 OSLO (800 6756), Sunday to Thursday 9:00–18:00, or email care@oslo.ae.']], 'Call 800 OSLO (800 6756), Sunday to Thursday 9:00–18:00, or email care@oslo.ae.', 'Call 800 OSLO (800 6756), Sunday to Thursday 9:00–18:00, or email care@oslo.ae. The Help Center is open all the time.'],
+    r19: [[['d1', 'p. 12', 'New members: 15% off the first year, until 31 January.']], 'Yes. New members get **15% off** the first year, until 31 January.', 'Yes: 15% off the first year for new members, until 31 January.'],
+    r20: [[['d1', 'p. 13', 'Ramadan: one month free for new annual plans bought during Ramadan.']], 'Yes. Buy an annual plan during Ramadan and get one month free.', 'Yes. Every annual plan bought during Ramadan gets one month free.'],
+    r21: [[['d6', 'p. 8', 'Send a free pet ID tag to new members while stock lasts.']], 'Yes, while stock lasts.', 'Yes, while stock lasts: every new member is sent a free pet ID tag.'],
+    r22: [[['d6', 'p. 9', 'The first check-up at a network vet is free during the current offer.']], 'Yes, at a network vet, during the current offer.', 'Yes, the first check-up at a network vet is free during the current offer.'],
+  };
+  DRAFTS.forEach(d => { const o = OR[d.id]; if (!o) return; d.src = o[0]; d.draft = o[1]; d.redraft = o[2]; if (o[3]) d.alt = o[3]; });
+  Object.assign(CONCEPTS, { claim: ['claim', 'invoice', 'paid back', 'reimburs'], vet: ['vet', 'clinic', 'network'], dental: ['dental', 'teeth', 'cleaning'], cover: ['cover', 'covered', 'policy', 'pre-existing', 'waiting'] });
+}
 // the two sample workspaces are always there; the ones you create (made) join them
 if (ST.workspaces) {
   if (!ST.workspaces.some(w => w.slug === 'drapewell')) ST.workspaces.push({ id: 'w8', name: 'Drapewell', slug: 'drapewell', region: 'Europe · Frankfurt' });
@@ -3646,6 +3856,250 @@ if (document.body.dataset.persona !== 'super') {
 })();
 
 
+const DS_LOGO = "<svg width=\"117\" height=\"55\" viewBox=\"0 0 118 56\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M107.219 43.999C107.693 43.999 108.154 44.084 108.601 44.2539C109.049 44.4236 109.456 44.678 109.821 45.0176C109.941 45.1309 110.001 45.265 110.001 45.4189C110.001 45.5727 109.941 45.7065 109.821 45.8193C109.761 45.876 109.692 45.919 109.615 45.9473C109.538 45.9755 109.46 45.9892 109.381 45.9893C109.302 45.9893 109.225 45.9757 109.152 45.9492C109.079 45.9227 109.013 45.8831 108.957 45.8301C108.712 45.6001 108.44 45.4291 108.141 45.3174C107.842 45.2061 107.532 45.1504 107.213 45.1504C106.882 45.1504 106.568 45.2097 106.273 45.3281C105.978 45.4466 105.72 45.6096 105.5 45.8164C105.28 46.0235 105.105 46.2674 104.975 46.5469C104.846 46.8264 104.78 47.1273 104.78 47.4492C104.78 47.7569 104.841 48.0495 104.964 48.3271C105.086 48.605 105.255 48.85 105.471 49.0605C105.688 49.2709 105.944 49.4388 106.239 49.5645C106.534 49.6901 106.854 49.7544 107.196 49.7578C107.542 49.7578 107.858 49.7024 108.144 49.5908C108.43 49.4793 108.698 49.3105 108.946 49.084C109.003 49.0309 109.068 48.9915 109.143 48.9648C109.219 48.9385 109.298 48.9248 109.381 48.9248C109.456 48.9248 109.531 48.9386 109.606 48.9648C109.681 48.9915 109.747 49.0297 109.803 49.0791C109.864 49.1356 109.909 49.1989 109.939 49.2695C109.969 49.3404 109.984 49.4132 109.984 49.4873C109.984 49.5618 109.969 49.6344 109.939 49.7051C109.909 49.7759 109.866 49.8377 109.809 49.8906C109.444 50.2338 109.037 50.4903 108.588 50.6582C108.138 50.8261 107.672 50.9102 107.19 50.9102C106.859 50.9101 106.538 50.8684 106.228 50.7852C105.918 50.7023 105.628 50.5861 105.359 50.4375C105.09 50.2887 104.844 50.1092 104.622 49.8984C104.4 49.688 104.21 49.4547 104.052 49.1982C103.895 48.9418 103.772 48.6666 103.685 48.373C103.599 48.0795 103.555 47.7747 103.555 47.46C103.555 47.1556 103.597 46.8589 103.679 46.5703C103.762 46.2821 103.88 46.0106 104.033 45.7559C104.185 45.5013 104.37 45.2655 104.589 45.0498C104.807 44.8341 105.051 44.6479 105.322 44.4922C105.593 44.3364 105.889 44.2156 106.209 44.1289C106.528 44.0423 106.865 43.999 107.219 43.999ZM68.1101 43.998C68.332 43.998 68.5511 44.0199 68.7673 44.0625C68.9838 44.1049 69.1887 44.1669 69.3806 44.25C69.5725 44.3332 69.7471 44.4377 69.905 44.5615C70.063 44.6852 70.1931 44.83 70.2947 44.9961C70.3286 45.0494 70.3487 45.1046 70.3542 45.1611C70.3597 45.2177 70.3556 45.2722 70.3425 45.3252C70.3292 45.3782 70.3091 45.4289 70.281 45.4766C70.2529 45.5243 70.219 45.5639 70.1814 45.5957C70.0799 45.6913 69.9464 45.7393 69.781 45.7393C69.7207 45.7393 69.6595 45.7318 69.5974 45.7158C69.5353 45.6999 69.4762 45.6718 69.4197 45.6328C69.3183 45.5516 69.2218 45.4797 69.1316 45.418C69.0411 45.3562 68.9471 45.3056 68.8494 45.2666C68.7514 45.2278 68.6459 45.1992 68.533 45.1797C68.4203 45.1602 68.2868 45.1504 68.1326 45.1504C67.9636 45.1504 67.8058 45.1702 67.6589 45.209C67.5124 45.248 67.3852 45.3045 67.2781 45.3789C67.1711 45.4529 67.0862 45.5412 67.0242 45.6436C66.9621 45.7461 66.9304 45.8618 66.9304 45.9893C66.9305 46.1377 66.9717 46.2599 67.0544 46.3555C67.1371 46.4509 67.2526 46.5313 67.3992 46.5967C67.5461 46.6622 67.7184 46.7167 67.9158 46.7607C68.1133 46.8051 68.3271 46.8507 68.5564 46.8965C68.8196 46.9602 69.0768 47.0392 69.3269 47.1328C69.5768 47.2264 69.7995 47.3477 69.9949 47.4961C70.1905 47.6448 70.3482 47.8263 70.4666 48.04C70.585 48.2543 70.6443 48.5103 70.6443 48.8076C70.6443 49.1048 70.58 49.3811 70.45 49.6357C70.3201 49.8905 70.1402 50.1125 69.9109 50.3018C69.6811 50.491 69.4108 50.6391 69.1003 50.7451C68.7902 50.8512 68.4564 50.9043 68.0994 50.9043C67.8136 50.9043 67.5406 50.8698 67.281 50.8008C67.0215 50.7318 66.7826 50.6381 66.5662 50.5195C66.3502 50.401 66.1612 50.2613 65.9998 50.1006C65.8379 49.9394 65.7111 49.7684 65.6208 49.5879C65.5721 49.4962 65.5456 49.4094 65.5398 49.3281C65.5341 49.2468 65.5436 49.1718 65.5701 49.1045C65.5963 49.0374 65.6357 48.9781 65.6863 48.9268C65.7372 48.8756 65.7944 48.8345 65.8582 48.8027C65.9559 48.7532 66.0481 48.7276 66.1345 48.7275C66.3188 48.7275 66.5071 48.8432 66.699 49.0732C66.857 49.2892 67.0568 49.4567 67.2976 49.5752C67.5384 49.6936 67.8208 49.7529 68.1443 49.7529C68.3022 49.7529 68.4579 49.7332 68.6101 49.6943C68.7625 49.6553 68.8988 49.5975 69.0193 49.5215C69.1395 49.4457 69.2359 49.3528 69.3093 49.2432C69.3824 49.1336 69.4196 49.0076 69.4197 48.8662C69.4197 48.7104 69.3818 48.5835 69.3064 48.4863C69.2312 48.3889 69.1346 48.3101 69.0164 48.25C68.8979 48.1897 68.7643 48.1421 68.616 48.1064C68.4674 48.0714 68.3193 48.0377 68.1726 48.0059C67.8115 47.9421 67.4795 47.8572 67.1785 47.751C66.8777 47.6448 66.6182 47.5103 66.4001 47.3477C66.1819 47.1851 66.0114 46.9923 65.8894 46.7695C65.767 46.5466 65.7058 46.2894 65.7058 45.999C65.7059 45.7022 65.7715 45.4316 65.9031 45.1875C66.0348 44.9433 66.2113 44.7327 66.4314 44.5557C66.6516 44.3789 66.9074 44.2419 67.199 44.1445C67.4903 44.0472 67.7942 43.9981 68.1101 43.998ZM78.2312 44.0459C78.3175 44.0459 78.3973 44.0605 78.4705 44.0889C78.5438 44.1172 78.6084 44.1566 78.6628 44.208C78.7174 44.2592 78.7608 44.3197 78.7927 44.3887C78.8244 44.4575 78.8406 44.533 78.8406 44.6143V47.8838C78.8406 48.2977 78.7571 48.6889 78.5896 49.0566C78.4221 49.4248 78.193 49.7451 77.9031 50.0176C77.6133 50.29 77.2738 50.5059 76.8845 50.665C76.495 50.8244 76.0786 50.9043 75.6345 50.9043C75.1906 50.9043 74.7687 50.8244 74.3699 50.665C73.9712 50.5059 73.6199 50.29 73.3171 50.0176C73.0144 49.7452 72.7752 49.4246 72.5984 49.0566C72.4213 48.6889 72.3328 48.2977 72.3328 47.8838V44.624C72.3328 44.543 72.3485 44.4673 72.3806 44.3984C72.4124 44.3297 72.456 44.2699 72.5105 44.2188C72.565 44.1676 72.6298 44.1269 72.7048 44.0967C72.7802 44.0666 72.8592 44.0508 72.9421 44.0508C73.0286 44.0508 73.1091 44.0666 73.1824 44.0967C73.2557 44.1269 73.3201 44.1676 73.3767 44.2188C73.433 44.2699 73.4776 44.3297 73.5095 44.3984C73.5415 44.4673 73.5573 44.543 73.5574 44.624V47.8838C73.5574 48.1456 73.6142 48.3897 73.7273 48.6162C73.84 48.8427 73.9925 49.0401 74.1843 49.208C74.3762 49.3762 74.5984 49.5093 74.8503 49.6064C75.1025 49.7039 75.3658 49.752 75.6404 49.752C75.9148 49.7519 76.1722 49.7039 76.4128 49.6064C76.6539 49.5092 76.8629 49.3763 77.0398 49.208C77.2167 49.0401 77.3573 48.8427 77.4607 48.6162C77.5642 48.3898 77.616 48.1455 77.616 47.8838V44.6143C77.616 44.5329 77.6321 44.4576 77.6638 44.3887C77.6958 44.3196 77.7399 44.2592 77.7966 44.208C77.853 44.1567 77.9186 44.1171 77.9939 44.0889C78.0691 44.0604 78.1484 44.0459 78.2312 44.0459ZM32.2419 44.0449C32.6181 44.0449 32.9704 44.1115 33.2976 44.2441C33.6251 44.3768 33.9114 44.5577 34.156 44.7861C34.4005 45.0142 34.5931 45.2833 34.7341 45.5928C34.8751 45.9023 34.946 46.2321 34.946 46.582C34.946 46.9325 34.8751 47.2601 34.7341 47.5645C34.5931 47.8685 34.4005 48.1351 34.156 48.3633C33.9114 48.5914 33.6238 48.7716 33.2947 48.9023C32.9655 49.0335 32.613 49.0986 32.2371 49.0986H30.7859V50.2715C30.7859 50.3494 30.77 50.4244 30.738 50.4951C30.7063 50.5659 30.6615 50.6262 30.6052 50.6758C30.5488 50.7253 30.4841 50.7651 30.4109 50.7949C30.3378 50.825 30.2571 50.8398 30.1707 50.8398C30.0879 50.8398 30.0093 50.8248 29.9343 50.7949C29.8591 50.7651 29.7936 50.7254 29.739 50.6758C29.6846 50.6262 29.6409 50.5659 29.6091 50.4951C29.577 50.4244 29.5613 50.3494 29.5613 50.2715V44.624C29.5613 44.5429 29.577 44.4664 29.6091 44.3955C29.6409 44.3249 29.6847 44.2642 29.739 44.2129C29.7937 44.1617 29.8589 44.1211 29.9343 44.0908C30.0094 44.0608 30.0878 44.0449 30.1707 44.0449H32.2419ZM41.324 44.0449C41.4104 44.0449 41.4909 44.0607 41.5642 44.0908C41.6373 44.1211 41.7001 44.1618 41.7527 44.2129C41.8051 44.264 41.8475 44.3249 41.8796 44.3955C41.9116 44.4664 41.9275 44.5429 41.9275 44.624C41.9275 44.7018 41.9116 44.776 41.8796 44.8467C41.8475 44.9176 41.8052 44.9789 41.7527 45.0303C41.7001 45.0815 41.6373 45.1223 41.5642 45.1523C41.4909 45.1824 41.4104 45.1973 41.324 45.1973H37.9822V46.7793H40.5955C40.682 46.7793 40.7623 46.7942 40.8357 46.8242C40.909 46.8541 40.9725 46.8962 41.0271 46.9492C41.0815 47.0024 41.1252 47.0641 41.157 47.1348C41.189 47.2057 41.2058 47.2818 41.2058 47.3633C41.2058 47.4411 41.1889 47.514 41.157 47.583C41.1252 47.6521 41.0815 47.7125 41.0271 47.7637C40.9725 47.8149 40.9089 47.8544 40.8357 47.8828C40.7622 47.9111 40.6821 47.9258 40.5955 47.9258H37.9822V49.6885H41.324C41.4104 49.6885 41.4909 49.7033 41.5642 49.7334C41.6372 49.7632 41.7001 49.8047 41.7527 49.8574C41.8052 49.9106 41.8475 49.9732 41.8796 50.0439C41.9115 50.1147 41.9274 50.1904 41.9275 50.2715C41.9275 50.4378 41.8704 50.5747 41.7556 50.6807C41.6408 50.7869 41.4969 50.8398 41.324 50.8398H37.322C37.1602 50.8257 37.0258 50.7665 36.9187 50.6621C36.8115 50.5579 36.7576 50.4259 36.7576 50.2666V44.624C36.7576 44.5429 36.7732 44.4664 36.8054 44.3955C36.8373 44.3249 36.8808 44.264 36.9353 44.2129C36.9898 44.1617 37.0552 44.1211 37.1306 44.0908C37.2057 44.0608 37.2863 44.045 37.3728 44.0449H41.324ZM48.4412 44.0449C48.5276 44.0449 48.6079 44.0607 48.6814 44.0908C48.7544 44.121 48.8183 44.162 48.8728 44.2148C48.9274 44.268 48.9707 44.3295 49.0027 44.3984C49.0346 44.4673 49.0505 44.543 49.0505 44.624C49.0505 44.7055 49.0346 44.7806 49.0027 44.8496C48.9707 44.9184 48.9274 44.9789 48.8728 45.0303C48.8182 45.0816 48.7545 45.1225 48.6814 45.1523C48.6079 45.1824 48.5276 45.1973 48.4412 45.1973H46.7537V50.2715C46.7537 50.3494 46.7378 50.4244 46.7058 50.4951C46.6736 50.566 46.6295 50.6262 46.573 50.6758C46.5165 50.7255 46.4508 50.7651 46.3757 50.7949C46.3003 50.825 46.219 50.8398 46.1326 50.8398C46.0498 50.8398 45.9715 50.825 45.8982 50.7949C45.8251 50.7651 45.7613 50.7254 45.7068 50.6758C45.6524 50.6263 45.6087 50.5659 45.5769 50.4951C45.5447 50.4244 45.5291 50.3494 45.5291 50.2715V45.1973H43.8406C43.758 45.1972 43.6792 45.1823 43.6042 45.1523C43.5289 45.1224 43.4636 45.0805 43.4089 45.0273C43.3546 44.9744 43.311 44.9126 43.2791 44.8418C43.2473 44.7712 43.2313 44.6969 43.2312 44.6191C43.2312 44.5378 43.2474 44.4624 43.2791 44.3936C43.311 44.3246 43.3546 44.2642 43.4089 44.2129C43.4636 44.1617 43.5289 44.1211 43.6042 44.0908C43.6793 44.0608 43.7579 44.045 43.8406 44.0449H48.4412ZM54.7224 44.0449C54.809 44.0449 54.8895 44.0596 54.9626 44.0879C55.0359 44.1163 55.1006 44.1559 55.157 44.207C55.2133 44.2582 55.2578 44.3186 55.2898 44.3877C55.3218 44.4566 55.3376 44.5319 55.3376 44.6133V50.2715C55.3376 50.3494 55.3218 50.4244 55.2898 50.4951C55.2578 50.5659 55.2133 50.6255 55.157 50.6748C55.1005 50.7245 55.0361 50.7649 54.9626 50.7949C54.8895 50.8248 54.809 50.8398 54.7224 50.8398C54.6398 50.8398 54.5611 50.8247 54.4861 50.7949C54.4107 50.7648 54.3454 50.7246 54.2908 50.6748C54.2363 50.6255 54.1928 50.5658 54.1609 50.4951C54.1289 50.4244 54.113 50.3494 54.113 50.2715V44.6133C54.113 44.5319 54.1289 44.4566 54.1609 44.3877C54.1929 44.3186 54.2361 44.2582 54.2908 44.207C54.3454 44.1557 54.4107 44.1163 54.4861 44.0879C54.5612 44.0597 54.6397 44.0449 54.7224 44.0449ZM63.1716 44.0449C63.2582 44.0449 63.3376 44.06 63.4089 44.0898C63.4803 44.1201 63.5439 44.1604 63.5984 44.21C63.6527 44.2595 63.6953 44.3189 63.7253 44.3877C63.7552 44.4566 63.7703 44.532 63.7703 44.6133V50.2715C63.7703 50.3635 63.7491 50.4487 63.7078 50.5264C63.6666 50.6042 63.6102 50.6682 63.5388 50.7178C63.4937 50.7568 63.4416 50.7865 63.3835 50.8076C63.3253 50.8287 63.2587 50.8398 63.1833 50.8398H63.1492C63.0591 50.8362 62.9805 50.8155 62.9128 50.7783C62.8451 50.7413 62.7804 50.688 62.7205 50.6172L58.7693 46.1631V50.2715C58.7693 50.3494 58.7534 50.4244 58.7214 50.4951C58.6895 50.5658 58.645 50.6253 58.5886 50.6748C58.5323 50.7246 58.4677 50.7648 58.3943 50.7949C58.3212 50.8248 58.2407 50.8398 58.1541 50.8398C58.0714 50.8398 57.9928 50.8247 57.9177 50.7949C57.8423 50.7648 57.7769 50.7246 57.7224 50.6748C57.668 50.6253 57.6245 50.5658 57.5925 50.4951C57.5605 50.4244 57.5447 50.3494 57.5447 50.2715V44.6289C57.5447 44.4768 57.5977 44.3473 57.7029 44.2412C57.7519 44.1812 57.8142 44.1338 57.8894 44.0986C57.9647 44.0633 58.0526 44.0449 58.1541 44.0449C58.2442 44.0449 58.3321 44.0634 58.4167 44.1006C58.5014 44.1378 58.5753 44.1921 58.6394 44.2627L62.5457 48.6738V44.6133C62.5457 44.532 62.5626 44.4566 62.5964 44.3877C62.6301 44.3189 62.675 44.2595 62.7312 44.21C62.7877 44.1604 62.8542 44.1201 62.9294 44.0898C63.0045 44.0601 63.0853 44.045 63.1716 44.0449ZM83.575 44.0449C83.9474 44.0449 84.2974 44.1078 84.6248 44.2334C84.952 44.3589 85.2395 44.533 85.4861 44.7539C85.7326 44.9752 85.9261 45.2375 86.0671 45.54C86.208 45.8424 86.279 46.1685 86.2791 46.5186C86.2791 46.7558 86.2451 46.9836 86.1775 47.2012C86.1097 47.4189 86.0135 47.6185 85.8894 47.8008C85.7653 47.983 85.6172 48.1481 85.446 48.2949C85.2751 48.4417 85.0843 48.5665 84.8738 48.6689L85.9177 49.8525C85.9815 49.9091 86.0283 49.9736 86.0583 50.0459C86.0886 50.1186 86.1032 50.1923 86.1013 50.2666C86.0992 50.3409 86.0835 50.4135 86.0535 50.4844C86.0232 50.555 85.9778 50.6168 85.9177 50.6699C85.8576 50.7264 85.7928 50.7684 85.7234 50.7949C85.6536 50.8214 85.5828 50.834 85.5115 50.834C85.3571 50.834 85.2217 50.7794 85.1052 50.6699L83.5359 48.9561H82.1189V50.2715C82.1189 50.3494 82.103 50.4244 82.071 50.4951C82.0393 50.5659 81.9945 50.6262 81.9382 50.6758C81.882 50.7253 81.8171 50.7651 81.7439 50.7949C81.6708 50.825 81.5901 50.8398 81.5037 50.8398C81.4209 50.8398 81.3423 50.8248 81.2673 50.7949C81.192 50.7651 81.1264 50.7255 81.072 50.6758C81.0174 50.6262 80.9739 50.5659 80.9421 50.4951C80.91 50.4244 80.8943 50.3494 80.8943 50.2715V44.624C80.8943 44.5429 80.91 44.4664 80.9421 44.3955C80.9739 44.3249 81.0175 44.2642 81.072 44.2129C81.1265 44.1617 81.1919 44.1211 81.2673 44.0908C81.3424 44.0608 81.4208 44.0449 81.5037 44.0449H83.575ZM90.7156 44.0449C90.8358 44.045 90.945 44.0758 91.0427 44.1357C91.1404 44.1959 91.2156 44.2812 91.2683 44.3906L93.865 50.0283C93.9326 50.1768 93.942 50.3239 93.8953 50.4688C93.8482 50.6135 93.7455 50.72 93.5876 50.7871C93.5087 50.8224 93.4218 50.8398 93.3279 50.8398C93.2077 50.8398 93.0969 50.8101 92.9958 50.75C92.8943 50.6899 92.8171 50.6047 92.7644 50.4951L92.3347 49.5391H89.1062L88.6833 50.4951C88.6307 50.6083 88.5544 50.6936 88.4548 50.752C88.355 50.8103 88.2449 50.8398 88.1248 50.8398C88.0421 50.8398 87.9532 50.8225 87.8591 50.7871C87.7763 50.7552 87.7085 50.7112 87.656 50.6562C87.6034 50.6017 87.5651 50.5406 87.5408 50.4736C87.5162 50.4063 87.5067 50.3337 87.5125 50.2559C87.5182 50.1784 87.5373 50.1023 87.571 50.0283L90.1511 44.3955C90.2037 44.2825 90.2789 44.1959 90.3767 44.1357C90.4747 44.0758 90.5875 44.0449 90.7156 44.0449ZM101.129 44.0449C101.215 44.0449 101.295 44.06 101.366 44.0898C101.438 44.1201 101.501 44.1604 101.555 44.21C101.61 44.2595 101.652 44.3188 101.682 44.3877C101.712 44.4566 101.727 44.532 101.727 44.6133V50.2715C101.727 50.3634 101.707 50.4487 101.666 50.5264C101.624 50.6043 101.567 50.6682 101.496 50.7178C101.451 50.7568 101.399 50.7865 101.341 50.8076C101.282 50.8287 101.216 50.8398 101.14 50.8398H101.106C101.016 50.8362 100.938 50.8155 100.87 50.7783C100.802 50.7413 100.738 50.688 100.677 50.6172L96.7263 46.1631V50.2715C96.7263 50.3494 96.7105 50.4244 96.6785 50.4951C96.6468 50.5656 96.6027 50.6254 96.5466 50.6748C96.4903 50.7246 96.4248 50.7648 96.3513 50.7949C96.2782 50.8248 96.1975 50.8398 96.1111 50.8398C96.0283 50.8398 95.9497 50.8247 95.8748 50.7949C95.7994 50.7648 95.7339 50.7246 95.6794 50.6748C95.625 50.6253 95.5813 50.5658 95.5496 50.4951C95.5174 50.4244 95.5017 50.3494 95.5017 50.2715V44.6289C95.5018 44.4768 95.5547 44.3473 95.6599 44.2412C95.7088 44.1812 95.7713 44.1339 95.8464 44.0986C95.9217 44.0633 96.0097 44.045 96.1111 44.0449C96.2012 44.0449 96.2892 44.0635 96.3738 44.1006C96.4582 44.1378 96.5325 44.1921 96.5964 44.2627L100.503 48.6738V44.6133C100.503 44.532 100.52 44.4566 100.553 44.3877C100.587 44.3188 100.633 44.2596 100.689 44.21C100.746 44.1604 100.811 44.1201 100.886 44.0898C100.961 44.06 101.042 44.045 101.129 44.0449ZM116.465 44.0449C116.551 44.0449 116.631 44.0608 116.704 44.0908C116.777 44.1211 116.841 44.1617 116.893 44.2129C116.946 44.264 116.988 44.3249 117.02 44.3955C117.052 44.4664 117.068 44.5429 117.068 44.624C117.068 44.7018 117.052 44.7761 117.02 44.8467C116.988 44.9176 116.946 44.9789 116.893 45.0303C116.841 45.0816 116.777 45.1223 116.704 45.1523C116.631 45.1823 116.551 45.1972 116.465 45.1973H113.123V46.7793H115.736C115.823 46.7793 115.903 46.7941 115.976 46.8242C116.05 46.8541 116.113 46.8962 116.168 46.9492C116.222 47.0024 116.266 47.0641 116.298 47.1348C116.33 47.2057 116.345 47.2818 116.345 47.3633C116.345 47.441 116.33 47.514 116.298 47.583C116.266 47.6521 116.222 47.7125 116.168 47.7637C116.113 47.815 116.049 47.8544 115.976 47.8828C115.903 47.9111 115.823 47.9258 115.736 47.9258H113.123V49.6885H116.465C116.551 49.6885 116.631 49.7034 116.704 49.7334C116.777 49.7633 116.841 49.8045 116.893 49.8574C116.946 49.9106 116.988 49.9732 117.02 50.0439C117.052 50.1147 117.068 50.1905 117.068 50.2715C117.068 50.4378 117.011 50.5747 116.896 50.6807C116.781 50.7869 116.638 50.8398 116.465 50.8398H112.463C112.301 50.8257 112.166 50.7665 112.059 50.6621C111.952 50.5579 111.898 50.4259 111.898 50.2666V44.624C111.898 44.5429 111.914 44.4664 111.946 44.3955C111.978 44.3249 112.021 44.264 112.076 44.2129C112.13 44.1617 112.196 44.1211 112.271 44.0908C112.346 44.0608 112.427 44.0449 112.513 44.0449H116.465ZM89.5974 48.3877H91.8269L90.7205 45.8877L89.5974 48.3877ZM30.7859 47.9473H32.2595C32.4626 47.9472 32.6532 47.9093 32.8318 47.835C33.0104 47.7608 33.1659 47.6607 33.2976 47.5352C33.4292 47.4096 33.533 47.2651 33.6082 47.1006C33.6835 46.936 33.7214 46.7627 33.7214 46.582C33.7214 46.4018 33.6822 46.2288 33.6052 46.0625C33.5281 45.8962 33.4235 45.7486 33.2917 45.6191C33.16 45.4901 33.0057 45.3876 32.8289 45.3115C32.6523 45.2355 32.4626 45.1973 32.2595 45.1973H30.7859V47.9473ZM82.1189 47.7988H83.5867C83.7899 47.7988 83.9812 47.7644 84.1599 47.6973C84.3382 47.63 84.4932 47.5388 84.6248 47.4238C84.7565 47.3089 84.8609 47.1733 84.9382 47.0176C85.0153 46.862 85.0544 46.6956 85.0544 46.5186C85.0544 46.3382 85.0153 46.1677 84.9382 46.0068C84.8609 45.8459 84.7565 45.7055 84.6248 45.585C84.4931 45.4649 84.3383 45.3699 84.1599 45.3008C83.9813 45.2317 83.7919 45.1973 83.5925 45.1973H82.1189V47.7988Z\" fill=\"#BFBFC1\"></path><path d=\"M55.0906 10.7764C55.9615 10.7764 56.8622 10.8458 57.7927 10.9805C58.7234 11.115 59.6091 11.3298 60.447 11.6318C61.2848 11.9312 62.0359 12.324 62.697 12.8115C63.3615 13.2965 63.8674 13.8831 64.2205 14.5654C64.5314 15.2296 64.6401 15.885 64.5476 16.5371C64.4547 17.1895 64.2206 17.7217 63.8464 18.1348C63.5565 18.4667 63.2216 18.7277 62.8386 18.9131C62.4555 19.0987 62.0481 19.1914 61.6111 19.1914C61.2821 19.1914 60.9171 19.1109 60.5251 18.9434C60.0913 18.6741 59.6932 18.4369 59.3308 18.2305C58.9659 18.0241 58.5946 17.8479 58.2117 17.7012C57.8287 17.5576 57.4247 17.4499 56.9998 17.375C56.5748 17.3031 56.0961 17.2676 55.5574 17.2676C54.2108 17.2676 53.19 17.4496 52.4988 17.8086C51.8047 18.1737 51.4578 18.7278 51.4578 19.4727C51.4578 19.8646 51.5862 20.1909 51.8464 20.4512C52.1038 20.7085 52.4573 20.942 52.9031 21.1484C53.3459 21.3551 53.8848 21.5528 54.5164 21.7383C55.1477 21.9239 55.8356 22.133 56.5808 22.3604C57.8017 22.7316 58.9658 23.1682 60.0759 23.665C61.1831 24.1617 62.1559 24.7663 62.9939 25.4814C63.8317 26.1934 64.499 27.0314 64.9958 27.9951C65.4925 28.9586 65.741 30.1142 65.741 31.458C65.7409 32.6998 65.4775 33.8639 64.9509 34.9531C64.4213 36.0394 63.694 36.985 62.7605 37.793C61.8297 38.6009 60.722 39.2382 59.4382 39.7021C58.1548 40.1688 56.7454 40.4023 55.2166 40.4023C54.2621 40.4023 53.2535 40.313 52.1882 40.1396C51.1201 39.9629 50.0874 39.6604 49.0818 39.2383C48.0795 38.8133 47.1512 38.2662 46.3015 37.5928C45.4546 36.9196 44.7696 36.0843 44.2517 35.0908C43.8809 34.4086 43.6951 33.771 43.6951 33.1816C43.6951 32.592 43.8236 32.0737 44.0808 31.6279C44.3413 31.1851 44.704 30.8382 45.1707 30.5898C45.6344 30.3415 46.1462 30.2158 46.7058 30.2158C47.2024 30.2158 47.72 30.3237 48.2585 30.542C48.797 30.7605 49.3361 31.1072 49.8748 31.583C50.1232 31.8912 50.4344 32.1875 50.8054 32.4658C51.1795 32.747 51.5929 32.9963 52.0476 33.2148C52.5023 33.4301 52.9959 33.6008 53.5222 33.7266C54.0488 33.8492 54.6029 33.9111 55.1833 33.9111C55.7009 33.9111 56.1886 33.8549 56.6433 33.7412C57.098 33.6275 57.503 33.4654 57.8562 33.2588C58.2059 33.0524 58.4875 32.8038 58.6941 32.5137C58.9002 32.2237 59.0046 31.8914 59.0046 31.5205C59.0046 31.0867 58.7739 30.6883 58.3191 30.3232C57.8644 29.9613 57.311 29.6265 56.6589 29.3154C56.0066 29.0042 55.3241 28.7315 54.6091 28.4922C53.8971 28.2557 53.2893 28.0523 52.7927 27.8877C51.904 27.5138 50.9816 27.1004 50.03 26.6455C49.0757 26.1907 48.2076 25.6376 47.4207 24.9854C46.6337 24.3329 45.9869 23.5542 45.4783 22.6533C44.9727 21.753 44.7185 20.6727 44.7185 19.4102C44.7185 18.1053 44.9791 16.9198 45.4968 15.8545C46.0115 14.7893 46.7325 13.876 47.6541 13.1221C48.5757 12.3651 49.6684 11.7848 50.9314 11.3809C52.1911 10.98 53.5797 10.7764 55.0906 10.7764ZM101.857 10.7773C103.906 10.7774 105.831 11.1663 107.633 11.9424C109.434 12.7189 111.002 13.7795 112.338 15.125C113.673 16.4709 114.723 18.039 115.489 19.8291C116.255 21.6201 116.638 23.5401 116.638 25.5898C116.638 27.6186 116.255 29.534 115.489 31.335C114.723 33.1359 113.673 34.7093 112.338 36.0547C111.002 37.4006 109.434 38.4619 107.633 39.2383C105.832 40.0145 103.906 40.4023 101.857 40.4023C99.8282 40.4023 97.9177 40.0146 96.1277 39.2383C94.3368 38.4619 92.7683 37.4005 91.4226 36.0547C90.0771 34.7093 89.0107 33.1359 88.2244 31.335C87.4374 29.534 87.0447 27.6186 87.0447 25.5898C87.0447 23.5401 87.4375 21.6201 88.2244 19.8291C89.0107 18.0389 90.0771 16.471 91.4226 15.125C92.7682 13.7796 94.3369 12.7189 96.1277 11.9424C97.9177 11.1662 99.8282 10.7773 101.857 10.7773ZM74.2517 -0.000976562C74.7276 -0.00096865 75.1708 0.0891039 75.5867 0.265625C75.9994 0.439081 76.3671 0.678665 76.6873 0.977539C77.0072 1.27968 77.2624 1.63673 77.448 2.0498C77.6364 2.46549 77.7292 2.90832 77.7292 3.38379V30.0596C77.7293 31.1367 78.058 31.9448 78.7224 32.4834C79.3837 33.0221 80.2339 33.2881 81.2693 33.2881C81.7453 33.2881 82.1914 33.3839 82.6042 33.5693C83.017 33.7548 83.3698 34.0098 83.6599 34.3301C83.9501 34.6502 84.1779 35.0179 84.3425 35.4307C84.5069 35.8466 84.5905 36.2806 84.5906 36.7354C84.5906 37.6899 84.2794 38.4744 83.6599 39.0967C83.0377 39.716 82.2418 40.0273 81.2693 40.0273C79.86 40.0273 78.5401 39.7912 77.3103 39.3154C76.0775 38.8366 74.9971 38.1749 74.0632 37.3252C73.1328 36.4782 72.3958 35.452 71.8601 34.252C71.3216 33.0519 71.0318 31.7258 70.99 30.2773V3.38379C70.99 2.90823 71.077 2.46556 71.2537 2.0498C71.4302 1.63673 71.6636 1.27968 71.9539 0.977539C72.241 0.678574 72.5854 0.439095 72.9773 0.265625C73.3691 0.0891987 73.794 -0.000976562 74.2517 -0.000976562ZM101.857 17.5166C100.76 17.5166 99.7192 17.7281 98.7361 18.1523C97.7525 18.5769 96.8934 19.1516 96.1589 19.876C95.4238 20.6009 94.8437 21.4553 94.4197 22.4385C93.9953 23.4218 93.783 24.4719 93.783 25.5898C93.783 26.6869 93.9951 27.7278 94.4197 28.7109C94.8437 29.6943 95.4238 30.5539 96.1589 31.2881C96.8934 32.0234 97.7471 32.6033 98.7205 33.0273C99.6932 33.4521 100.739 33.6641 101.857 33.6641C102.975 33.6641 104.025 33.4521 105.009 33.0273C105.992 32.6033 106.846 32.0235 107.571 31.2881C108.296 30.5539 108.865 29.6943 109.279 28.7109C109.693 27.7278 109.9 26.6869 109.9 25.5898C109.9 24.4719 109.693 23.4218 109.279 22.4385C108.865 21.4553 108.296 20.6009 107.571 19.876C106.846 19.1515 105.992 18.5769 105.009 18.1523C104.025 17.7282 102.975 17.5166 101.857 17.5166Z\" fill=\"url(#paint0_linear_1749_12106)\"></path><path d=\"M25.7417 43.8221C24.1041 42.8969 22.2885 42.4385 20.4725 42.4385C18.5854 42.4385 16.6988 42.9346 15.0203 43.9265L15.0613 47.8759C15.0844 50.4781 16.4975 52.869 18.7645 54.1476L20.4915 55.1211L22.2029 54.1145C24.4403 52.7902 25.8049 50.3705 25.7787 47.7709L25.7417 43.8221ZM20.4019 44.158C20.0881 44.158 19.835 43.9076 19.835 43.5945C19.835 43.2814 20.0881 43.0316 20.4019 43.0316C20.7109 43.0316 20.9648 43.2814 20.9648 43.5945C20.9648 43.9076 20.7109 44.158 20.4019 44.158Z\" fill=\"#ED1752\"></path><path d=\"M20.7311 38.9191C19.8435 39.4586 19.3145 40.399 19.3145 41.4353C19.3145 42.2122 19.6147 42.9454 20.1594 43.4982C20.2194 43.5596 20.2987 43.5898 20.3775 43.5898C20.4556 43.5898 20.533 43.5609 20.5931 43.5023C20.7135 43.3832 20.7148 43.1892 20.5964 43.0686C20.1648 42.6305 19.9271 42.05 19.9271 41.4353C19.9271 40.6147 20.3467 39.87 21.0489 39.443C21.1936 39.3554 21.2401 39.167 21.1518 39.0223C21.0946 38.9273 20.9929 38.8749 20.89 38.8749C20.8354 38.8749 20.7809 38.8896 20.7311 38.9191Z\" fill=\"url(#paint1_linear_1749_12106)\"></path><path d=\"M16.8871 0.348793C15.1493 0.674717 13.4549 1.22808 11.7977 2.00294C10.1429 2.78059 8.5911 3.79385 7.15008 5.0431C4.98698 6.91874 3.31184 9.09021 2.1187 11.5517C1.05155 13.7607 0.388371 16.0444 0.126368 18.4002C0.126368 18.4002 -0.157958 20.4043 0.126368 22.9496C0.410695 25.4949 0.581064 25.7296 1.02405 27.1113C1.86153 29.7284 3.21484 32.1171 5.08974 34.2806C6.34159 35.724 7.73188 36.9446 9.26023 37.9484C10.7901 38.9511 12.3896 39.738 14.0662 40.309C15.7378 40.88 17.4629 41.2227 19.2343 41.3425C20.56 41.4301 21.875 41.3936 23.1846 41.2281C23.1817 41.2253 23.1817 41.2253 23.1826 41.2212C23.8658 41.1526 24.5352 40.8765 25.0932 40.3925C26.5429 39.1356 26.6998 36.9385 25.442 35.4889C24.5586 34.4697 23.2168 34.0918 21.9926 34.3935L21.9936 34.3887C21.2339 34.4677 20.4706 34.4803 19.7043 34.4305C17.9457 34.3114 16.2483 33.861 14.6136 33.0746C12.9788 32.2895 11.5346 31.1759 10.2858 29.7351C9.03483 28.2922 8.1312 26.6985 7.57096 24.9527C7.01072 23.2068 6.79684 21.453 6.93007 19.6978C7.06182 17.9403 7.52655 16.2397 8.31906 14.5982C9.11417 12.9561 10.2298 11.5099 11.6734 10.259C13.1295 8.99507 14.7279 8.08828 16.4672 7.53343C18.2042 6.98137 19.9488 6.7673 21.7005 6.89106C23.4478 7.01648 25.1458 7.48232 26.7858 8.2923C28.4275 9.10005 29.873 10.2244 31.1239 11.6673C32.3735 13.1083 33.2751 14.6911 33.8277 16.4153C34.3839 18.1364 34.5968 19.8749 34.4742 21.6245C34.3476 23.3733 33.8877 25.0698 33.0973 26.7135C32.3022 28.3561 31.1752 29.8077 29.7185 31.0707C28.7183 31.9387 27.6491 32.6383 26.5052 33.1673C26.7824 33.389 27.0431 33.638 27.2821 33.9141C28.7579 35.6162 29.0864 37.9276 28.3379 39.8956C28.7627 39.7259 29.1849 39.5429 29.6035 39.343C31.2545 38.5557 32.7975 37.5385 34.2406 36.2868C36.4037 34.4117 38.0816 32.2511 39.2686 29.8016C40.4569 27.3549 41.1552 24.8139 41.3557 22.1814C41.5585 19.5515 41.2446 16.9298 40.4179 14.3243C39.5864 11.7186 38.2351 9.33176 36.36 7.16848C35.1086 5.72561 33.7188 4.49624 32.1918 3.47889C30.6627 2.46024 29.0589 1.66698 27.375 1.10618C25.6945 0.543343 23.9614 0.191776 22.1738 0.0585442C21.6533 0.0195236 21.1349 1.14441e-05 20.6192 1.14441e-05C19.3629 1.14441e-05 18.118 0.115776 16.8871 0.348793ZM8.28264 34.0886C8.28264 33.1331 9.0575 32.3581 10.0137 32.3581C10.9697 32.3581 11.7446 33.1331 11.7446 34.0886C11.7446 35.0446 10.9697 35.8195 10.0137 35.8195C9.0575 35.8195 8.28264 35.0446 8.28264 34.0886ZM13.2494 36.948C13.2494 35.9925 14.0244 35.2174 14.9804 35.2174C15.9359 35.2174 16.711 35.9925 16.711 36.948C16.711 37.904 15.9359 38.679 14.9804 38.679C14.0244 38.679 13.2494 37.904 13.2494 36.948ZM19.0182 38.1519C19.0182 37.1964 19.7931 36.4215 20.7499 36.4215C21.7053 36.4215 22.4802 37.1964 22.4802 38.1519C22.4802 39.1085 21.7053 39.8828 20.7499 39.8828C19.7931 39.8828 19.0182 39.1085 19.0182 38.1519Z\" fill=\"url(#paint2_linear_1749_12106)\"></path><defs><linearGradient id=\"paint0_linear_1749_12106\" x1=\"80.1667\" y1=\"0\" x2=\"80.1667\" y2=\"40.4014\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#42A9B8\"></stop><stop offset=\"1\" stop-color=\"#368A96\"></stop></linearGradient><linearGradient id=\"paint1_linear_1749_12106\" x1=\"-9.83534\" y1=\"36.5427\" x2=\"110.992\" y2=\"55.36\" gradientUnits=\"userSpaceOnUse\"><stop></stop><stop offset=\"0.0110955\"></stop><stop offset=\"1\"></stop></linearGradient><linearGradient id=\"paint2_linear_1749_12106\" x1=\"20.7077\" y1=\"41.3887\" x2=\"20.7077\" y2=\"1.14441e-05\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#42A9B8\"></stop><stop offset=\"1\" stop-color=\"#368A96\"></stop></linearGradient></defs></svg>";
+const DS_SEED = { site: 'osloinsurance.pet', name: 'Oslo Pet Insurance', short: 'Oslo', nPages: 18,
+  colors: { primary: ['#ED1752', 'The logo and links'], accent: ['#368A96', 'Teal gradients on the plan cards'], text: ['#003D4D', 'Headings and body text'], bg: ['#FFFFFF', 'Page background'], button: ['#ED1752', 'The “Get a quote” buttons'], buttonText: ['#FFFFFF', 'Words on the “Get a quote” buttons'] },
+  head: ['serif', 'Crimson Pro'], body: ['sans', 'Inter'], corners: ['round', 'Buttons and cards are pill-shaped'],
+  tone: ['Warm', 'Reassuring', 'Plain'], we: 'Talks to “pet parents” as “we” and “you”, friendly and simple',
+  says: [['Insurance that supports your life every step of the way.', 'Home'], ['Most claims close in 3 working days.', 'Home'], ['Any question. We got you covered.', 'FAQ']], avoid: ['Legal wording outside the policy pages', 'Long paragraphs'], topics: ['Plans and cover', 'Claims', 'Vets', 'Payments'],
+  overview: 'Pet insurance for dogs and cats. We help pet parents pick the right cover and get claims paid fast, in plain words.',
+  values: ['Pets first', 'Plain words', 'Fast claims'],
+  rules: ['Never promise that a claim will be paid. Say what the policy covers.', 'Say “pet parent”, not “owner” or “policyholder”.', 'Keep paragraphs short: three sentences at most.'],
+  rulesSug: ['Mention the in-house vet when a question is about health.', 'Give claim times in working days.', 'Keep legal wording on the policy pages.'] };
+// rules every brand starts with; the Help Center chat and answer drafts follow them
+const DS_RULES0 = [['read', 'Text is always easy to read: at least 4.5:1 contrast.', true], ['brand', 'Use our colours and fonts before anything new.'], ['logo', 'Never stretch, recolour or crop our logo.']];
+const DS_SHADOW = { none: 'none', sm: '0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08)', md: '0 4px 12px -2px rgba(16,24,40,.1),0 2px 4px rgba(16,24,40,.06)', lg: '0 16px 32px -8px rgba(16,24,40,.18),0 4px 8px rgba(16,24,40,.06)' };
+// the FAQ as the website shows it: one component for the Help Center, the wiki and the preview
+const DS_FAQ0 = { style: 'filled', icon: 'chevron' };
+const DS_FAQ_ST = [['lines', 'Lines', 'A line between questions'], ['boxes', 'Boxes', 'Each question in a box'], ['filled', 'Filled', 'Each question on a tint']];
+const DS_FAQ_IC = [['chevron', 'Chevron'], ['plus', 'Plus']];
+function dsFaqCls(d) { const f = (d && d.faq) || DS_FAQ0; return 'dsfaq dsfaq--' + f.style + ' dsfaq--' + f.icon; }
+const DS_SPACE = [4, 8, 16, 24, 32, 48, 64];
+const DS_RADII = { none: 0, md: 16, lg: 24, xl: 32, full: 50 };
+// the Help Center keeps three looks; a radius maps to the nearest one
+const dsCornerOf = (px) => px <= 6 ? 'square' : px <= 18 ? 'soft' : 'round';
+const DS_VALUES = ['Honest', 'Caring', 'Quick', 'Expert', 'Local', 'Simple'];
+const DS_COL = [['primary', 'Main', 'Links, icons and tints'], ['accent', 'Accent', 'Highlights and badges'], ['text', 'Text', 'Headings and body text'], ['bg', 'Background', 'Behind the page'], ['button', 'Buttons', 'Button background'], ['buttonText', 'Button text', 'Words on buttons']];
+const DS_FONT = { serif: "Georgia,'Times New Roman',serif", sans: "Geist,system-ui,sans-serif" };
+const DS_RAD = { square: '4px', soft: '10px', round: '20px' };
+// the fonts found on the website are used by name (with a serif or sans fallback) once lojo can load them
+const DS_GF = ['Crimson Pro', 'Inter', 'Outfit', 'Poppins', 'Lora', 'Merriweather', 'Playfair Display', 'DM Sans', 'Manrope', 'Nunito', 'Roboto', 'Open Sans', 'Lato', 'Montserrat', 'Source Serif 4'];
+function dsFam(d, which) { const pick = d[which + 'Fam']; if (pick) return "'" + pick + "'," + DS_FONT[d[which]];
+  const st = d[which], found = d[which + 'Found'], same = st === d[which + 'Orig'];
+  return (same && found && DS_GF.includes(found) ? "'" + found + "'," : '') + DS_FONT[st]; }
+function dsLoadFonts(d) { if (!d || typeof document === 'undefined') return; const fam = ['head', 'body'].map(k => d[k + 'Fam'] || (d[k] === d[k + 'Orig'] ? d[k + 'Found'] : null)).filter(f => f && DS_GF.includes(f));
+  const id = 'dsgf-' + fam.join('-').replace(/\W+/g, ''); if (!fam.length || document.getElementById(id)) return;
+  const l = document.createElement('link'); l.id = id; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?' + fam.map(f => 'family=' + f.replace(/ /g, '+') + ':wght@400;500;600;700').join('&') + '&display=swap'; document.head.appendChild(l); }
+const DS_TONES = ['Warm', 'Plain', 'Reassuring', 'Expert', 'Formal', 'Playful', 'Bold'];
+
+// ---------- Design system: one per company, read from its website, approved by the Admin
+// a site lojo has no seed for still gets a believable result: colours come from its name
+function dsGuess(site) {
+  let h = 0; for (const c of site) h = (h * 31 + c.charCodeAt(0)) % 360;
+  const hx = (l, s) => { const a = s * Math.min(l, 1 - l), f = (n) => { const k = (n + h / 30) % 12, c = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return Math.round(c * 255).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
+  const nm = site.replace(/^www\./, '').split('.')[0], name = nm.charAt(0).toUpperCase() + nm.slice(1);
+  return { site, name, short: name, nPages: 9,
+    colors: { primary: [hx(.36, .55), 'Links'], accent: [hx(.7, .7), 'Highlights'], text: ['#1E2328', 'Body text'], bg: ['#F7F8F8', 'Page background'], button: [hx(.36, .55), 'Buttons'], buttonText: ['#FFFFFF', 'Words on buttons'] },
+    head: ['sans', 'Poppins'], body: ['sans', 'Inter'], corners: ['soft', 'Buttons have slightly rounded corners'],
+    tone: ['Plain', 'Warm'], we: 'Speaks as “we” to “you”', says: [['Get in touch and we’ll get back to you within a day.', 'Contact']], avoid: ['Long paragraphs'], logoTxt: name };
+}
+const dsToday = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const DS_CURTAIN = /(^|\.)(kurtains|drapewell)\.|curtain|drape|blind/i;
+const dsIsCurtain = (d) => !!d && (d.kind === 'curtains' || DS_CURTAIN.test(d.site || ''));
+const dsSeedFor = (site) => site === DS_SEED.site ? DS_SEED : dsGuess(site);
+function dsFrom(site) {
+  if (DS_CURTAIN.test(site) && typeof dsDrapewell === 'function' && !dsFrom.inDw) { dsFrom.inDw = true; try { const d = dsDrapewell(); d.site = site; d.status = 'review'; delete d.okAt; d.sources = [{ k: 'web', name: site, n: d.nPages, at: dsToday(), extra: [] }]; return d; } finally { dsFrom.inDw = false; } }
+  const s = JSON.parse(JSON.stringify(dsSeedFor(site))), svg = site === DS_SEED.site ? DS_LOGO : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 36"><rect x="2" y="6" width="24" height="24" rx="6" fill="' + s.colors.primary[0] + '"/><text x="34" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#1E2328">' + s.logoTxt + '</text></svg>';
+  return { status: 'review', site: s.site, name: s.name, short: s.short, nPages: s.nPages, at: dsToday(), logo: 'data:image/svg+xml,' + encodeURIComponent(svg), logoFrom: 'Site header',
+    colors: Object.fromEntries(Object.entries(s.colors).map(([k, v]) => [k, { v: v[0], from: v[1], orig: v[0] }])),
+    head: s.head[0], headFound: s.head[1], headOrig: s.head[0], body: s.body[0], bodyFound: s.body[1], bodyOrig: s.body[0], corners: s.corners[0], cornersOrig: s.corners[0], cornersFrom: s.corners[1],
+    tone: s.tone.slice(), toneOrig: s.tone.slice(), we: s.we, says: s.says, avoid: s.avoid, topics: s.topics || ['Getting started', 'Your account', 'Payments', 'Contact'],
+    sources: [{ k: 'web', name: s.site, n: s.nPages, at: dsToday(), extra: [] }] };
+}
+// where the design system came from: the website, a Figma file, a theme file or a brand guide (PDF)
+const DS_KIT_URL = 'https://www.figma.com/design/LSJcPkME35cptpLUjeo0cN';
+const DS_SRC = { web: 'Website', figma: 'Figma file', file: 'Theme file', pdf: 'Brand guide' };
+// a theme file (assets/lojo-theme-sample.json) filled in by the company
+function dsFromTheme(j, site) {
+  if (!j || typeof j !== 'object' || !j.color || typeof j.color !== 'object') return { err: 'This file has no “color” section. Start from the sample file.' };
+  const HEX = /^#[0-9a-f]{6}$/i, M = { primary: 'primary', accent: 'accent', text: 'text', background: 'bg', button: 'button', 'button-text': 'buttonText' };
+  const bad = Object.keys(M).filter(k => j.color[k] != null && !HEX.test(String(j.color[k])));
+  if (bad.length) return { err: 'Check ' + bad.map(k => 'color.' + k).join(', ') + ': use a 6-digit code like #2F6B4F.' };
+  if (!j.color.primary) return { err: 'Add color.primary, your main colour.' };
+  site = String(j.website || site || 'yourcompany.com').replace(/^https?:\/\//, '').replace(/\/.*$/, '').toLowerCase();
+  const d = dsFrom(site);
+  Object.entries(M).forEach(([k, m]) => { if (j.color[k]) { d.colors[m].v = d.colors[m].orig = String(j.color[k]).toLowerCase(); d.colors[m].from = 'Theme file'; } });
+  if (!j.color.button) { d.colors.button.v = d.colors.button.orig = d.colors.primary.v; }
+  const sty = (f) => f.style === 'serif' || f.style === 'sans' ? f.style : /georgia|times|crimson|playfair|merriweather|lora|garamond|serif/i.test(f.family || '') && !/sans/i.test(f.family || '') ? 'serif' : 'sans';
+  const fo = j.font || {};
+  if (fo.heading) { d.head = d.headOrig = sty(fo.heading); d.headFound = fo.heading.family || d.headFound; }
+  if (fo.body) { d.body = d.bodyOrig = sty(fo.body); d.bodyFound = fo.body.family || d.bodyFound; }
+  const r = j.radius; if (r != null) { d.corners = d.cornersOrig = typeof r === 'number' ? (r <= 5 ? 'square' : r <= 14 ? 'soft' : 'round') : DS_RAD[r] ? r : d.corners; d.cornersFrom = 'Theme file'; }
+  if (j.name) { d.name = d.short = String(j.name); }
+  const v = j.voice || {}, tone = (v.tone || []).filter(t => DS_TONES.includes(t));
+  if (tone.length) { d.tone = tone; d.toneOrig = tone.slice(); }
+  if (v.we) d.we = String(v.we);
+  if (Array.isArray(v.says) && v.says.length) d.says = v.says.map(x => [String(x), 'Theme file']);
+  if (Array.isArray(v.avoid)) d.avoid = v.avoid.map(String);
+  return { d };
+}
+// the company the signed-in Admin belongs to; its website came with the invitation
+const dsCo = () => (ST.companies || []).find(c => c.id === 'c1') || { site: DS_SEED.site };
+ST.ds = ST.ds && ST.ds.co !== undefined && !(ST.ds.co && ST.ds.co.site === 'oslopet.com') ? ST.ds : { co: null };
+if (ST.ds.co === null && (dsCo().site || DS_SEED.site)) ST.ds.co = dsFrom(dsCo().site || DS_SEED.site);
+// what the Admin decided on the first-sign-in step (auth.html?s=brand)
+try { const a = JSON.parse(sessionStorage.getItem('lojo-ds-first'));
+  if (a && ST.ds.co) { const d = ST.ds.co; if (a.colors) Object.keys(a.colors).forEach(k => { d.colors[k].v = a.colors[k]; }); ['head', 'corners'].forEach(k => { if (a[k]) d[k] = a[k]; });
+    if (a.ok) { d.status = 'ok'; d.okAt = dsToday(); d.by = a.by || 'you'; } d.seenFirst = true; if (a.check) d.firstCheck = a.check; }
+  sessionStorage.removeItem('lojo-ds-first'); } catch (e) {}
+if (ST.ds.co && !ST.ds.co.colors.button) { const p = ST.ds.co.colors.primary.v; ST.ds.co.colors.button = { v: p, from: 'Buttons on your site', orig: p }; ST.ds.co.colors.buttonText = { v: '#ffffff', from: 'Words on buttons', orig: '#ffffff' }; }
+if (ST.ds.co && !ST.ds.co.sources) ST.ds.co.sources = [{ k: 'web', name: ST.ds.co.site, n: ST.ds.co.nPages, at: ST.ds.co.at, extra: [] }];
+// newer parts of a brand: overview, core values, rules, shadow, font names and weights
+function dsUp(d) {
+  if (!d) return d; const sd = d.site === DS_SEED.site ? DS_SEED : null;
+  if (d.overview == null) d.overview = sd ? sd.overview : 'We help ' + d.name + ' customers find answers fast.';
+  if (!d.values) d.values = sd ? sd.values.slice() : ['Honest', 'Helpful'];
+  if (!d.rules) d.rules = DS_RULES0.map(([k, t, lock]) => ({ k, t, on: true, lock: !!lock })).concat((sd ? sd.rules : ['Keep paragraphs short: three sentences at most.']).map(t => ({ t, on: true })));
+  if (!d.rulesSug) d.rulesSug = sd ? sd.rulesSug.slice() : ['Answer the question in the first sentence.'];
+  if (!d.radii) d.radii = Object.assign({}, DS_RADII); if (!d.rUse) d.rUse = { square: 'none', soft: 'md', round: 'full' }[d.corners] || 'md';
+  if (!d.space) d.space = DS_SPACE.slice();
+  if (!d.types) d.types = [];
+  if (!d.palette) d.palette = [];
+  if (!d.faq) d.faq = Object.assign({}, DS_FAQ0);
+  if (!d.logos) d.logos = [{ src: d.logo, label: d.logoFrom === 'Site header' ? 'website' : 'logo', site: d.logoFrom === 'Site header' }];
+  if (!d.shadow) d.shadow = 'sm'; if (!d.headW) d.headW = '700'; if (!d.bodyW) d.bodyW = '400';
+  if (d.headFam == null) d.headFam = ''; if (d.bodyFam == null) d.bodyFam = '';
+  return d;
+}
+dsUp(ST.ds.co);
+// ---------- several design systems per workspace; one is the default
+// ST.dsLib[workspace] = { items: [...], def: id, hc: id or null (the Help Center can use another one) }
+const dsWsKey = () => ((ST.workspaces || []).find(w => w.current) || {}).slug || 'oslo';
+const dsNewId = () => 'ds' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function dsDrapewell() {
+  const d = dsFrom('drapewell.co'), C = { primary: '#7A5C3E', accent: '#D9C7A7', text: '#2B2420', bg: '#FBF8F3', button: '#2B2420', buttonText: '#FFFFFF' };
+  Object.keys(C).forEach(k => { d.colors[k] = { v: C[k], from: d.colors[k].from, orig: C[k] }; });
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 36"><path d="M6 6h4v24H6zM12 6c8 3 8 21 0 24" fill="none" stroke="#7A5C3E" stroke-width="3"/><text x="30" y="25" font-family="Georgia,serif" font-size="20" fill="#2B2420">Drapewell</text></svg>';
+  Object.assign(d, { kind: 'curtains', name: 'Drapewell', short: 'Drapewell', nPages: 24, says: [['Book a free home visit and we’ll measure every window for you.', 'Home page']], status: 'ok', okAt: dsToday(), by: 'Aisha Rahman', head: 'serif', headOrig: 'serif', headFound: 'Playfair Display', body: 'sans', bodyOrig: 'sans', bodyFound: 'DM Sans', corners: 'soft', cornersOrig: 'soft',
+    logo: 'data:image/svg+xml,' + encodeURIComponent(svg), overview: 'Made-to-measure curtains and blinds, fitted at home.' });
+  d.sources = [{ k: 'web', name: d.site, n: d.nPages, at: dsToday(), extra: [] }];
+  dsUp(d); d.faq = { style: 'lines', icon: 'plus' }; d.logos = [{ src: d.logo, label: 'website', site: true }];
+  return d;
+}
+ST.dsLib = ST.dsLib || {};
+function dsLibW(key) {
+  const k = key || dsWsKey();
+  if (!ST.dsLib[k]) { const first = k === 'drapewell' ? dsDrapewell() : k === 'oslo' ? (ST.ds.co && ST.ds.co.site === DS_SEED.site ? ST.ds.co : dsUp(dsFrom(DS_SEED.site))) : dsUp(dsFrom(k + '.com'));
+    first.id = first.id || dsNewId(); ST.dsLib[k] = { items: [first], def: first.id, hc: null }; }
+  const L = ST.dsLib[k]; L.items.forEach(x => { if (!x.id) x.id = dsNewId(); dsUp(x); }); if (!L.items.some(x => x.id === L.def)) L.def = L.items[0] && L.items[0].id; if (L.hc && !L.items.some(x => x.id === L.hc)) L.hc = null;
+  return L;
+}
+// which one a page reads: the one being edited in Settings, else the Help Center's pick on the Help Center page, else the default
+let DS_EDIT = null;
+const DS_ON_HC = /distribute\.html$/.test(location.pathname);
+const dsById = (id) => dsLibW().items.find(x => x.id === id) || null;
+const dsDefault = () => { const L = dsLibW(); return dsById(L.def) || L.items[0] || null; };
+const dsForHc = () => { const L = dsLibW(); return (L.hc && dsById(L.hc)) || dsDefault(); };
+(ST.workspaces || []).forEach(w => { if (w.slug) dsLibW(w.slug); }); dsLibW();
+ST.ds = {};
+Object.defineProperty(ST.ds, 'co', { enumerable: false, configurable: true,
+  get() { if (DS_EDIT === '__new') return null; return (DS_EDIT && dsById(DS_EDIT)) || (DS_ON_HC ? dsForHc() : dsDefault()); },
+  set(v) { if (!v) return; const L = dsLibW();
+    if (DS_EDIT === '__new') { v.id = dsNewId(); L.items.push(v); DS_EDIT = v.id; return; }
+    const id = DS_EDIT || (DS_ON_HC ? (L.hc || L.def) : L.def); v.id = id; const i = L.items.findIndex(x => x.id === id); if (i >= 0) L.items[i] = v; else L.items.push(v); } });
+const dsCur = () => ST.ds.co;
+// the rules that are on, for the Help Center chat and answer drafts
+const dsRules = () => { const d = dsCur(); return d && d.rules ? d.rules.filter(r => r.on).map(r => r.t) : DS_RULES0.map(r => r[1]); };
+const dsOk = () => !!(dsCur() && dsCur().status === 'ok');
+const DS_HREF = 'settings.html#design';
+// CSS variables a customer page uses; lojo's neutral look until the Admin approves the design system
+function dsVars(d) {
+  d = d || (dsOk() ? dsCur() : null); dsLoadFonts(d);
+  const c = d ? d.colors : { primary: { v: '#3A3F45' }, accent: { v: '#E6E8EB' }, text: { v: '#1E2328' }, bg: { v: '#FFFFFF' }, button: { v: '#3A3F45' }, buttonText: { v: '#FFFFFF' } };
+  return '--ds-p:' + c.primary.v + ';--ds-a:' + c.accent.v + ';--ds-t:' + c.text.v + ';--ds-bg:' + c.bg.v + ';--ds-btn:' + c.button.v + ';--ds-btnt:' + c.buttonText.v + ';--ds-r:' + DS_RAD[d ? d.corners : 'soft'] + ';--ds-hf:' + (d ? dsFam(d, 'head') : DS_FONT.sans) + ';--ds-bf:' + (d ? dsFam(d, 'body') : DS_FONT.sans);
+}
+// an approved design system fills in the Help Center's logo, colour, headings and corners
+function dsApplyHc() {
+  const d = dsForHc(); if (!d || !ST.hc) return false;
+  ST.hc.color = d.colors.primary.v; ST.hc.font = d.head; ST.hc.corners = d.corners;
+  ST.hc.logo = { src: d.logo, name: d.site + ' logo', size: d.logo.length }; ST.hc.dsAt = d.at;
+  if (ST.hc.status === 'live') ST.hc.dirty = true;
+  return true;
+}
+// a short record of who changed the design system, and from where
+function dsLog(what, via) { const d = dsCur(); if (!d) return; d.hist = d.hist || []; d.hist.unshift({ at: dsToday(), what, via, by: (typeof $ === 'function' && $('meName') || {}).textContent || 'you' }); d.hist.length = Math.min(d.hist.length, 12); }
+// lojo reads the website again every month; what changed waits in the Inbox (one check at a time)
+function dsSiteCheck() {
+  const d = dsCur(); if (!d || d.status !== 'ok' || d.site !== DS_SEED.site || d.siteChk) return d && d.siteChk;
+  const ch = [];
+  if (d.colors.button.v.toLowerCase() !== '#368a96') ch.push({ k: 'button', kind: 'col', name: 'Buttons', from: d.colors.button.v, to: '#368A96', where: 'The “Get a quote” buttons are teal now' });
+  if (d.head !== 'sans') ch.push({ k: 'head', kind: 'font', name: 'Headings', from: d.head, to: 'sans', where: 'The new home page uses a sans font (Outfit)' });
+  ch.push({ k: 'says', kind: 'say', name: 'New tagline', to: 'Claims paid in 3 days, or we tell you why.', where: 'Home' });
+  d.siteChk = { state: 'new', at: dsToday(), pages: 21, ch };
+  return d.siteChk;
+}
+function dsSiteAccept() {
+  const d = dsCur(), c = d && d.siteChk; if (!c) return;
+  c.ch.forEach(x => { if (x.kind === 'col') { d.colors[x.k].v = x.to.toLowerCase(); d.colors[x.k].orig = x.to.toLowerCase(); d.colors[x.k].from = x.where; }
+    else if (x.kind === 'font') { d[x.k] = x.to; d[x.k + 'Orig'] = x.to; d.headFound = 'Outfit'; }
+    else if (x.kind === 'say') d.says = [[x.to, x.where]].concat(d.says); });
+  c.state = 'done'; c.doneAt = dsToday(); d.at = dsToday(); d.okAt = dsToday();
+  dsLog(c.ch.map(x => x.name.toLowerCase()).join(', '), 'From your website, accepted in the Inbox');
+  if (ST.hc && ST.hc.dsLink !== false) dsApplyHc();
+}
+// the Help Center follows the design system unless someone chose a different look for it in the editor
+function dsSyncHc() { const d = dsCur(); if (!d || !ST.hc || ST.hc.dsLink === false || dsHcMatch()) return false; dsApplyHc(); ST.hc.dsLink = true; return true; }
+const dsHcMatch = () => { const d = dsCur(), H = ST.hc; return !!(d && H && H.color === d.colors.primary.v && H.font === d.head && H.corners === d.corners && H.logo && H.logo.src === d.logo); };
+// Help Center top backgrounds: shared so Settings shows the same banner the Help Center does
+const HC_BGS = [['soft', 'Soft', 'color-mix(in srgb,var(--hc) 12%,#fff)'], ['brand', 'Brand', 'linear-gradient(135deg,color-mix(in srgb,var(--hc) 26%,#fff),color-mix(in srgb,var(--hc) 5%,#fff))'],
+  ['mint', 'Mint', 'linear-gradient(135deg,#DDF5EE,#D6E8FB)'], ['peach', 'Peach', 'linear-gradient(135deg,#FFE7D9,#FBE1EC)'], ['lilac', 'Lilac', 'linear-gradient(135deg,#ECE5FF,#DCEEFF)'], ['sunrise', 'Sunrise', 'linear-gradient(135deg,#FFF2D2,#FFDEDE)'], ['white', 'White', '#fff']];
+const dsHeroBg = (hex) => (HC_BGS.find(b => b[0] === (ST.hc && ST.hc.bg)) || HC_BGS[0])[2].replace(/var\(--hc\)/g, hex);
+function dsLum(hex) { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+const dsRatio = (a, b) => { const x = dsLum(a), y = dsLum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+
+// ---------- Oslo's wiki: pages, sections and their state. 'ok' = published, 'next' = approved and waiting to publish
+const WK_OSLO = [
+  {id:'plans', group:'Your plan', title:'Plans and cover', sum:'What Oslo covers for cats and dogs, and how the plans differ.', demand:540, upd:'18 Dec', links:['start','vets'], sections:[
+    {id:'op1', title:'What is covered', state:'ok', text:'Accidents and illnesses, vet visits, surgery, medicines and hospital stays. Some plans add acupuncture and chiropractic care.', src:['Policy wording 2026','Website › Plans'], asked:231},
+    {id:'op2', title:'Pre-existing conditions', state:'ok', text:'Curable pre-existing conditions are covered once your pet has been treatment-free for 12 months, for example ear infections or urinary tract infections.', src:['Policy wording 2026','Website › Plans'], asked:164, fixed:true},
+    {id:'op3', title:'Waiting periods', state:'rev', reason:'Sources disagree', text:'Illness cover starts after a 14-day waiting period. Accidents are covered from the first day.', src:['Policy wording 2026','Agent replies, Dec'], asked:88}
+  ]},
+  {id:'start', group:'Your plan', title:'When cover starts', sum:'The start date of your policy and how to see the policy before you buy.', demand:212, upd:'12 Dec', links:['plans','pay'], sections:[
+    {id:'os1', title:'Start date', state:'ok', text:'Your policy starts the day after you pay the first premium. See <a class="wl" data-page="plans">Plans and cover</a> for what is covered.', src:['Policy wording 2026','Agent replies, Dec'], asked:140},
+    {id:'os2', title:'A sample of the policy', state:'ok', text:'You can ask for a sample of the policy before you buy. The team sends it by email the same day.', src:['Website › FAQ'], media:[{kind:'PDF',title:'Sample policy'}], asked:72}
+  ]},
+  {id:'claim', group:'Claims', title:'Making a claim', sum:'How to send a claim, how long it takes and how you get paid.', demand:610, upd:'20 Dec', links:['vets','pay'], sections:[
+    {id:'oc1', title:'How to claim', state:'ok', text:'Pay the vet, then send a photo of the paid bill through the Oslo app. Add your pet’s name and the reason for the visit.', src:['Claims SOP','Website › Claims'], media:[{kind:'Video',title:'How to send a claim (1 min)'}], asked:298},
+    {id:'oc2', title:'How long it takes', state:'ok', text:'Most claims close in 3 working days. Follow the status in the app. You are paid by bank transfer.', src:['Website › Home','Claims SOP'], asked:221},
+    {id:'oc3', title:'Missing documents', state:'gap', text:'', asked:91, voices:['they asked me for another invoice','what if I lost the receipt from the vet']}
+  ]},
+  {id:'vets', group:'Vets and care', title:'Choosing a vet', sum:'Which vets you can visit and what yearly care is included.', demand:301, upd:'9 Dec', links:['claim','plans'], sections:[
+    {id:'ov1', title:'Any licensed vet', state:'ok', text:'You can visit any licensed vet in the UAE, with your cat or your dog. Then <a class="wl" data-page="claim">make a claim</a>.', src:['Policy wording 2026','Website › FAQ'], asked:190},
+    {id:'ov2', title:'Yearly vet benefits', state:'ok', text:'Some plans include a yearly check-up and vaccinations. Your plan page shows what yours includes.', src:['Website › Plans'], asked:111}
+  ]},
+  {id:'pay', group:'Payments', title:'Premium and payments', sum:'How the premium is worked out and the ways to pay.', demand:356, upd:'15 Dec', links:['start'], sections:[
+    {id:'oy1', title:'How the premium is worked out', state:'ok', text:'The premium depends on your pet’s age, breed and the plan you choose. Get a quote on the website in about a minute.', src:['Pricing sheet 2026','Website › Home'], asked:176},
+    {id:'oy2', title:'Paying monthly', state:'ok', text:'You can pay every month or once a year, by card.', src:['Pricing sheet 2026','Agent replies, Dec'], asked:122},
+    {id:'oy3', title:'Deductible and co-insurance', state:'next', text:'The deductible is the amount you pay each year before Oslo pays. Co-insurance is the share of each bill you pay after that.', src:['Policy wording 2026'], asked:97}
+  ]}
+];
+const WK_SRC_OSLO = {
+  'Policy wording 2026':{kind:'Document · PDF',when:'Uploaded 4 Nov',ex:'Accident and illness cover. Curable pre-existing conditions covered after 12 months free of treatment. Any licensed veterinarian in the UAE.'},
+  'Website › Plans':{kind:'Website',when:'Crawled 20 Dec',ex:'Acupuncture & chiropractic care. Covered curable pre-existing conditions. Annual veterinary benefits.'},
+  'Website › Claims':{kind:'Website',when:'Crawled 20 Dec',ex:'Send us a pic of your paid vet bill and submit it through our app.'},
+  'Website › Home':{kind:'Website',when:'Crawled 20 Dec',ex:'Most claims close in 3 working days. Quick quote for your pet.'},
+  'Website › FAQ':{kind:'Website',when:'Crawled 20 Dec',ex:'Can I visit any veterinarian? Can I get a sample of the insurance policy?'},
+  'Claims SOP':{kind:'Notion page',when:'Synced 19 Dec',ex:'Check the paid invoice and the reason for the visit. Pay by bank transfer once approved.'},
+  'Pricing sheet 2026':{kind:'Document · Sheet',when:'Uploaded 1 Dec',ex:'Premium by age band, breed group and plan. Monthly or annual payment.'},
+  'Agent replies, Dec':{kind:'Chats',when:'204 agent replies',ex:'"Your policy starts the day after your first payment."'}
+};
+const WK_FAQ_OSLO = { op1: 'What does Oslo cover?', op2: 'Are pre-existing conditions covered?', os1: 'When does my policy start?', os2: 'Can I get a sample of the policy?',
+  oc1: 'How do I make a claim?', oc2: 'How long does a claim take?', ov1: 'Can I visit any vet?', ov2: 'Are yearly check-ups included?', oy1: 'How is my premium worked out?', oy2: 'Can I pay monthly?' };
+ST.wikiOslo = ST.wikiOslo || { v: 3, pages: JSON.parse(JSON.stringify(WK_OSLO)), hist: [{ v: 3, date: '20 Dec', by: 'Eric Ouisse', notes: ['Making a claim: claims close in 3 working days', 'Choosing a vet: new page'] }, { v: 2, date: '9 Dec', by: 'Eric Ouisse', notes: ['First pages: Plans and cover, When cover starts, Premium and payments'] }] };
+// what customers can read: pages with at least one published section
+const wkPubPages = (W) => W.pages.map(p => Object.assign({}, p, { live: p.sections.filter(x => x.state === 'ok') })).filter(p => p.live.length);
+const wkFaqQ = (x) => WK_FAQ_OSLO[x.id] || (/\?$/.test(x.title) ? x.title : x.title + '?');
+
 // full screen, as in Build and Insights: F toggles, Esc leaves
 function setFs(on) {
   document.body.classList.toggle('is-fs', on); $('fsBtn').setAttribute('aria-pressed', on);
@@ -4046,8 +4500,11 @@ const WK_SRC = {
 
 // ---------- Knowledge › Wiki (LOJ-170, simplified): sections are approved in place, then published together
 ST.wiki = ST.wiki || { v: 4, pages: JSON.parse(JSON.stringify(WK_PAGES0)), hist: [{ v: 4, date: '20 Nov', by: 'Sadaf Farman', notes: ['Warranty: motor warranty separated from fabric', 'Care and cleaning: new page', 'Pricing and quotes: discounts for whole villas'] }, { v: 3, date: '12 Nov', by: 'Sadaf Farman', notes: ['First pages: Pricing, Measurement visit, Curtains, Booking a date'] }] };
-const WK = ST.wiki;
-let wkCur = 'measure', wkOpen = {}, wkMode = {}, wkQ = '';
+// each workspace has its own wiki: Oslo's is the one its Help Center reads
+const WK_IS_OSLO = ((ST.workspaces || []).find(w => w.current) || {}).slug === 'oslo';
+const WK = WK_IS_OSLO ? ST.wikiOslo : ST.wiki;
+Object.assign(WK_SRC, WK_SRC_OSLO);
+let wkCur = WK_IS_OSLO ? 'claim' : 'measure', wkOpen = {}, wkMode = {}, wkQ = '';
 const wkAll = () => WK.pages.flatMap(p => p.sections.map(x => Object.assign({ page: p }, x)));
 const wkSec = (id) => { for (const p of WK.pages) { const x = p.sections.find(y => y.id === id); if (x) return x; } };
 const WK_LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>', WK_CHEV = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
@@ -4061,10 +4518,89 @@ function wkBar() {
   const h = WK.hist[0];
   $('kwBar').className = 'kw__bar' + (next.length ? ' has-next' : '');
   $('kwBar').innerHTML = '<span class="kw__live"><i></i><span><b>Version ' + WK.v + ' is live</b> · published ' + esc(h.date) + ' by ' + esc(h.by) + '. Ask lojo, Slack and the Help Center answer from it.</span></span><span class="spacer"></span>' +
-    (next.length ? '<span class="kw__n">' + next.length + ' approved change' + (next.length === 1 ? '' : 's') + ' ready</span><button class="btn btn--primary btn--sm" type="button" data-wkpub>Publish</button>' : '<span class="kw__n" style="color:var(--muted);font-weight:500">Approved changes wait here until you publish</span>') +
+    (next.length ? '<span class="kw__n">' + next.length + ' approved change' + (next.length === 1 ? '' : 's') + ' ready</span><button class="btn btn--primary btn--sm" type="button" data-wkpub="pub" aria-haspopup="dialog">Publish</button>' : '<span class="kw__n" style="color:var(--muted);font-weight:500">Approved changes wait here until you publish</span><button class="btn btn--secondary btn--sm" type="button" data-wkpub="exp" aria-haspopup="dialog">Share</button>') +
     '<span class="kw__hist"><button class="btn btn--ghost btn--sm" type="button" data-wkhist aria-expanded="false">History</button><div class="kw__hpop" id="kwHist" hidden>' +
     WK.hist.map((x, i) => '<div class="kw__hv"><b>Version ' + x.v + (i === 0 ? ' · live' : '') + '</b><span>' + esc(x.date) + ' · ' + esc(x.by) + '</span><ul>' + x.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul></div>').join('') + '</div></span>';
 }
+// Publish panel: publish the approved changes, see where they go, or export the wiki
+function wkDoPublish() {
+  const next = wkAll().filter(x => x.state === 'next'); if (!next.length) return;
+  WK.v++; WK.hist.unshift({ v: WK.v, date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), by: 'you', notes: next.map(x => x.page.title + ': ' + x.title) });
+  next.forEach(x => { wkSec(x.id).state = 'ok'; }); save(); wkRender(); toast('Version ' + WK.v + ' is live. Ask lojo and the Help Center now use it.');
+}
+const WP_IC = {
+  word: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="18" rx="2.5" fill="#41A5EE"/><rect x="7" y="9" width="14" height="6" fill="#2B7CD3"/><rect x="7" y="15" width="14" height="6" rx="0" fill="#185ABD"/><rect x="3" y="7" width="10" height="10" rx="2" fill="#185ABD"/><path d="M5.2 9.6l1 4.8 1-3.4 1 3.4 1-4.8" stroke="#fff" stroke-width="1.1" fill="none" stroke-linejoin="round"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#5B4FC4" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5" stroke-linecap="round"/></svg>',
+  hc: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E7A5C" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg>',
+  slack: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="2" width="4" height="9" rx="2" fill="#36C5F0"/><rect x="13" y="10" width="9" height="4" rx="2" fill="#2EB67D"/><rect x="10" y="13" width="4" height="9" rx="2" fill="#ECB22E"/><rect x="2" y="10" width="9" height="4" rx="2" fill="#E01E5A"/></svg>',
+  go: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#3F6FA6" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  rocket: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-3-3a13 13 0 0 1 9-8c.6 0 1 .4 1 1a13 13 0 0 1-7 10z"/><path d="M9 12H5l2-4h4M12 15v4l4-2v-4"/><path d="M6.5 16.5C5 17.5 4.5 19.5 4.5 19.5s2-.5 3-2"/></svg>' };
+let wpTab = 'pub';
+function wpHcAddr() { const h = ST.hc || {}; return h.addr ? String(h.addr).replace(/^https?:\/\//, '') : (WK_IS_OSLO ? 'help.osloinsurance.pet' : 'help.drapewell.com'); }
+function wpOpen(tab) {
+  let x = $('kwPop'); const btn = document.querySelector('[data-wkpub]');
+  if (x && !x.hidden && tab === undefined) return wpClose();
+  if (!x) { x = document.createElement('div'); x.id = 'kwPop'; x.className = 'xpop wpop'; x.setAttribute('role', 'dialog'); document.body.appendChild(x); x.addEventListener('click', wpClick); }
+  if (tab) wpTab = tab;
+  const next = wkAll().filter(e => e.state === 'next'), n = next.length, pages = wkPubPages(WK).length;
+  const row = (k, ic, t, sub, act, tag) => '<' + (tag || 'button type="button"') + ' class="xpop__row" data-wp="' + k + '"><span class="xpop__ic">' + ic + '</span><span class="xpop__t"><b>' + t + '</b><small>' + sub + '</small></span><span class="xpop__go">' + act + '</span></' + (tag ? 'div' : 'button') + '>';
+  const on = '<span class="wpop__on">On</span>', hcLive = ST.hc && ST.hc.status === 'live';
+  let b = '<div class="xpop__hd"><b>' + esc(WK_IS_OSLO ? 'Oslo Pet Insurance wiki' : 'Drapewell wiki') + '</b><button type="button" class="xpop__x" data-wp="close" aria-label="Close">×</button></div>' +
+    '<div class="wpop__seg" role="tablist"><button type="button" role="tab" data-wp="t:pub" aria-selected="' + (wpTab === 'pub') + '">Publish</button><button type="button" role="tab" data-wp="t:exp" aria-selected="' + (wpTab === 'exp') + '">Export</button></div>';
+  if (wpTab === 'pub') {
+    b += '<div class="xpop__call"><span class="xpop__cic">' + WP_IC.rocket + '</span><div>' +
+      (n ? '<b>Ready to go live?</b><p>' + n + ' approved change' + (n === 1 ? '' : 's') + ' become version ' + (WK.v + 1) + '. Every place below updates at once.</p>' +
+        '<ul class="wpop__ch">' + next.slice(0, 4).map(e => '<li><b>' + esc(e.page.title) + '</b> · ' + esc(e.title) + '</li>').join('') + (n > 4 ? '<li>and ' + (n - 4) + ' more</li>' : '') + '</ul>'
+        : '<b>Everything is live</b><p>Version ' + WK.v + ' is what customers and your team read. Approve a change and it waits here.</p>') +
+      '<div class="xpop__btns">' + (n ? '<button type="button" class="xpop__b xpop__b--dark" data-wp="go">' + WP_IC.rocket + 'Publish version ' + (WK.v + 1) + '</button>' : '') +
+      '</div>' +
+      '<p class="xpop__note">Only published sections go out. Sections in review stay with your team.</p></div></div>' +
+      '<p class="xpop__sec">Links</p>' +
+      row('ilink', WP_IC.lock, 'Internal link', 'Team only · needs sign-in', '<span class="wpop__cp">' + XP_IC.link + 'Copy</span>') +
+      row('link', WP_IC.hc, 'Public link', (hcLive ? wpHcAddr() : 'Anyone · once the Help Center is live'), '<span class="wpop__cp">' + XP_IC.link + 'Copy</span>') +
+      '<p class="xpop__sec">Where it goes</p>' +
+      row('chat', WP_IC.chat, 'Ask lojo', 'Your team’s chat answers from it', on, 'div') +
+      row('hc', WP_IC.hc, 'Help Center', (hcLive ? wpHcAddr() + ' · ' : 'Not live yet · ') + pages + ' article' + (pages === 1 ? '' : 's'), WP_IC.go) +
+      row('slack', WP_IC.slack, 'Slack', 'Answers in #support with the source', on, 'div') +
+      row('notion', N_LOGO, 'Notion', ST.pub && ST.pub.on ? '<span class="xpop__on">✓ In sync</span>' : 'Keep a copy in your workspace', XP_IC.out);
+  } else {
+    b += '<div class="xpop__call"><span class="xpop__cic">' + XP_IC.people + '</span><div><b>Sending this to someone?</b><p>Unlike a file, a link always shows the live version.</p>' +
+      '<div class="xpop__btns"><button type="button" class="xpop__b xpop__b--dark" data-wp="invite">' + XP_IC.people + 'Invite people</button><button type="button" class="xpop__b" data-wp="ilink">' + WP_IC.lock + 'Internal link</button><button type="button" class="xpop__b" data-wp="link">' + XP_IC.link + 'Public link</button></div>' +
+      '<p class="xpop__note">The internal link is for your team and needs sign-in. The public link is the Help Center: published sections only.</p></div></div>' +
+      row('docx', WP_IC.word, 'Word', 'Editable .docx document', XP_IC.dl) +
+      row('pdf', XP_IC.pdf, 'PDF', 'Document for printing and sharing', XP_IC.dl) +
+      row('md', XP_IC.md, 'Markdown', 'Plain-text .md file', XP_IC.dl) +
+      '<p class="xpop__sec">Send to</p>' +
+      row('gdoc', XP_IC.gdoc, 'Google Docs', 'Editable copy in your Google Drive', XP_IC.out) +
+      row('notion', N_LOGO, 'Notion', 'New page in your Notion workspace', XP_IC.out);
+  }
+  x.innerHTML = b; x.setAttribute('aria-label', wpTab === 'pub' ? 'Publish' : 'Export'); x.hidden = false;
+  if (btn) { btn.setAttribute('aria-expanded', 'true'); const r = btn.getBoundingClientRect(), w = x.offsetWidth; x.style.top = (r.bottom + 8) + 'px'; x.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.right - w)) + 'px'; }
+  const f = x.querySelector('[data-wp="go"]') || x.querySelector('[role=tab][aria-selected=true]'); if (f) f.focus();
+}
+function wpClose() { const x = $('kwPop'); if (x && !x.hidden) { x.hidden = true; const b = document.querySelector('[data-wkpub]'); if (b) { b.setAttribute('aria-expanded', 'false'); b.focus(); } } }
+function wpMd() { return '# ' + (WK_IS_OSLO ? 'Oslo Pet Insurance' : 'Drapewell') + ' · wiki (version ' + WK.v + ')\n\n' + wkPubPages(WK).map(p => '## ' + p.title + '\n\n' + p.sections.filter(s => s.state === 'ok').map(s => '### ' + s.title + '\n\n' + String(s.text).replace(/<[^>]+>/g, '')).join('\n\n')).join('\n\n') + '\n'; }
+function wpClick(ev) {
+  const el = ev.target.closest('[data-wp]'); if (!el) return; ev.stopPropagation(); const k = el.dataset.wp, nm = (WK_IS_OSLO ? 'oslo' : 'drapewell') + '-wiki-v' + WK.v;
+  if (k === 'close') return wpClose();
+  if (k.startsWith('t:')) { wpTab = k.slice(2); wpOpen(wpTab); const t = $('kwPop').querySelector('[data-wp="' + k + '"]'); if (t) t.focus(); return; }
+  if (k === 'go') { wpClose(); wkDoPublish(); return; }
+  if (k === 'link') { const u = 'https://' + wpHcAddr(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).catch(() => {}); toast('Link copied: ' + u); return wpClose(); }
+  if (k === 'ilink') { const u = location.origin + location.pathname.replace(/[^/]*$/, '') + 'knowledge.html#wiki/' + wkCur; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).catch(() => {}); toast('Internal link copied. Only people in this workspace can open it.'); return wpClose(); }
+  if (k === 'invite') { location.href = 'users.html'; return; }
+  if (k === 'hc') { location.href = 'distribute.html#hc'; return; }
+  if (k === 'chat' || k === 'slack') return;
+  if (k === 'md') { kSave(nm + '.md', wpMd(), 'text/markdown'); toast('Exported the published wiki as Markdown'); }
+  else if (k === 'docx') { toast('Preparing ' + nm + '.docx… it downloads in a moment'); }
+  else if (k === 'pdf') { toast('Preparing a PDF of the published wiki… it downloads in a moment'); }
+  else if (k === 'gdoc') { toast('Copy of the wiki created in your Google Drive'); }
+  else if (k === 'notion') { wpClose(); return pubDlg(ST.pub && ST.pub.on ? 'on' : 'intro'); }
+  wpClose();
+}
+document.addEventListener('click', (e) => { const x = $('kwPop'); if (x && !x.hidden && !x.contains(e.target) && !e.target.closest('[data-wkpub]')) { x.hidden = true; } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') wpClose(); });
+window.addEventListener('resize', () => { const x = $('kwPop'); if (x) x.hidden = true; });
 function wkTree() {
   const q = wkQ.toLowerCase(); let h = '<label class="kw__q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="kwQ" placeholder="Search the wiki" aria-label="Search the wiki" value="' + esc(wkQ) + '"></label>', last = '';
   WK.pages.forEach(p => {
@@ -4094,14 +4630,64 @@ function wkSecHtml(x) {
       '<span class="kw__asked">Asked ' + x.asked + ' times</span><span class="spacer"></span>' + main + '</div>' +
       (wkOpen[x.id] ? '<div class="kw__srcs">' + srcs.map(n => { const S = WK_SRC[n] || {}; return '<div class="kw__src"><b>' + esc(n) + '</b><span>' + esc([S.kind, S.when].filter(Boolean).join(' · ')) + '</span>' + (S.ex ? '<span>“' + esc(S.ex) + '”</span>' : '') + '</div>'; }).join('') + '</div>' : '')) + '</section>';
 }
+// ---------- the three views of a wiki page (LOJ-170): Page for the team, Article and FAQ for customers
+let wkView = ['page', 'article', 'faq'].includes(ST.wkView) ? ST.wkView : 'page', wkFb = {};
+const WK_FAQ = { p1: 'How are prices worked out?', p2: 'How do I get a quote?', p3: 'Are there discounts?', m1: 'How do I book a measurement visit?', m3: 'How long does the visit take?',
+  d1: 'How much deposit do I pay?', d2: 'How can I pay?', c1: 'Which curtain styles can I choose?', c2: 'Can curtains be lined?', f1: 'Which fabrics are there?', b1: 'How dark does blackout get?',
+  mo1: 'What can be motorised?', k1: 'When is installation?', w1: 'What does the warranty cover?', w2: 'How do I make a warranty claim?', cc1: 'How do I wash my curtains?' };
+Object.assign(WK_FAQ, WK_FAQ_OSLO);
+const faqQ = (x) => WK_FAQ[x.id] || (/\?$/.test(x.title) ? x.title : x.title + '?');
+const WK_VIEWS = [['page', 'Page', 'Your team: every section and its state'], ['article', 'Article', 'Customers: published sections, with numbered sources'], ['faq', 'FAQ', 'Customers: questions and short answers, good for search engines']];
+function wkViews() {
+  const hc = WK_IS_OSLO ? '<a class="kw__hc" href="distribute.html?art=' + encodeURIComponent(wkCur) + '#hc" title="Opens this page as customers read it in your Help Center"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>View in Help Center</a>' : '';
+  return '<div class="kw__vbar">' + hc + '<div class="kw__views" role="tablist" aria-label="View of this page">' + WK_VIEWS.map(([k, l, t]) => '<button type="button" role="tab" data-wkview="' + k + '" aria-selected="' + (wkView === k) + '" title="' + t + '">' + l + '</button>').join('') + '</div></div>';
+}
+function wkFbHtml(id) {
+  const f = wkFb[id] || {};
+  if (f.sent) return '<div class="kwc__fb is-sent">Thanks. Your feedback went to the team' + (f.r ? ' as “' + esc(f.r) + '”' : '') + '.</div>';
+  if (f.no) return '<div class="kwc__fb is-no" role="group" aria-label="What was wrong?"><b>What was wrong?</b><span class="kwc__rs">' + [['Incorrect', 'The facts are wrong'], ['Misleading', 'True, but gives the wrong idea'], ['Unclear', 'Hard to understand']].map(([r, h]) => '<button type="button" data-kwrsn="' + r + '" aria-pressed="' + (f.r === r) + '" title="' + h + '">' + r + '</button>').join('') + '</span>' +
+    '<textarea id="kwFbT" rows="2" maxlength="300" placeholder="Tell us more (optional)" aria-label="Tell us more (optional)">' + esc(f.t || '') + '</textarea><span class="kwc__fba"><button type="button" class="kwc__ghost" data-kwfbx>Cancel</button><button type="button" class="kwc__btn" data-kwfbsend' + (f.r ? '' : ' disabled title="Pick what was wrong first"') + '>Send</button></span></div>';
+  return '<div class="kwc__fb">Was this helpful? <button type="button" data-kwyes>Yes</button><button type="button" data-kwno>No</button></div>';
+}
+function wkCustomer(p) {
+  const S = p.sections.filter(x => x.state === 'ok'), held = p.sections.length - S.length, d = dsCur(), ok = dsOk(), faq = wkView === 'faq';
+  const srcs = []; S.forEach(x => (x.src || []).forEach(n => { if (!srcs.includes(n)) srcs.push(n); }));
+  const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const co = d ? d.name : (WK_IS_OSLO ? 'Oslo' : 'Drapewell');
+  let h = '<div class="kw__cnote">' + EYE + '<span><b>' + (faq ? 'FAQ' : 'Article') + ' view: what customers read.</b> Published sections only' + (held ? '. ' + held + ' section' + (held === 1 ? ' isn’t' : 's aren’t') + ' shown: in review, waiting to publish, or not written yet' : '') + '.</span>' +
+    '<a href="' + DS_HREF + '">' + (!d ? 'Plain look until lojo reads your website →' : ok ? 'In your brand' : 'Your brand, waiting for approval →') + '</a></div>';
+  const words = S.reduce((n, x) => n + String(x.text).replace(/<[^>]+>/g, '').split(/\s+/).length, 0), mins = Math.max(1, Math.round(words / 200));
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+  const CHK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  h += '<div class="kwc' + (faq ? ' kwc--faq' : '') + '" style="' + dsVars(d) + '">' +
+    '<div class="kwc__top">' + (d ? '<img src="' + d.logo + '" alt="' + esc(co) + '">' : '<b>' + esc(co) + '</b>') + '<span>Help Center</span><i class="kwc__srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search help</i></div>';
+  const hero = (crumb, title, lede, meta) => '<header class="kwc__hero"><p class="kwc__crumb"><span>Help</span><span>' + crumb + '</span></p><h1>' + esc(title) + '</h1>' + (lede ? '<p class="kwc__lede">' + esc(lede) + '</p>' : '') + (meta ? '<p class="kwc__meta">' + meta + '</p>' : '') + '</header>';
+  const meta = '<span class="kwc__ok">' + CHK + 'Checked by ' + esc(co) + '’s team</span><span>' + mins + ' min read</span><span>Version ' + WK.v + '</span>';
+  if (!S.length) h += hero(esc(p.group), p.title, '', '') + '<div class="kwc__in"><p class="kwc__empty">Nothing on this page is published yet, so customers don’t see it.</p></div>';
+  else if (!faq) {
+    const ref = (x) => (x.src || []).map(n => '<sup><a href="#kwref-' + (srcs.indexOf(n) + 1) + '" data-kwref="' + (srcs.indexOf(n) + 1) + '">' + (srcs.indexOf(n) + 1) + '</a></sup>').join('');
+    h += hero(esc(p.group), p.title, p.sum, meta) + '<div class="kwc__in kwc__grid"><div class="kwc__body">' +
+      S.map((x, i) => '<section class="kwc__sec"><h2><span class="kwc__num">' + (i + 1) + '</span>' + esc(x.title) + '</h2><p>' + x.text + ref(x) + '</p>' +
+        (x.media || []).map(m => '<span class="kwc__media"><span class="kwc__play">' + PLAY + '</span><span><b>' + esc(m.kind) + '</b>' + esc(m.title) + '</span></span>').join('') + '</section>').join('') +
+      '<div class="kwc__srcs"><h3>Sources</h3><ol>' + srcs.map((n, i) => '<li id="kwref-' + (i + 1) + '"><span>' + (i + 1) + '</span>' + esc(n) + ' <small>' + esc((WK_SRC[n] || {}).kind || '') + '</small></li>').join('') + '</ol></div>' + wkFbHtml(p.id) +
+      '</div><aside class="kwc__toc"><b>On this page</b>' + S.map((x, i) => '<span' + (i === 0 ? ' class="on"' : '') + '>' + esc(x.title) + '</span>').join('') + '</aside></div>';
+  } else {
+    h += hero('FAQ · ' + esc(p.group), 'Questions about ' + p.title.charAt(0).toLowerCase() + p.title.slice(1), S.length + ' answer' + (S.length === 1 ? '' : 's') + ', checked by ' + co + '’s team.', '') +
+      '<div class="kwc__in"><div class="kwc__faq ' + dsFaqCls(d || (typeof dsCur === 'function' && dsCur())) + '">' + S.map((x, i) => '<details' + (i === 0 ? ' open' : '') + '><summary><span class="kwc__q">Q</span><span class="kwc__qt">' + esc(faqQ(x)) + '</span><i aria-hidden="true"></i></summary><div>' + x.text + '</div></details>').join('') + '</div>' +
+      '<div class="kwc__cta"><div><b>Still have a question?</b><span>Our team answers within one working day.</span></div><button type="button" class="kwc__btn" tabindex="-1">Contact us</button></div>' +
+      '<p class="kwc__seo">Search engines and AI assistants read these as questions and answers (FAQ markup), so they can quote them.</p>' + wkFbHtml(p.id) + '</div>';
+  }
+  return h + '</div>';
+}
 function wkPage() {
   const p = WK.pages.find(x => x.id === wkCur), S = p.sections, done = S.filter(x => x.state === 'ok' || x.state === 'next').length;
   const par = p.parent ? WK.pages.find(x => x.id === p.parent) : null;
   const links = WK.pages.filter(x => x.links.includes(p.id));
-  $('kwPage').innerHTML = '<span class="kw__crumb">' + esc(p.group) + (par ? ' › ' + esc(par.title) : '') + '</span><h2>' + esc(p.title) + '</h2><p class="kw__sum">' + esc(p.sum) + '</p>' +
+  if (wkView !== 'page') { $('kwPage').innerHTML = wkViews() + wkCustomer(p); return; }
+  $('kwPage').innerHTML = wkViews() + '<span class="kw__crumb">' + esc(p.group) + (par ? ' › ' + esc(par.title) : '') + '</span><h2>' + esc(p.title) + '</h2><p class="kw__sum">' + esc(p.sum) + '</p>' +
     '<div class="kw__meta"><span class="kw__prog" aria-hidden="true"><i style="width:' + Math.round(done / S.length * 100) + '%"></i></span><span><b style="color:var(--ink)">' + done + ' of ' + S.length + '</b> sections approved · asked ' + p.demand + ' times in 90 days</span></div>' +
     S.map(x => wkSecHtml(Object.assign({}, x))).join('') +
-    '<div class="kw__foot">' + (links.length ? '<span>Linked from</span>' + links.map(x => '<button type="button" data-wkp="' + x.id + '">' + esc(x.title) + '</button>').join('') : '') + '<span class="spacer"></span><a href="distribute.html#hc">Preview as customers see it →</a></div>';
+    '<div class="kw__foot">' + (links.length ? '<span>Linked from</span>' + links.map(x => '<button type="button" data-wkp="' + x.id + '">' + esc(x.title) + '</button>').join('') : '') + '<span class="spacer"></span><button type="button" class="kw__see" data-wkview="article">See it as customers do →</button></div>';
 }
 function wkRender() { wkBar(); wkTree(); wkPage(); }
 function wkGo(id) { wkCur = id; wkMode = {}; wkRender(); $('kwPage').scrollIntoView({ block: 'nearest' }); }
@@ -4111,10 +4697,15 @@ $('kwiki').addEventListener('click', (e) => {
   const t = e.target, d = (k) => { const el = t.closest('[data-' + k + ']'); return el ? el.getAttribute('data-' + k) : null; };
   const pg = t.closest('[data-wkp]') || t.closest('a.wl[data-page]'); if (pg) { wkGo(pg.dataset.wkp || pg.dataset.page); return; }
   if (t.closest('[data-wkhist]')) { const h = $('kwHist'); h.hidden = !h.hidden; t.closest('[data-wkhist]').setAttribute('aria-expanded', String(!h.hidden)); return; }
-  if (t.closest('[data-wkpub]')) { const next = wkAll().filter(x => x.state === 'next');
-    WK.v++; WK.hist.unshift({ v: WK.v, date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), by: 'you', notes: next.map(x => x.page.title + ': ' + x.title) });
-    next.forEach(x => { wkSec(x.id).state = 'ok'; }); save(); wkRender(); toast('Version ' + WK.v + ' is live. Ask lojo and the Help Center now use it.'); return; }
+  if (t.closest('[data-wkpub]')) { e.stopPropagation(); wpOpen(t.closest('[data-wkpub]').dataset.wkpub); return; }
   let id;
+  const vw = t.closest('[data-wkview]'); if (vw) { wkView = vw.dataset.wkview; ST.wkView = wkView; save(); wkPage(); const n = $('kwPage').querySelector('[data-wkview="' + wkView + '"]'); if (n) n.focus(); return; }
+  const fb = (patch) => { wkFb[wkCur] = Object.assign(wkFb[wkCur] || {}, patch); wkPage(); };
+  if (t.closest('[data-kwyes]')) { fb({ sent: true }); toast('Thanks for the feedback.'); return; }
+  if (t.closest('[data-kwno]')) { fb({ no: true }); const r = $('kwPage').querySelector('[data-kwrsn]'); if (r) r.focus(); return; }
+  if (t.closest('[data-kwfbx]')) { delete wkFb[wkCur]; wkPage(); return; }
+  const rs = t.closest('[data-kwrsn]'); if (rs) { const tx = $('kwFbT'); fb({ r: rs.dataset.kwrsn, t: tx ? tx.value : '' }); const n = $('kwPage').querySelector('[data-kwrsn="' + rs.dataset.kwrsn + '"]'); if (n) n.focus(); return; }
+  if (t.closest('[data-kwfbsend]')) { const f = wkFb[wkCur], tx = $('kwFbT'); fb({ sent: true, t: tx ? tx.value : '' }); toast('Sent to Review as “' + f.r + '”. One report doesn’t change the page; the team decides.'); return; }
   if ((id = d('wksrc'))) { wkOpen[id] = !wkOpen[id]; wkPage(); return; }
   if ((id = d('wklock'))) { const x = wkSec(id); x.fixed = !x.fixed; save(); wkPage(); toast(x.fixed ? 'Quoted exactly. The chat uses these words as they are.' : 'The chat can word this in its own way again.'); return; }
   if ((id = d('wkrev'))) { wkMode = { [id]: 'review' }; wkPage(); return; }
@@ -4128,7 +4719,8 @@ $('kwiki').addEventListener('click', (e) => {
     const x = wkSec(id); x.text = esc(v); x.state = 'next'; x.src = x.src && x.src.length ? x.src : []; delete x.old; delete wkMode[id]; save(); wkRender(); toast('Saved and approved. It goes live when you publish.'); }
 });
 document.addEventListener('click', (e) => { const h = $('kwHist'); if (h && !h.hidden && !e.target.closest('.kw__hist')) { h.hidden = true; } });
-kView(location.hash === '#wiki' ? 'wiki' : (ST.kView || 'answers'));
+{ const m = location.hash.match(/^#wiki\/([\w-]+)/); if (m && WK.pages.some(p => p.id === m[1])) wkCur = m[1]; }
+kView(/^#wiki(\/|$)/.test(location.hash) ? 'wiki' : (ST.kView || 'answers'));
 
 </script>
 <script>

@@ -1,6 +1,8 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from shell import page
+from design_system import DS_JS, DS_DATA, DS_UI_JS, DS_CSS, VE_BRAND_CSS, KBC_CSS, HC_DS_CSS, DS_FAQ_CSS
+from wiki_data import WIKI_OSLO_JS
 import drapewell
 drapewell.build()  # Drapewell workspace data for its Review page
 drapewell.build_questions()
@@ -1184,6 +1186,21 @@ DOCUMENTS = dict(
   tr.is-retired .nm{text-decoration:line-through;text-decoration-color:rgba(36,26,20,.3)}
   tr.ddetail td{background:var(--bg-soft);padding:0 20px 16px 76px}
   tr.drow.is-pin td{background:rgba(255,177,153,.18)}
+  /* frozen first column: the document name stays put while the other columns scroll under it.
+     Separate borders, because collapsed borders don't move with sticky cells */
+  .dtable{border-collapse:separate;border-spacing:0}
+  .dtable thead th:first-child,.dtable tr.drow > td:first-child{position:sticky;left:0;z-index:2;background:var(--panel)}
+  .dv__body thead th:first-child{z-index:3}
+  /* the frozen cell needs a solid colour: tints sit on top of the panel */
+  .dtable tr.is-row:hover > td:first-child,.dtable tr.is-open > td:first-child{background:var(--bg-soft)}
+  .dtable tr.is-failed > td:first-child{background:linear-gradient(rgba(198,69,69,.03),rgba(198,69,69,.03)),var(--panel)}
+  .dtable tr.drow.is-pin > td:first-child{background:linear-gradient(rgba(255,177,153,.18),rgba(255,177,153,.18)),var(--panel)}
+  /* a light shadow on the frozen edge, only once something has scrolled under it */
+  .dtable thead th:first-child::after,.dtable tr.drow > td:first-child::after{content:"";position:absolute;top:0;bottom:-1px;right:-14px;width:14px;pointer-events:none;opacity:0;transition:opacity .18s ease;
+    background:linear-gradient(90deg,rgba(36,26,20,.09),rgba(36,26,20,.03) 45%,transparent);box-shadow:inset 1px 0 0 var(--line)}
+  .is-sx .dtable thead th:first-child::after,.is-sx .dtable tr.drow > td:first-child::after{opacity:1}
+  :root[data-theme="dark"] .dtable thead th:first-child::after,:root[data-theme="dark"] .dtable tr.drow > td:first-child::after{background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.12) 45%,transparent)}
+  @media (prefers-reduced-motion:reduce){.dtable td::after,.dtable th::after{transition:none}}
   .acts .btn{height:30px;padding:0 10px;font-size:.76rem}
   .sr-only{position:absolute;left:-9999px}
   @media (max-width:760px){.dtable th:nth-child(2),.dtable td:nth-child(2),.dtable th:nth-child(4),.dtable td:nth-child(4){display:none}tr.ddetail td{padding-left:20px}}
@@ -1587,7 +1604,7 @@ $('wForm').addEventListener('submit', (e) => {
   if (!/\.[a-z]{2,}$/i.test(host)) { $('wErr').textContent = 'Use a full address, like https://help.yourcompany.com.'; $('wUrl').classList.add('is-bad'); return; }
   if (readHosts().includes(host.replace(/^www\./, ''))) { $('wErr').textContent = 'This website is already being read here.'; $('wUrl').classList.add('is-bad'); return; }
   $('wUrl').value = v; $('wUrl').disabled = true; $('wGo').disabled = true; $('wGo').innerHTML = '<span class="spin" style="width:12px;height:12px;margin-right:6px"></span>Reading…';
-  const pages = ['/', '/getting-started', '/billing', '/security', '/sso', '/refunds'];
+  const pages = /kurtain|drape|curtain|blind/i.test(host) || isKurt() ? ['/', '/curtains', '/blinds', '/home-visit', '/delivery', '/fabric-care'] : ['/', '/plans', '/claims', '/vets', '/payments', '/contact'];
   $('wProg').hidden = false;
   const draw = (n) => { $('wProg').innerHTML = '<div class="gm-bar"><i style="width:' + Math.round(n / pages.length * 100) + '%"></i></div><p class="sub">' + (n < pages.length ? 'Reading ' + host + pages[n] + '…' : 'Read ' + pages.length + ' pages from ' + host) + '</p>'; };
   draw(0);
@@ -2182,6 +2199,8 @@ if (pinDoc && docById(pinDoc)) { srcSel = 'upload'; renderSources();
   if (pinLoc) document.querySelectorAll('tr.ddetail .passage').forEach(p => { if (p.querySelector('em').textContent === pinLoc) p.classList.add('is-hit'); });
 }
 if (new URLSearchParams(location.search).get('demo') === 'upload') demoUploadErrors();
+// frozen Name column: show its edge shadow only while columns are scrolled under it
+document.addEventListener('scroll', (e) => { const t = e.target; if (t.classList && (t.classList.contains('dscroll') || t.classList.contains('dv__body'))) t.classList.toggle('is-sx', t.scrollLeft > 0); }, true);
 // same pattern as the inbox: "Sources" with sort, filter and search icons beside it, the views as chips, a clean list
 (function srcTop() {
   const head = document.querySelector('main.wrap > .head'), h1 = head && head.querySelector('h1'), wrap = document.querySelector('.srcwrap');
@@ -5857,6 +5876,35 @@ function prioIc(p, cls) {
   return '<span class="' + c + '" title="' + esc(tip) + '" role="img" aria-label="Priority: ' + esc(tip) + '">' + svg + '</span>';
 }
 
+// ---------- The Inbox: lojo read the company website again and found changes to the brand
+function kBrandDraw() {
+  const el = $('kBrandChk'); if (!el || typeof dsSiteCheck !== 'function') return;
+  const c = dsSiteCheck(); save();
+  if (!c || c.state !== 'new') { el.hidden = true; el.innerHTML = ''; return; }
+  const d = dsCur(), I = (p) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>', AR = I('<path d="M5 12h14M13 6l6 6-6 6"/>');
+  const F = { serif: "Georgia,serif", sans: "system-ui,sans-serif" };
+  const row = (x) => '<li><b>' + esc(x.name) + '</b>' +
+    (x.kind === 'col' ? '<span class="kbc__d"><i class="is-old" style="background:' + x.from + '" title="Now ' + x.from.toUpperCase() + '"></i>' + AR + '<i style="background:' + x.to + '" title="' + x.to + '"></i></span>'
+      : x.kind === 'font' ? '<span class="kbc__d"><span class="kbc__f is-old" style="font-family:' + F[x.from] + '">Aa</span>' + AR + '<span class="kbc__f" style="font-family:' + F[x.to] + '">Aa</span></span>'
+      : '<span class="kbc__q">“' + esc(x.to) + '”</span>') + '<small>' + esc(x.where) + '</small></li>';
+  el.hidden = false;
+  el.innerHTML = '<section class="kbc" aria-labelledby="kbcT"><span class="kbc__i">' + I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>') + '</span>' +
+    '<div><p class="kbc__m">Your brand · lojo read ' + esc(d.site) + ' again on ' + esc(c.at) + ' · ' + c.pages + ' pages</p><h3 id="kbcT">Your website changed. Update your brand to match?</h3><ul class="kbc__ch">' + c.ch.map(row).join('') + '</ul>' +
+    '<p class="kbc__u">Updating changes the Help Center, wiki articles and the answers widget' + (ST.hc && ST.hc.status === 'live' ? '. The live Help Center changes when you publish it.' : '.') + '</p></div>' +
+    '<div class="kbc__a"><button class="btn btn--primary btn--sm" type="button" data-kbc="ok">Update my brand</button><a class="btn btn--secondary btn--sm" href="settings.html#design">Change something</a><button class="btn btn--ghost btn--sm" type="button" data-kbc="no">Keep the current one</button></div></section>';
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-kbc]'); if (!b) return;
+  const d = dsCur(), c = d && d.siteChk; if (!c) return;
+  if (b.dataset.kbc === 'ok') { const snapD = JSON.stringify(d), snapH = ST.hc ? JSON.stringify(ST.hc) : null;
+    dsSiteAccept(); save(); kBrandDraw();
+    toastUndo('Brand updated: ' + c.ch.map(x => x.name.toLowerCase()).join(', ') + '.', () => { ST.ds.co = JSON.parse(snapD); if (snapH) ST.hc = JSON.parse(snapH); save(); kBrandDraw(); }); return; }
+  c.state = 'ignored'; dsLog('kept the current brand', 'Website change, Inbox'); save(); kBrandDraw();
+  toast('Kept your current brand. lojo checks the website again next month.');
+});
+// a link on the States page opens the Inbox with a website change waiting
+if (/[?&]brandchk=1/.test(location.search) && typeof dsCur === 'function' && dsCur()) { const d = dsCur(); if (d.status !== 'ok') { d.status = 'ok'; d.okAt = dsToday(); d.by = 'you'; } d.siteChk = null; d.colors.button.v = d.colors.button.orig = '#ed1752'; d.head = d.headOrig = 'serif'; save(); }
+
 // ---------- The Inbox: one template, the same in every workspace ----------
 // Its data comes from inboxLoad() in shell.py; nothing below may depend on which workspace is open.
 // (The older Oslo-only Inbox further down no longer shows anywhere.)
@@ -6145,7 +6193,7 @@ function prioIc(p, cls) {
     '<button type="button" class="kfs kfs--head" data-fs data-tip="Full screen" data-key="F" aria-label="Full screen"><svg class="kfs__in" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><svg class="kfs__out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button>' +
     '<div class="meter kmeter" id="kMeter" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" title="Progress by priority"><em class="kmeter__lv" id="kMLv" hidden></em><b id="kCount"></b><span>reviewed</span><div class="bar"><i id="kBar"></i></div></div>' +
     '<div class="kmm" id="kMM" role="menu" aria-label="Progress by priority" hidden></div></div>' +
-    '<div class="rv"><section class="card list" aria-label="Inbox">' +
+    '<div id="kBrandChk" hidden></div><div class="rv"><section class="card list" aria-label="Inbox">' +
     '<div class="lhead"><h2 id="kInboxT">Inbox</h2><div class="kaddpop" id="kAddFPop" role="dialog" aria-label="Add a question" hidden><form id="kAddF"><p class="kaddpop__h">Add a question</p><p class="kaddpop__n">lojo drafts it from your documents, with sources. It goes to a person only if nothing answers it.</p><textarea class="text" id="kAddT" aria-label="Question" placeholder="Type or say it. For example: Are you open on weekends?"></textarea><div class="kaddpop__a"><button class="btn btn--primary btn--sm" type="submit">Add question <kbd>⌘↵</kbd></button><button class="btn btn--ghost btn--sm" type="button" data-addx>Cancel</button><span class="kaddpop__mic" data-mic-slot="kAddT"></span></div></form></div><button class="lhead__add lhead__add--label" id="kAddQ" type="button" data-tip="Add a question" data-key="N" aria-label="Add a question" aria-keyshortcuts="N" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add question</span></button></div>' +
     '<div class="lfind"><div class="lfrow">' +
     '<label class="lfsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="text" id="kq" type="search" placeholder="Search drafts  ( / )" aria-label="Search" autocomplete="off"></label>' +
@@ -6162,6 +6210,7 @@ function prioIc(p, cls) {
     '<div class="kqbar" id="kQbar" hidden></div>' +
     '<ul class="items" id="kItems"></ul><div class="kjump"><button type="button" class="kjump__b" data-jump="top" title="Go to top" aria-label="Go to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" class="kjump__b" data-jump="bottom" title="Go to bottom" aria-label="Go to bottom" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></section>' +
     '<section class="card detail" id="kDetail" aria-live="polite"></section></div>';
+  kBrandDraw();
 
   function drawFilter() {
     const isN = ktab === 'needs', open = ktab === 'open';
@@ -10119,7 +10168,7 @@ APPROVED = dict(
   .pv__fa.ansbody{margin:0;font-size:.92rem;color:#3B4747}
   .pv__fa.ansbody > :last-child{margin-bottom:0}
   .pv__fa ul,.pv__fa ol{margin:0 0 10px;padding-left:20px}
-  .pv__tp{padding:26px 28px 34px;max-width:1000px;width:100%;margin:0 auto}
+  .pv__tp{padding:26px 28px 34px;max-width:720px;margin:0 auto;box-sizing:content-box}
   .pv__tph{display:flex;align-items:center;gap:14px;margin:4px 0 20px}
   .pv__tph i{flex:none;width:52px;height:52px;border-radius:calc(var(--hr,12px) - 2px);display:grid;place-items:center;background:color-mix(in srgb,var(--hc) 10%,#fff)}
   .pv__tph svg{width:24px;height:24px;fill:none;stroke:var(--hc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -10155,10 +10204,51 @@ APPROVED = dict(
   .pv__player{position:relative;aspect-ratio:16/9;max-width:560px;margin:0 0 16px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--hc) 90%,#000),color-mix(in srgb,var(--hc) 70%,#fff))}
   .pv__player::after{content:'';width:46px;height:46px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23222'/%3E%3C/svg%3E") center/22px no-repeat}
   .pv__player small{position:absolute;left:12px;bottom:10px;color:#fff;font-size:.74rem;font-weight:600}
-  .pv__art{padding:22px 28px 30px;max-width:720px}
+  .pv__art{padding:22px 28px 30px;max-width:720px;margin:0 auto;box-sizing:content-box}
   .pv__crumb{border:0;background:none;padding:0;font:inherit;font-size:.8rem;color:var(--hc);cursor:pointer;margin-bottom:10px}
   .pv__art h2{font-family:Georgia,serif;font-weight:600;font-size:1.45rem;margin:0 0 6px}
   .pv__val{margin:0 0 16px;color:#3F8F5F;font-size:.8rem;font-weight:600}
+  .pv__fb > button,.pv__rs button{height:30px;padding:0 13px;border:1px solid #DDE;border-radius:999px;background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:inherit}
+  .pv__fb > button:hover,.pv__rs button:hover{border-color:var(--hc)}
+  .pv__fb.is-no{display:grid;gap:10px;align-items:start}
+  .pv__fb.is-no > span{border:0;padding:0;border-radius:0}
+  .pv__rs{display:flex;gap:8px;flex-wrap:wrap}
+  .pv__rs button[aria-pressed="true"]{background:var(--hc);border-color:var(--hc);color:#fff}
+  .pv__fb textarea{font:inherit;font-size:.84rem;padding:8px 10px;border-radius:10px;border:1px solid #DDE;resize:vertical;max-width:440px}
+  .pv__fba{display:flex;gap:8px}
+  .pv__fbgo{height:32px;padding:0 16px;border:0;border-radius:var(--hpill);background:var(--hc);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .pv__fbgo:disabled{opacity:.45;cursor:not-allowed}
+  .pv__fbx{height:32px;padding:0 12px;border:0;background:none;font:inherit;cursor:pointer;color:inherit;opacity:.75}
+  .pv__ahint{margin:-6px 0 12px;font-size:.8rem;opacity:.6}
+  .pv__arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .pv__arts button{display:grid;gap:4px;text-align:left;padding:16px 18px;border:1px solid #E6E6EA;border-radius:var(--hr);background:#fff;font:inherit;color:inherit;cursor:pointer}
+  .pv__arts button:hover{border-color:var(--hc)}
+  .pv__arts small{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--hc)}
+  .pv__arts b{font-family:var(--hfont);font-size:1.02rem}
+  .pv__arts span{font-size:.84rem;opacity:.75;line-height:1.45}
+  .pv__arts em{font-style:normal;font-size:.74rem;opacity:.55;margin-top:4px}
+  .pv__wl{border:0;background:none;padding:0;font:inherit;color:var(--hc);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .pv__wart .pv__wgrp{margin:14px 0 4px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--hc)}
+  .pv__wart h2:focus{outline:none}
+  .pv__art.pv__wart{margin:0 auto;box-sizing:content-box}
+  .pv__wart .pv__lede{font-size:1rem;opacity:.8;margin:6px 0 4px}
+  .pv__wart h3{font-family:var(--hfont);font-size:1.08rem;margin:22px 0 6px}
+  .pv__wart p{line-height:1.65}
+  .pv__wart sup{font-size:.68rem;color:var(--hc);padding-left:2px}
+  .pv__wm{display:inline-flex;align-items:center;gap:8px;margin:0 8px 6px 0;padding:6px 12px;border:1px solid #E6E6EA;border-radius:var(--hr);font-size:.8rem}
+  .pv__wm b{font-size:.64rem;padding:1px 6px;border-radius:4px;background:color-mix(in srgb,var(--hc) 14%,#fff);color:var(--hc)}
+  .pv__wsrc{margin-top:24px;padding-top:12px;border-top:1px solid #EEE;font-size:.82rem}
+  .pv__wsrc h3{font-size:.86rem;margin:0 0 4px}
+  .pv__wsrc ol{margin:0;padding-left:20px;line-height:1.7;opacity:.8}
+  .pv__upd{margin-left:auto;margin-right:8px;font-size:.72rem;opacity:.6;white-space:nowrap}
+  .dspk{margin:0 0 12px}.dspk__h{margin:0 0 6px;font-size:.78rem;font-weight:600;color:var(--muted)}.dspk__l{display:grid;gap:6px}.dspk__o{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);cursor:pointer;font:inherit;text-align:left;color:var(--ink)}.dspk__o b{font-size:.84rem;font-weight:500}.dspk__o small{font-size:.74rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dspk__o[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dsrow2{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#FAFAFA;margin-bottom:12px}
+  .dsrow2 span{flex:1;min-width:0;display:grid;gap:2px}
+  .dsrow2 b{font-size:.86rem}.dsrow2 small{font-size:.78rem;color:var(--muted);line-height:1.4}
+  .dsrow2.is-ok{background:#EEF8F1;border-color:#CBE8D4}
+  .ve__out .dsrow2{flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px}
+  .ve__out .dsrow2 small{font-size:.74rem}
+  .dsrow2.is-rev{background:#FFF8E6;border-color:#F3DFA6}
   .pv__fb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid #EEE;font-size:.84rem}
   .pv__fb span{padding:5px 12px;border:1px solid #DDE;border-radius:999px}
   .pv__fb em{margin-left:auto;font-style:normal;color:var(--hc);font-weight:600}
@@ -10411,6 +10501,16 @@ APPROVED = dict(
   .ve__chk{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #E3C277;border-radius:999px;background:#FFFAEC;color:#8A6212;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap}
   .ve__chk svg{width:14px;height:14px}
   .ve__pubw{position:relative}
+  .ve__shw > .btn svg{width:16px;height:16px;margin-right:6px}
+  .ve__share{width:360px}
+  .ve__shc{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:14px;border-radius:12px;background:var(--bg-soft,#F2F2F2)}
+  .ve__sha{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#D97757;color:#fff}
+  .ve__sha svg{width:18px;height:18px;fill:currentColor;stroke:none}
+  .ve__shc b{font-size:.92rem}.ve__shc p{margin:4px 0 0;font-size:.8rem;line-height:1.45;color:var(--muted)}
+  .ve__shb{display:flex;gap:8px;flex-wrap:wrap}
+  .ve__shb .btn svg{width:14px;height:14px;margin-left:6px}
+  .ve__shb .btn--secondary svg{margin:0 6px 0 0}
+  .ve__shn{margin:0;font-size:.76rem;line-height:1.45;color:var(--muted)}
   .ve__pubw > .btn svg{width:14px;height:14px;margin-right:-4px}
   .ve__spin{width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:veSpin .7s linear infinite}
   @keyframes veSpin{to{transform:rotate(360deg)}}
@@ -10485,7 +10585,7 @@ APPROVED = dict(
   .pv__search input:focus{outline:none}
   .pv__search:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--hc) 20%,transparent)}
   .pv__go2{border:0;font:inherit;font-size:.8rem;font-weight:700;color:#fff;background:var(--hc);padding:9px 16px;cursor:pointer;white-space:nowrap}
-  .pv__ask{padding:22px 28px 30px;max-width:720px;display:grid;gap:14px;justify-items:start}
+  .pv__ask{padding:22px 28px 30px;max-width:720px;margin:0 auto;box-sizing:content-box;display:grid;gap:14px;justify-items:start}
   .pv__ask h2{margin:0;font-weight:600;font-size:1.45rem;outline:0}
   .pv__ask .pv__search{width:100%;margin:0}
   .pv__ask .pv__crumb{margin:0}
@@ -10520,6 +10620,179 @@ APPROVED = dict(
   .ve__fs[aria-pressed="true"]:hover:not(:disabled){background:var(--ink);color:#fff}
   @media (max-width:900px){.ve__mid{display:none}.ve__tb{justify-content:space-between}}
   @media (max-width:640px){.ve__pvb,.ve__st,.ve__chk span,.pv__n1{display:none}.ve__stage{padding:12px 12px 112px}}
+
+  /* the editor: Ask on the left, the page, and Edit's styles on the right */
+  .pv__site.has-btn :is(.pv__btn,.pv__search em,.pv__go2,.pv__mail button,.pv__fba button){background:var(--hc2);color:var(--hbt,#fff)}
+  .pv__site.has-hf :is(h1,h2,h3,h4),.pv__site.has-hf .pv__arts b{font-family:var(--hfont)!important}
+  .pv__site.has-bf{font-family:var(--hbody)}
+  .pv__site.has-tx,.pv__site.has-tx :is(h1,h2,h3,h4){color:var(--htx)}
+  .ve__chat{width:300px;flex:none;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel);position:relative}
+  .ve__chat .vcsplit{left:auto;right:-6px;margin-left:0}
+  .vc{flex:1;overflow:auto;padding:16px 14px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+  .vc__me{align-self:flex-end;max-width:85%;padding:9px 13px;border-radius:14px 14px 4px 14px;background:var(--bg-soft);font-size:.84rem;line-height:1.45}
+  .vc__ai{display:flex;gap:10px;align-items:flex-start}
+  .vc__av{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--brand-gradient,linear-gradient(135deg,#C63C54,#FFB199));color:#fff}
+  .vc__av svg{width:14px;height:14px;fill:currentColor;stroke:none}
+  .vc__b{min-width:0;font-size:.84rem;line-height:1.5}
+  .vc__b p{margin:0}
+  .vc__rules{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:.8rem}
+  .vc__rule{display:flex;gap:6px;align-items:flex-start;margin-top:8px!important;padding:7px 9px;border-radius:10px;background:var(--color-bg-brand-faint,#FFF2EF);color:var(--ink);font-size:.76rem;line-height:1.4}
+  .vc__rule svg,.vp__rule svg,.vc__fb svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+  .vc__acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .vc__chose{margin-top:6px!important;font-size:.74rem;color:var(--muted)}
+  .vc__undo{margin-top:6px;padding:0;border:0;background:none;font:inherit;font-size:.76rem;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .vc__chips{display:flex;flex-wrap:wrap;gap:6px;padding-left:36px}
+  .vc__chips button{height:30px;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);font:inherit;font-size:.76rem;font-weight:600;color:var(--ink);cursor:pointer}
+  .vc__chips button:hover{background:var(--bg-soft)}
+  .is-think p{color:var(--muted)}
+  .is-think i{display:inline-block;width:4px;height:4px;margin-left:3px;border-radius:50%;background:currentColor;animation:vcDot 1s infinite}
+  .is-think i:nth-child(2){animation-delay:.15s}.is-think i:nth-child(3){animation-delay:.3s}
+  @keyframes vcDot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .vc__f{margin:0 12px 12px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);box-shadow:0 8px 24px -18px rgba(36,26,20,.5)}
+  .vc__f:focus-within{border-color:var(--ink)}
+  .vc__f{position:relative}
+  .vc__sug{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 12px 6px}
+  .vc__sug[hidden]{display:none}
+  .vc__sug p{flex-basis:100%;margin:0 0 1px 2px;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .vc__sug button{height:22px;max-width:100%;padding:0 8px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);font:inherit;font-size:.68rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;animation:viIn .15s var(--ease-out-strong)}
+  .vc__sug button:hover,.vc__sug button[aria-selected="true"]{background:var(--bg-soft);border-color:var(--ink)}
+  .vc__sug button.is-reset{border-style:dashed}
+  .vc__sug mark{background:none;color:inherit;font-weight:800}
+  .vc__fr{display:flex;align-items:center;gap:6px}
+  .vc__mic{width:32px;height:32px;border:1px solid var(--line-2);border-radius:50%;background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+  .vc__mic:hover{background:var(--bg-soft)}
+  .vc__mic svg,.vc__rec svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .vc__mic[aria-pressed="true"]{background:#D93A2B;border-color:#D93A2B;color:#fff}
+  .vc__rec{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:8px;padding:0 8px 0 14px;border-radius:14px 14px 0 0;background:var(--panel);font-size:.8rem;font-weight:600;color:var(--ink)}
+  .vc__rec[hidden]{display:none}
+  .vc__rec>i{flex:none;width:8px;height:8px;border-radius:50%;background:#D93A2B;animation:vcDot 1.2s infinite}
+  .vc__rec time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500}
+  .vc__bars{flex:1;display:flex;align-items:center;gap:2px;height:20px;overflow:hidden}
+  .vc__bars b{flex:none;width:3px;height:30%;border-radius:2px;background:var(--ink);opacity:.55;animation:vcBar .9s ease-in-out infinite}
+  .vc__bars b:nth-child(3n){animation-delay:.2s}.vc__bars b:nth-child(3n+1){animation-delay:.45s}.vc__bars b:nth-child(4n){animation-delay:.1s;animation-duration:.7s}
+  @keyframes vcBar{0%,100%{height:20%}50%{height:95%}}
+  .vc__rec button{flex:none;width:28px;height:28px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--bg-soft);color:var(--ink)}
+  .vc__rec button.vc__ok{background:var(--ink);color:#fff}
+  @media (prefers-reduced-motion:reduce){.vc__bars b,.vc__rec>i{animation:none}.vc__bars b{height:60%}}
+
+  .vc__f textarea{display:block;width:100%;min-height:52px;resize:none;padding:12px 14px 4px;border:0;background:none;font:inherit;font-size:.86rem;color:var(--ink);outline:none}
+  .vc__fb{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 6px 14px}
+  .vc__fb span{display:inline-flex;gap:5px;align-items:center;font-size:.72rem;color:var(--muted)}
+  .vc__go{width:32px;height:32px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .vc__go:disabled{background:var(--line-2);cursor:default}
+  .vc__go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  /* chat, like AI apps: quiet turns, a roomy composer, a tool row */
+  .ve__chat .vc{padding:18px 16px 8px;gap:18px}
+  .ve__chat .vc>*{animation:vcIn .22s var(--ease-out-strong,ease-out)}
+  @keyframes vcIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .ve__chat .vc__me{max-width:88%;padding:8px 14px;border-radius:18px;background:var(--bg-soft);font-size:.85rem;line-height:1.5;color:var(--ink)}
+  .ve__chat .vc__ai{display:block}
+  .vc__who{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+  .vc__who b{font-size:.78rem;font-weight:700;color:var(--ink)}
+  .vc__logo{flex:none;width:20px;height:20px;border-radius:6px;display:block}
+  .is-think .vc__logo{animation:vcPulse 1.4s ease-in-out infinite}
+  @keyframes vcPulse{0%,100%{transform:scale(1)}50%{transform:scale(.88)}}
+  @media (prefers-reduced-motion:reduce){.is-think .vc__logo{animation:none}}
+  .ve__chat .vc__av{width:20px;height:20px;border-radius:6px}
+  .ve__chat .vc__av svg{width:11px;height:11px}
+  .ve__chat .vc__b{font-size:.85rem;line-height:1.6;color:var(--ink)}
+  .ve__chat .vc__rules{margin:6px 0 0;padding-left:18px;color:var(--ink);font-size:.85rem;line-height:1.7}
+  .ve__chat .vc__rules li::marker{color:var(--muted)}
+  .ve__chat .vc__rule{display:flex;gap:6px;align-items:flex-start;margin-top:8px!important;padding:0 0 0 10px;border-left:2px solid var(--line-2);border-radius:0;background:none;color:var(--muted);font-size:.78rem;line-height:1.45}
+  .ve__chat .vc__rule svg{width:13px;height:13px;margin-top:2px}
+  .ve__chat .vc__acts{gap:6px;margin-top:10px}
+  .ve__chat .vc__acts .btn{height:30px;border-radius:999px;font-size:.78rem}
+  .vc__tools{display:flex;gap:2px;margin-top:6px}
+  .vc__tool{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 8px;margin-left:-8px;border:0;border-radius:8px;background:none;font:inherit;font-size:.75rem;font-weight:600;color:var(--muted);cursor:pointer}
+  .vc__tool:hover{background:var(--bg-soft);color:var(--ink)}
+  .vc__tool svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .vc__shim{display:inline-block;background:linear-gradient(90deg,var(--muted) 0%,var(--muted) 35%,var(--ink) 50%,var(--muted) 65%,var(--muted) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:vcShim 1.4s linear infinite}
+  @keyframes vcShim{from{background-position:100% 0}to{background-position:0 0}}
+  .ve__chat .vc__sug{margin:0 0 8px;padding:0 14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent)}
+  .ve__chat .vc__sug::-webkit-scrollbar{display:none}
+  .ve__chat .vc__sug p{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ve__chat .vc__sug button{flex:none;height:26px;padding:0 11px;font-size:.74rem;overflow:visible}
+  .ve__chat .vc__acts .btn--primary{background:var(--ink);border-color:var(--ink);color:#fff}
+  .ve__chat .vc__sug p{text-transform:none;letter-spacing:0;font-size:.7rem;font-weight:600}
+  .ve__chat .vc__sug button{background:var(--bg-soft);border-color:transparent;font-weight:500;color:var(--ink)}
+  .ve__chat .vc__sug button:hover,.ve__chat .vc__sug button[aria-selected="true"]{background:var(--panel);border-color:var(--line-2)}
+  .ve__chat .vc__sug button.is-reset{background:var(--panel);border:1px dashed var(--line-2)}
+  .ve__chat .vc__f{margin:0 12px;border:1px solid var(--line-2);border-radius:20px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px -16px rgba(36,26,20,.35);transition:border-color .15s,box-shadow .15s}
+  .ve__chat .vc__f:focus-within{border-color:color-mix(in srgb,var(--ink) 35%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 32px -16px rgba(36,26,20,.45)}
+  .ve__chat .vc__f textarea{min-height:44px;max-height:160px;padding:13px 16px 2px;font-size:.88rem;line-height:1.5;overflow-y:auto}
+  .ve__chat .vc__f textarea::placeholder{color:var(--muted)}
+  .ve__chat .vc__fb{padding:4px 8px 8px}
+  .vc__fl{display:flex;gap:2px}
+  .vc__tb{width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+  .vc__tb:hover{background:var(--bg-soft);color:var(--ink)}
+  .vc__tb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .ve__chat .vc__mic{border:0;background:none;color:var(--muted)}
+  .ve__chat .vc__mic:hover{background:var(--bg-soft);color:var(--ink)}
+  .ve__chat .vc__mic[aria-pressed="true"]{background:#D93A2B;color:#fff}
+  .ve__chat .vc__go:disabled{background:var(--bg-soft);color:var(--muted)}
+  .ve__chat .vc__rec{border-radius:20px 20px 0 0;height:50px}
+  .vc__foot{display:flex;align-items:center;justify-content:center;gap:5px;margin:7px 12px 10px;font-size:.68rem;color:var(--muted)}
+  .vc__foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .vc__lnk{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+  .vc__foot svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ve__chat .ve__otabs{gap:2px;margin:10px 12px 0;padding:3px;border:0;border-radius:999px;background:var(--bg-soft)}
+  .ve__chat .ve__otabs button{height:30px;border:0!important;border-radius:999px;font-size:.8rem}
+  .ve__chat .ve__otabs button[aria-selected="true"]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  @media (prefers-reduced-motion:reduce){.vc__shim{animation:none;color:var(--muted)!important;background:none}.ve__chat .vc>*{animation:none}}
+  .ve__edit{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 11px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);font:inherit;font-size:.82rem;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
+  .ve__edit svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ve__edit[aria-pressed="true"]{background:#2F6FEB;border-color:#2F6FEB;color:#fff}
+  .ve__hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:.78rem;white-space:nowrap;box-shadow:0 12px 30px -16px rgba(0,0,0,.5);pointer-events:none;opacity:.92}
+  .ve__hint svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+  .ve__stage.is-edit #vePage :is(.pv__logo,h1,h2,h3,.pv__btn,.pv__search em,.pv__go2){cursor:pointer}
+  .ve__stage.is-edit #vePage :is(.pv__logo,h1,h2,h3,.pv__btn,.pv__search em,.pv__go2):hover{outline:2px dashed #2F6FEB;outline-offset:3px;border-radius:4px}
+  #vePage .vp-on{outline:2px solid #2F6FEB!important;outline-offset:3px;border-radius:4px}
+  #vePage .ve-flash{animation:veFlash 1.2s ease-out}
+  @keyframes veFlash{0%{box-shadow:0 0 0 0 rgba(47,111,235,.6)}100%{box-shadow:0 0 0 14px rgba(47,111,235,0)}}
+  .ve__props{width:300px;flex:none;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+  .vp__h{display:flex;align-items:center;gap:6px;height:52px;padding:0 10px 0 16px;border-bottom:1px solid var(--line)}
+  .vp__h b{flex:1;font-size:.9rem}
+  .vp__h .ve__ib:first-child{margin-left:-8px}
+  .vp__b{flex:1;overflow:auto;padding:4px 16px 20px;overscroll-behavior:contain}
+  .vp__g{margin:18px 0 8px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .vp__r{display:flex;flex-direction:column;gap:6px;padding:8px 0}
+  .vp__rl{display:flex;align-items:center;gap:8px;font-size:.8rem}
+  .vp__rl b{font-weight:600}
+  .vp__tag{margin-left:auto;font-size:.68rem;font-weight:600;color:var(--muted)}
+  .vp__tag.is-chg{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border:0;border-radius:999px;background:#E8F0FE;color:#1F4FB8;font:inherit;font-size:.68rem;font-weight:700;cursor:pointer}
+  .vp__tag svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.4}
+  .vp__sel{width:100%;height:36px;padding:0 10px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg-soft);font:inherit;font-size:.82rem;color:var(--ink)}
+  .vp__col{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 6px;border-radius:10px;background:var(--bg-soft)}
+  .vp__sw{position:relative;flex:none;width:24px;height:24px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer;overflow:hidden}
+  .vp__sw input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .vp__hex{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:.82rem;font-family:ui-monospace,Menlo,monospace;color:var(--ink);text-transform:uppercase;outline:none}
+  .vp__hex[aria-invalid="true"]{color:#A12828}
+  .vp__ratio{font-size:.72rem;font-weight:700}
+  .vp__ratio.ok{color:#1F6B3E}.vp__ratio.bad{color:#A12828}
+  .vp__demo{display:flex;align-items:center;gap:10px;padding:8px 0}
+  .vp__demo > span:first-child{padding:8px 16px;font-size:.8rem;font-weight:700}
+  .vp__pal{display:flex;gap:6px}
+  .vp__pal button{width:26px;height:26px;border:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer}
+  .vp__pal button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px #2F6FEB}
+  .vp__logo{display:flex;align-items:center;gap:10px}
+  .vp__logo > span{flex:1;height:52px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px}
+  .vp__logo img{max-height:36px;max-width:100%}
+  .vp__rule{display:flex;gap:6px;margin:8px 0 0;font-size:.74rem;line-height:1.4;color:var(--muted)}
+  .vp__hint{margin:4px 0 0;font-size:.74rem;color:var(--muted)}
+  .vp__lnk{padding:0;border:0;background:none;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+  .vp__src{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding:12px;border-radius:12px;background:var(--bg-soft)}
+  .vp__src img{height:22px;max-width:70px}
+  .vp__src > span:not(.vp__srca){flex:1;min-width:150px;display:flex;flex-direction:column;font-size:.8rem}
+  .vp__src small{color:var(--muted);font-size:.74rem}
+  .vp__src.is-chg{background:#EEF3FE}
+  .vp__srca{display:flex;gap:6px;width:100%}
+  .vp__b .bgsw{flex-wrap:wrap}
+  .vp__b .vp__r > .seg{align-self:flex-start}
+  .vp__gap{height:8px}
+  .vp__b .rows .srow{padding-left:0;padding-right:0}
+  @media (max-width:1240px){.ve__chat{width:260px}.ve__props{width:270px}}
+  @media (max-width:1000px){.ve__chat{display:none}body.is-fs .ve__chat{display:flex}}
+  body.is-fs .ve__chat{display:flex}
   @media (prefers-reduced-motion:reduce){.ve__page,.vi,.ve__pop,.ve__drp,.ve__drbg,.blk::after,.blk__tag{transition:none;animation:none}}
 
   /* Distribute, like the inbox: small title, flat boxes, airy rows without dividers, inbox type sizes */
@@ -10809,12 +11082,16 @@ $('tabApi').addEventListener('submit', (e) => {
 $('tabApi').addEventListener('input', (e) => { e.target.classList && e.target.classList.remove('is-bad'); });
 
 // ---------- Help Center: built from the approved answers a person makes public
-const HC0 = { status: 'new', step: 1, pub: {}, seen: {}, addr: 'sub', domain: 'help.oslopet.com', auto: false, dirty: false,
-  modules: { faq: true, search: true, ai: true, voice: true, videos: true, agent: false }, logo: null, logoSize: 'm', logoLink: 'oslopet.com', langSwitch: true, videos: {}, pages: {}, hero: '', sub: '', ph: '', trendT: '', helpT: '', help: {}, wave: true, bg: 'soft', topics: {}, nav: [{ t: 'Pet Insurance', u: 'oslopet.com/insurance' }, { t: 'Vets', u: 'oslopet.com/vets' }, { t: '', u: '' }], btn: { t: 'Get a Quote', u: 'oslopet.com/quote' }, color: '#1F7A7A', langs: { en: true, ar: true, fr: false },
-  support: 'care@oslopet.com', sales: 'HubSpot · Sales' };
+const HC0 = { status: 'new', step: 1, pub: {}, seen: {}, addr: 'sub', domain: 'help.osloinsurance.pet', auto: false, dirty: false,
+  modules: { faq: true, search: true, ai: true, voice: true, videos: true, agent: false }, logo: null, logoSize: 'm', logoLink: 'osloinsurance.pet', langSwitch: false, videos: {}, pages: {}, hero: '', sub: '', ph: '', trendT: '', helpT: '', help: {}, wave: true, bg: 'soft', topics: {}, nav: [{ t: '', u: '' }, { t: '', u: '' }, { t: '', u: '' }], btn: { t: 'Get a Quote', u: 'osloinsurance.pet/quote' }, color: '#1F7A7A', langs: { en: true, ar: true, fr: false },
+  support: 'care@osloinsurance.pet', sales: 'HubSpot · Sales' };
 ST.hc = Object.assign({}, HC0, ST.hc || {}); ST.hc.modules = Object.assign({}, HC0.modules, ST.hc.modules); ST.hc.videos = ST.hc.videos || {}; ST.hc.pages = ST.hc.pages || {}; ST.hc.topics = ST.hc.topics || {}; ST.hc.help = ST.hc.help || {}; ST.hc.nav = ST.hc.nav || HC0.nav.map(x => ({ ...x })); ST.hc.btn = ST.hc.btn || { ...HC0.btn }; delete ST.hc.modules.banner; delete ST.hc.ban;
+// the header starts clean: no website links, one language (sessions saved before this change too)
+if (!ST.hc.hdrClean) { ST.hc.nav = HC0.nav.map(n => Object.assign({}, n)); ST.hc.langSwitch = false; ST.hc.hdrClean = true; }
+// the Help Center follows the design system live (Settings, the Inbox or Fix on this page change it everywhere)
+if (dsCur()) dsSyncHc();
 let hcEdit = null, pvArt = null;
-const HC_TOPICS = [['API & limits', /\b(api|rate)\b/i], ['Vets & claims', /vet|clinic|clinique|claim/i], ['Billing & refunds', /refund|pay|invoice|chargeback|billing/i],
+const HC_TOPICS = (typeof curWs === 'function' && curWs().slug === 'oslo') ? [['Claims', /claim|invoice|paid back|reimburs|rembours/i], ['Vets', /vet|clinic|clinique|network/i], ['Cover', /cover|dental|pre-existing|waiting|age|travel|exotic|excess/i], ['Payments & refunds', /pay|refund|cancel|monthly|discount|offer/i], ['Plans', /plan|basic|plus|premium|welcome|tag|check-up/i]] : [['API & limits', /\b(api|rate)\b/i], ['Vets & claims', /vet|clinic|clinique|claim/i], ['Billing & refunds', /refund|pay|invoice|chargeback|billing/i],
   ['Security & login', /sso|saml|okta|data|encrypt|stor|secur/i], ['Plans', /plan|upgrade|limit|onboard|starter|growth|scale/i]];
 const topicOf = (q) => (HC_TOPICS.find(t => t[1].test(q)) || ['General'])[0];
 // lojo holds back answers that look internal; a person still decides
@@ -10830,10 +11107,8 @@ const MODS = [['faq', 'FAQ pages', 'One page per answer, with steps and document
 const LANGS = [['en', 'English'], ['ar', 'Arabic'], ['fr', 'French']];
 const HC_COLS = [['#1F7A7A', 'Teal'], ['#0E7490', 'Ocean'], ['#3E6FA6', 'Blue'], ['#4F46E5', 'Indigo'], ['#7C3AED', 'Violet'], ['#C63C54', 'Rose'], ['#E0603B', 'Coral'], ['#B7791F', 'Amber'], ['#2F855A', 'Green'], ['#1A1C1F', 'Ink']];
 // the background behind the heading and search: a soft tint of the main colour, or a gradient
-const HC_BGS = [['soft', 'Soft', 'color-mix(in srgb,var(--hc) 12%,#fff)'], ['brand', 'Brand', 'linear-gradient(135deg,color-mix(in srgb,var(--hc) 26%,#fff),color-mix(in srgb,var(--hc) 5%,#fff))'],
-  ['mint', 'Mint', 'linear-gradient(135deg,#DDF5EE,#D6E8FB)'], ['peach', 'Peach', 'linear-gradient(135deg,#FFE7D9,#FBE1EC)'], ['lilac', 'Lilac', 'linear-gradient(135deg,#ECE5FF,#DCEEFF)'], ['sunrise', 'Sunrise', 'linear-gradient(135deg,#FFF2D2,#FFDEDE)'], ['white', 'White', '#fff']];
 const hcBg = () => (HC_BGS.find(b => b[0] === ST.hc.bg) || HC_BGS[0])[2];
-const hcAddr = () => ST.hc.addr === 'own' ? (ST.hc.domain || 'help.oslopet.com') : 'oslo.help.lojo.ai';
+const hcAddr = () => ST.hc.addr === 'own' ? (ST.hc.domain || 'help.osloinsurance.pet') : 'oslo.help.lojo.ai';
 const hcLangs = () => LANGS.filter(([k]) => ST.hc.langs[k]).map(l => l[1]).join(' · ');
 const hcMods = () => MODS.filter(([k]) => k !== 'faq' && ST.hc.modules[k]).map(m => m[1]).join(', ');
 const hcPublic = () => approved().filter(x => ST.hc.pub[x.r.id]);
@@ -10912,13 +11187,13 @@ function headMore() {
   const H = ST.hc;
   return '<div class="srow"><div><b>Logo size</b><span>How tall it shows in the header.</span></div><span class="seg" role="group" aria-label="Logo size">' + [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']].map(([k, l]) => '<button type="button" data-lsize="' + k + '" aria-pressed="' + (H.logoSize === k) + '">' + l + '</button>').join('') + '</span></div>' +
     '<div class="srow srow--col"><div><b>Logo link</b><span>Where visitors go when they click the logo, such as your main site. Leave empty to go to the Help Center home.</span></div>' +
-    '<label class="lglink"><span>https://</span><input id="hcLogoLink" value="' + esc(H.logoLink || '') + '" placeholder="oslopet.com" autocomplete="off" spellcheck="false" aria-label="Logo link"></label></div>' +
+    '<label class="lglink"><span>https://</span><input id="hcLogoLink" value="' + esc(H.logoLink || '') + '" placeholder="osloinsurance.pet" autocomplete="off" spellcheck="false" aria-label="Logo link"></label></div>' +
     '<div class="srow srow--col"><div><b>Menu links</b><span>Next to “Help Center” at the top. Leave a name empty to hide it.</span></div>' +
-      H.nav.map((n, i) => '<div class="hed__2"><label class="fld"><b class="sr-only">Link ' + (i + 1) + ' name</b><input class="text" data-hf="nav.' + i + '.t" value="' + esc(n.t) + '" placeholder="Name, such as Vets" maxlength="24" autocomplete="off" aria-label="Link ' + (i + 1) + ' name"></label><label class="lglink"><span>https://</span><input data-hf="nav.' + i + '.u" value="' + esc(n.u) + '" placeholder="oslopet.com/vets" autocomplete="off" spellcheck="false" aria-label="Link ' + (i + 1) + ' address"></label></div>').join('') + '</div>';
+      H.nav.map((n, i) => '<div class="hed__2"><label class="fld"><b class="sr-only">Link ' + (i + 1) + ' name</b><input class="text" data-hf="nav.' + i + '.t" value="' + esc(n.t) + '" placeholder="Name, such as Vets" maxlength="24" autocomplete="off" aria-label="Link ' + (i + 1) + ' name"></label><label class="lglink"><span>https://</span><input data-hf="nav.' + i + '.u" value="' + esc(n.u) + '" placeholder="osloinsurance.pet/vets" autocomplete="off" spellcheck="false" aria-label="Link ' + (i + 1) + ' address"></label></div>').join('') + '</div>';
 }
 function headBtn() {
   const H = ST.hc, many = LANGS.filter(([k]) => H.langs[k]).length > 1;
-  return '<div class="srow srow--col"><div><b>Button</b><span>At the top right, such as “Get a Quote”. Leave the text empty for no button.</span></div><div class="hed__2"><label class="fld"><input class="text" data-hf="btn.t" value="' + esc(H.btn.t) + '" placeholder="Get a Quote" maxlength="24" autocomplete="off" aria-label="Button text"></label><label class="lglink"><span>https://</span><input data-hf="btn.u" value="' + esc(H.btn.u) + '" placeholder="oslopet.com/quote" autocomplete="off" spellcheck="false" aria-label="Button link"></label></div></div>' +
+  return '<div class="srow srow--col"><div><b>Button</b><span>At the top right, such as “Get a Quote”. Leave the text empty for no button.</span></div><div class="hed__2"><label class="fld"><input class="text" data-hf="btn.t" value="' + esc(H.btn.t) + '" placeholder="Get a Quote" maxlength="24" autocomplete="off" aria-label="Button text"></label><label class="lglink"><span>https://</span><input data-hf="btn.u" value="' + esc(H.btn.u) + '" placeholder="osloinsurance.pet/quote" autocomplete="off" spellcheck="false" aria-label="Button link"></label></div></div>' +
     '<div class="srow"><div><b>Language switch</b><span>' + (many ? 'At the top right, so visitors can change language.' : 'Turn on a second language below to use it.') + '</span></div><button class="sw" type="button" role="switch" aria-checked="' + !!(H.langSwitch && many) + '" aria-label="Language switch" data-lswitch' + (many ? '' : ' disabled') + '></button></div>';
 }
 // a fold for settings people rarely change; it stays open or closed across redraws
@@ -10942,6 +11217,10 @@ const TOPIC_UI = {
   'Billing & refunds': ['Payments, invoices, refunds', '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>'],
   'Security & login': ['Account, login, your data', '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'],
   'API & limits': ['For your developers', '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>'],
+  'Claims': ['Send a claim, get paid back', '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],
+  'Vets': ['Clinics and the vet network', '<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M8 16c0-2.5 1.8-4 4-4s4 1.5 4 4c0 1.7-1.3 2.5-4 2.5S8 17.7 8 16z"/>'],
+  'Cover': ['What is and isn’t covered', '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'],
+  'Payments & refunds': ['Paying, cancelling, offers', '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>'],
   'General': ['Everything else', '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'],
 };
 // first one or two sentences of an answer, as plain text, for the AI answer card
@@ -10950,17 +11229,23 @@ const plainLen = (t) => String(t).replace(/[#*_`>\[\]]|\(http[^)]*\)/g, '').repl
 const faqLong = (x) => plainLen(pBody(x)) > 420 || !!pg(x).cta || !!(ST.hc.modules.videos && hcVid(x));
 const faqItem = (x, open) => '<details' + (open ? ' open' : '') + '><summary><span>' + esc(pTitle(x)) + '</span><i aria-hidden="true"></i></summary>' +
   (faqLong(x) ? '<div class="pv__fa"><p>' + esc(pSum(x)) + '</p><button type="button" data-pvq="' + x.r.id + '">Read the full answer →</button></div>' : '<div class="pv__fa ansbody">' + md(pBody(x)) + '</div>') + '</details>';
+// links between wiki pages become links between Help Center articles
+const wkLinks = (t) => String(t).replace(/<a class="wl" data-page="([^"]+)">(.*?)<\/a>/g, '<button type="button" class="pv__wl" data-pva="$1">$2</button>');
 // ---------- the visitor site: one renderer for the editor (with section chrome) and the visitor preview
 const VE_SEC = {
   header: ['Header', 'Logo, menu and button'], hero: ['Welcome & search', 'Heading, search and features'],
-  faq: ['FAQs', 'Questions that open in place'], popular: ['Popular questions', 'Shortcuts to the most-read answers'], topics: ['Browse by topic', 'Topic cards from your public answers'],
-  trending: ['Trending', 'What visitors read most'], videos: ['Videos', 'Watch in 1 minute'], help: ['Still need help?', 'Ways to reach your team'],
+  faq: ['FAQs', 'From the wiki’s FAQ view'], articles: ['Articles', 'From the wiki’s Article view'], popular: ['Popular questions', 'Shortcuts to the most-read answers'], topics: ['Browse by topic', 'Topic cards from your public answers'],
+  trending: ['Trending', 'What visitors read most'], recent: ['Recently updated', 'Answers changed lately'], videos: ['Videos', 'Watch in 1 minute'], help: ['Still need help?', 'Ways to reach your team'],
   footer: ['Footer', 'Links and Powered by lojo.ai'], article: ['Answer page', 'How every answer shows'],
 };
-const VE_MOV = ['topics', 'faq', 'popular', 'help', 'trending', 'videos'];
+const VE_MOV = ['topics', 'articles', 'faq', 'popular', 'recent', 'help', 'trending', 'videos'];
+// newest first: when a person last approved the answer
+const atMs = (x) => { const t = Date.parse(((x.d && x.d.at) || '') + ' ' + new Date().getFullYear()); return isNaN(t) ? 0 : t; };
 const hcOrder = () => { const o = (ST.hc.order || []).filter(k => VE_MOV.includes(k)); VE_MOV.forEach(k => { if (!o.includes(k)) o.push(k); }); return o; };
 const hcHid = (k) => (ST.hc.hidden || []).includes(k);
 const HC_RAD = { square: '6px', soft: '12px', round: '22px' };
+// buttons and the search box: square, a soft curve, or a full pill
+const HC_PILL = { square: '6px', soft: '12px', round: '999px' };
 const HC_FONT = { sans: 'var(--body)', serif: "Georgia,'Times New Roman',serif" };
 const VI = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
 const EYE = '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
@@ -10987,9 +11272,12 @@ function pvSite(list, art, o) {
     const tools = on && i >= 0 ? '<span class="blk__tools" role="toolbar" aria-label="' + VE_SEC[k][0] + '"><button type="button" data-vemv="-1" aria-label="Move up"' + (i === 0 ? ' disabled' : '') + '>' + VI('<path d="M12 19V5M6 11l6-6 6 6"/>') + '</button><button type="button" data-vemv="1" aria-label="Move down"' + (i === order.length - 1 ? ' disabled' : '') + '>' + VI('<path d="M12 5v14M6 13l6 6 6-6"/>') + '</button><i></i><button type="button" data-vehide="' + k + '">' + VI(EYE_OFF) + 'Hide</button></span>' : '';
     return '<div class="blk' + (on ? ' is-sel' : '') + '" data-blk="' + k + '"><span class="blk__tag">' + VE_SEC[k][0] + '</span>' + tools + html + '</div>';
   };
-  let b = '<div class="pv__site' + (H.font !== 'serif' ? ' is-sans' : '') + '" style="--hc:' + H.color + ';--hbg:' + hcBg() + ';--hr:' + (HC_RAD[H.corners] || HC_RAD.soft) + ';--hpill:' + (H.corners === 'square' ? '6px' : '999px') + ';--hfont:' + (HC_FONT[H.font] || HC_FONT.sans) + '">';
+  const DSL = typeof dsCur === 'function' && dsCur() && H.dsLink !== false && dsHcMatch() ? dsCur() : null, DC = DSL && DSL.colors; if (DSL) dsLoadFonts(DSL);
+  let b = '<div class="pv__site' + (H.font !== 'serif' ? ' is-sans' : '') + (DSL ? ' is-ds' : '') + (H.btnBg || H.btnFg ? ' has-btn' : '') + (H.headFam ? ' has-hf' : '') + (H.bodyFam ? ' has-bf' : '') + (H.txtCol ? ' has-tx' : '') + '" style="--hc:' + H.color + ';--hbg:' + hcBg() + ';--hr:' + (HC_RAD[H.corners] || HC_RAD.soft) + ';--hpill:' + (HC_PILL[H.corners] || HC_PILL.round) + ';--hfont:' + (DSL ? dsFam(DSL, 'head') : HC_FONT[H.font] || HC_FONT.sans) +
+    (DSL ? ';--hc2:' + DC.button.v + ';--hbt:' + DC.buttonText.v + ';--hacc:' + DC.accent.v + ';--htx:' + DC.text.v + ';--hpage:' + DC.bg.v + ';--hbody:' + dsFam(DSL, 'body') : '') +
+    (H.btnBg ? ';--hc2:' + H.btnBg : '') + (H.btnFg ? ';--hbt:' + H.btnFg : '') + (H.txtCol ? ';--htx:' + H.txtCol : '') + (H.headFam ? ';--hfont:' + veFamCss(H.headFam) : '') + (H.bodyFam ? ';--hbody:' + veFamCss(H.bodyFam) : '') + '">';
   b += blk('header', '<header class="pv__top"><span class="pv__logo"' + (live ? ' data-pvhome role="link" tabindex="0"' : '') + ' title="Goes to ' + esc(H.logoLink ? 'https://' + H.logoLink : 'the Help Center home') + '">' + logo + '</span>' +
-    '<nav class="pv__nav" aria-label="Site"><span class="is-on">Help Center</span>' + H.nav.filter(n => n.t).map(n => '<span title="' + esc(n.u ? 'https://' + n.u : '') + '">' + esc(n.t) + '</span>').join('') + '</nav><span class="spacer"></span>' +
+    (H.nav.some(n => n.t) ? '<nav class="pv__nav" aria-label="Site">' + H.nav.filter(n => n.t).map(n => '<span title="' + esc(n.u ? 'https://' + n.u : '') + '">' + esc(n.t) + '</span>').join('') + '</nav>' : '') + '<span class="spacer"></span>' +
     (H.langSwitch && ls.length > 1 ? '<span class="pv__lang">' + IC('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>') + ls.map(([k]) => ({ en: 'EN', ar: 'عربي', fr: 'FR' })[k]).join(' | ') + '</span>' : '') +
     (H.btn.t ? '<em class="pv__btn" title="' + esc(H.btn.u ? 'https://' + H.btn.u : '') + '">' + esc(H.btn.t) + '</em>' : '') + '</header>');
   if (o.ask != null) {
@@ -10997,16 +11285,25 @@ function pvSite(list, art, o) {
   } else if (o.topic) {
     const t = o.topic, xs = list.filter(x => pTopic(x) === t).sort((a, b) => asks(b) - asks(a)), u = TOPIC_UI[t] || TOPIC_UI.General, others = groups(list).filter(([k]) => k !== t);
     b += '<section class="pv__tp"><button class="pv__crumb" type="button" data-pvhome>← Help Center</button><div class="pv__tph"><i>' + IC(u[1]) + '</i><div><h2 tabindex="-1">' + esc(tName(t)) + '</h2><p>' + xs.length + ' answer' + (xs.length === 1 ? '' : 's') + '</p></div></div>' +
-      (xs.length ? '<div class="pv__fq">' + xs.map((x, i) => faqItem(x, i === 0)).join('') + '</div>' : '<p class="pv__empty">No public answers in this topic yet.</p>') +
+      (xs.length ? '<div class="pv__fq ' + dsFaqCls(DSL || (typeof dsCur === 'function' && dsCur())) + '">' + xs.map((x, i) => faqItem(x, i === 0)).join('') + '</div>' : '<p class="pv__empty">No public answers in this topic yet.</p>') +
       '<div class="pv__tpo"><h3>Didn’t find it?</h3>' + (M.search || M.ai ? pvSearch(H, M, mic, IC, true) : '') + (others.length ? '<div class="pv__tpn" aria-label="Other topics">' + others.map(([k]) => '<button type="button" data-pvt="' + esc(k) + '">' + esc(tName(k)) + '</button>').join('') + '</div>' : '') + '</div></section>';
+  } else if (o.wart) {
+    const p = wkPubPages(ST.wikiOslo).find(x => x.id === o.wart), srcs = [];
+    if (!p) b += '<section class="pv__art"><button class="pv__crumb" type="button" ' + (E ? 'data-pvwback' : 'data-pvhome') + '>← Back</button><p class="pv__empty">This article isn’t published.</p></section>';
+    else { p.live.forEach(x => (x.src || []).forEach(n => { if (!srcs.includes(n)) srcs.push(n); }));
+      b += '<article class="pv__art pv__wart"><button class="pv__crumb" type="button" ' + (E ? 'data-pvwback' : 'data-pvhome') + '>← Back</button><p class="pv__wgrp">' + esc(p.group) + '</p><h2 tabindex="-1">' + esc(p.title) + '</h2>' +
+        pvMeta(H, p.upd, 'article/' + p.id) + '<p class="pv__lede">' + esc(p.sum) + '</p>' +
+        p.live.map(x => '<h3>' + esc(x.title) + '</h3><p>' + wkLinks(x.text) + (x.src || []).map(n => '<sup>' + (srcs.indexOf(n) + 1) + '</sup>').join('') + '</p>' + (M.videos || !(x.media || []).some(m => m.kind === 'Video') ? (x.media || []).map(m => '<span class="pv__wm"><b>' + esc(m.kind) + '</b>' + esc(m.title) + '</span>').join('') : '')).join('') +
+        '<div class="pv__wsrc"><h3>Sources</h3><ol>' + srcs.map(n => '<li>' + esc(n) + '</li>').join('') + '</ol></div>' +
+        (H.showFb !== false && live && o.fb ? o.fb({ r: { id: 'w-' + p.id } }) : '') + '</article>'; }
   } else if (art) {
     const pub = list.some(y => y.r.id === art.r.id), rel = list.filter(y => y.r.id !== art.r.id && pTopic(y) === pTopic(art)).slice(0, 3);
     b += blk('article', '<article class="pv__art"><button class="pv__crumb" type="button" data-pvt="' + esc(pTopic(art)) + '">← ' + esc(tName(pTopic(art))) + '</button><h2>' + esc(pTitle(art)) + '</h2>' +
-      (H.showVal !== false ? '<p class="pv__val">✓ Checked by Oslo’s team' + (art.d.at ? ' · Updated ' + esc(art.d.at) : '') + '</p>' : '') +
+      pvMeta(H, art.d.at, 'answer/' + art.r.id) +
       (pub ? '' : '<p class="pv__hidden">Only your team can see this answer</p>') +
       (M.videos && hcVid(art) ? '<div class="pv__player" role="img" aria-label="Video: ' + esc(hcVid(art).title || art.q) + '"><small>' + esc(hcVid(art).title || art.q) + (hcVid(art).src === 'Upload' ? '' : ' · ' + esc(hcVid(art).src)) + '</small></div>' : '') +
       '<div class="ansbody">' + md(pBody(art)) + '</div>' + (pg(art).cta ? '<span class="pv__go">' + esc(pg(art).cta) + ' →</span>' : '') +
-      (H.showFb !== false ? '<div class="pv__fb">Was this helpful? <span>' + IC('<path d="M7 10v11H3V10zM7 10l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 21H7"/>') + 'Yes</span><span>' + IC('<path d="M17 14V3h4v11zM17 14l-4 7a2 2 0 0 1-3-2l1-4H5a2 2 0 0 1-2-2.3l1.3-7A2 2 0 0 1 6.3 3H17"/>') + 'No</span>' + (M.ai ? '<em>✦ Ask AI about this</em>' : '') + '</div>' : '') +
+      (H.showFb !== false && live && o.fb ? o.fb(art) : '') + (H.showFb !== false && !(live && o.fb) ? '<div class="pv__fb">Was this helpful? <span>' + IC('<path d="M7 10v11H3V10zM7 10l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 21H7"/>') + 'Yes</span><span>' + IC('<path d="M17 14V3h4v11zM17 14l-4 7a2 2 0 0 1-3-2l1-4H5a2 2 0 0 1-2-2.3l1.3-7A2 2 0 0 1 6.3 3H17"/>') + 'No</span>' + (M.ai ? '<em>✦ Ask AI about this</em>' : '') + '</div>' : '') +
       (H.showRel !== false && rel.length ? '<div class="pv__rel"><h3>More in ' + esc(tName(pTopic(art))) + '</h3><ul class="pv__trend">' + rel.map(x => '<li><button type="button" data-pvq="' + x.r.id + '"><span>' + esc(pTitle(x)) + '</span><i aria-hidden="true">›</i></button></li>').join('') + '</ul></div>' : '') + '</article>');
   } else {
     const hot = list.slice().sort((a, b) => asks(b) - asks(a));
@@ -11016,12 +11313,18 @@ function pvSite(list, art, o) {
     if (!list.length) b += '<p class="pv__empty">No public answers yet. Make some public to fill the page.</p>';
     else {
       const S = {
-        faq: () => '<section><div class="pv__sh"><h3>' + inl('faqT', H.faqT || 'Frequently asked questions', 'faq', 50) + '</h3></div><div class="pv__fq">' + hot.slice(0, H.faqN || 8).map((x, i) => faqItem(x, i === 0 && H.faqOpen !== false)).join('') + '</div></section>',
+        faq: () => { const qs = wkPubPages(ST.wikiOslo).flatMap(p => p.live.map(x => [p, x])).sort((a, b) => (b[1].asked || 0) - (a[1].asked || 0)).slice(0, H.faqN || 8);
+          if (!qs.length) return E ? '<p class="blk__ph">Nothing in the wiki is published yet. Visitors don’t see this.</p>' : '';
+          return '<section><div class="pv__sh"><h3>' + inl('faqT', H.faqT || 'Frequently asked questions', 'faq', 50) + '</h3></div><div class="pv__fq ' + dsFaqCls(DSL || (typeof dsCur === 'function' && dsCur())) + '">' + qs.map(([p, x], i) => '<details' + (i === 0 && H.faqOpen !== false ? ' open' : '') + '><summary><span>' + esc(wkFaqQ(x)) + '</span><i aria-hidden="true"></i></summary><div class="pv__fa"><p>' + wkLinks(x.text) + '</p><button type="button" data-pva="' + p.id + '">Read the article: ' + esc(p.title) + ' →</button></div></details>').join('') + '</div></section>'; },
+        articles: () => { const ps = wkPubPages(ST.wikiOslo);
+          if (!ps.length) return E ? '<p class="blk__ph">Nothing in the wiki is published yet. Visitors don’t see this.</p>' : '';
+          return '<section><div class="pv__sh"><h3>' + inl('artT', H.artT || 'Articles', 'articles', 40) + '</h3></div>' + (E ? '<p class="pv__ahint">Click an article to open it here. Back brings you to this list.</p>' : '') + '<div class="pv__arts">' + ps.slice(0, H.artN || 6).map(p => '<button type="button" data-pva="' + p.id + '"><small>' + esc(p.group) + '</small><b>' + esc(p.title) + '</b><span>' + esc(p.sum) + '</span><em>Updated ' + esc(p.upd || '') + ' · ' + p.live.length + ' section' + (p.live.length === 1 ? '' : 's') + '</em></button>').join('') + '</div></section>'; },
         popular: () => '<section><div class="pv__sh"><h3>' + inl('popT', H.popT || 'Popular questions', 'popular', 40) + '</h3></div><div class="pv__pq">' + hot.slice(0, H.popN || 6).map(x => '<button type="button" data-pvq="' + x.r.id + '"><span>' + esc(pTitle(x)) + '</span><i aria-hidden="true">›</i></button>').join('') + '</div></section>',
         topics: () => { const g = groups(list), cnt = H.counts !== false;
           return '<section><div class="pv__sh"><h3>' + inl('topicsT', H.topicsT || 'Browse by topic', 'topics', 40) + '</h3></div>' + (H.topicLayout === 'list'
             ? '<div class="pv__tlist">' + g.map(([t, xs]) => '<div><h4>' + esc(tName(t)) + (cnt ? ' <small>' + xs.length + '</small>' : '') + '</h4><ul>' + xs.slice(0, 4).map(x => '<li><button type="button" data-pvq="' + x.r.id + '">' + esc(pTitle(x)) + '</button></li>').join('') + '</ul></div>').join('') + '</div>'
             : '<div class="pv__topics">' + g.map(([t, xs]) => { const u = TOPIC_UI[t] || TOPIC_UI.General; return '<button type="button" data-pvt="' + esc(t) + '"><i>' + IC(u[1]) + '</i><b>' + esc(tName(t)) + '</b>' + (cnt ? '<span>' + xs.length + ' answer' + (xs.length === 1 ? '' : 's') + '</span>' : '') + '</button>'; }).join('') + '</div>') + '</section>'; },
+        recent: () => '<section><div class="pv__sh"><h3>' + inl('recT', H.recT || 'Recently updated', 'recent', 40) + '</h3></div><ul class="pv__trend">' + list.slice().sort((a, b) => atMs(b) - atMs(a)).slice(0, H.recN || 4).map(x => '<li><button type="button" data-pvq="' + x.r.id + '"><span>' + esc(pTitle(x)) + '</span>' + (x.d && x.d.at ? '<small class="pv__upd">Updated ' + esc(x.d.at) + '</small>' : '') + '<i aria-hidden="true">›</i></button></li>').join('') + '</ul></section>',
         trending: () => '<div class="pv__low"><section><div class="pv__sh"><h3>' + inl('trendT', H.trendT || 'Trending this week', 'trending', 40) + '</h3></div><ul class="pv__trend">' +
           hot.slice(0, H.trendN || 4).map(x => '<li><button type="button" data-pvq="' + x.r.id + '">' + (M.videos && hcVid(x) ? '<small>VIDEO</small>' : '') + '<span>' + esc(pTitle(x)) + '</span><i aria-hidden="true">›</i></button></li>').join('') + '</ul></section></div>',
         videos: () => { const vids = list.filter(hcVid);
@@ -11038,13 +11341,50 @@ function pvSite(list, art, o) {
 }
 // a visitor's question in the preview: answered only from public answers, or handed to the team
 const HC_STOP = new Set('what when where which does have with this that your from about there their they them will would could should into than then also just only been being more most some such dont cant much many'.split(' '));
+// under an article's title: verified by the team, when, read it aloud, copy its link
+function pvMeta(H, upd, path) {
+  const I = (p) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+  return '<div class="pv__meta">' + (H.showVal !== false ? '<span class="pv__ver">' + I('<path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/>') + 'Verified answer</span><span class="pv__upd2">Checked by Oslo’s team' + (upd ? ' · Updated ' + esc(upd) : '') + '</span>' : '') +
+    '<button type="button" class="pv__mb" data-pvlisten aria-pressed="false">' + I('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>') + '<span>Listen</span></button>' +
+    '<button type="button" class="pv__mb" data-pvcopy="' + esc(path) + '">' + I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>') + '<span>Copy link</span></button></div>';
+}
+// Listen reads the article aloud; Copy link copies its public address (not inside the editor, where a click selects)
+document.addEventListener('click', (e) => {
+  const L = e.target.closest('[data-pvlisten]'), C = e.target.closest('[data-pvcopy]'); if ((!L && !C) || e.target.closest('.ve__stage.is-edit #vePage')) return;
+  const art = e.target.closest('.pv__art, .pv__wart, article') || document;
+  if (C) { const u = 'https://' + hcAddr() + '/' + C.dataset.pvcopy; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link copied: ' + u), () => toast(u)); return; }
+  if (!('speechSynthesis' in window)) { toast('This browser can’t read aloud.'); return; }
+  if (L.getAttribute('aria-pressed') === 'true') { speechSynthesis.cancel(); return; }
+  const txt = [...art.querySelectorAll('h2, .pv__lede, .ansbody, .pv__wsec, p:not(.pv__meta):not(.pv__wgrp)')].map(n => n.textContent.trim()).filter(Boolean).filter((t, i, a) => a.indexOf(t) === i).join('. ').slice(0, 3000);
+  const u = new SpeechSynthesisUtterance(txt); const set = (on) => { L.setAttribute('aria-pressed', String(on)); L.querySelector('span').textContent = on ? 'Stop' : 'Listen'; };
+  u.onend = u.onerror = () => set(false); speechSynthesis.cancel(); set(true); speechSynthesis.speak(u);
+});
+// what a visitor typed: lojo answers real questions only. Junk and off-topic questions are declined, and counted
+function hcKind(q) {
+  const t = q.trim(); if (/[\u0600-\u06FF]/.test(t)) return 'ok';
+  const ws = t.toLowerCase().match(/[a-zà-ÿ']+/g) || [];
+  if (t.length < 3 || !ws.length) return 'junk';
+  const odd = (w) => w.length > 18 || !/[aeiouyàâéèêëîïôûü]/.test(w) && w.length > 3 || /[bcdfghjklmnpqrstvwxz]{5,}/.test(w) || /(.)\1{3,}/.test(w);
+  if (ws.filter(odd).length / ws.length >= .5 || /^(test|asdf|qwer|hello|hi|hey|ok)\W*$/i.test(t)) return 'junk';
+  if (/\b(poem|joke|recipe|bitcoin|crypto|weather|homework|football|movie|song|lyrics|chatgpt|write (me )?(a|an|my)|translate this|code in|python|javascript)\b/i.test(t)) return 'off';
+  return 'ok';
+}
+function hcLog(q, kind, answered) {
+  const A = ST.hc.asked = ST.hc.asked || { junk: 0, off: 0, qs: {} };
+  if (kind !== 'ok') A[kind]++; else { const k = q.trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 140), r = A.qs[k] = A.qs[k] || { q: q.trim(), n: 0, ans: answered }; r.n++; r.ans = answered; r.at = Date.now(); }
+  save();
+}
 function pvMatch(list, q) {
   const ws = (q.toLowerCase().match(/[a-zà-ÿ]{4,}/g) || []).filter(w => !HC_STOP.has(w));
   return list.map(x => { const t = (pTitle(x) + ' ' + pBody(x)).toLowerCase(); return [x, ws.filter(w => t.includes(w)).length]; }).filter(s => s[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2).map(s => s[0]);
 }
 function pvAsk(list, q, H, M, mic, IC) {
-  const top = pvMatch(list, q);
+  const kind = H.filterQ === false ? 'ok' : hcKind(q), top = kind === 'ok' ? pvMatch(list, q) : [];
+  if (pvAsk.last !== q) { pvAsk.last = q; if (!pvAsk.edit) hcLog(q, kind, !!top.length); }
   let h = '<section class="pv__ask"><button class="pv__crumb" type="button" data-pvhome>← Help Center</button><h2>“' + esc(q) + '”</h2>';
+  if (kind !== 'ok') { const sug = (H.popQ || []).length ? H.popQ : list.slice().sort((a, b) => asks(b) - asks(a)).slice(0, 3).map(x => [x.r.id, pTitle(x)]);
+    return h + '<div class="pv__ai is-none pv__nope"><p>' + (kind === 'junk' ? '<b>That doesn’t look like a question yet.</b> Try asking it in a full sentence, for example “Is kennel cough covered?”' : '<b>We can only help with questions about Oslo Pet Insurance:</b> plans and cover, claims, vets and payments.') + '</p>' +
+      (sug.length ? '<small>People often ask</small><ul>' + sug.map(([id, t]) => '<li><button type="button" data-pvq="' + id + '">' + esc(t) + '</button></li>').join('') + '</ul>' : '') + '</div>' + pvSearch(H, M, mic, IC, true) + '</section>'; }
   if (top.length && M.ai) h += '<div class="pv__ai"><b>✦ AI answer, built only from checked answers</b><p>' + esc(pSum(top[0])) + '</p><small>Based on</small><ul>' + top.map(x => '<li><button type="button" data-pvq="' + x.r.id + '">✓ ' + esc(pTitle(x)) + ' <span>· Checked by Oslo’s team</span></button></li>').join('') + '</ul></div>';
   else if (top.length) h += '<ul class="pv__trend">' + top.map(x => '<li><button type="button" data-pvq="' + x.r.id + '"><span>' + esc(pTitle(x)) + '</span><i aria-hidden="true">›</i></button></li>').join('') + '</ul>';
   else h += '<div class="pv__ai is-none">' + (pvAsk.sent ? '<p><b>Sent.</b> Someone from Oslo’s team will reply by email, usually within a few hours.</p>'
@@ -11052,6 +11392,100 @@ function pvAsk(list, q, H, M, mic, IC) {
   return h + pvSearch(H, M, mic, IC, true) + '</section>';
 }
 // ---------- the visual editor: click a section of the real page to change it
+const HC_ART = 'https://claude.ai/artifact/QzQjMsT8voP8iHdGbD2Dvm';
+let veShare = false;
+// ---------- your brand, checked on the page: "Looks right" or "Fix something", then click any part to change it
+let veFix = false, veFx = null;
+function veBrandBar() {
+  const d = dsCur(); if (!d || ST.hc.dsLink === false || !dsHcMatch()) return '';
+  const IC = (p) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+  if (veFix) return '<div class="vebb is-fix" role="status"><span class="vebb__i">' + IC('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>') + '</span><span class="vebb__t"><b>Click any part of the page to change it</b><small>The logo, a heading, a button, or the colour behind the title. It changes everywhere your brand is used.</small></span><button class="btn btn--primary btn--sm" type="button" data-vefixdone>Done</button></div>';
+  if (d.hcChecked) return '';
+  const no = d.firstCheck === 'no';
+  return '<div class="vebb' + (no ? ' is-no' : '') + '" role="status"><img class="vebb__logo" src="' + d.logo + '" alt=""><span class="vebb__t"><b>' + (no ? 'You said your brand wasn’t quite right' : 'Using your brand from ' + esc(d.site)) + '</b><small>' + (no ? 'Fix it here, where you can see it. Changes apply to the Help Center, wiki articles and the answers widget.' : 'Logo, colours, headings and corners, read from your website. Does this look like you?') + '</small></span>' +
+    '<span class="vebb__sw" aria-hidden="true">' + ['primary', 'accent', 'button'].map(k => '<i style="background:' + d.colors[k].v + '"></i>').join('') + '</span>' +
+    '<button class="btn btn--secondary btn--sm" type="button" data-vefix>Fix something</button>' + (no ? '' : '<button class="btn btn--primary btn--sm" type="button" data-vebok>Looks right</button>') + '</div>';
+}
+function veFixOn(on) { veEdit = on; vePick = null; veSel = null; veStyle = false; renderHc(); }
+function veBrandOk(msg) { const d = dsCur(); if (!d) return; const was = d.status; d.status = 'ok'; d.okAt = dsToday(); d.by = ($('meName') || {}).textContent || 'you'; d.hcChecked = true;
+  if (was !== 'ok') dsLog('approved', 'On the Help Center page'); save(); toast(msg); }
+// what a click on the page means: the logo, a heading, a button, or the page itself
+function veFxKind(el) {
+  const page = $('vePage'); if (!page || !page.contains(el)) return null;
+  let n;
+  if ((n = el.closest('.pv__logo'))) return { kind: ['logo'], el: n, t: 'Logo' };
+  if ((n = el.closest('h1,h2,h3,h4'))) return { kind: ['head'], el: n, t: 'Headings' };
+  if ((n = el.closest('button,a,em,input,[role="button"],[role="link"]'))) return { kind: ['color', 'corners'], el: n, t: 'Buttons and links' };
+  n = el.closest('.pv__hero,section,header,footer,article,li') || page.querySelector('.pv__site');
+  return { kind: ['color', 'corners', 'head'], el: n, t: n.classList.contains('pv__hero') ? 'Behind the title' : 'This part of the page' };
+}
+function veFxHtml() {
+  const d = dsCur(), C = d.colors.primary, IC = (p) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+  const seg = (attr, cur, opts) => '<span class="vefx__seg" role="group">' + opts.map(([v, l]) => '<button type="button" ' + attr + '="' + v + '" aria-pressed="' + (cur === v) + '">' + l + '</button>').join('') + '</span>';
+  const back = (on, k) => on ? '<button type="button" class="vefx__rs" data-fxreset="' + k + '">Use the website’s</button>' : '';
+  const sec = { color: '<div class="vefx__r"><b>Main colour</b><span class="vefx__c"><label class="vefx__sw" style="background:' + C.v + '"><input type="color" value="' + C.v + '" data-fxcol aria-label="Pick the main colour"></label><input class="vefx__hex" value="' + C.v.toUpperCase() + '" data-fxhex maxlength="7" spellcheck="false" autocomplete="off" aria-label="Main colour code"></span>' + back(C.v !== C.orig, 'color') + '</div>',
+    head: '<div class="vefx__r"><b>Headings</b>' + seg('data-fxfont', d.head, [['serif', 'Serif'], ['sans', 'Sans']]) + back(d.head !== d.headOrig, 'head') + '</div>',
+    corners: '<div class="vefx__r"><b>Corners</b>' + seg('data-fxcor', d.corners, [['square', 'Square'], ['soft', 'Soft'], ['round', 'Round']]) + back(d.corners !== d.cornersOrig, 'corners') + '</div>',
+    logo: '<div class="vefx__r vefx__r--logo"><span class="vefx__lg"><img src="' + d.logo + '" alt="' + esc(d.name) + ' logo"></span><span><button type="button" class="btn btn--secondary btn--sm" data-fxlogo>' + IC('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>') + 'Replace logo</button><input type="file" id="veFxLogo" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden>' + back(d.logoFrom !== 'Site header', 'logo') + '</span></div>' };
+  return '<div class="vefx__h"><b>' + esc(veFx.t) + '</b><button type="button" class="ve__ib" data-fxx aria-label="Close">' + IC('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div>' +
+    veFx.kind.map(k => veFx.kind.length === 1 ? sec[k].replace(/^(<div class="vefx__r[^"]*">)<b>[^<]*<\/b>/, '$1') : sec[k]).join('') + '<p class="vefx__n">' + IC('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>') + 'Changes your brand everywhere: Help Center, wiki articles and the answers widget.</p>';
+}
+function veFxOpen(hit, x, y) {
+  veFxClose(); veFx = { kind: hit.kind, t: hit.t };
+  hit.el.classList.add('fx-on');
+  const p = document.createElement('div'); p.className = 'vefx'; p.id = 'veFx'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', hit.t); p.innerHTML = veFxHtml(); document.body.appendChild(p);
+  const w = p.offsetWidth, h = p.offsetHeight;
+  p.style.left = Math.max(12, Math.min(x + 14, innerWidth - w - 12)) + 'px'; p.style.top = Math.max(12, Math.min(y + 14, innerHeight - h - 12)) + 'px';
+  const f = p.querySelector('button[aria-pressed="true"],input[data-fxhex],[data-fxlogo]'); if (f) f.focus();
+}
+function veFxClose() { const p = $('veFx'); if (p) p.remove(); veFx = null; document.querySelectorAll('.fx-on').forEach(n => n.classList.remove('fx-on')); }
+// a change made here goes to the design system; the Help Center follows it
+function veFxSet(fn, what, log) {
+  const d = dsCur(); fn(d); dsApplyHc(); ST.hc.dsLink = true; hcChange(); drawPane();
+  if (log) dsLog(what, 'Fixed on the Help Center page');
+  const p = $('veFx'); if (p) { const a = document.activeElement, sel = a && a.matches('[data-fxfont],[data-fxcor]') ? '[' + [...a.attributes].find(x => /^data-fx/.test(x.name)).name + '="' + a.getAttribute([...a.attributes].find(x => /^data-fx/.test(x.name)).name) + '"]' : null;
+    if (!a || !a.matches('[data-fxhex],[data-fxcol]')) { p.innerHTML = veFxHtml(); const f = sel && p.querySelector(sel); if (f) f.focus(); } }
+}
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (t.closest('[data-vefix]')) { e.preventDefault(); veFixOn(true); return; }
+  if (t.closest('[data-vefixdone]')) { veFixOn(false); veBrandOk('Saved to your brand. The Help Center, wiki articles and the answers widget use it.'); renderHc(); return; }
+  if (t.closest('[data-vebok]')) { veBrandOk('Great. Your brand is approved and used everywhere.'); renderHc(); return; }
+  const P = $('veFx');
+  if (P && P.contains(t)) {
+    e.stopImmediatePropagation(); let b; const d = dsCur();
+    if (t.closest('[data-fxx]')) { veFxClose(); return; }
+    if ((b = t.closest('[data-fxfont]'))) { veFxSet(d => { d.head = b.dataset.fxfont; }, 'headings: ' + b.dataset.fxfont, true); return; }
+    if ((b = t.closest('[data-fxcor]'))) { veFxSet(d => { d.corners = b.dataset.fxcor; }, 'corners: ' + b.dataset.fxcor, true); return; }
+    if (t.closest('[data-fxlogo]')) { $('veFxLogo').click(); return; }
+    if ((b = t.closest('[data-fxreset]'))) { const k = b.dataset.fxreset;
+      veFxSet(d => { if (k === 'color') d.colors.primary.v = d.colors.primary.orig; else if (k === 'logo') { const f = dsFrom(d.site); d.logo = f.logo; d.logoFrom = 'Site header'; } else d[k] = d[k + 'Orig']; }, k + ': back to the website’s', true); return; }
+    return;
+  }
+}, true);
+// in Fix mode a click on the page picks what to change instead of editing it
+document.addEventListener('click', (e) => {
+  if (!veFix) return; const hit = veFxKind(e.target); if (!hit) { if ($('veFx') && !e.target.closest('#veFx')) veFxClose(); return; }
+  e.preventDefault(); e.stopPropagation(); veFxOpen(hit, e.clientX, e.clientY);
+}, true);
+document.addEventListener('mouseover', (e) => {
+  if (!veFix) return; document.querySelectorAll('.fx-hov').forEach(n => n.classList.remove('fx-hov'));
+  const hit = veFxKind(e.target); if (hit) hit.el.classList.add('fx-hov');
+});
+document.addEventListener('input', (e) => {
+  const t = e.target; if (!t.closest || !t.closest('#veFx')) return;
+  if (t.matches('[data-fxcol]')) { veFxSet(d => { d.colors.primary.v = t.value.toLowerCase(); }); const h = $('veFx').querySelector('[data-fxhex]'); h.value = t.value.toUpperCase(); t.parentElement.style.background = t.value; return; }
+  if (t.matches('[data-fxhex]')) { const v = t.value.trim(); if (!/^#?[0-9a-f]{6}$/i.test(v)) { t.setAttribute('aria-invalid', 'true'); return; } t.removeAttribute('aria-invalid');
+    const c = (v[0] === '#' ? v : '#' + v).toLowerCase(); veFxSet(d => { d.colors.primary.v = c; }); const k = $('veFx').querySelector('[data-fxcol]'); k.value = c; k.parentElement.style.background = c; }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target; if (!t.closest || !t.closest('#veFx')) return;
+  if (t.matches('[data-fxcol],[data-fxhex]')) { dsLog('main colour: ' + dsCur().colors.primary.v.toUpperCase(), 'Fixed on the Help Center page'); save(); const p = $('veFx'); p.innerHTML = veFxHtml(); const f = p.querySelector('[data-fxhex]'); if (f) f.focus(); return; }
+  if (t.id === 'veFxLogo') { const f = t.files[0]; if (!f) return; if (f.size > 1024 * 1024) { toast('That file is over 1 MB. Try a smaller one.'); return; }
+    const r = new FileReader(); r.onload = () => { veFxSet(d => { d.logo = r.result; d.logoFrom = 'File you uploaded'; }, 'logo replaced', true); toast('Logo replaced everywhere.'); }; r.readAsDataURL(f); }
+});
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if ($('veFx')) { e.stopPropagation(); veFxClose(); return; } if (veFix) veFixOn(false); }, true);
+window.addEventListener('resize', () => veFxClose());
 let veAiOpen = false, veSel = null, veStyle = false, vePage = 'home', veDev = 'desk', veTab = 'page', veDrawer = false, vePop = false, veBusy = false, veDrag = null;
 // undo and redo cover every change to the site. Approving answers is not undone here
 const VE_PAST = [], VE_FUT = [], VE_SKIP = ['status', 'dirty', 'pub', 'seen', 'auto', 'init'];
@@ -11063,7 +11497,7 @@ function veCommit() {
   if (Date.now() - veLast > 900) { VE_PAST.push(veSnap); if (VE_PAST.length > 30) VE_PAST.shift(); }
   veLast = Date.now(); VE_FUT.length = 0; veSnap = cur;
 }
-function hcChange() { if (ST.hc.status === 'live') ST.hc.dirty = true; veCommit(); save(); }
+function hcChange() { if (ST.hc.status === 'live') ST.hc.dirty = true; if (dsCur()) ST.hc.dsLink = dsHcMatch(); veCommit(); save(); }
 // a single action: its own undo step, with a toast that can undo it
 function veDo(fn, msg) { veLast = 0; fn(); hcChange(); renderHc(); if (msg) veToast(msg); }
 function veApply(s) { Object.assign(ST.hc, JSON.parse(s)); veSnap = s; veLast = 0; if (ST.hc.status === 'live') ST.hc.dirty = true; save(); renderHc(); }
@@ -11093,6 +11527,10 @@ function veSelect(k) {
   if (veSel === 'article') vePage = 'article'; else if (veSel) vePage = 'home';
   renderHc(); veReveal();
 }
+// a wiki article opens in the page itself, under the header; Back returns to where you were
+let veWart = null, veWartTop = 0;
+function veOpenWart(id) { const st = $('veStage'); veWartTop = st && vePage !== 'wart' ? st.scrollTop : veWartTop; veWart = id; vePage = 'wart'; veSel = null; veStyle = false; renderHc();
+  const s2 = $('veStage'); if (s2) s2.scrollTop = 0; const h = document.querySelector('#vePage .pv__wart h2'); if (h) h.focus({ preventScroll: true }); }
 function veOpenArt(id) { pvArt = id; vePage = 'article'; veSel = 'article'; veStyle = false; renderHc(); const st = $('veStage'); if (st) st.scrollTop = 0; veReveal(); }
 function veReveal() {
   const st = $('veStage'), b = st && st.querySelector('[data-blk="' + veSel + '"]'); if (!b) return;
@@ -11104,6 +11542,12 @@ function veReveal() {
 // ---------- settings rows for the inspector
 const vf = (key, label, val, ph, max, hint) => '<label class="fld"><b>' + label + '</b><input class="text" data-hf="' + key + '" value="' + esc(val || '') + '" placeholder="' + esc(ph) + '" maxlength="' + max + '" autocomplete="off">' + (hint ? '<small>' + hint + '</small>' : '') + '</label>';
 const vseg = (key, label, opts, cur) => '<div class="srow"><div><b>' + label + '</b></div><span class="seg" role="group" aria-label="' + label + '">' + opts.map(([v, l]) => '<button type="button" data-veset="' + key + '" data-v="' + v + '" aria-pressed="' + (String(cur) === String(v)) + '">' + l + '</button>').join('') + '</span></div>';
+// what visitors typed on the Help Center: counted, and the unanswered ones listed for the team
+function hcAskedRow() {
+  const A = ST.hc.asked || { junk: 0, off: 0, qs: {} }, qs = Object.values(A.qs), n = qs.reduce((s, x) => s + x.n, 0), ans = qs.filter(x => x.ans).reduce((s, x) => s + x.n, 0), miss = qs.filter(x => !x.ans).sort((a, b) => b.n - a.n), out = A.junk + A.off;
+  return '<div class="vqs"><b>What visitors asked</b>' + (n + out ? '<span>' + n + ' question' + (n === 1 ? '' : 's') + ' · ' + ans + ' answered · ' + out + ' filtered out</span>' +
+    (miss.length ? '<small>No answer yet: ' + miss.slice(0, 3).map(x => '“' + esc(x.q) + '”' + (x.n > 1 ? ' ×' + x.n : '')).join(', ') + '</small>' : '') : '<span>Questions asked on the Help Center show here. Try one in Preview as visitor.</span>') + '</div>';
+}
 const vtog = (key, label, hint, on) => '<div class="srow"><div><b>' + label + '</b>' + (hint ? '<span>' + hint + '</span>' : '') + '</div><button class="sw" type="button" role="switch" aria-checked="' + !!on + '" aria-label="' + label + '" data-vetog="' + key + '"></button></div>';
 const featRows = (keys) => MODS.filter(m => keys.includes(m[0])).map(([k, n, d, later]) => '<div class="srow"><div><b>' + n + (later ? '<span class="badge badge--muted">Later</span>' : '') + '</b><span>' + d + '</span></div><button class="sw" type="button" role="switch" aria-checked="' + !!ST.hc.modules[k] + '" aria-label="' + n + '" data-mod="' + k + '"' + (later ? ' disabled' : '') + '></button></div>').join('');
 function colRow() {
@@ -11121,7 +11565,7 @@ function addrRow() {
   return '<div class="srow srow--col"><div><b>Address</b><span>Where customers find the Help Center.</span></div><div class="opts" role="radiogroup" aria-label="Address">' +
     '<label class="opt"><input type="radio" name="addr" value="sub"' + (H.addr !== 'own' ? ' checked' : '') + '><span><b>oslo.help.lojo.ai</b><span>Ready now. Nothing to set up.</span></span></label>' +
     '<label class="opt"><input type="radio" name="addr" value="own"' + (H.addr === 'own' ? ' checked' : '') + '><span><b>Your own address</b><span>Add a CNAME record that points to hc.lojo.ai. lojo adds SSL.</span>' +
-      (H.addr === 'own' ? '<input class="text" id="hcDomain" value="' + esc(H.domain) + '" aria-label="Your address" placeholder="help.oslopet.com" autocomplete="off">' : '') + '</span></label></div>' +
+      (H.addr === 'own' ? '<input class="text" id="hcDomain" value="' + esc(H.domain) + '" aria-label="Your address" placeholder="help.osloinsurance.pet" autocomplete="off">' : '') + '</span></label></div>' +
     '<span class="vi__acts"><button class="btn btn--secondary btn--sm" type="button" data-copy="https://' + esc(hcAddr()) + '">Copy link</button><button class="btn btn--ghost btn--sm" type="button" data-copy="' + esc(snip) + '" title="A small widget for your own site">Copy embed snippet</button></span></div>';
 }
 function helpRows() {
@@ -11135,14 +11579,17 @@ function veFields(k) {
   if (k === 'header') return R(headRows()) + vmore('header', headMore());
   if (k === 'hero') return '<p class="vi__tip">Click the heading or the line under it on the page to type straight into it.</p>' + R(
     '<div class="srow srow--col">' + vf('hero', 'Heading', H.hero, HERO0, 60) + vf('sub', 'Line under it', H.sub, SUB0, 90) + '</div>' +
-    featRows(['search', 'ai', 'voice']) + vtog('sugg', 'Suggestions', 'Three topic shortcuts under the search.', H.sugg !== false) + bgRow()) +
+    featRows(['search', 'ai', 'voice']) + vtog('sugg', 'Suggestions', 'Three topic shortcuts under the search.', H.sugg !== false) +
+    vtog('filterQ', 'Filter junk questions', 'Random letters and off-topic questions get a polite reply, and aren’t answered.', H.filterQ !== false) + hcAskedRow() + bgRow()) +
     vmore('hero', vtog('wave', 'Wave 👋', 'Before the heading, to say hello.', H.wave) + '<div class="srow srow--col">' + vf('ph', 'Search hint', H.ph, PH0, 80, 'The grey text inside the search box.') + '</div>' +
     vseg('heroAlign', 'Align', [['center', 'Centre'], ['left', 'Left']], H.heroAlign || 'center'));
   if (k === 'faq') return R('<div class="srow srow--col">' + vf('faqT', 'Title', H.faqT, 'Frequently asked questions', 50) + '</div>' + vseg('faqN', 'How many', [[5, '5'], [8, '8'], [10, '10']], H.faqN || 8) +
-    vtog('faqOpen', 'Open the first one', 'So visitors see how it works.', H.faqOpen !== false) + '<p class="vi__note">Your public answers, most asked first. Each one shows its short answer and a link to the full page.</p>');
+    vtog('faqOpen', 'Open the first one', 'So visitors see how it works.', H.faqOpen !== false) + '<p class="vi__note">Published sections from the wiki’s FAQ view, most asked first. Each one links to its article. Change them in <a href="knowledge.html#wiki">Knowledge › Wiki</a>.</p>');
   if (k === 'popular') return R('<div class="srow srow--col">' + vf('popT', 'Title', H.popT, 'Popular questions', 40) + '</div>' + vseg('popN', 'How many', [[4, '4'], [6, '6']], H.popN || 6) + '<p class="vi__note">The public answers visitors ask most, from Insights.</p>');
   if (k === 'topics') return R('<div class="srow srow--col">' + vf('topicsT', 'Title', H.topicsT, 'Browse by topic', 40) + '</div>' + vseg('topicLayout', 'Layout', [['grid', 'Tiles'], ['list', 'List']], H.topicLayout || 'grid')) +
     vmore('topics', vtog('counts', 'Show how many answers', '', H.counts !== false) + '<div class="srow srow--col"><div><b>Topic names</b><span>lojo makes topics from your public answers. Rename them if you like.</span></div>' + topicRows() + '</div>');
+  if (k === 'articles') return R('<div class="srow srow--col">' + vf('artT', 'Title', H.artT, 'Articles', 40) + '</div>' + vseg('artN', 'How many', [[3, '3'], [6, '6'], [9, '9']], H.artN || 6) + '<p class="vi__note">Wiki pages with at least one published section, in the wiki’s Article view. Sections in review or not yet published stay hidden. Change them in <a href="knowledge.html#wiki">Knowledge › Wiki</a>.</p>');
+  if (k === 'recent') return R('<div class="srow srow--col">' + vf('recT', 'Title', H.recT, 'Recently updated', 40) + '</div>' + vseg('recN', 'How many', [[3, '3'], [4, '4'], [6, '6']], H.recN || 4) + '<p class="vi__note">Public answers a person approved or changed most recently, newest first.</p>');
   if (k === 'trending') return R('<div class="srow srow--col">' + vf('trendT', 'Title', H.trendT, 'Trending this week', 40) + '</div>' + vseg('trendN', 'How many', [[3, '3'], [4, '4'], [5, '5']], H.trendN || 4));
   if (k === 'videos') {
     const pub = hcPublic(), sug = pub.filter(x => !hcVid(x)).sort((a, b) => asks(b) - asks(a)).slice(0, 3), has = pub.filter(hcVid);
@@ -11152,7 +11599,7 @@ function veFields(k) {
   }
   if (k === 'help') return R('<div class="srow srow--col">' + vf('helpT', 'Title', H.helpT, 'Still need help?', 40) + '</div><div class="srow srow--col"><div><b>Options</b><span>Switch them on or off, or rename them.</span></div>' + helpRows() + '</div>') +
     vmore('help', '<div class="srow srow--col"><div><b>Where requests go</b><span>Your team gets the question, an AI summary and the transcript. Visitors always agree first.</span></div><label class="fld"><b>Support callbacks and email replies</b><input class="text" data-route="support" value="' + esc(H.support) + '" autocomplete="off"></label>' +
-    '<label class="fld"><b>Sales callbacks</b><select class="text" data-route="sales">' + ['HubSpot · Sales', 'sales@oslopet.com', 'Off'].map(o => '<option' + (H.sales === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></label></div>');
+    '<label class="fld"><b>Sales callbacks</b><select class="text" data-route="sales">' + ['HubSpot · Sales', 'sales@osloinsurance.pet', 'Off'].map(o => '<option' + (H.sales === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></label></div>');
   if (k === 'footer') return R('<div class="srow srow--col">' + vf('footT', 'Footer text', H.footT, '© Oslo Pet Insurance · Privacy · Terms', 80) + '</div><p class="vi__note">“Powered by lojo.ai” always shows on the right.</p>');
   if (k === 'article') {
     const x = approved().find(y => y.r.id === pvArt);
@@ -11161,7 +11608,21 @@ function veFields(k) {
   }
   return '';
 }
-const veStyleFields = () => '<div class="rows">' + colRow() + vseg('font', 'Headings', [['sans', 'Sans'], ['serif', 'Serif']], ST.hc.font || 'sans') + vseg('corners', 'Corners', [['square', 'Square'], ['soft', 'Soft'], ['round', 'Round']], ST.hc.corners || 'soft') + langRow() + addrRow() + '</div>';
+// the design system read from the website fills in the look; the editor can still change it
+// which design system the Help Center uses, when the workspace has more than one
+function dsPickRow() {
+  if (typeof dsLibW !== 'function') return ''; const L = dsLibW(); if (L.items.length < 2) return '';
+  const def = dsDefault(), opt = (id, label, sub) => '<button type="button" role="radio" class="dspk__o" aria-checked="' + ((L.hc || null) === id) + '" data-hcds="' + (id || '') + '"><b>' + label + '</b><small>' + sub + '</small></button>';
+  return '<div class="dspk"><p class="dspk__h">Design system</p><div class="dspk__l" role="radiogroup" aria-label="Design system for the Help Center">' + opt(null, 'Default', esc(def.name)) +
+    L.items.filter(x => x.id !== L.def).map(x => opt(x.id, esc(x.name), x.status === 'ok' ? 'Approved' : 'Waiting for approval')).join('') + '</div></div>';
+}
+function dsRow() { return dsPickRow() + dsRow0(); }
+function dsRow0() {
+  const d = dsCur(); if (!d) return '<div class="dsrow2"><span><b>No brand yet</b><small>Let lojo read your website for your logo, colours and fonts.</small></span><a class="btn btn--secondary btn--sm" href="' + DS_HREF + '">Read my website</a></div>';
+  if (d.status !== 'ok' && dsHcMatch()) return '<div class="dsrow2 is-rev"><span><b>Using your brand from ' + esc(d.site) + '</b><small>Check it on the page: click Fix something, then any part you want to change.</small></span><button class="btn btn--secondary btn--sm" type="button" data-vefix>Fix something</button></div>';
+  return dsHcMatch() ? '<div class="dsrow2 is-ok"><span><b>✓ From your brand</b><small>Logo, colour, headings and corners come from ' + esc(d.site) + '. The colours below change the Help Center only. To change it everywhere, use Fix something.</small></span><button class="btn btn--ghost btn--sm" type="button" data-vefix>Fix something</button></div>'
+    : '<div class="dsrow2"><span><b>Changed from your brand</b><small>You picked a different look here than ' + esc(d.site) + '.</small></span><button class="btn btn--secondary btn--sm" type="button" data-dsuse>Use your brand</button></div>';
+}
 
 // ---------- the top bar: status, what to check, preview and publish
 function drawActs() {
@@ -11182,45 +11643,213 @@ function drawActs() {
   $('hcActs').innerHTML = '<span class="badge badge--' + st[0] + ' ve__st">' + st[1] + '</span>' +
     (chk ? '<button class="ve__chk" type="button" data-vedrawer>' + VI('<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>') + chk + '<span> to check</span></button>' : '') +
     '<button class="btn btn--secondary ve__pvb" type="button" data-pv>Preview as visitor</button>' +
+    '<span class="ve__pubw ve__shw"><button class="btn btn--secondary" type="button" data-veshare aria-haspopup="dialog" aria-expanded="' + veShare + '">' + VI('<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>') + 'Share</button>' +
+    (veShare ? '<div class="ve__pop ve__share" role="dialog" aria-label="Share as artifact"><div class="ve__shc"><span class="ve__sha">' + VI('<path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/>') + '</span><div><b>Share as artifact</b><p>A clickable copy of your Help Center on Claude: the home page, articles and FAQs. Show it to people before it goes live, or share it with people who can’t sign in to lojo.</p></div></div>' +
+      '<div class="ve__shb"><a class="btn btn--primary btn--sm" href="' + HC_ART + '" target="_blank" rel="noopener">Open artifact' + VI('<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>') + '</a><button class="btn btn--secondary btn--sm" type="button" data-copy="' + HC_ART + '">' + VI('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>') + 'Copy link</button></div>' +
+      '<p class="ve__shn">Only you can open it at first. Choose who sees it from the artifact’s Share menu in Claude. It’s a copy: publish changes here, then refresh the artifact.</p></div>' : '') + '</span>' +
     '<span class="ve__pubw"><button class="btn btn--primary" type="button" data-vepop aria-expanded="' + vePop + '"' + (veBusy ? ' disabled' : '') + '>' + lbl + VI('<path d="M6 9l6 6 6-6"/>') + '</button>' + pop + '</span>';
 }
 
 // ---------- the editor
-function veOutline() {
-  const H = ST.hc, chk = hcCheck(), GRIP = VI('<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>'), LOCK = VI('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>');
+// ---------- the editor, like a design tool: ask on the left, the page in the middle, Edit opens the styles on the right
+let veEdit = false, vePick = null, veSide = 'ask', vePvQ = null, vePvT = null, veThink = false;
+const VE_CHAT = [], VE_ACTS = {};
+let veActN = 0;
+const VE_OVK = ['btnBg', 'btnFg', 'txtCol', 'headFam', 'bodyFam'];
+const VE_CHIPS = ['Change the logo', 'Make the logo bigger', 'Make the buttons yellow', 'Use Comic Sans for headings', 'Put FAQs first', 'Make it feel warmer'];
+let veLastKind = null, vcHi = -1;
+// what people usually change next, by what they just changed
+const VE_NEXT = {
+  logo: ['Make the logo bigger', 'Make the logo smaller', 'Link the logo to our website', 'Use the logo from our website'],
+  btn: ['Make the buttons teal', 'Use our brand colour for buttons', 'Rounder corners', 'Square corners'],
+  head: ['Headings in serif', 'Headings in sans', 'Use Inter for body text', 'Make the text navy'],
+  color: ['Use the brand background', 'Use the mint background', 'Make the buttons teal'],
+  hero: ['Put the welcome on the left', 'Center the welcome', 'Use the brand background', 'Make it more formal'],
+  section: ['Put FAQs first', 'Hide trending', 'Show popular questions', 'Topics as a list'],
+};
+const VE_ALL = [...new Set(VE_CHIPS.concat(...Object.values(VE_NEXT), ['Topics as cards', 'Hide videos', 'Show videos', 'Make the buttons pink', 'Use Outfit for headings']))];
+// what can go back to the brand right now
+const VE_RS_LOGO = 'Reset logo to brand', VE_RS_COL = 'Reset colours to brand', VE_RS_FONT = 'Reset fonts to brand', VE_RS_COR = 'Reset corners to brand';
+function veCorOff() { const H = ST.hc, d = dsCur(); return !!d && (H.corners || 'soft') !== (d.corners || 'soft'); }
+function veFontOff() { const H = ST.hc, d = dsCur(); return !!d && (H.font !== d.head || !!H.headFam || !!H.bodyFam); }
+function veLogoOff() { const H = ST.hc, d = dsCur(); return !!d && ((H.logo && H.logo.src !== d.logo) || (H.logoSize || 'm') !== 'm'); }
+function veColOff() { const H = ST.hc, d = dsCur(); return !!d && (H.color !== d.colors.primary.v || !!H.btnBg || !!H.btnFg || !!H.txtCol); }
+const veResets = () => [veLogoOff() && VE_RS_LOGO, veColOff() && VE_RS_COL, veFontOff() && VE_RS_FONT, veCorOff() && VE_RS_COR].filter(Boolean);
+function vcSugList(v) {
+  const noop = (x) => (x === 'Rounder corners' && ST.hc.corners === 'round') || (x === 'Square corners' && ST.hc.corners === 'square');
+  const next = [...new Set(veResets().concat(VE_NEXT[veLastKind] || VE_CHIPS.slice(0, 4)))].filter(x => !noop(x));
+  if (!v) return { head: veLastKind ? 'Next, after your last change' : 'Try', items: next.slice(0, 5) };
+  const ws = v.toLowerCase().split(/\s+/).filter(Boolean);
+  return { head: 'Suggestions', items: [...new Set(next.concat(VE_ALL))].filter(s => !noop(s) && s.toLowerCase() !== v.toLowerCase() && ws.every(w => s.toLowerCase().includes(w))).slice(0, 5) };
+}
+function vcSugHtml(v) {
+  const r = vcSugList(v); if (!r.items.length) return '';
+  if (vcHi >= r.items.length) vcHi = -1;
+  const ws = v.toLowerCase().split(/\s+/).filter(w => w.length > 1).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const hl = (s) => ws.length ? esc(s).replace(new RegExp('(' + ws.join('|') + ')', 'gi'), '<mark>$1</mark>') : esc(s);
+  return '<p>' + r.head + '</p>' + r.items.map((s, k) => '<button type="button" role="option" id="vcSug' + k + '"' + (/^Reset /.test(s) ? ' class="is-reset"' : '') + ' tabindex="-1" aria-selected="' + (k === vcHi) + '" data-vcsug="' + esc(s) + '">' + hl(s) + '</button>').join('');
+}
+function vcSugDraw() {
+  const i = $('vcIn'), box = $('vcSug'); if (!i || !box) return;
+  const h = vcSugHtml(i.value.trim()); box.innerHTML = h; box.hidden = !h;
+  i.setAttribute('aria-expanded', String(!!h)); if (h && vcHi >= 0) i.setAttribute('aria-activedescendant', 'vcSug' + vcHi); else i.removeAttribute('aria-activedescendant');
+}
+// say it instead of typing. A prototype: no microphone or speech service is used, the words are made up
+let vcRec = null, vcRecN = 0;
+function vcRecStart() {
+  const f = $('vcF'), r = $('vcRec'); if (!f || !r || vcRec) return;
+  r.hidden = false; f.querySelector('[data-vcmic]').setAttribute('aria-pressed', 'true');
+  const t0 = Date.now(), tm = r.querySelector('time'); tm.textContent = '0:00';
+  vcRec = setInterval(() => { const n = Math.floor((Date.now() - t0) / 1000); tm.textContent = Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); }, 250);
+  r.querySelector('[data-vcrecok]').focus();
+}
+function vcRecStop(keep) {
+  const f = $('vcF'), r = $('vcRec'), i = $('vcIn'); clearInterval(vcRec); vcRec = null; if (!f || !r || !i) return;
+  r.hidden = true; f.querySelector('[data-vcmic]').setAttribute('aria-pressed', 'false'); i.focus();
+  if (!keep) return;
+  const pool = VE_NEXT[veLastKind] || VE_CHIPS, said = pool[vcRecN++ % pool.length];
+  const done = () => { i.value = said; i.dispatchEvent(new Event('input', { bubbles: true })); i.setSelectionRange(said.length, said.length); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+  let k = 0; const ty = setInterval(() => { k += 2; i.value = said.slice(0, k); if (k >= said.length) { clearInterval(ty); done(); } }, 22);
+}
+function vcPick(s) { const i = $('vcIn'); if (i) i.value = ''; vcHi = -1; veSend(s); }
+const VE_BTNS = '.pv__btn,.pv__search em,.pv__go2,.pv__mail button,.pv__fba button';
+const veSerif = (f) => /serif|crimson|lora|merriweather|playfair|georgia/i.test(f) && !/sans/i.test(f);
+const veFamCss = (f) => "'" + f + "'," + (veSerif(f) ? DS_FONT.serif : DS_FONT.sans);
+function veLoadFam(f) { if (!f || !DS_GF.includes(f) || document.getElementById('vegf-' + f.replace(/\W+/g, ''))) return;
+  const l = document.createElement('link'); l.id = 'vegf-' + f.replace(/\W+/g, ''); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + f.replace(/ /g, '+') + ':wght@400;600;700&display=swap'; document.head.appendChild(l); }
+function veSiteOpts() {
+  const wart = vePage === 'wart' ? veWart : null;
+  if (veEdit) return { edit: true, sel: veSel, wart };
+  return vePvQ !== null ? { ask: vePvQ } : vePvT ? { topic: vePvT } : { wart };
+}
+const veSiteArt = () => veEdit || (vePvQ === null && !vePvT) ? veArt() : null;
+
+// what the page shows now, compared with the brand
+function veOv() {
+  const H = ST.hc, d = dsCur(), o = [];
+  if (d) { if (H.color !== d.colors.primary.v) o.push('color'); if (H.logo && H.logo.src !== d.logo) o.push('logo'); if (H.font !== d.head) o.push('font'); if (H.corners !== d.corners) o.push('corners'); }
+  VE_OVK.forEach(k => { if (H[k]) o.push(k); });
+  return o;
+}
+function veReset(k) {
+  const H = ST.hc, d = dsCur();
+  if (k === 'color') H.color = d.colors.primary.v; else if (k === 'logo') H.logo = { src: d.logo, name: 'Logo from ' + d.site, size: 0 };
+  else if (k === 'font') { H.font = d.head; H.headFam = ''; } else if (k === 'corners') H.corners = d.corners; else H[k] = '';
+}
+const veHeadNow = () => { const H = ST.hc, d = dsCur(); return H.headFam || (d && dsHcMatch() && d.head === d.headOrig ? d.headFound : H.font === 'serif' ? 'Serif' : 'Sans'); };
+const veBodyNow = () => { const H = ST.hc, d = dsCur(); return H.bodyFam || (d && dsHcMatch() && d.body === d.bodyOrig ? d.bodyFound : 'Sans'); };
+const veBtnNow = () => { const H = ST.hc, d = dsCur(), L = d && dsHcMatch(); return { fill: H.btnBg || (L ? d.colors.button.v : '#E5194C'), text: H.btnFg || (L ? d.colors.buttonText.v : '#FFFFFF') }; };
+
+// ---------- left: Ask, and the answers that go on the page
+const VC_ME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>';
+const VC_RULE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+// an AI turn: a small name row, then the text full width, like AI apps
+const vcAi = (body, cls) => '<div class="vc__ai' + (cls ? ' ' + cls : '') + '"><div class="vc__who"><img class="vc__logo" src="assets/lojo-icon.svg" alt="" width="20" height="20"><b>lojo</b></div><div class="vc__b">' + body + '</div></div>';
+function vcMsg(m, i) {
+  if (m.who === 'me') return '<div class="vc__me">' + esc(m.t) + '</div>';
+  const lastUndo = VE_CHAT.map((x, j) => x.undo && !x.undone ? j : -1).filter(j => j >= 0).pop();
+  return vcAi('<p>' + esc(m.t) + '</p>' +
+    (m.rule ? '<p class="vc__rule">' + VC_RULE + '<span>' + esc(m.rule) + '</span></p>' : '') +
+    (m.acts && m.acts.length ? '<div class="vc__acts">' + m.acts.map((a, k) => '<button type="button" class="btn btn--' + (k === 0 ? 'primary' : 'secondary') + ' btn--sm" data-vcact="' + a.id + '">' + esc(a.label) + '</button>').join('') + '</div>' : '') +
+    (m.chose ? '<p class="vc__chose">You chose: ' + esc(m.chose) + '</p>' : '') +
+    (m.undone ? '<p class="vc__chose">Undone</p>' : m.undo && i === lastUndo && VE_PAST.length ? '<div class="vc__tools"><button type="button" class="vc__tool" data-vcundo="' + i + '">' + VI('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>') + 'Undo</button></div>' : ''));
+}
+function veSecList() {
+  const GRIP = VI('<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>'), LOCK = VI('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>');
   const fixed = (k) => '<li class="ve__or' + (veSel === k ? ' is-sel' : '') + '"><button type="button" class="ve__orb" data-vesel="' + k + '" aria-current="' + (veSel === k) + '">' + LOCK + '<span><b>' + VE_SEC[k][0] + '</b></span></button></li>';
   const mov = (k) => { const hid = hcHid(k); return '<li class="ve__or is-mov' + (veSel === k ? ' is-sel' : '') + (hid ? ' is-hid' : '') + '" draggable="true" data-vedrag="' + k + '"><button type="button" class="ve__orb" data-vesel="' + k + '" aria-current="' + (veSel === k) + '">' + GRIP + '<span><b>' + VE_SEC[k][0] + '</b></span>' + (hid ? '<span class="sr-only">, hidden from visitors</span>' : '') + '</button>' +
     '<button type="button" class="ve__eye" ' + (hid ? 'data-veshow' : 'data-vehide') + '="' + k + '" aria-label="' + (hid ? 'Show ' : 'Hide ') + VE_SEC[k][0] + '">' + VI(hid ? EYE_OFF : EYE) + '</button></li>'; };
-  const tabs = '<div class="ve__otabs" role="tablist" aria-label="Outline">' + [['page', 'Page'], ['answers', 'Answers']].map(([k, l]) => '<button type="button" role="tab" aria-selected="' + (veTab === k) + '" data-veotab="' + k + '">' + l + (k === 'answers' && chk.length ? '<span class="ve__dot">' + chk.length + '</span>' : '') + '</button>').join('') + '</div>';
-  let body;
-  if (veTab === 'page') {
-    body = '<button type="button" class="ve__sty' + (veStyle ? ' is-sel' : '') + '" data-vestyle><i style="background:' + H.color + '"></i><span><b>Site style</b></span>' + VI('<path d="M14 4l6 6-9 9H5v-6z"/>') + '</button>' +
-      '<h4 class="ve__og">Home page</h4><ul class="ve__ol" id="veOl">' + fixed('header') + fixed('hero') + hcOrder().map(mov).join('') + fixed('footer') + '</ul>' +
-      '<h4 class="ve__og">Every answer page</h4><ul class="ve__ol">' + fixed('article') + '</ul><p class="ve__oh">Drag to reorder.</p>';
-  } else {
-    const all = approved().filter(x => H.seen[x.r.id]);
-    body = (chk.length ? '<button type="button" class="ve__alert" data-vedrawer>' + chk.length + ' new answer' + (chk.length === 1 ? '' : 's') + ' waiting for you to check →</button>' : '') +
-      '<div class="ve__auto"><span><b>New answers go public automatically</b><small>Off is safer. lojo still holds back anything that looks internal.</small></span><button class="sw" type="button" role="switch" aria-checked="' + !!H.auto + '" aria-label="New answers go public automatically" data-auto></button></div>' +
-      (all.length ? groups(all).map(([t, xs]) => '<h4 class="ve__og">' + esc(tName(t)) + '<span>' + xs.filter(x => H.pub[x.r.id]).length + ' of ' + xs.length + ' public</span></h4><ul class="ve__al">' + xs.map(x => { const on = !!H.pub[x.r.id];
-        return '<li' + (vePage === 'article' && pvArt === x.r.id ? ' class="is-sel"' : '') + '><button type="button" class="ve__aq" data-veart="' + x.r.id + '">' + esc(pTitle(x)) + '</button><span class="ve__am"><small>✓ Approved' + (x.d.at ? ' · ' + esc(x.d.at) : '') + '</small><span class="seg seg--xs" role="group" aria-label="Who sees it"><button type="button" data-vis="pub" data-id="' + x.r.id + '" aria-pressed="' + on + '">Public</button><button type="button" data-vis="int" data-id="' + x.r.id + '" aria-pressed="' + !on + '">Internal</button></span></span></li>'; }).join('') + '</ul>').join('')
-        : '<div class="empty"><b>Nothing approved yet.</b> <a href="build.html">Approve answers in Build</a> first.</div>');
-  }
-  return '<aside class="ve__out" aria-label="Outline">' + tabs + '<div class="ve__ob" id="veOb">' + body + '</div></aside>';
+  return '<ul class="ve__ol" id="veOl">' + fixed('header') + fixed('hero') + hcOrder().map(mov).join('') + fixed('footer') + '</ul><p class="ve__oh">Drag to reorder. Every answer page uses the <button type="button" class="vp__lnk" data-vesel="article">answer page layout</button>.</p>';
 }
-const VE_CHIPS = ['Make it feel warmer', 'Use our blue', 'Put FAQs first', 'Show popular questions'];
+function veAnsList() {
+  const H = ST.hc, chk = hcCheck(), all = approved().filter(x => H.seen[x.r.id]);
+  return (chk.length ? '<button type="button" class="ve__alert" data-vedrawer>' + chk.length + ' new answer' + (chk.length === 1 ? '' : 's') + ' waiting for you to check →</button>' : '') +
+    '<div class="ve__auto"><span><b>New answers go public automatically</b><small>Off is safer. lojo still holds back anything that looks internal.</small></span><button class="sw" type="button" role="switch" aria-checked="' + !!H.auto + '" aria-label="New answers go public automatically" data-auto></button></div>' +
+    (all.length ? groups(all).map(([t, xs]) => '<h4 class="ve__og">' + esc(tName(t)) + '<span>' + xs.filter(x => H.pub[x.r.id]).length + ' of ' + xs.length + ' public</span></h4><ul class="ve__al">' + xs.map(x => { const on = !!H.pub[x.r.id];
+      return '<li' + (vePage === 'article' && pvArt === x.r.id ? ' class="is-sel"' : '') + '><button type="button" class="ve__aq" data-veart="' + x.r.id + '">' + esc(pTitle(x)) + '</button><span class="ve__am"><small>✓ Approved' + (x.d.at ? ' · ' + esc(x.d.at) : '') + '</small><span class="seg seg--xs" role="group" aria-label="Who sees it"><button type="button" data-vis="pub" data-id="' + x.r.id + '" aria-pressed="' + on + '">Public</button><button type="button" data-vis="int" data-id="' + x.r.id + '" aria-pressed="' + !on + '">Internal</button></span></span></li>'; }).join('') + '</ul>').join('')
+      : '<div class="empty"><b>Nothing approved yet.</b> <a href="build.html">Approve answers in Build</a> first.</div>');
+}
+// chat | page divider: drag to make the chat wider, like the Inbox list; remembered in this browser
+const VE_CW = [260, 520], VE_CW0 = 300;
+let veChatW = (() => { try { return +localStorage.getItem('lojo-vechatw') || 0; } catch (e) { return 0; } })();
+const veChatSt = () => veChatW ? ' style="width:' + veChatW + 'px"' : '';
+const VE_SPLIT = '<div class="rvsplit vcsplit" tabindex="0" role="separator" aria-orientation="vertical" aria-label="Resize the chat" aria-valuemin="' + VE_CW[0] + '" aria-valuemax="' + VE_CW[1] + '"><span class="rvsplit__tip" aria-hidden="true"><b>Drag</b> to resize<br><b>Double-click</b> to reset</span></div>';
+function veChatSet(w) {
+  veChatW = w ? Math.min(VE_CW[1], Math.max(VE_CW[0], Math.round(w))) : 0;
+  const a = document.querySelector('.ve__chat'); if (a) { a.style.width = veChatW ? veChatW + 'px' : ''; const h = a.querySelector('.vcsplit'); if (h) h.setAttribute('aria-valuenow', a.offsetWidth); }
+}
+function veChatSave() { try { veChatW ? localStorage.setItem('lojo-vechatw', veChatW) : localStorage.removeItem('lojo-vechatw'); } catch (e) {} window.dispatchEvent(new Event('resize')); }
+function veChat() {
+  const chk = hcCheck(), d = dsCur();
+  const tabs = '<div class="ve__otabs" role="tablist" aria-label="Panel">' + [['ask', 'Ask'], ['answers', 'Answers']].map(([k, l]) => '<button type="button" role="tab" aria-selected="' + (veSide === k) + '" data-veside="' + k + '">' + l + (k === 'answers' && chk.length ? '<span class="ve__dot">' + chk.length + '</span>' : '') + '</button>').join('') + '</div>';
+  if (veSide !== 'ask') return '<aside class="ve__chat" aria-label="Answers"' + veChatSt() + '>' + tabs + '<div class="ve__ob" id="veOb">' + veAnsList() + '</div>' + VE_SPLIT + '</aside>';
+  const intro = vcAi('<p>Tell me what to change on your Help Center. I keep to ' + (d ? 'your brand from ' + esc(d.site) : 'a few simple rules') + ':</p><ul class="vc__rules"><li>Text stays easy to read</li><li>Your colours and fonts come first</li><li>Your logo keeps its shape</li></ul>');
+  if (vcRec) { clearInterval(vcRec); vcRec = null; }
+  const chips = '';
+  return '<aside class="ve__chat" aria-label="Ask for changes"' + veChatSt() + '>' + tabs + '<div class="vc" id="vcLog" aria-live="polite">' + intro + chips + VE_CHAT.map(vcMsg).join('') +
+    (veThink ? vcAi('<p class="vc__shim">Checking your brand rules…</p>', 'is-think') : '') + '</div>' +
+    '<div class="vc__sug" id="vcSug" role="listbox" aria-orientation="horizontal" aria-label="Suggestions">' + vcSugHtml('') + '</div><form class="vc__f" id="vcF" autocomplete="off"><div class="vc__rec" id="vcRec" role="status" hidden><i></i><span>Listening</span><time>0:00</time><span class="vc__bars" aria-hidden="true">' + '<b></b>'.repeat(26) + '</span><button type="button" data-vcrecx aria-label="Cancel recording">' + VI('<path d="M6 6l12 12M18 6L6 18"/>') + '</button><button type="button" class="vc__ok" data-vcrecok aria-label="Stop and use what I said">' + VI('<path d="M5 12l5 5 9-10"/>') + '</button></div><textarea id="vcIn" rows="1" placeholder="Ask lojo to change something…" aria-label="Ask for changes" role="combobox" aria-controls="vcSug" aria-expanded="false" aria-autocomplete="list"></textarea><div class="vc__fb"><span class="vc__fl"><button type="button" class="vc__tb" data-vcup aria-label="Upload a logo" title="Upload a logo">' + VI('<path d="M12 5v14M5 12h14"/>') + '</button></span><span class="vc__fr"><button type="button" class="vc__mic" data-vcmic aria-pressed="false" aria-label="Say it instead of typing">' + VI('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>') + '</button><button type="submit" class="vc__go" aria-label="Send" disabled>' + VI('<path d="M12 19V5M6 11l6-6 6 6"/>') + '</button></span></div></form><p class="vc__foot">' + VC_RULE + 'Every change is checked against <a href="settings.html#design">your design system</a></p>' + VE_SPLIT + '</aside>';
+}
+
+// ---------- right: what you clicked, or the whole page's styles
+function vpTag(k) {
+  const d = dsCur(), on = veOv().includes(k);
+  return on ? '<button type="button" class="vp__tag is-chg" data-vpreset="' + k + '" title="Go back to ' + (d && !VE_OVK.includes(k) ? 'your brand' : 'the default') + '">Changed here ' + VI('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>') + '</button>' : d ? '<span class="vp__tag">From your brand</span>' : '';
+}
+const vpRow = (label, tag, body) => '<div class="vp__r"><div class="vp__rl"><b>' + label + '</b>' + (tag || '') + '</div>' + body + '</div>';
+const vpCol = (k, v, label) => '<span class="vp__col"><label class="vp__sw" style="background:' + v + '"><input type="color" value="' + v + '" data-vpcol="' + k + '" aria-label="Pick the ' + label + '"></label><input class="vp__hex" value="' + v.toUpperCase().replace('#', '') + '" data-vphex="' + k + '" maxlength="7" spellcheck="false" autocomplete="off" aria-label="' + label + ' code"></span>';
+function vpFam(which) {
+  const d = dsCur(), cur = which === 'head' ? veHeadNow() : veBodyNow(), brand = d ? d[which + 'Found'] : null;
+  const opts = (brand ? [[brand, brand + ' · your brand']] : []).concat([['Sans', 'Sans (system)'], ['Serif', 'Serif (system)']], DS_GF.filter(f => f !== brand).map(f => [f, f]));
+  return '<select class="vp__sel" data-vpfam="' + which + '" aria-label="' + (which === 'head' ? 'Heading' : 'Body') + ' font">' + opts.map(([v, l]) => '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select>';
+}
+function vpLogo() {
+  const H = ST.hc, L = H.logo;
+  return vpRow('Logo', vpTag('logo'), '<div class="vp__logo"><span>' + (L ? '<img src="' + L.src + '" alt="Your logo">' : '<b>Oslo</b>') + '</span><button type="button" class="btn btn--secondary btn--sm" data-vplogo>' + VI('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>') + 'Replace</button></div>') +
+    vpRow('Size', '', '<span class="seg seg--xs" role="group" aria-label="Logo size">' + [['s', 'S'], ['m', 'M'], ['l', 'L']].map(([k, l]) => '<button type="button" data-lsize="' + k + '" aria-pressed="' + ((H.logoSize || 'm') === k) + '">' + l + '</button>').join('') + '</span>') +
+    vpRow('Link', '', '<label class="lglink"><span>https://</span><input id="hcLogoLink" value="' + esc(H.logoLink || '') + '" placeholder="osloinsurance.pet" autocomplete="off" spellcheck="false" aria-label="Logo link"></label>') +
+    '<p class="vp__rule">' + VC_RULE + 'Your logo keeps its shape and stays between 22 and 40 px tall, so it’s readable and fits on phones.</p>';
+}
+function vpType() {
+  const H = ST.hc, d = dsCur(), tx = H.txtCol || (d && dsHcMatch() ? d.colors.text.v : '#1A2626'), r = dsRatio(tx, '#FFFFFF');
+  return vpRow('Headings', vpTag(H.headFam ? 'headFam' : 'font'), vpFam('head')) + vpRow('Body', vpTag('bodyFam'), vpFam('body')) +
+    vpRow('Text colour', vpTag('txtCol'), vpCol('txtCol', tx, 'text colour') + '<span class="vp__ratio ' + (r >= 4.5 ? 'ok' : 'bad') + '">' + (r >= 4.5 ? '✓ ' : '! ') + r.toFixed(1) + ':1 on white</span>');
+}
+function vpBtn() {
+  const b = veBtnNow(), r = dsRatio(b.text, b.fill), H = ST.hc;
+  return vpRow('Button fill', vpTag('btnBg'), vpCol('btnBg', b.fill, 'button colour')) + vpRow('Button text', vpTag('btnFg'), vpCol('btnFg', b.text, 'button text colour')) +
+    '<div class="vp__demo"><span style="background:' + b.fill + ';color:' + b.text + ';border-radius:' + (HC_PILL[H.corners] || HC_PILL.round) + '">Get a quote</span><span class="vp__ratio ' + (r >= 4.5 ? 'ok' : 'bad') + '">' + (r >= 4.5 ? '✓ Easy to read · ' : '! Hard to read · ') + r.toFixed(1) + ':1</span></div>' +
+    vpRow('Corners', vpTag('corners'), '<span class="seg seg--xs" role="group" aria-label="Corners">' + [['square', 'Square'], ['soft', 'Soft'], ['round', 'Round']].map(([k, l]) => '<button type="button" data-veset="corners" data-v="' + k + '" aria-pressed="' + ((H.corners || 'soft') === k) + '">' + l + '</button>').join('') + '</span>');
+}
+function vpMain() {
+  const H = ST.hc, d = dsCur(), pal = d ? [...new Set(['primary', 'accent', 'button', 'text'].map(k => d.colors[k].v))] : HC_COLS.map(c => c[0]);
+  return vpRow('Main colour', vpTag('color'), '<span class="vp__pal">' + pal.map(c => '<button type="button" data-col="' + c + '" aria-pressed="' + (H.color.toLowerCase() === c.toLowerCase()) + '" aria-label="' + c.toUpperCase() + '" title="' + c.toUpperCase() + '" style="background:' + c + '"></button>').join('') + '</span>' + vpCol('color', H.color, 'main colour')) +
+    '<p class="vp__hint">Links, icons and the tint behind the title.' + (d ? ' The first colours are your brand’s.' : '') + '</p>';
+}
+function vpSrc() {
+  const d = dsCur(); if (!d) return '<div class="vp__src"><b>No brand yet</b><span>Let lojo read your website for your logo, colours and fonts.</span><a class="btn btn--secondary btn--sm" href="' + DS_HREF + '">Read my website</a></div>';
+  const o = veOv();
+  return '<div class="vp__src' + (o.length ? ' is-chg' : '') + '"><img src="' + d.logo + '" alt=""><span><b>' + (o.length ? o.length + ' change' + (o.length === 1 ? '' : 's') + ' from your brand' : 'Using your brand') + '</b><small>' + (o.length ? 'They apply to the Help Center only.' : 'From ' + esc(d.site) + '. Click anything on the page to change it.') + '</small></span>' +
+    (o.length ? '<span class="vp__srca"><button type="button" class="btn btn--primary btn--sm" data-vpsave>Save to your brand</button><button type="button" class="btn btn--ghost btn--sm" data-vpbrand>Use your brand</button></span>' : '') + '</div>';
+}
+function veProps() {
+  const H = ST.hc; let t, b;
+  if (vePick === 'logo') { t = 'Logo'; b = vpLogo(); }
+  else if (vePick === 'head') { t = 'Headings and text'; b = vpType() + '<p class="vp__hint">Click the heading on the page to type in it.</p>'; }
+  else if (vePick === 'btn') { t = 'Buttons'; b = vpBtn() + '<p class="vp__rule">' + VC_RULE + 'Button text stays readable: at least 4.5:1 against the button.</p>'; }
+  else if (veSel) { t = VE_SEC[veSel][0]; b = veFields(veSel); }
+  else { t = 'Page styles'; b = dsPickRow() + vpSrc() + '<div class="vp__gap"></div>' + vpLogo() + '<h4 class="vp__g">Typography</h4>' + vpType() + '<h4 class="vp__g">Colours</h4>' + vpMain() + vpBtn() + '<h4 class="vp__g">Background</h4>' + bgRow().replace(/<div><b>Background<\/b><span>[^<]*<\/span><\/div>/, '') + '<h4 class="vp__g">Sections</h4>' + veSecList() + '<h4 class="vp__g">Address and languages</h4><div class="rows">' + addrRow() + langRow() + '</div>'; }
+  return '<aside class="ve__props" id="veProps" aria-label="' + esc(t) + '"><div class="vp__h">' + (vePick || veSel ? '<button type="button" class="ve__ib" data-vpback aria-label="Back to page styles">' + VI('<path d="M15 6l-6 6 6 6"/>') + '</button>' : '') + '<b>' + esc(t) + '</b><button type="button" class="ve__ib" data-veedit aria-label="Stop editing">' + VI('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div><div class="vp__b" id="vpB">' + b + '</div></aside>';
+}
 function veView() {
-  const H = ST.hc, art = veArt(), D = [['desk', 'Desktop', '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'], ['tab', 'Tablet', '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/>'], ['phone', 'Phone', '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>']];
+  const art = veSiteArt(), D = [['desk', 'Desktop', '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'], ['tab', 'Tablet', '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/>'], ['phone', 'Phone', '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>']];
+  const fs = document.body.classList.contains('is-fs');
   const tb = '<div class="ve__tb"><span class="seg" role="group" aria-label="Page">' + [['home', 'Home page'], ['article', 'Answer page']].map(([k, l]) => '<button type="button" data-vepage="' + k + '" aria-pressed="' + (vePage === k) + '">' + l + '</button>').join('') + '</span>' +
     '<span class="ve__mid"><span class="seg seg--ic" role="group" aria-label="Screen size">' + D.map(([k, l, d]) => '<button type="button" data-vedev="' + k + '" aria-pressed="' + (veDev === k) + '" aria-label="' + l + '" title="' + l + '">' + VI(d) + '</button>').join('') + '</span>' +
     '<button type="button" class="ve__ib" data-veundo aria-label="Undo" title="Undo (⌘Z)"' + (VE_PAST.length ? '' : ' disabled') + '>' + VI('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>') + '</button><button type="button" class="ve__ib" data-veredo aria-label="Redo" title="Redo (⇧⌘Z)"' + (VE_FUT.length ? '' : ' disabled') + '>' + VI('<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>') + '</button></span>' +
-    '<button type="button" class="ve__ib ve__fs" data-vefs aria-pressed="' + document.body.classList.contains('is-fs') + '" aria-label="' + (document.body.classList.contains('is-fs') ? 'Exit full screen' : 'Full screen') + '" title="' + (document.body.classList.contains('is-fs') ? 'Exit full screen (F)' : 'Full screen (F)') + '">' + VI(document.body.classList.contains('is-fs') ? '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>' : '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>') + '</button>' +
-    '<button type="button" class="ve__stb" data-vestyle aria-pressed="' + veStyle + '"><i style="background:' + H.color + '"></i>Site style</button></div>';
-  const insp = veSel ? '<div class="vi" id="veInsp" role="dialog" aria-label="' + VE_SEC[veSel][0] + ' settings"><div class="vi__h"><b>' + VE_SEC[veSel][0] + '</b><button type="button" class="ve__ib" data-vesel="" aria-label="Close settings">' + VI('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div><div class="vi__b">' + veFields(veSel) + '</div></div>' : '';
-  const sty = veStyle ? '<div class="vi vi--style" id="veSty" role="dialog" aria-label="Site style"><div class="vi__h"><b>Site style</b><button type="button" class="ve__ib" data-vestyle aria-label="Close site style">' + VI('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div><div class="vi__b">' + veStyleFields() + '</div></div>' : '';
-  const SPARK = '<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>';
-  const ai = !veAiOpen ? '<button type="button" class="ve__aib" data-veai>' + VI(SPARK) + 'Ask lojo</button>' : '<form class="ve__ai" id="veAi" autocomplete="off"><div class="ve__chips" id="veChips" hidden><span id="veAiMsg">Try</span>' + VE_CHIPS.map(c => '<button type="button" data-vechip>' + c + '</button>').join('') + '</div>' +
-    VI('<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>') +
-    '<input id="veAiIn" placeholder="Tell lojo what to change…" aria-label="Tell lojo what to change"><button type="submit" class="ve__aigo" aria-label="Send" disabled>' + VI('<path d="M12 19V5M6 11l6-6 6 6"/>') + '</button><button type="button" class="ve__aix" data-veaix aria-label="Close">' + VI('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></form>';
+    '<button type="button" class="ve__ib ve__fs" data-vefs aria-pressed="' + fs + '" aria-label="' + (fs ? 'Exit full screen' : 'Full screen') + '" title="' + (fs ? 'Exit full screen (F)' : 'Full screen (F)') + '">' + VI(fs ? '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>' : '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>') + '</button>' +
+    '<button type="button" class="ve__edit" data-veedit aria-pressed="' + veEdit + '" title="' + (veEdit ? 'Stop editing (E)' : 'Click parts of the page to change them (E)') + '">' + VI('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>') + 'Edit</button></div>';
   const chk = hcCheck();
   const dr = veDrawer ? '<div class="ve__dr"><div class="ve__drbg" data-vedrawerx></div><aside class="ve__drp" role="dialog" aria-modal="true" aria-labelledby="veDrT"><header><div><h2 id="veDrT" tabindex="-1">Check new answers</h2><p>Approved in Build, waiting for you to decide who sees them. Nothing goes public until you say so.</p></div><button type="button" class="ve__ib" data-vedrawerx aria-label="Close">' + VI('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></header><div class="ve__drb">' +
     (chk.length ? chk.map(x => { const f = hcFlag(x), src = x.r.src && x.r.src[0] ? x.r.src[0][1] : '';
@@ -11228,17 +11857,154 @@ function veView() {
         '<h3>' + esc(pTitle(x)) + '</h3><div class="ve__ans ansbody">' + md(pBody(x)) + '</div>' + (src ? '<p class="ve__src">' + VI('<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/>') + 'From ' + esc(src) + '</p>' : '') +
         '<div class="ve__ca"><button class="btn btn--primary btn--sm" type="button" data-mkpub="' + x.r.id + '">' + VI('<path d="M5 12l5 5 9-10"/>') + 'Make public</button><button class="btn btn--secondary btn--sm" type="button" data-keep="' + x.r.id + '">Team only</button><span class="spacer"></span><button class="btn btn--ghost btn--sm" type="button" data-veart="' + x.r.id + '">Open page</button></div></article>'; }).join('')
       : '<div class="ve__done">' + VI('<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>') + '<b>All caught up</b><p>New answers show up here when someone approves them in Build.</p><button class="btn btn--secondary" type="button" data-vedrawerx>Back to the page</button></div>') + '</div></aside></div>' : '';
-  return '<div class="ve" id="ve">' + veOutline() + '<div class="ve__main">' + tb + '<div class="ve__stage' + (veSel ? ' has-insp' : '') + '" id="veStage"><div class="ve__page is-' + veDev + '" id="vePage">' + pvSite(pvList(), art, { edit: true, sel: veSel }) + '</div>' + insp + '</div>' + sty + ai + '</div></div>' + dr;
+  return '<div class="ve' + (veEdit ? ' is-edit' : '') + '" id="ve">' + veChat() + '<div class="ve__main">' + tb + veBrandBar() + '<div class="ve__stage' + (veEdit ? ' is-edit' : '') + '" id="veStage"><div class="ve__page is-' + veDev + '" id="vePage">' + pvSite(pvList(), art, veSiteOpts()) + '</div></div>' +
+    (veEdit ? '' : '<p class="ve__hint">' + VI('<path d="M4 20h4L19 9l-4-4L4 16z"/>') + 'This is how visitors see it. Turn on <b>Edit</b> to click and change any part.</p>') + '</div>' + (veEdit ? veProps() : '') +
+    '<input type="file" id="veLogoIn" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden></div>' + dr;
+}
+function veDrawProps() { const p = $('veProps'); if (!p) return; const b = $('vpB'), y = b ? b.scrollTop : 0; p.outerHTML = veProps(); if ($('vpB')) $('vpB').scrollTop = y; veMarkPick(); }
+function veMarkPick() {
+  const pg = $('vePage'); if (!pg) return; pg.querySelectorAll('.vp-on').forEach(n => n.classList.remove('vp-on'));
+  const sel = vePick === 'logo' ? '.pv__logo' : vePick === 'head' ? 'h1,h2,h3' : vePick === 'btn' ? VE_BTNS : null; if (!sel) return;
+  const root = (veSel && pg.querySelector('[data-blk="' + veSel + '"]')) || pg; root.querySelectorAll(sel).forEach(n => n.classList.add('vp-on'));
+}
+function veFlash(sel) { setTimeout(() => { const pg = $('vePage'); if (!pg || !sel) return; const ns = pg.querySelectorAll(sel); ns.forEach(n => { n.classList.remove('ve-flash'); void n.offsetWidth; n.classList.add('ve-flash'); }); if (ns[0]) ns[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60); }
+
+// ---------- the rules: every change, asked or clicked, goes through them
+const VE_NAMED = [['yellow', '#F5C518'], ['gold', '#D4A017'], ['amber', '#B7791F'], ['orange', '#E0603B'], ['coral', '#E0603B'], ['red', '#D7263D'], ['pink', '#E5194C'], ['rose', '#C63C54'], ['purple', '#7C3AED'], ['violet', '#7C3AED'], ['indigo', '#4F46E5'], ['navy', '#1E3A5F'], ['blue', '#3E6FA6'], ['teal', '#1F7A7A'], ['green', '#2F855A'], ['black', '#1A1C1F'], ['grey', '#6B7280'], ['gray', '#6B7280']];
+const VE_NOWEB = ['Comic Sans', 'Papyrus', 'Impact', 'Arial', 'Helvetica', 'Times New Roman', 'Calibri', 'Segoe', 'Courier'];
+const veHsl = (hex) => { const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, dd = mx - mn;
+  if (!dd) return [0, 0, l]; const s = dd / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / dd) % 6 : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4; return [(h * 60 + 360) % 360, s, l]; };
+const veDarken = (hex, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, '0')).join('').toUpperCase();
+function veBrandNear(hex) {
+  const d = dsCur(); if (!d) return null; const [h, s] = veHsl(hex);
+  return [['main colour', d.colors.primary.v], ['accent', d.colors.accent.v], ['button colour', d.colors.button.v]].find(([, c]) => { const [h2, s2] = veHsl(c); return s > .2 && s2 > .2 && Math.min(Math.abs(h - h2), 360 - Math.abs(h - h2)) < 24; }) || null;
+}
+const veInBrand = (hex) => { const d = dsCur(); return !d || ['primary', 'accent', 'button', 'text', 'bg', 'buttonText'].some(k => d.colors[k].v.toLowerCase() === hex.toLowerCase()); };
+// apply a colour, fixing it only as much as the readability rule needs
+function veSetCol(target, hex) {
+  const H = ST.hc, d = dsCur();
+  if (target === 'btn') {
+    const cur = H.btnFg || veBtnNow().text; H.btnBg = hex;
+    if (dsRatio(cur, hex) >= 4.5) return '';
+    const dark = d ? d.colors.text.v : '#1A1C1F', best = dsRatio('#FFFFFF', hex) >= dsRatio(dark, hex) ? '#FFFFFF' : dark;
+    if (dsRatio(best, hex) >= 4.5) { H.btnFg = best; return 'I switched the button text to ' + (best === '#FFFFFF' ? 'white' : 'your dark text colour') + ' so it stays readable (' + dsRatio(best, hex).toFixed(1) + ':1).'; }
+    let c = hex; for (let i = 0; i < 20 && dsRatio('#FFFFFF', c) < 4.5; i++) c = veDarken(c, .92); H.btnBg = c; H.btnFg = '#FFFFFF'; return 'I made it a little darker (' + c + ') so white text on it stays readable.';
+  }
+  if (target === 'text') { let c = hex; for (let i = 0; i < 20 && dsRatio(c, '#FFFFFF') < 4.5; i++) c = veDarken(c, .9); H.txtCol = c; return c !== hex.toUpperCase() && c !== hex ? 'I made it darker (' + c + ') so text stays readable on white.' : ''; }
+  let c = hex; for (let i = 0; i < 20 && dsRatio(c, '#FFFFFF') < 3; i++) c = veDarken(c, .9); H.color = c;
+  return c.toLowerCase() !== hex.toLowerCase() ? 'I made it a little darker (' + c + ') so links stay readable on white.' : '';
+}
+function veAct(label, fn) { const id = 'a' + (++veActN); VE_ACTS[id] = { label, fn }; return { id, label }; }
+const veUp = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+function veRule(text) {
+  const s = text.toLowerCase(), H = ST.hc, d = dsCur();
+  // logo
+  if (/\blogo\b/.test(s)) {
+    const sz = ['s', 'm', 'l'], i = sz.indexOf(H.logoSize || 'm'), R = 'Your logo stays between 22 and 40 px tall, so it’s readable and fits on phones.';
+    if (/stretch|wider|taller|squash|squeeze|width/.test(s)) return i < 2 ? { t: 'I keep your logo’s shape, so it never looks stretched. I made it bigger instead.', rule: 'Your logo keeps its shape.', fn: () => { H.logoSize = sz[i + 1]; }, flash: '.pv__logo' } : { t: 'I keep your logo’s shape, so it never looks stretched. It’s already at the largest size.', rule: 'Your logo keeps its shape.' };
+    if (/bigger|larger|increase|grow|big\b/.test(s)) return i < 2 ? { t: 'Made the logo bigger.', rule: R, fn: () => { H.logoSize = sz[i + 1]; }, flash: '.pv__logo' } : { t: 'It’s already the largest size. Any bigger and the menu wouldn’t fit on phones.', rule: R };
+    if (/smaller|reduce|shrink|small\b/.test(s)) return i > 0 ? { t: 'Made the logo smaller.', rule: R, fn: () => { H.logoSize = sz[i - 1]; }, flash: '.pv__logo' } : { t: 'It’s already the smallest size. Any smaller and it gets hard to read.', rule: R };
+    if (/white|light|dark|black|colou?r|recolou?r/.test(s)) return { t: 'I can’t recolour your logo, because that would change your brand mark. Upload the version you want and I’ll check it.', rule: 'Your logo is used as it is.', acts: [veAct('Upload a logo', () => ({ upload: true }))] };
+    if (/\blink/.test(s)) { const u = d ? d.site : 'osloinsurance.pet'; return { t: 'The logo now links to ' + u + '.', rule: 'Visitors expect the logo to go to your main website.', fn: () => { H.logoLink = u; }, flash: '.pv__logo', kind: 'logo' }; }
+    if (d && /website|brand|original|reset|back|old/.test(s)) return veLogoOff() ? { t: 'Back to your logo from ' + d.site + ', at its usual size.', rule: 'Your logo comes from your brand.', fn: () => { H.logo = { src: d.logo, name: 'Logo from ' + d.site, size: 0 }; H.logoSize = 'm'; }, flash: '.pv__logo', kind: 'logo' } : { t: 'Your logo already matches your brand.' };
+    return { t: 'Choose a logo file. I’ll check it before it goes on the page.', rule: 'PNG, SVG, JPG or WebP, up to 1 MB. It has to stand out on your header.', acts: [veAct('Upload a logo', () => ({ upload: true }))] };
+  }
+  // fonts
+  if (/\b(fonts?|typefaces?|typography)\b/.test(s) && /brand|original|reset|back/.test(s)) {
+    if (!d || !veFontOff()) return { t: 'Your fonts already match your brand.' };
+    const ch = [(H.font !== d.head || H.headFam) && 'headings', H.bodyFam && 'body text'].filter(Boolean);
+    return { t: veUp(ch.join(' and ')) + ' use your brand fonts again: ' + d.headFound + (d.bodyFound && d.bodyFound !== d.headFound ? ' and ' + d.bodyFound : '') + '.', rule: 'Your fonts come first.', fn: () => { H.font = d.head; H.headFam = ''; H.bodyFam = ''; }, flash: 'h1,h2,h3,p', kind: 'head' };
+  }
+  const fam = DS_GF.find(f => s.includes(f.toLowerCase())), noweb = VE_NOWEB.find(f => s.includes(f.toLowerCase()));
+  if (fam || noweb) {
+    const w = /\b(body|paragraph|text)\b/.test(s) && !/heading|title/.test(s) ? 'body' : 'head', wl = w === 'head' ? 'headings' : 'body text', key = w === 'head' ? 'headFam' : 'bodyFam', brand = d ? d[w + 'Found'] : null;
+    const use = (f) => () => { H[key] = f; if (w === 'head') H.font = veSerif(f) ? 'serif' : 'sans'; veLoadFam(f); };
+    if (noweb) return { t: noweb + ' isn’t a web font, so many visitors would see a different font instead.' + (brand ? ' Your brand uses ' + brand + ' for ' + wl + '.' : ''), rule: 'Fonts must look the same for every visitor.', acts: (brand ? [veAct('Keep ' + brand, () => ({ t: 'Kept ' + brand + ' for ' + wl + '.' }))] : []).concat(DS_GF.filter(f => f !== brand).slice(0, 2).map(f => veAct('Try ' + f, () => ({ t: wl.charAt(0).toUpperCase() + wl.slice(1) + ' now use ' + f + '.', fn: use(f), flash: w === 'head' ? 'h1,h2,h3' : null })))) };
+    if (!d || fam === d.headFound || fam === d.bodyFound) return { t: veUp(wl) + ' now use ' + fam + (d ? ', one of your brand fonts.' : '.'), rule: d ? 'Your fonts come first.' : '', fn: use(fam), flash: w === 'head' ? 'h1,h2,h3' : null };
+    return { t: fam + ' isn’t one of your brand fonts. You use ' + d.headFound + ' and ' + d.bodyFound + '.', rule: 'Your fonts come first. You can still use it on the Help Center.', acts: [veAct('Keep ' + brand, () => ({ t: 'Kept ' + brand + ' for ' + wl + '.' })), veAct('Use ' + fam + ' anyway', () => ({ t: veUp(wl) + ' now use ' + fam + ' on the Help Center.', fn: use(fam), flash: w === 'head' ? 'h1,h2,h3' : null }))] };
+  }
+  if (/colou?rs?\b/.test(s) && !/button|text/.test(s) && /brand|original|reset|back/.test(s)) {
+    if (!d || !veColOff()) return { t: 'Your colours already match your brand.' };
+    const ch = [H.color !== d.colors.primary.v && 'main colour', (H.btnBg || H.btnFg) && 'buttons', H.txtCol && 'text'].filter(Boolean);
+    return { t: 'Colours are back to your brand: ' + ch.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.', rule: 'Brand colours come first.', fn: () => { H.color = d.colors.primary.v; H.btnBg = ''; H.btnFg = ''; H.txtCol = ''; }, flash: '.pv__hero', kind: 'color' };
+  }
+  if (/button/.test(s) && /brand|original|reset|back/.test(s)) return { t: 'Buttons use your brand colours again.', rule: 'Brand colours come first.', fn: () => { H.btnBg = ''; H.btnFg = ''; }, flash: VE_BTNS };
+  // colours
+  const hx = (s.match(/#[0-9a-f]{6}\b/) || [])[0], nm = hx ? null : VE_NAMED.find(([n]) => new RegExp('\\b' + n + '\\b').test(s));
+  if ((hx || nm) && !/background|behind/.test(s)) {
+    const want = hx ? hx.toUpperCase() : nm[1], word = hx ? hx.toUpperCase() : nm[0], tg = /button/.test(s) ? 'btn' : /\btext\b|font colou?r/.test(s) ? 'text' : 'color';
+    const what = tg === 'btn' ? 'Buttons' : tg === 'text' ? 'Text' : 'The main colour', sel = tg === 'btn' ? VE_BTNS : tg === 'text' ? 'h1,h2,h3,p' : '.pv__hero', RR = tg === 'btn' ? 'Brand colours come first, and button text stays readable (4.5:1).' : 'Brand colours come first, and text stays readable.';
+    const apply = (c, lead) => ({ t: lead, fn: () => veSetCol(tg, c), rule: RR, flash: sel });
+    if (veInBrand(want)) return apply(want, what + ' ' + (tg === 'color' ? 'is' : 'are') + ' now ' + word + '.');
+    const near = veBrandNear(want);
+    if (near) return apply(near[1], 'Your brand already has a ' + word + ', your ' + near[0] + ' (' + near[1].toUpperCase() + '). I used it instead of a new one.');
+    const bc = tg === 'btn' ? d.colors.button.v : tg === 'text' ? d.colors.text.v : d.colors.primary.v;
+    return { t: veUp(word) + ' isn’t one of your brand colours.', rule: 'Brand colours come first. You can still use it on the Help Center.', acts: [veAct('Keep your brand colour', () => ({ t: 'Kept ' + bc.toUpperCase() + '.', fn: () => veSetCol(tg, bc) })), veAct('Use ' + word + ' anyway', () => apply(want, what + ' ' + (tg === 'color' ? 'is' : 'are') + ' now ' + word + ' on the Help Center.'))] };
+  }
+  // everything the editor already understood: sections, welcome, layout
+  if (/corners?\b/.test(s) && /brand|original|reset|back/.test(s)) {
+    if (!d || !veCorOff()) return { t: 'Your corners already match your brand.' };
+    return { t: 'Corners are back to your brand: ' + d.corners + '.', rule: 'Your brand’s shapes come first.', fn: () => { H.corners = d.corners; }, flash: VE_BTNS, kind: 'btn' };
+  }
+  const r = veAsk(text);
+  if (r && /^Corners/.test(r.msg)) return { t: r.msg + '.', fn: r.fn, flash: r.fn ? VE_BTNS : null, kind: 'btn', rule: d && r.fn ? (veCorOff() ? '' : 'Your brand uses ' + d.corners + ' corners. Say “Reset corners to brand” to go back.') : '' };
+  if (r) return { t: r.msg + '.', fn: r.fn, sel: r.sel, style: r.style, kind: /corner/i.test(r.msg) ? 'btn' : /font/i.test(r.msg) ? 'head' : /background/i.test(r.msg) ? 'hero' : null };
+  return { t: 'I can’t do that one yet. Here’s what I can change:', acts: VE_CHIPS.slice(0, 4).map(c => veAct(c, () => ({ send: c }))) };
+}
+// a reply: apply its change as one undo step, then say what happened
+function veReply(r) {
+  if (r.send) { veSend(r.send); return; }
+  if (r.upload) { const f = $('veLogoIn'); if (f) f.click(); return; }
+  let t = r.t, undo = false;
+  if (r.fn) { veLast = 0; const extra = r.fn(); hcChange(); undo = true; veLastKind = r.kind || (r.flash === '.pv__logo' ? 'logo' : r.flash === VE_BTNS ? 'btn' : r.flash === 'h1,h2,h3' || r.flash === 'h1,h2,h3,p' ? 'head' : r.flash === '.pv__hero' ? 'color' : r.sel === 'hero' ? 'hero' : r.sel ? 'section' : r.style ? 'head' : veLastKind); if (extra) t += ' ' + extra; if (r.sel && veEdit) { veSel = r.sel; vePick = null; } if (r.sel && r.sel !== 'article') vePage = 'home'; }
+  VE_CHAT.push({ who: 'ai', t, rule: r.rule || '', acts: r.acts || null, undo });
+  renderHc(); veChatEnd(); if (r.fn) veFlash(r.flash);
+}
+function veSend(text) {
+  VE_CHAT.push({ who: 'me', t: text }); veThink = true; veSide = 'ask'; renderHc(); veChatEnd();
+  setTimeout(() => { veThink = false; veReply(veRule(text)); const i = $('vcIn'); if (i) i.focus(); }, 650);
+}
+function veChatEnd() { const l = $('vcLog'); if (l) l.scrollTop = l.scrollHeight; }
+// a new logo, checked before it goes on the page
+function veLogoCheck(f) {
+  const say = (t, rule, acts, fn) => veReply({ t, rule, acts, fn, flash: '.pv__logo' });
+  if (!/^image\/(png|svg\+xml|jpeg|webp)$/.test(f.type)) { say('That file type won’t work. Use a PNG, SVG, JPG or WebP.', 'Logos must be images browsers can show.'); return; }
+  if (f.size > 1024 * 1024) { say('That file is ' + kb(f.size) + ', so the page would load slowly. Use one under 1 MB.', 'Logos stay under 1 MB.'); return; }
+  const rd = new FileReader();
+  rd.onload = () => {
+    const src = rd.result, img = new Image();
+    img.onload = () => {
+      let lum = 0, n = 0; const w = img.naturalWidth, h = img.naturalHeight;
+      try { const c = document.createElement('canvas'); c.width = 48; c.height = 48; const x = c.getContext('2d'); x.drawImage(img, 0, 0, 48, 48); const px = x.getImageData(0, 0, 48, 48).data;
+        for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 40) { lum += (.2126 * px[i] + .7152 * px[i + 1] + .0722 * px[i + 2]) / 255; n++; } } catch (e) {}
+      const avg = n ? lum / n : 0, put = () => { ST.hc.logo = { src, name: f.name, size: f.size }; };
+      const again = veAct('Upload another', () => ({ upload: true }));
+      if (avg > .85) { say('This logo is very light, so it would almost disappear on your white header.', 'Your logo has to stand out from the header.', [again, veAct('Use it anyway', () => ({ t: 'New logo is on the page.', fn: put, flash: '.pv__logo' }))]); return; }
+      if (w && h && w / h < 1.15) { say('This logo is nearly square, so it will look small in the header. A wide version works better.', 'Logos show at 22 to 40 px tall, so wide ones read best.', [again, veAct('Use it anyway', () => ({ t: 'New logo is on the page.', fn: put, flash: '.pv__logo' }))]); return; }
+      say('New logo is on the page. It stands out on your white header and keeps its shape.', 'Checked: readable on the header, under 1 MB, not stretched.', null, put);
+    };
+    img.onerror = () => say('I couldn’t open that image. Try another file.', '');
+    img.src = src;
+  };
+  rd.readAsDataURL(f);
+}
+// what a click on the page means while editing
+function veKindOf(el) {
+  if (el.closest('.pv__logo')) return 'logo';
+  if (el.closest(VE_BTNS)) return 'btn';
+  if (el.closest('h1,h2,h3')) return 'head';
+  return null;
 }
 // ---------- setup: pick a template, make it yours, publish
 const HC_TPL = [
-  ['classic', 'Help Center', 'Search, topics, FAQs and ways to reach you. Right for most teams.', { order: ['topics', 'faq', 'help', 'popular', 'trending', 'videos'], hidden: ['popular', 'trending'], topicLayout: 'grid', heroAlign: 'center', bg: 'soft', corners: 'soft', font: 'sans', wave: true, sugg: true, faqN: 8 }],
+  ['classic', 'Help Center', 'Search, topics, FAQs and ways to reach you. Right for most teams.', { order: ['topics', 'articles', 'faq', 'recent', 'help', 'popular', 'trending', 'videos'], hidden: ['popular', 'trending'], topicLayout: 'grid', heroAlign: 'center', bg: 'soft', corners: 'soft', font: 'sans', wave: true, sugg: true, faqN: 8 }],
   ['faq', 'FAQ page', 'One list of questions that open in place. Best when you have under 30 answers.', { order: ['faq', 'help', 'topics', 'popular', 'trending', 'videos'], hidden: ['topics', 'popular', 'trending'], heroAlign: 'center', bg: 'white', corners: 'square', font: 'sans', wave: false, sugg: false, faqN: 10 }],
   ['guides', 'Guides by topic', 'Every topic with its questions, plus the most asked. For bigger libraries.', { order: ['popular', 'topics', 'help', 'faq', 'trending', 'videos'], hidden: ['faq', 'trending'], topicLayout: 'list', heroAlign: 'left', bg: 'brand', corners: 'round', font: 'sans', wave: false, sugg: true, popN: 4 }],
   ['blank', 'Start from scratch', 'Just the header, search and footer. Add the sections you want in the editor.', { order: ['topics', 'faq', 'popular', 'help', 'trending', 'videos'], hidden: ['topics', 'faq', 'popular', 'help', 'trending', 'videos'], heroAlign: 'center', bg: 'soft', corners: 'soft', font: 'sans', wave: false, sugg: false }],
 ];
-const hcWiz = () => ST.hc.status === 'new' && !ST.hc.setup;
-function hcTplApply(k) { const t = HC_TPL.find(x => x[0] === k); if (!t) return; const v = JSON.parse(JSON.stringify(t[3])); Object.assign(ST.hc, v); ST.hc.tpl = k; ST.hc.lay = 3; }
+// no templates: the Help Center opens straight in the editor, in the company's design system
+const hcWiz = () => false;
+function hcTplApply(k) { const t = HC_TPL.find(x => x[0] === k); if (!t) return; const v = JSON.parse(JSON.stringify(t[3])); Object.assign(ST.hc, v); ST.hc.tpl = k; ST.hc.lay = 3;  if (dsCur() && ST.hc.dsLink !== false) dsApplyHc(); }
 // render the site as a template would make it, without keeping the change
 function tplSite(k) {
   const H = ST.hc, t = HC_TPL.find(x => x[0] === k)[3], old = {};
@@ -11256,7 +12022,7 @@ function wzView() {
     body = '<div class="wz__h"><h2 id="wzH" tabindex="-1">Choose a template</h2><p>Each one is a starting point. You can change every section, colour and word in the editor later.</p></div>' +
       '<div class="wz__tpls" role="group" aria-label="Templates">' + HC_TPL.map(([k, n, d]) => '<div class="wzt' + (k === 'blank' ? ' wzt--blank' : '') + (H.tpl === k ? ' is-on' : '') + '"><div class="wzt__pv" aria-hidden="true" inert>' + (k === 'blank' ? '<span>+</span>' : tplSite(k)) + '</div><span class="wzt__ok" aria-hidden="true">' + CK + '</span><button type="button" class="wzt__t" data-wzt="' + k + '" aria-pressed="' + (H.tpl === k) + '"><b>' + n + '</b><span>' + d + '</span></button></div>').join('') + '</div>';
   } else if (st === 2) {
-    body = '<div class="wz__h"><h2 id="wzH" tabindex="-1">Make it yours</h2><p>Your logo, colour and welcome. The preview updates as you go.</p></div><div class="wz__two"><div class="rows">' + logoRow() +
+    body = '<div class="wz__h"><h2 id="wzH" tabindex="-1">Make it yours</h2><p>Your logo, colour and welcome. The preview updates as you go.</p></div><div class="wz__two"><div class="rows">' + dsRow() + logoRow() +
       '<div class="srow srow--col">' + vf('hero', 'Heading', H.hero, HERO0, 60) + vf('sub', 'Line under it', H.sub, SUB0, 90) + '</div>' + colRow() + bgRow() +
       '<p class="wz__sum"><b>' + pub.length + ' answer' + (pub.length === 1 ? '' : 's') + '</b> will be public, in ' + tps + ' topic' + (tps === 1 ? '' : 's') + '.' + (chk ? ' ' + chk + ' more ' + (chk === 1 ? 'waits' : 'wait') + ' for you to check. ' + (chk === 1 ? 'It stays' : 'They stay') + ' hidden until you approve ' + (chk === 1 ? 'it' : 'them') + ' in the editor.' : '') + '</p></div>' +
       '<div class="wz__pv" id="wzPv" aria-hidden="true" inert>' + pvSite(pvList(), null, {}) + '</div></div>';
@@ -11279,26 +12045,30 @@ function wzFinish(publish) {
   save(); renderHc(); window.scrollTo(0, 0);
   if (publish) vePublish(); else toast('Your Help Center is ready to edit. Publish when you’re happy with it.');
 }
+// opened from the wiki: distribute.html?art=claim#hc opens that article in the page
+let hcArtOnce = new URLSearchParams(location.search).get('art');
 function renderHc() {
-  hcSync(); veInit();
+  if (hcArtOnce) { veWart = hcArtOnce; vePage = 'wart'; veSel = null; hcArtOnce = null; }
+  if (!ST.hc.setup) { hcTplApply('classic'); ST.hc.setup = true; save(); }
+  hcSync(); VE_OVK.forEach(k => { if (ST.hc[k] === undefined) ST.hc[k] = ''; }); veInit();
   if (hcWiz()) {
     if (!ST.hc.tpl) { hcTplApply('classic'); save(); }
     $('hcActs').innerHTML = ''; document.body.classList.remove('ve-on');
     const y = window.scrollY; $('tabHc').innerHTML = wzView(); wzFit(); window.scrollTo(0, y); return;
   }
   hcEdit = veSel === 'article' ? pvArt : null;
-  const st = $('veStage'), sTop = st ? st.scrollTop : 0, ib = document.querySelector('#veInsp .vi__b, #veSty .vi__b'), iTop = ib ? ib.scrollTop : 0, ob = $('veOb'), oTop = ob ? ob.scrollTop : 0;
+  const st = $('veStage'), sTop = st ? st.scrollTop : 0, ib = $('vpB'), iTop = ib ? ib.scrollTop : 0, ob = $('veOb'), oTop = ob ? ob.scrollTop : 0;
   drawActs();
   $('tabHc').innerHTML = veView();
   document.body.classList.add('ve-on');
-  if ($('veStage')) $('veStage').scrollTop = sTop; const ib2 = document.querySelector('#veInsp .vi__b, #veSty .vi__b'); if (ib2) ib2.scrollTop = iTop; if ($('veOb')) $('veOb').scrollTop = oTop;
+  if ($('veStage')) $('veStage').scrollTop = sTop; if ($('vpB')) $('vpB').scrollTop = iTop; veChatEnd(); veMarkPick(); [ST.hc.headFam, ST.hc.bodyFam].forEach(veLoadFam); if ($('veOb')) $('veOb').scrollTop = oTop;
   fitPane();
 }
 // after typing: redraw only the page, so the field keeps focus
 function drawPane() {
   if (hcWiz()) { const w = $('wzPv'); if (w) { w.innerHTML = pvSite(pvList(), null, {}); wzFit(); } return; }
   const p = $('vePage'); if (!p) return;
-  p.innerHTML = pvSite(pvList(), veArt(), { edit: true, sel: veSel }); drawActs();
+  p.innerHTML = pvSite(pvList(), veSiteArt(), veSiteOpts()); drawActs(); veMarkPick();
   const u = document.querySelector('[data-veundo]'); if (u) u.disabled = !VE_PAST.length; const r = document.querySelector('[data-veredo]'); if (r) r.disabled = !VE_FUT.length;
   vePlace();
 }
@@ -11339,18 +12109,16 @@ function veAsk(text) {
   if (/\bcent(er|re)\b/.test(s)) return { fn: () => { H.heroAlign = 'center'; }, msg: 'Welcome is now centred', sel: 'hero' };
   if (/\blist\b/.test(s)) return { fn: () => { H.topicLayout = 'list'; }, msg: 'Topics show as a list', sel: 'topics' };
   if (/\b(grid|cards)\b/.test(s)) return { fn: () => { H.topicLayout = 'grid'; }, msg: 'Topics show as cards', sel: 'topics' };
-  if (/\bsans\b/.test(s)) return { fn: () => { H.font = 'sans'; }, msg: 'Headings use a sans font', style: true };
-  if (/\bserif\b/.test(s)) return { fn: () => { H.font = 'serif'; }, msg: 'Headings use a serif font', style: true };
-  if (/\bround/.test(s)) return { fn: () => { H.corners = 'round'; }, msg: 'Rounder corners', style: true };
-  if (/\bsquare|sharp/.test(s)) return { fn: () => { H.corners = 'square'; }, msg: 'Square corners', style: true };
+  if (/\bsans\b/.test(s)) return { fn: () => { H.font = 'sans'; H.headFam = ''; }, msg: 'Headings use a sans font', style: true };
+  if (/\bserif\b/.test(s)) return { fn: () => { H.font = 'serif'; H.headFam = ''; }, msg: 'Headings use a serif font', style: true };
+  if (/\bround|\bsquare|sharp|soft|corner/.test(s)) {
+    const C = ['square', 'soft', 'round'], i = Math.max(0, C.indexOf(H.corners || 'soft'));
+    const to = /\bsquare\b/.test(s) ? 0 : /sharp|less round/.test(s) ? Math.max(0, i - 1) : /soft/.test(s) ? 1 : /round/.test(s) ? Math.min(2, i + 1) : -1;
+    if (to < 0) return null;
+    if (to === i) return { fn: null, msg: 'Corners are already ' + C[i] + (to === 2 ? ', as round as they go' : to === 0 ? ', as square as they go' : ''), style: true };
+    return { fn: () => { H.corners = C[to]; }, msg: 'Corners are now ' + C[to] + ' on buttons, search and cards', style: true };
+  }
   return null;
-}
-function veRun(text) {
-  const r = veAsk(text);
-  if (!r) { const m = $('veAiMsg'), c = $('veChips'); if (m) m.textContent = 'I can’t do that one yet. Try:'; if (c) c.hidden = false; return false; }
-  veLast = 0; r.fn(); hcChange(); veAiOpen = false;
-  if (r.style) { veSel = null; veStyle = true; } else if (r.sel) { veSel = r.sel; veStyle = false; if (r.sel !== 'article') vePage = 'home'; }
-  renderHc(); veReveal(); veToast(r.msg); return true;
 }
 // one answer's page: the parts the Help Center owns, and the answer it shows
 function hcEditor(x) {
@@ -11362,7 +12130,7 @@ function hcEditor(x) {
     '<label class="fld"><b>Topic</b><select class="text" data-pf="topic"><option value="">Automatic (' + esc(topicOf(x.q)) + ')</option>' + topics.map(t => '<option' + (P.topic === t ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select></label>' +
     '<label class="fld"><b>Short answer</b><textarea class="text" data-pf="sum" rows="3" placeholder="' + esc(brief(pBody(x))) + '">' + esc(P.sum || '') + '</textarea><small>Shown in the AI answer card when this is the best match. Leave empty and lojo uses the first lines of the answer.</small></label>' +
     '<div class="hed__2"><label class="fld"><b>Button text</b><input class="text" data-pf="cta" value="' + esc(P.cta || '') + '" placeholder="Get a quote for your pet" autocomplete="off"></label>' +
-    '<label class="fld"><b>Button link</b><input class="text" data-pf="ctaUrl" value="' + esc(P.ctaUrl || '') + '" placeholder="oslopet.com/quote" autocomplete="off" spellcheck="false"></label></div>' +
+    '<label class="fld"><b>Button link</b><input class="text" data-pf="ctaUrl" value="' + esc(P.ctaUrl || '') + '" placeholder="osloinsurance.pet/quote" autocomplete="off" spellcheck="false"></label></div>' +
     '<small class="hed__meta">The button shows under the answer. Leave the text empty for no button.</small></section>';
   h += '<section class="card hcc"><div class="hcc__h"><h2>Video</h2></div><div class="srow" style="border:0;padding:0"><div><b>' + (v ? esc(v.title || pTitle(x)) : 'No video') + '</b><span>' + (v ? (v.src === 'Upload' ? 'Uploaded file' : v.src + ' link') : 'Asked ' + asks(x) + ' times a month.') + '</span></div><span class="spacer"></span><button class="btn btn--secondary btn--sm" type="button" data-vid="' + id + '">' + (v ? 'Change' : 'Add video') + '</button></div></section>';
   h += '<section class="card hcc"><div class="hcc__h"><h2>Answer</h2><span class="sub">Approved in Build. Ask lojo and the API use it too.</span></div>' +
@@ -11434,6 +12202,8 @@ function hcVideo(id, opener) {
 $('vSub').addEventListener('click', async (e) => {
   const t = e.target, H = ST.hc;
   const pv = t.closest('[data-pv]'); if (pv) { hcPreview(pv); return; }
+  { const q = t.closest('[data-hcds]'); if (q) { const L = dsLibW(), id = q.dataset.hcds || null, x = id ? dsById(id) : dsDefault(); L.hc = id; dsApplyHc(); ST.hc.dsLink = true; hcChange(); renderHc(); toast('The Help Center now uses ' + x.name + '.' + (x.status !== 'ok' ? ' It isn’t approved yet.' : '')); return; } }
+  if (t.closest('[data-dsuse]')) { dsApplyHc(); ST.hc.dsLink = true; hcChange(); renderHc(); toast('Back to your brand: logo, colour, headings and corners.'); return; }
   if (t.closest('[data-master]')) {
     if (H.status === 'live') { if (!(await askConfirm('Turn off the Help Center?', 'Its pages go offline and the widgets hide. Your settings and answers stay.', 'Turn off'))) return; H.status = 'off'; }
     else { H.status = 'live'; H.dirty = false; }
@@ -11509,7 +12279,7 @@ function veFs(on) {
 // publishing takes a moment; the button shows it
 function vePublish() {
   const H = ST.hc;
-  if (H.addr === 'own' && !(H.domain || '').trim()) { vePop = false; veSel = null; veStyle = true; renderHc(); toastError('Type your address first, such as help.oslopet.com.'); if ($('hcDomain')) $('hcDomain').focus(); return; }
+  if (H.addr === 'own' && !(H.domain || '').trim()) { vePop = false; veSel = null; vePick = null; veEdit = true; renderHc(); toastError('Type your address first, such as help.osloinsurance.pet.'); if ($('hcDomain')) $('hcDomain').focus(); return; }
   const was = H.status; vePop = false; veBusy = true; drawActs();
   setTimeout(() => { veBusy = false; H.status = 'live'; H.dirty = false; save(); drawActs(); toast(was === 'live' ? 'Changes published' : 'Help Center is live at ' + hcAddr()); const b = document.querySelector('[data-vepop]'); if (b) b.focus(); }, 900);
 }
@@ -11518,20 +12288,47 @@ $('hcActs').addEventListener('click', (e) => {
   const t = e.target;
   if (t.closest('[data-vepop]')) { e.stopPropagation(); vePop = !vePop; drawActs(); const f = vePop && document.querySelector('.ve__pop button:not([disabled]), .ve__pop a'); if (f) f.focus(); else if (!vePop) document.querySelector('[data-vepop]').focus(); return; }
   if (t.closest('[data-vedrawer]')) { e.stopPropagation(); veOpenDrawer(); return; }
+  if (t.closest('[data-veshare]')) { e.stopPropagation(); veShare = !veShare; vePop = false; drawActs(); const f = veShare && document.querySelector('.ve__share a'); if (f) f.focus(); else if (!veShare) document.querySelector('[data-veshare]').focus(); return; }
   const cp = t.closest('[data-copy]'); if (cp) { e.preventDefault(); e.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy); } catch (err) {} toast('Link copied'); return; }
   if (t.closest('[data-vego]')) { e.stopPropagation(); vePublish(); return; }
   if (t.closest('[data-master]')) vePop = false;
 });
-document.addEventListener('click', (e) => { if (vePop && !e.target.closest('.ve__pubw')) { vePop = false; drawActs(); } });
+document.addEventListener('click', (e) => { if (vePop && !e.target.closest('.ve__pubw')) { vePop = false; drawActs(); } if (veShare && !e.target.closest('.ve__shw')) { veShare = false; drawActs(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && veShare) { veShare = false; drawActs(); const b = document.querySelector('[data-veshare]'); if (b) b.focus(); } });
 // first click on a section only selects it. Once selected, its links and text work
 $('tabHc').addEventListener('click', (e) => {
-  const b = e.target.closest('#vePage [data-blk]');
-  if (b && b.dataset.blk !== veSel) { e.preventDefault(); e.stopPropagation(); veSelect(b.dataset.blk); }
+  if (!veEdit || !e.target.closest('#vePage') || e.target.closest('.blk__tools,[data-veshow]')) return;
+  const b = e.target.closest('#vePage [data-blk]'), k = veKindOf(e.target);
+  if (e.target.closest('.inl')) { if (vePick !== 'head') { vePick = 'head'; veDrawProps(); } return; }
+  if (k) { e.preventDefault(); e.stopPropagation(); vePick = k; if (b) veSel = b.dataset.blk; renderHc(); return; }
+  if (b && (b.dataset.blk !== veSel || vePick) && !e.target.closest('[data-pva]')) { e.preventDefault(); e.stopPropagation(); vePick = null; veSelect(b.dataset.blk); }
 }, true);
 $('tabHc').addEventListener('click', (e) => {
   const t = e.target, H = ST.hc; let h;
   const stop = () => e.stopPropagation();
-  if (t.id === 'veStage') { if (veSel || veStyle) { veSel = null; veStyle = false; renderHc(); } return; }
+  // wiki articles open in the page before the section under them is selected
+  if ((h = t.closest('#vePage [data-pva]'))) { stop(); veOpenWart(h.dataset.pva); return; }
+  if ((h = t.closest('#vePage [data-pvwback]'))) { stop(); vePage = 'home'; veWart = null; renderHc(); $('veStage').scrollTop = veWartTop; const c = document.querySelector('#vePage .pv__arts'); if (c && !veWartTop) c.scrollIntoView({ block: 'start' }); return; }
+  if (t.id === 'veStage') { if (veSel || vePick) { veSel = null; vePick = null; renderHc(); } return; }
+  if (t.closest('[data-veedit]')) { stop(); veEdit = !veEdit; vePick = null; veSel = null; vePvQ = null; vePvT = null; renderHc(); const f = document.querySelector('.ve__edit'); if (f) f.focus(); return; }
+  if ((h = t.closest('[data-veside]'))) { stop(); veSide = h.dataset.veside; renderHc(); document.querySelector('[data-veside="' + veSide + '"]').focus(); return; }
+  if ((h = t.closest('[data-vcsend]'))) { stop(); veSend(h.textContent); return; }
+  if ((h = t.closest('[data-vcsug]'))) { stop(); vcPick(h.dataset.vcsug); return; }
+  if (t.closest('[data-vcup]')) { stop(); const f = $('veLogoIn'); if (f) f.click(); return; }
+  if (t.closest('[data-vcmic]')) { stop(); if (vcRec) vcRecStop(true); else vcRecStart(); return; }
+  if (t.closest('[data-vcrecok]')) { stop(); vcRecStop(true); return; }
+  if (t.closest('[data-vcrecx]')) { stop(); vcRecStop(false); return; }
+  if ((h = t.closest('[data-vcact]'))) { stop(); const a = VE_ACTS[h.dataset.vcact], m = VE_CHAT.find(x => x.acts && x.acts.some(y => y.id === h.dataset.vcact)); if (!a) return; if (m) { m.chose = a.label; m.acts = null; } veReply(a.fn()); return; }
+  if ((h = t.closest('[data-vcundo]'))) { stop(); const m = VE_CHAT[+h.dataset.vcundo]; veUndo(); if (m) m.undone = true; renderHc(); return; }
+  if (t.closest('[data-vpback]')) { stop(); vePick = null; veSel = null; renderHc(); return; }
+  if (t.closest('[data-vplogo]')) { stop(); $('veLogoIn').click(); return; }
+  if ((h = t.closest('[data-vpreset]'))) { stop(); veDo(() => veReset(h.dataset.vpreset), 'Back to your brand'); return; }
+  if (t.closest('[data-vpbrand]')) { stop(); veDo(() => { veOv().forEach(veReset); }, 'Using your brand again'); return; }
+  if (t.closest('[data-vpsave]')) { stop(); const d = dsCur(), b = veBtnNow(), n = veOv().length;
+    d.colors.primary.v = H.color; d.colors.button.v = b.fill; d.colors.buttonText.v = b.text; if (H.txtCol) d.colors.text.v = H.txtCol; d.head = H.font; d.corners = H.corners; if (H.logo) { d.logo = H.logo.src; d.logoFrom = 'Help Center editor'; }
+    if (H.headFam) { d.headFound = H.headFam; d.head = d.headOrig = veSerif(H.headFam) ? 'serif' : 'sans'; } if (H.bodyFam) { d.bodyFound = H.bodyFam; d.body = d.bodyOrig = veSerif(H.bodyFam) ? 'serif' : 'sans'; }
+    VE_OVK.forEach(k => { H[k] = ''; }); dsLog(n + ' change' + (n === 1 ? '' : 's') + ' saved', 'From the Help Center editor'); veDo(() => { dsApplyHc(); H.dsLink = true; }, 'Saved to your brand. Wiki articles and the answers widget use it too.'); return; }
+  if (!veEdit && (h = t.closest('#vePage [data-pvt]')) && !t.closest('.pv__art')) { stop(); vePvT = h.dataset.pvt; vePvQ = null; renderHc(); $('veStage').scrollTop = 0; return; }
   if ((h = t.closest('[data-vesel]'))) { stop(); const was = veSel; veSelect(h.dataset.vesel); if (!h.dataset.vesel) { const r = document.querySelector('.ve__orb[data-vesel="' + was + '"]'); if (r) r.focus(); } else if (h.classList.contains('ve__orb')) { const r = document.querySelector('.ve__orb[data-vesel="' + h.dataset.vesel + '"]'); if (r) r.focus(); } return; }
   if ((h = t.closest('[data-vestyle]'))) { stop(); veStyle = !veStyle; veSel = null; renderHc(); const f = veStyle ? document.querySelector('#veSty [data-col]') : document.querySelector('.ve__stb'); if (f) f.focus(); return; }
   if ((h = t.closest('[data-vepage]'))) { stop(); vePage = h.dataset.vepage; veSel = vePage === 'article' ? 'article' : null; veStyle = false; renderHc(); $('veStage').scrollTop = 0; vePlace(); document.querySelector('[data-vepage="' + vePage + '"]').focus(); return; }
@@ -11543,8 +12340,8 @@ $('tabHc').addEventListener('click', (e) => {
   if ((h = t.closest('[data-veart]'))) { stop(); veDrawer = false; veOpenArt(h.dataset.veart); return; }
   if (t.closest('[data-vedrawer]')) { stop(); veOpenDrawer(); return; }
   if (t.closest('[data-vedrawerx]')) { stop(); veDrawer = false; renderHc(); const b = document.querySelector('[data-vedrawer]'); if (b) b.focus(); return; }
-  if ((h = t.closest('[data-vehide]'))) { stop(); const k = h.dataset.vehide, out = !!h.closest('.ve__out'); veDo(() => { if (!hcHid(k)) H.hidden.push(k); if (veSel === k) veSel = null; }, VE_SEC[k][0] + ' hidden'); const f = document.querySelector(out ? '.ve__eye[data-veshow="' + k + '"]' : '#vePage [data-veshow="' + k + '"]'); if (f) f.focus(); return; }
-  if ((h = t.closest('[data-veshow]'))) { stop(); const k = h.dataset.veshow, out = !!h.closest('.ve__out'); veDo(() => { H.hidden = H.hidden.filter(x => x !== k); }, VE_SEC[k][0] + ' is visible again'); const f = document.querySelector(out ? '.ve__eye[data-vehide="' + k + '"]' : '.ve__orb[data-vesel="' + k + '"]'); if (f) f.focus(); return; }
+  if ((h = t.closest('[data-vehide]'))) { stop(); const k = h.dataset.vehide, out = !!h.closest('.ve__props'); veDo(() => { if (!hcHid(k)) H.hidden.push(k); if (veSel === k) veSel = null; }, VE_SEC[k][0] + ' hidden'); const f = document.querySelector(out ? '.ve__eye[data-veshow="' + k + '"]' : '#vePage [data-veshow="' + k + '"]'); if (f) f.focus(); return; }
+  if ((h = t.closest('[data-veshow]'))) { stop(); const k = h.dataset.veshow, out = !!h.closest('.ve__props'); veDo(() => { H.hidden = H.hidden.filter(x => x !== k); }, VE_SEC[k][0] + ' is visible again'); const f = document.querySelector(out ? '.ve__eye[data-vehide="' + k + '"]' : '.ve__orb[data-vesel="' + k + '"]'); if (f) f.focus(); return; }
   if ((h = t.closest('[data-vemv]'))) {
     stop(); const d = +h.dataset.vemv, o = hcOrder(), i = o.indexOf(veSel), j = i + d; if (j < 0 || j >= o.length) return;
     const k = veSel; veDo(() => { o.splice(i, 1); o.splice(j, 0, k); H.order = o; }, 'Moved ' + VE_SEC[k][0] + (d < 0 ? ' up' : ' down')); veReveal();
@@ -11552,11 +12349,8 @@ $('tabHc').addEventListener('click', (e) => {
   }
   if ((h = t.closest('[data-veset]'))) { stop(); const k = h.dataset.veset; veLast = 0; H[k] = ['trendN', 'popN', 'faqN'].includes(k) ? +h.dataset.v : h.dataset.v; hcChange(); keepFocus(renderHc); return; }
   if ((h = t.closest('[data-vetog]'))) { stop(); const k = h.dataset.vetog; veLast = 0; H[k] = !(H[k] !== false); hcChange(); keepFocus(renderHc); return; }
-  if ((h = t.closest('[data-vechip]'))) { stop(); veRun(h.textContent); return; }
-  if ((h = t.closest('[data-veai]'))) { stop(); veAiOpen = true; renderHc(); const i = $('veAiIn'); if (i) i.focus(); return; }
-  if ((h = t.closest('[data-veaix]'))) { stop(); veAiClose(); return; }
-  if ((h = t.closest('#vePage [data-pvq]'))) { stop(); veOpenArt(h.dataset.pvq); return; }
-  if (t.closest('#vePage [data-pvhome], #vePage .pv__art [data-pvt]')) { stop(); vePage = 'home'; veSel = null; renderHc(); $('veStage').scrollTop = 0; return; }
+  if ((h = t.closest('#vePage [data-pvq]'))) { stop(); vePvQ = null; vePvT = null; veOpenArt(h.dataset.pvq); return; }
+  if (t.closest('#vePage [data-pvhome], #vePage .pv__art [data-pvt]')) { stop(); vePage = 'home'; veSel = null; vePvQ = null; vePvT = null; renderHc(); $('veStage').scrollTop = 0; return; }
   const cp = t.closest('#vePage [data-copy]'); if (cp) { stop(); return; }
 });
 // the AI bar
@@ -11565,18 +12359,40 @@ $('tabHc').addEventListener('click', (e) => {
   if ((h = t.closest('[data-wzt]'))) { hcTplApply(h.dataset.wzt); save(); renderHc(); const b = document.querySelector('[data-wzt="' + h.dataset.wzt + '"]'); if (b) b.focus(); return; }
   if ((h = t.closest('[data-wzgo]'))) { H.step = +h.dataset.wzgo; save(); renderHc(); window.scrollTo(0, 0); const f = $('wzH'); if (f) f.focus(); return; }
   if (t.closest('[data-wzdone]')) { wzFinish(false); return; }
-  if (t.closest('[data-wzpub]')) { if (H.addr === 'own' && !(H.domain || '').trim()) { toastError('Type your address first, such as help.oslopet.com.'); if ($('hcDomain')) $('hcDomain').focus(); return; } wzFinish(true); }
+  if (t.closest('[data-wzpub]')) { if (H.addr === 'own' && !(H.domain || '').trim()) { toastError('Type your address first, such as help.osloinsurance.pet.'); if ($('hcDomain')) $('hcDomain').focus(); return; } wzFinish(true); }
 });
-$('tabHc').addEventListener('submit', (e) => { if (e.target.id !== 'veAi') return; e.preventDefault(); const v = $('veAiIn').value.trim(); if (v) veRun(v); });
-$('tabHc').addEventListener('mousedown', (e) => { const c = e.target.closest('[data-vechip]'); if (c) { e.preventDefault(); veRun(c.textContent); } });
+// suggestions sit on top of the box: shown on focus, picked with a click without losing focus
+$('tabHc').addEventListener('mousedown', (e) => { if (e.target.closest('[data-vcsug]')) e.preventDefault(); });
+// a colour picked in the panel goes through the same rules as one asked for
+$('tabHc').addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.id === 'veLogoIn') { const f = t.files[0]; t.value = ''; if (f) { veSide = 'ask'; VE_CHAT.push({ who: 'me', t: 'Uploaded ' + f.name }); veLogoCheck(f); } return; }
+  if (t.dataset.vpfam) { const w = t.dataset.vpfam, v = t.value, H = ST.hc, key = w === 'head' ? 'headFam' : 'bodyFam', d = dsCur();
+    veDo(() => { if (v === 'Sans' || v === 'Serif') { H[key] = ''; if (w === 'head') H.font = v.toLowerCase(); } else if (d && v === d[w + 'Found']) { H[key] = ''; if (w === 'head') H.font = d.head; } else { H[key] = v; if (w === 'head') H.font = veSerif(v) ? 'serif' : 'sans'; veLoadFam(v); } },
+      (w === 'head' ? 'Headings' : 'Body text') + ' now use ' + v + (d && v !== d[w + 'Found'] && v !== 'Sans' && v !== 'Serif' ? '. It isn’t one of your brand fonts.' : '')); return; }
+  const k = t.dataset.vpcol || t.dataset.vphex; if (!k) return;
+  let v = t.value.trim(); if (!/^#?[0-9a-f]{6}$/i.test(v)) return; v = (v[0] === '#' ? v : '#' + v).toUpperCase();
+  let note = '';
+  veDo(() => { if (k === 'btnBg') note = veSetCol('btn', v); else if (k === 'txtCol') note = veSetCol('text', v); else if (k === 'color') note = veSetCol('color', v); else ST.hc[k] = v; }, '');
+  const b = veBtnNow();
+  if (k === 'btnFg' && dsRatio(b.text, b.fill) < 4.5) toastError('Button text is hard to read (' + dsRatio(b.text, b.fill).toFixed(1) + ':1). Try white or a darker colour.');
+  else veToast(note || (k === 'btnBg' ? 'Button colour changed' : k === 'btnFg' ? 'Button text colour changed' : k === 'txtCol' ? 'Text colour changed' : 'Main colour changed') + (veInBrand(v) ? '' : '. It isn’t one of your brand colours.'));
+});
+$('tabHc').addEventListener('submit', (e) => {
+  const f = e.target;
+  if (f.id === 'vcF') { e.preventDefault(); const v = $('vcIn').value.trim(); if (v) veSend(v); return; }
+  if (f.closest('#vePage') && f.matches('[data-pvask]')) { e.preventDefault(); vePvQ = (f.q && f.q.value.trim()) || 'Is dental cleaning covered?'; vePvT = null; pvAsk.sent = false; renderHc(); $('veStage').scrollTop = 0; return; }
+  if (f.closest('#vePage') && f.matches('[data-pvmail]')) { e.preventDefault(); pvAsk.sent = true; renderHc(); toast('Sent to ' + ST.hc.support); }
+});
 $('tabHc').addEventListener('input', (e) => {
-  if (e.target.id === 'veAiIn') { const v = e.target.value.trim(); e.target.form.querySelector('.ve__aigo').disabled = !v; $('veChips').hidden = !!v; return; }
+  if (e.target.id === 'vcIn') { e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 160) + 'px'; e.target.form.querySelector('.vc__go').disabled = !e.target.value.trim(); vcHi = -1; vcSugDraw(); return; }
+  const vc = e.target.dataset && (e.target.dataset.vpcol || e.target.dataset.vphex);
+  if (vc) { let v = e.target.value.trim(); if (e.target.dataset.vphex) { if (!/^#?[0-9a-f]{6}$/i.test(v)) { e.target.setAttribute('aria-invalid', 'true'); return; } e.target.removeAttribute('aria-invalid'); v = (v[0] === '#' ? v : '#' + v); }
+    ST.hc[vc] = v.toUpperCase(); save(); drawPane(); const sw = e.target.closest('.vp__col'); if (sw) sw.querySelector('.vp__sw').style.background = v; return; }
   const il = e.target.closest && e.target.closest('[data-inl]'); if (il && il.textContent.length > +il.dataset.max) { il.textContent = il.textContent.slice(0, +il.dataset.max); }
 });
-$('tabHc').addEventListener('focusin', (e) => { if (e.target.id === 'veAiIn' && !e.target.value.trim()) { $('veAiMsg').textContent = 'Try'; $('veChips').hidden = false; } });
 const INL0 = { hero: HERO0, sub: SUB0, faqT: 'Frequently asked questions', popT: 'Popular questions', topicsT: 'Browse by topic', trendT: 'Trending this week', vidT: 'Watch in 1 minute', helpT: 'Still need help?' };
 $('tabHc').addEventListener('focusout', (e) => {
-  if (e.target.id === 'veAiIn') { if (!(e.relatedTarget && e.relatedTarget.closest('#veChips'))) $('veChips').hidden = true; return; }
   const il = e.target.closest && e.target.closest('[data-inl]'); if (!il) return;
   const k = il.dataset.inl, v = il.textContent.replace(/\s+/g, ' ').trim(), nv = v === INL0[k] ? '' : v, H = ST.hc;
   if (!v && k === 'hero') { drawPane(); toastError('The heading can’t be empty.'); return; }
@@ -11585,10 +12401,32 @@ $('tabHc').addEventListener('focusout', (e) => {
   const inp = document.querySelector('#veInsp [data-hf="' + k + '"]'); if (inp) inp.value = nv;
 });
 $('tabHc').addEventListener('keydown', (e) => {
+  if (e.target.classList && e.target.classList.contains('vcsplit')) { const d = e.shiftKey ? 64 : 16, a = e.target.closest('.ve__chat');
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); veChatSet(a.offsetWidth + (e.key === 'ArrowRight' ? d : -d)); veChatSave(); }
+    else if (e.key === 'Home' || e.key === 'Enter') { e.preventDefault(); veChatSet(0); veChatSave(); } return; }
+  if (vcRec && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); vcRecStop(false); return; }
+  if (e.target.id === 'vcIn') {
+    const box = $('vcSug'), its = box && !box.hidden ? [...box.querySelectorAll('[data-vcsug]')] : [];
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && its.length) { e.preventDefault(); vcHi = e.key === 'ArrowDown' ? (vcHi + 1) % its.length : (vcHi <= 0 ? its.length - 1 : vcHi - 1); vcSugDraw(); return; }
+    if (e.key === 'Tab' && its.length && !e.shiftKey && e.target.value.trim()) { e.preventDefault(); e.target.value = its[Math.max(0, vcHi)].dataset.vcsug; e.target.form.querySelector('.vc__go').disabled = false; vcHi = -1; vcSugDraw(); return; }
+    if (e.key === 'Escape' && vcHi >= 0) { e.preventDefault(); e.stopPropagation(); vcHi = -1; vcSugDraw(); return; }
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (vcHi >= 0 && its[vcHi]) { vcPick(its[vcHi].dataset.vcsug); return; } const v = e.target.value.trim(); if (v) { vcHi = -1; veSend(v); } return; }
+    return;
+  }
   const il = e.target.closest && e.target.closest('[data-inl]'); if (!il) return;
   if (e.key === 'Enter') { e.preventDefault(); il.blur(); }
   if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); il.textContent = ST.hc[il.dataset.inl] || INL0[il.dataset.inl]; il.blur(); }
 });
+$('tabHc').addEventListener('pointerdown', (e) => {
+  const h = e.target.closest && e.target.closest('.vcsplit'); if (!h || e.button !== 0) return; e.preventDefault();
+  const a = h.closest('.ve__chat'), x0 = e.clientX, w0 = a.offsetWidth; let raf = 0;
+  h.setPointerCapture(e.pointerId); h.classList.add('is-drag'); document.body.classList.add('is-splitting');
+  const move = (ev) => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => veChatSet(w0 + ev.clientX - x0)); };
+  const up = () => { h.removeEventListener('pointermove', move); h.classList.remove('is-drag'); document.body.classList.remove('is-splitting'); veChatSave(); };
+  h.addEventListener('pointermove', move); h.addEventListener('pointerup', up, { once: true }); h.addEventListener('pointercancel', up, { once: true });
+});
+$('tabHc').addEventListener('pointermove', (e) => { const h = e.target.closest && e.target.closest('.vcsplit'); if (h && !h.classList.contains('is-drag')) h.style.setProperty('--tipy', (e.clientY - h.getBoundingClientRect().top) + 'px'); });
+$('tabHc').addEventListener('dblclick', (e) => { if (e.target.closest && e.target.closest('.vcsplit')) { veChatSet(0); veChatSave(); } });
 // drag a section in the outline to reorder it
 $('tabHc').addEventListener('dragstart', (e) => { const li = e.target.closest && e.target.closest('[data-vedrag]'); if (!li) return; veDrag = li.dataset.vedrag; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', veDrag); } catch (err) {} li.classList.add('is-drag'); });
 const veDropAt = (e) => { const li = e.target.closest && e.target.closest('[data-vedrag]'); if (!li || !veDrag) return null; const r = li.getBoundingClientRect(); return [li, e.clientY > r.top + r.height / 2]; };
@@ -11606,9 +12444,10 @@ $('tabHc').addEventListener('dragend', () => { veDrag = null; document.querySele
 document.addEventListener('keydown', (e) => {
   if ($('tabHc').hidden || document.querySelector('dialog[open]')) return;
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { const a = document.activeElement; if (a && (a.matches('input,textarea,select') || a.isContentEditable)) return; e.preventDefault(); if (e.shiftKey) veRedo(); else veUndo(); return; }
+  if (e.key.toLowerCase() === 'e' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input,textarea,select,[contenteditable]') && $('ve')) { veEdit = !veEdit; vePick = null; veSel = null; renderHc(); return; }
   if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input,textarea,select,[contenteditable]')) { veFs(!document.body.classList.contains('is-fs')); return; }
   if (e.key !== 'Escape') return;
-  if (veAiOpen && e.target.closest('#veAi')) veAiClose();
+  if (vePick) { vePick = null; renderHc(); }
   else if (veDrawer) { veDrawer = false; renderHc(); const b = document.querySelector('[data-vedrawer]'); if (b) b.focus(); }
   else if (vePop) { vePop = false; drawActs(); document.querySelector('[data-vepop]').focus(); }
   else if (veStyle) { veStyle = false; renderHc(); document.querySelector('.ve__stb').focus(); }
@@ -11616,22 +12455,37 @@ document.addEventListener('keydown', (e) => {
   else if (document.body.classList.contains('is-fs') && !e.target.closest('.hinfo')) veFs(false);
 });
 
-function veAiClose() { veAiOpen = false; renderHc(); const b = document.querySelector('[data-veai]'); if (b) b.focus(); }
 document.addEventListener('toggle', (e) => { const d = e.target; if (d.matches && d.matches('[data-vemore]')) VE_MORE[d.dataset.vemore] = d.open; }, true);
 // visitor preview: the same page, read only, full screen
-function hcPreview(opener) {
+// a visitor's feedback: “No” asks what was wrong, so the team gets a reason and not just a thumbs down (DES-6)
+let pvFb = {};
+function pvFbHtml(x) {
+  const f = pvFb[x.r.id] || {}, M = ST.hc.modules, ai = M.ai ? '<em>✦ Ask AI about this</em>' : '';
+  if (f.sent) return '<div class="pv__fb is-sent">Thanks. ' + (f.r ? 'The team sees it as “' + esc(f.r) + '” and checks the answer.' : 'Glad it helped.') + '</div>';
+  if (f.no) return '<div class="pv__fb is-no" role="group" aria-label="What was wrong?"><b>What was wrong?</b><span class="pv__rs">' + [['Incorrect', 'The facts are wrong'], ['Misleading', 'True, but gives the wrong idea'], ['Unclear', 'Hard to understand']].map(([r, h]) => '<button type="button" data-pvfbr="' + r + '" aria-pressed="' + (f.r === r) + '" title="' + h + '">' + r + '</button>').join('') + '</span>' +
+    '<textarea id="pvFbT" rows="2" maxlength="300" placeholder="Tell us more (optional)" aria-label="Tell us more (optional)">' + esc(f.t || '') + '</textarea><span class="pv__fba"><button type="button" class="pv__fbx" data-pvfbx>Cancel</button><button type="button" class="pv__fbgo" data-pvfbsend' + (f.r ? '' : ' disabled title="Pick what was wrong first"') + '>Send</button></span></div>';
+  return '<div class="pv__fb">Was this helpful? <button type="button" data-pvfb="yes">Yes</button><button type="button" data-pvfb="no">No</button>' + ai + '</div>';
+}
+function hcPreview(opener, openArt) {
   let d = $('pvDlg');
   if (!d) { d = document.createElement('dialog'); d.id = 'pvDlg'; d.className = 'dlg pv'; d.setAttribute('aria-label', 'Help Center as a visitor sees it'); document.body.appendChild(d); }
-  let art = veArt(), q = null, tp = null; const H = ST.hc;
+  let art = veArt(), q = null, tp = null, wart = openArt || null; const H = ST.hc;
   const draw = () => {
     const note = H.status === 'live' ? (H.dirty ? 'Your latest changes aren’t live yet.' : 'This is live.') : 'Not published yet.';
-    d.innerHTML = '<div class="pv__bar pv__bar--v"><button class="pv__back" type="button" data-pvx>← Back to editor</button><span class="spacer"></span><span class="pv__note">' + VI(EYE) + '<span class="pv__n1">Seeing it as a visitor would. </span>' + note + '</span></div>' + pvSite(pvList(), q === null && !tp ? art : null, q !== null ? { ask: q } : tp ? { topic: tp } : {});
+    d.innerHTML = '<div class="pv__bar pv__bar--v"><button class="pv__back" type="button" data-pvx>← Back to editor</button><span class="spacer"></span><span class="pv__note">' + VI(EYE) + '<span class="pv__n1">Seeing it as a visitor would. </span>' + note + '</span></div>' + pvSite(pvList(), q === null && !tp && !wart ? art : null, Object.assign(q !== null ? { ask: q } : tp ? { topic: tp } : wart ? { wart } : {}, { fb: pvFbHtml }));
   };
-  const home = () => { art = null; q = null; tp = null; draw(); d.scrollTop = 0; };
+  const home = () => { art = null; q = null; tp = null; wart = null; draw(); d.scrollTop = 0; };
   d.onclick = (e) => {
     if (e.target.closest('[data-pvx]')) { d.close(); return; }
-    const tt = e.target.closest('[data-pvt]'); if (tt) { tp = tt.dataset.pvt; q = null; art = null; draw(); d.scrollTop = 0; const h = d.querySelector('.pv__tph h2'); if (h) h.focus(); return; }
-    const p = e.target.closest('[data-pvq]'); if (p) { art = approved().find(x => x.r.id === p.dataset.pvq); q = null; tp = null; draw(); d.scrollTop = 0; const c = d.querySelector('.pv__crumb'); if (c) c.focus(); return; }
+    const fbId = () => art && !wart ? art.r.id : 'w-' + wart;
+    const fbSet = (patch, focus) => { const id = fbId(); pvFb[id] = Object.assign(pvFb[id] || {}, patch); draw(); const n = focus && d.querySelector(focus); if (n) n.focus(); };
+    const yn = e.target.closest('[data-pvfb]'); if (yn && (art || wart)) { if (yn.dataset.pvfb === 'yes') fbSet({ sent: true }); else fbSet({ no: true }, '[data-pvfbr]'); return; }
+    const rr = e.target.closest('[data-pvfbr]'); if (rr && (art || wart)) { const tx = d.querySelector('#pvFbT'); fbSet({ r: rr.dataset.pvfbr, t: tx ? tx.value : '' }, '[data-pvfbr="' + rr.dataset.pvfbr + '"]'); return; }
+    if (e.target.closest('[data-pvfbx]') && (art || wart)) { delete pvFb[fbId()]; draw(); return; }
+    if (e.target.closest('[data-pvfbsend]') && (art || wart)) { const tx = d.querySelector('#pvFbT'), r = pvFb[fbId()].r; fbSet({ sent: true, t: tx ? tx.value : '' }); toast('Sent to Review as “' + r + '”. A task opens once enough visitors report the same answer.'); return; }
+    const wa = e.target.closest('[data-pva]'); if (wa) { wart = wa.dataset.pva; art = null; q = null; tp = null; draw(); d.scrollTop = 0; const h = d.querySelector('.pv__wart h2'); if (h) h.focus(); return; }
+    const tt = e.target.closest('[data-pvt]'); if (tt) { tp = tt.dataset.pvt; q = null; art = null; wart = null; draw(); d.scrollTop = 0; const h = d.querySelector('.pv__tph h2'); if (h) h.focus(); return; }
+    const p = e.target.closest('[data-pvq]'); if (p) { art = approved().find(x => x.r.id === p.dataset.pvq); q = null; tp = null; wart = null; draw(); d.scrollTop = 0; const c = d.querySelector('.pv__crumb'); if (c) c.focus(); return; }
     if (e.target.closest('[data-pvhome]')) home();
   };
   d.onkeydown = (e) => { if (e.key === 'Enter' && e.target.matches('.pv__logo[data-pvhome]')) home(); };
@@ -11641,7 +12495,7 @@ function hcPreview(opener) {
     else if (f.matches('[data-pvmail]')) { pvAsk.sent = true; draw(); toast('Sent to ' + H.support); }
   };
   d.onclose = () => { if (opener && opener.isConnected) opener.focus(); };
-  draw(); d.showModal(); d.scrollTop = 0; d.querySelector('[data-pvx]').focus();
+  draw(); d.showModal(); d.scrollTop = 0; (wart && d.querySelector('.pv__wart h2') || d.querySelector('[data-pvx]')).focus();
 }
 // ---------- views: the hub lists the channels; each channel opens its own page
 const VIEWS = {
@@ -12327,6 +13181,99 @@ READOUT = dict(
   .kview em{font-style:normal;font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#A82E45}
   body.is-wiki .ksec,body.is-wiki .klib,body.is-wiki .kover,body.is-wiki .rocard,body.is-wiki #kHeadBtns,body.is-wiki .stools{display:none!important}
   body:not(.is-wiki) #kwiki{display:none}
+  /* the three views of a page (LOJ-170): Page for the team, Article and FAQ for customers */
+  .kw__vbar{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0 0 10px}
+  .kw__hc{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;font-size:.8rem;font-weight:600;color:var(--ink);text-decoration:none}
+  .kw__hc:hover{background:var(--hover,#F5F5F5)}
+  .kw__hc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .kw__views{display:flex;width:max-content;padding:3px;border-radius:999px;background:#F2F2F2}
+  .kw__views button{height:28px;padding:0 13px;border:0;border-radius:999px;background:none;font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer}
+  .kw__views button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(36,26,20,.14)}
+  .kw__see{border:0;background:none;padding:0;font:inherit;font-size:.84rem;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .kw__cnote{clear:both;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:#F6F6F7;font-size:.82rem;color:var(--muted);margin-bottom:14px}
+  .kw__cnote svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9}
+  .kw__cnote span{flex:1;min-width:220px}.kw__cnote b{color:var(--ink)}
+  .kw__cnote a{font-weight:600;color:var(--ink)}
+  .kwc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--ds-bg);color:var(--ds-t);font-family:var(--ds-bf);box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -28px rgba(20,14,10,.25)}
+  .kwc__top{display:flex;align-items:center;gap:12px;padding:14px 28px;background:var(--ds-bg);border-bottom:1px solid rgba(0,0,0,.06)}
+  .kwc__top img{height:26px}.kwc__top > b{font-family:var(--ds-hf);font-size:1.05rem}
+  .kwc__top > span{font-size:.8rem;font-weight:700;color:var(--ds-p);padding-left:12px;border-left:1px solid rgba(0,0,0,.12)}
+  .kwc__srch{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 12px;min-width:200px;border-radius:999px;background:rgba(0,0,0,.04);font-style:normal;font-size:.8rem;opacity:.75}
+  .kwc__srch svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+  .kwc__hero{position:relative;padding:34px 40px 30px;background:linear-gradient(135deg,color-mix(in srgb,var(--ds-p) 14%,var(--ds-bg)),color-mix(in srgb,var(--ds-a) 22%,var(--ds-bg)));overflow:hidden}
+  .kwc__hero::after{content:'';position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ds-a) 45%,transparent),transparent 70%);pointer-events:none}
+  .kwc__crumb{position:relative;display:flex;gap:8px;margin:0 0 12px;font-size:.74rem;font-weight:700;letter-spacing:.04em;color:var(--ds-p)}
+  .kwc__crumb span{padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--ds-p) 10%,#fff)}
+  .kwc__crumb span:first-child{background:none;padding-left:0;opacity:.7}.kwc__crumb span:first-child::after{content:'›';margin-left:8px}
+  .kwc h1,.kwc h2,.kwc h3{font-family:var(--ds-hf)!important}
+  .kwc h1{position:relative;font-size:2.1rem;line-height:1.15;margin:0 0 10px;color:var(--ds-t);letter-spacing:-.01em;max-width:640px}
+  .kwc__lede{position:relative;font-size:1.05rem;margin:0;opacity:.85;max-width:600px;line-height:1.55}
+  .kwc__meta{position:relative;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.78rem;margin:16px 0 0;opacity:.85}
+  .kwc__meta > span:not(.kwc__ok){opacity:.7}
+  .kwc__ok{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;background:#fff;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .kwc__ok svg{width:16px;height:16px;padding:2px;border-radius:50%;background:var(--ds-p);color:#fff;box-sizing:border-box}
+  /* plain article header: no tint or glow, so it sits in any page of the Help Center */
+  .kwc__hero{background:var(--ds-bg);padding:32px 40px 26px;border-bottom:1px solid rgba(0,0,0,.07)}
+  .kwc__hero::after{content:none}
+  .kwc__crumb{font-weight:500;letter-spacing:0;font-size:.8rem;color:inherit;opacity:.7}
+  .kwc__crumb span,.kwc__crumb span:first-child{padding:0;background:none;opacity:1}
+  .kwc__ok{padding:0;background:none;box-shadow:none;font-weight:500}
+  .kwc__ok svg{background:none;color:var(--ds-p);padding:0}
+  .kwc__in{padding:30px 40px 30px}
+  .kwc__grid{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:40px;align-items:start}
+  .kwc__body{max-width:680px}
+  .kwc__toc{position:sticky;top:16px;display:grid;gap:2px;padding-left:14px;border-left:2px solid rgba(0,0,0,.07);font-size:.8rem}
+  .kwc__toc b{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;opacity:.55;margin-bottom:6px}
+  .kwc__toc span{padding:4px 0;opacity:.7;margin-left:-16px;padding-left:14px;border-left:2px solid transparent}
+  .kwc__toc span.on{opacity:1;font-weight:600;color:var(--ds-p);border-left-color:var(--ds-p)}
+  .kwc__sec + .kwc__sec{margin-top:26px;padding-top:24px;border-top:1px solid rgba(0,0,0,.06)}
+  .kwc h2{display:flex;align-items:center;gap:12px;font-size:1.25rem;margin:0 0 10px;color:var(--ds-t)}
+  .kwc__num{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:var(--ds-r);background:color-mix(in srgb,var(--ds-p) 12%,#fff);color:var(--ds-p);font:700 .82rem var(--ds-bf)}
+  .kwc__sec p{margin:0;line-height:1.7;font-size:.98rem}
+  .kwc a,.kwc a.wl{color:var(--ds-p);font-weight:600}
+  .kwc sup a{display:inline-grid;place-items:center;min-width:16px;height:16px;margin-left:2px;border-radius:5px;background:color-mix(in srgb,var(--ds-p) 10%,#fff);text-decoration:none;font-size:.64rem}
+  .kwc__media{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:10px 16px 10px 10px;border-radius:var(--ds-r);background:color-mix(in srgb,var(--ds-a) 14%,#fff);border:1px solid rgba(0,0,0,.06);font-size:.86rem;max-width:360px}
+  .kwc__media > span:last-child{display:grid}
+  .kwc__media b{font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;opacity:.6}
+  .kwc__play{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:calc(var(--ds-r) * .8);background:var(--ds-btn);color:var(--ds-btnt)}
+  .kwc__play svg{width:16px;height:16px}
+  .kwc__srcs{margin-top:30px;padding:16px 18px;border-radius:14px;background:rgba(0,0,0,.025)}
+  .kwc__srcs h3{font-size:.86rem;margin:0 0 8px}
+  .kwc__srcs ol{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.82rem}
+  .kwc__srcs li{display:flex;align-items:center;gap:8px}
+  .kwc__srcs li > span{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#fff;font-size:.66rem;font-weight:700;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+  .kwc__srcs small{opacity:.55}
+  .kwc--faq .kwc__in{max-width:780px}
+  .kwc__faq{display:grid;gap:10px}
+  .kwc__faq details{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:var(--ds-r);transition:box-shadow .15s,border-color .15s}
+  .kwc__faq details:hover{border-color:color-mix(in srgb,var(--ds-p) 35%,transparent)}
+  .kwc__faq details[open]{border-color:color-mix(in srgb,var(--ds-p) 45%,transparent);box-shadow:0 10px 28px -18px color-mix(in srgb,var(--ds-p) 70%,transparent)}
+  .kwc__faq summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:600;display:flex;align-items:center;gap:14px;font-family:var(--ds-hf);font-size:1.02rem}
+  .kwc__faq summary::-webkit-details-marker{display:none}
+  .kwc__q{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--ds-p) 12%,#fff);color:var(--ds-p);font:700 .78rem var(--ds-bf)}
+  .kwc__faq details[open] .kwc__q{background:var(--ds-p);color:#fff}
+  .kwc__qt{flex:1}
+  .kwc__faq summary i{width:9px;height:9px;flex:none;margin-right:4px;border-right:2px solid var(--ds-p);border-bottom:2px solid var(--ds-p);transform:rotate(45deg);transition:transform .15s}
+  .kwc__faq details[open] summary i{transform:rotate(-135deg)}
+  .kwc__faq details > div{padding:0 18px 18px 60px;line-height:1.65;font-size:.94rem;opacity:.9}
+  .kwc__cta{display:flex;align-items:center;gap:16px;margin-top:20px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--ds-p) 10%,#fff),color-mix(in srgb,var(--ds-a) 18%,#fff))}
+  .kwc__cta div{flex:1;display:grid;gap:2px}.kwc__cta b{font-family:var(--ds-hf);font-size:1rem}.kwc__cta span{font-size:.84rem;opacity:.75}
+  .kwc__cta .kwc__btn{height:40px;padding:0 20px;cursor:default}
+  .kwc__seo{font-size:.76rem;opacity:.55;margin:14px 0 0}
+  .kwc__empty{opacity:.7}
+  .kwc__fb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid rgba(0,0,0,.08);font-size:.88rem;font-weight:600}
+  .kwc__fb > button,.kwc__rs button{height:32px;padding:0 16px;border-radius:999px;border:1px solid rgba(0,0,0,.14);background:#fff;font:inherit;font-weight:500;font-size:.82rem;cursor:pointer;color:var(--ds-t)}
+  .kwc__fb > button:hover,.kwc__rs button:hover{border-color:var(--ds-p);color:var(--ds-p)}
+  .kwc__fb.is-no{display:grid;gap:10px;align-items:start}
+  .kwc__rs{display:flex;gap:8px;flex-wrap:wrap}
+  .kwc__rs button[aria-pressed="true"]{background:var(--ds-p);border-color:var(--ds-p);color:#fff}
+  .kwc__fb textarea{font:inherit;font-weight:400;font-size:.86rem;padding:8px 10px;border-radius:10px;border:1px solid rgba(0,0,0,.14);resize:vertical;max-width:460px}
+  .kwc__fba{display:flex;gap:8px}
+  .kwc__btn{height:32px;padding:0 16px;border:0;border-radius:var(--ds-r);background:var(--ds-btn);color:var(--ds-btnt);font:inherit;font-weight:600;font-size:.84rem;cursor:pointer}
+  .kwc__btn:disabled{opacity:.45;cursor:not-allowed}
+  .kwc__ghost{height:32px;padding:0 12px;border:0;background:none;font:inherit;font-size:.84rem;cursor:pointer;color:var(--ds-t);opacity:.75}
+  @media (max-width:1100px){.kwc__grid{grid-template-columns:1fr}.kwc__toc{display:none}.kwc__srch{display:none}}
+  .kwc__fb.is-sent{opacity:.8}
   .kw{display:grid;gap:16px}
   .kw__bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
   .kw__bar.has-next{border-color:rgba(63,111,166,.35);background:#F5F9FD}
@@ -12476,6 +13423,22 @@ READOUT = dict(
   #kExport{display:inline-flex;align-items:center;gap:6px}
   #kExport .xup{width:15px;height:15px}
   .xpop__on{color:#1E7A5C;font-weight:600}
+  .wpop{width:400px}
+  .wpop__cp{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:8px;background:rgba(0,0,0,.06);font:600 .78rem var(--body)}
+  .wpop__cp svg{width:14px!important;height:14px!important}
+  .wpop .xpop__row:hover .wpop__cp{background:rgba(0,0,0,.1)}
+  .wpop__seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:12px;border-radius:12px;background:var(--bg-soft,#F2F2F2)}
+  .wpop__seg button{height:34px;border:1px solid transparent;border-radius:9px;background:none;font:600 .86rem var(--body);color:var(--muted);cursor:pointer}
+  .wpop__seg button[aria-selected=true]{background:var(--panel,#fff);color:var(--ink);border-color:#9DB8E0;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .wpop__ch{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:3px}
+  .wpop__ch li{font-size:.78rem;color:var(--muted);padding-left:14px;position:relative}
+  .wpop__ch li::before{content:'';position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:50%;background:#3F6FA6}
+  .wpop__ch b{color:var(--ink);font-weight:600}
+  .wpop__on{font-size:.74rem;font-weight:600;color:#1E7A5C;background:#E6F4EE;padding:2px 8px;border-radius:99px}
+  .wpop .xpop__row:is(div){cursor:default}
+  .wpop .xpop__row:is(div):hover{background:none}
+  .wpop .xpop__go{display:flex;justify-content:flex-end;white-space:nowrap}
+  .wpop .xpop__row{grid-template-columns:40px 1fr auto}
   .nhead{display:flex;align-items:center;gap:10px}.nhead .nlogo{width:22px;height:22px}
 
   .kstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
@@ -13274,8 +14237,11 @@ const WK_SRC = {
 
 // ---------- Knowledge › Wiki (LOJ-170, simplified): sections are approved in place, then published together
 ST.wiki = ST.wiki || { v: 4, pages: JSON.parse(JSON.stringify(WK_PAGES0)), hist: [{ v: 4, date: '20 Nov', by: 'Sadaf Farman', notes: ['Warranty: motor warranty separated from fabric', 'Care and cleaning: new page', 'Pricing and quotes: discounts for whole villas'] }, { v: 3, date: '12 Nov', by: 'Sadaf Farman', notes: ['First pages: Pricing, Measurement visit, Curtains, Booking a date'] }] };
-const WK = ST.wiki;
-let wkCur = 'measure', wkOpen = {}, wkMode = {}, wkQ = '';
+// each workspace has its own wiki: Oslo's is the one its Help Center reads
+const WK_IS_OSLO = ((ST.workspaces || []).find(w => w.current) || {}).slug === 'oslo';
+const WK = WK_IS_OSLO ? ST.wikiOslo : ST.wiki;
+Object.assign(WK_SRC, WK_SRC_OSLO);
+let wkCur = WK_IS_OSLO ? 'claim' : 'measure', wkOpen = {}, wkMode = {}, wkQ = '';
 const wkAll = () => WK.pages.flatMap(p => p.sections.map(x => Object.assign({ page: p }, x)));
 const wkSec = (id) => { for (const p of WK.pages) { const x = p.sections.find(y => y.id === id); if (x) return x; } };
 const WK_LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>', WK_CHEV = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
@@ -13289,10 +14255,89 @@ function wkBar() {
   const h = WK.hist[0];
   $('kwBar').className = 'kw__bar' + (next.length ? ' has-next' : '');
   $('kwBar').innerHTML = '<span class="kw__live"><i></i><span><b>Version ' + WK.v + ' is live</b> · published ' + esc(h.date) + ' by ' + esc(h.by) + '. Ask lojo, Slack and the Help Center answer from it.</span></span><span class="spacer"></span>' +
-    (next.length ? '<span class="kw__n">' + next.length + ' approved change' + (next.length === 1 ? '' : 's') + ' ready</span><button class="btn btn--primary btn--sm" type="button" data-wkpub>Publish</button>' : '<span class="kw__n" style="color:var(--muted);font-weight:500">Approved changes wait here until you publish</span>') +
+    (next.length ? '<span class="kw__n">' + next.length + ' approved change' + (next.length === 1 ? '' : 's') + ' ready</span><button class="btn btn--primary btn--sm" type="button" data-wkpub="pub" aria-haspopup="dialog">Publish</button>' : '<span class="kw__n" style="color:var(--muted);font-weight:500">Approved changes wait here until you publish</span><button class="btn btn--secondary btn--sm" type="button" data-wkpub="exp" aria-haspopup="dialog">Share</button>') +
     '<span class="kw__hist"><button class="btn btn--ghost btn--sm" type="button" data-wkhist aria-expanded="false">History</button><div class="kw__hpop" id="kwHist" hidden>' +
     WK.hist.map((x, i) => '<div class="kw__hv"><b>Version ' + x.v + (i === 0 ? ' · live' : '') + '</b><span>' + esc(x.date) + ' · ' + esc(x.by) + '</span><ul>' + x.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul></div>').join('') + '</div></span>';
 }
+// Publish panel: publish the approved changes, see where they go, or export the wiki
+function wkDoPublish() {
+  const next = wkAll().filter(x => x.state === 'next'); if (!next.length) return;
+  WK.v++; WK.hist.unshift({ v: WK.v, date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), by: 'you', notes: next.map(x => x.page.title + ': ' + x.title) });
+  next.forEach(x => { wkSec(x.id).state = 'ok'; }); save(); wkRender(); toast('Version ' + WK.v + ' is live. Ask lojo and the Help Center now use it.');
+}
+const WP_IC = {
+  word: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="18" rx="2.5" fill="#41A5EE"/><rect x="7" y="9" width="14" height="6" fill="#2B7CD3"/><rect x="7" y="15" width="14" height="6" rx="0" fill="#185ABD"/><rect x="3" y="7" width="10" height="10" rx="2" fill="#185ABD"/><path d="M5.2 9.6l1 4.8 1-3.4 1 3.4 1-4.8" stroke="#fff" stroke-width="1.1" fill="none" stroke-linejoin="round"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#5B4FC4" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5" stroke-linecap="round"/></svg>',
+  hc: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E7A5C" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg>',
+  slack: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="2" width="4" height="9" rx="2" fill="#36C5F0"/><rect x="13" y="10" width="9" height="4" rx="2" fill="#2EB67D"/><rect x="10" y="13" width="4" height="9" rx="2" fill="#ECB22E"/><rect x="2" y="10" width="9" height="4" rx="2" fill="#E01E5A"/></svg>',
+  go: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#3F6FA6" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  rocket: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-3-3a13 13 0 0 1 9-8c.6 0 1 .4 1 1a13 13 0 0 1-7 10z"/><path d="M9 12H5l2-4h4M12 15v4l4-2v-4"/><path d="M6.5 16.5C5 17.5 4.5 19.5 4.5 19.5s2-.5 3-2"/></svg>' };
+let wpTab = 'pub';
+function wpHcAddr() { const h = ST.hc || {}; return h.addr ? String(h.addr).replace(/^https?:\/\//, '') : (WK_IS_OSLO ? 'help.osloinsurance.pet' : 'help.drapewell.com'); }
+function wpOpen(tab) {
+  let x = $('kwPop'); const btn = document.querySelector('[data-wkpub]');
+  if (x && !x.hidden && tab === undefined) return wpClose();
+  if (!x) { x = document.createElement('div'); x.id = 'kwPop'; x.className = 'xpop wpop'; x.setAttribute('role', 'dialog'); document.body.appendChild(x); x.addEventListener('click', wpClick); }
+  if (tab) wpTab = tab;
+  const next = wkAll().filter(e => e.state === 'next'), n = next.length, pages = wkPubPages(WK).length;
+  const row = (k, ic, t, sub, act, tag) => '<' + (tag || 'button type="button"') + ' class="xpop__row" data-wp="' + k + '"><span class="xpop__ic">' + ic + '</span><span class="xpop__t"><b>' + t + '</b><small>' + sub + '</small></span><span class="xpop__go">' + act + '</span></' + (tag ? 'div' : 'button') + '>';
+  const on = '<span class="wpop__on">On</span>', hcLive = ST.hc && ST.hc.status === 'live';
+  let b = '<div class="xpop__hd"><b>' + esc(WK_IS_OSLO ? 'Oslo Pet Insurance wiki' : 'Drapewell wiki') + '</b><button type="button" class="xpop__x" data-wp="close" aria-label="Close">×</button></div>' +
+    '<div class="wpop__seg" role="tablist"><button type="button" role="tab" data-wp="t:pub" aria-selected="' + (wpTab === 'pub') + '">Publish</button><button type="button" role="tab" data-wp="t:exp" aria-selected="' + (wpTab === 'exp') + '">Export</button></div>';
+  if (wpTab === 'pub') {
+    b += '<div class="xpop__call"><span class="xpop__cic">' + WP_IC.rocket + '</span><div>' +
+      (n ? '<b>Ready to go live?</b><p>' + n + ' approved change' + (n === 1 ? '' : 's') + ' become version ' + (WK.v + 1) + '. Every place below updates at once.</p>' +
+        '<ul class="wpop__ch">' + next.slice(0, 4).map(e => '<li><b>' + esc(e.page.title) + '</b> · ' + esc(e.title) + '</li>').join('') + (n > 4 ? '<li>and ' + (n - 4) + ' more</li>' : '') + '</ul>'
+        : '<b>Everything is live</b><p>Version ' + WK.v + ' is what customers and your team read. Approve a change and it waits here.</p>') +
+      '<div class="xpop__btns">' + (n ? '<button type="button" class="xpop__b xpop__b--dark" data-wp="go">' + WP_IC.rocket + 'Publish version ' + (WK.v + 1) + '</button>' : '') +
+      '</div>' +
+      '<p class="xpop__note">Only published sections go out. Sections in review stay with your team.</p></div></div>' +
+      '<p class="xpop__sec">Links</p>' +
+      row('ilink', WP_IC.lock, 'Internal link', 'Team only · needs sign-in', '<span class="wpop__cp">' + XP_IC.link + 'Copy</span>') +
+      row('link', WP_IC.hc, 'Public link', (hcLive ? wpHcAddr() : 'Anyone · once the Help Center is live'), '<span class="wpop__cp">' + XP_IC.link + 'Copy</span>') +
+      '<p class="xpop__sec">Where it goes</p>' +
+      row('chat', WP_IC.chat, 'Ask lojo', 'Your team’s chat answers from it', on, 'div') +
+      row('hc', WP_IC.hc, 'Help Center', (hcLive ? wpHcAddr() + ' · ' : 'Not live yet · ') + pages + ' article' + (pages === 1 ? '' : 's'), WP_IC.go) +
+      row('slack', WP_IC.slack, 'Slack', 'Answers in #support with the source', on, 'div') +
+      row('notion', N_LOGO, 'Notion', ST.pub && ST.pub.on ? '<span class="xpop__on">✓ In sync</span>' : 'Keep a copy in your workspace', XP_IC.out);
+  } else {
+    b += '<div class="xpop__call"><span class="xpop__cic">' + XP_IC.people + '</span><div><b>Sending this to someone?</b><p>Unlike a file, a link always shows the live version.</p>' +
+      '<div class="xpop__btns"><button type="button" class="xpop__b xpop__b--dark" data-wp="invite">' + XP_IC.people + 'Invite people</button><button type="button" class="xpop__b" data-wp="ilink">' + WP_IC.lock + 'Internal link</button><button type="button" class="xpop__b" data-wp="link">' + XP_IC.link + 'Public link</button></div>' +
+      '<p class="xpop__note">The internal link is for your team and needs sign-in. The public link is the Help Center: published sections only.</p></div></div>' +
+      row('docx', WP_IC.word, 'Word', 'Editable .docx document', XP_IC.dl) +
+      row('pdf', XP_IC.pdf, 'PDF', 'Document for printing and sharing', XP_IC.dl) +
+      row('md', XP_IC.md, 'Markdown', 'Plain-text .md file', XP_IC.dl) +
+      '<p class="xpop__sec">Send to</p>' +
+      row('gdoc', XP_IC.gdoc, 'Google Docs', 'Editable copy in your Google Drive', XP_IC.out) +
+      row('notion', N_LOGO, 'Notion', 'New page in your Notion workspace', XP_IC.out);
+  }
+  x.innerHTML = b; x.setAttribute('aria-label', wpTab === 'pub' ? 'Publish' : 'Export'); x.hidden = false;
+  if (btn) { btn.setAttribute('aria-expanded', 'true'); const r = btn.getBoundingClientRect(), w = x.offsetWidth; x.style.top = (r.bottom + 8) + 'px'; x.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.right - w)) + 'px'; }
+  const f = x.querySelector('[data-wp="go"]') || x.querySelector('[role=tab][aria-selected=true]'); if (f) f.focus();
+}
+function wpClose() { const x = $('kwPop'); if (x && !x.hidden) { x.hidden = true; const b = document.querySelector('[data-wkpub]'); if (b) { b.setAttribute('aria-expanded', 'false'); b.focus(); } } }
+function wpMd() { return '# ' + (WK_IS_OSLO ? 'Oslo Pet Insurance' : 'Drapewell') + ' · wiki (version ' + WK.v + ')\n\n' + wkPubPages(WK).map(p => '## ' + p.title + '\n\n' + p.sections.filter(s => s.state === 'ok').map(s => '### ' + s.title + '\n\n' + String(s.text).replace(/<[^>]+>/g, '')).join('\n\n')).join('\n\n') + '\n'; }
+function wpClick(ev) {
+  const el = ev.target.closest('[data-wp]'); if (!el) return; ev.stopPropagation(); const k = el.dataset.wp, nm = (WK_IS_OSLO ? 'oslo' : 'drapewell') + '-wiki-v' + WK.v;
+  if (k === 'close') return wpClose();
+  if (k.startsWith('t:')) { wpTab = k.slice(2); wpOpen(wpTab); const t = $('kwPop').querySelector('[data-wp="' + k + '"]'); if (t) t.focus(); return; }
+  if (k === 'go') { wpClose(); wkDoPublish(); return; }
+  if (k === 'link') { const u = 'https://' + wpHcAddr(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).catch(() => {}); toast('Link copied: ' + u); return wpClose(); }
+  if (k === 'ilink') { const u = location.origin + location.pathname.replace(/[^/]*$/, '') + 'knowledge.html#wiki/' + wkCur; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).catch(() => {}); toast('Internal link copied. Only people in this workspace can open it.'); return wpClose(); }
+  if (k === 'invite') { location.href = 'users.html'; return; }
+  if (k === 'hc') { location.href = 'distribute.html#hc'; return; }
+  if (k === 'chat' || k === 'slack') return;
+  if (k === 'md') { kSave(nm + '.md', wpMd(), 'text/markdown'); toast('Exported the published wiki as Markdown'); }
+  else if (k === 'docx') { toast('Preparing ' + nm + '.docx… it downloads in a moment'); }
+  else if (k === 'pdf') { toast('Preparing a PDF of the published wiki… it downloads in a moment'); }
+  else if (k === 'gdoc') { toast('Copy of the wiki created in your Google Drive'); }
+  else if (k === 'notion') { wpClose(); return pubDlg(ST.pub && ST.pub.on ? 'on' : 'intro'); }
+  wpClose();
+}
+document.addEventListener('click', (e) => { const x = $('kwPop'); if (x && !x.hidden && !x.contains(e.target) && !e.target.closest('[data-wkpub]')) { x.hidden = true; } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') wpClose(); });
+window.addEventListener('resize', () => { const x = $('kwPop'); if (x) x.hidden = true; });
 function wkTree() {
   const q = wkQ.toLowerCase(); let h = '<label class="kw__q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="kwQ" placeholder="Search the wiki" aria-label="Search the wiki" value="' + esc(wkQ) + '"></label>', last = '';
   WK.pages.forEach(p => {
@@ -13322,14 +14367,64 @@ function wkSecHtml(x) {
       '<span class="kw__asked">Asked ' + x.asked + ' times</span><span class="spacer"></span>' + main + '</div>' +
       (wkOpen[x.id] ? '<div class="kw__srcs">' + srcs.map(n => { const S = WK_SRC[n] || {}; return '<div class="kw__src"><b>' + esc(n) + '</b><span>' + esc([S.kind, S.when].filter(Boolean).join(' · ')) + '</span>' + (S.ex ? '<span>“' + esc(S.ex) + '”</span>' : '') + '</div>'; }).join('') + '</div>' : '')) + '</section>';
 }
+// ---------- the three views of a wiki page (LOJ-170): Page for the team, Article and FAQ for customers
+let wkView = ['page', 'article', 'faq'].includes(ST.wkView) ? ST.wkView : 'page', wkFb = {};
+const WK_FAQ = { p1: 'How are prices worked out?', p2: 'How do I get a quote?', p3: 'Are there discounts?', m1: 'How do I book a measurement visit?', m3: 'How long does the visit take?',
+  d1: 'How much deposit do I pay?', d2: 'How can I pay?', c1: 'Which curtain styles can I choose?', c2: 'Can curtains be lined?', f1: 'Which fabrics are there?', b1: 'How dark does blackout get?',
+  mo1: 'What can be motorised?', k1: 'When is installation?', w1: 'What does the warranty cover?', w2: 'How do I make a warranty claim?', cc1: 'How do I wash my curtains?' };
+Object.assign(WK_FAQ, WK_FAQ_OSLO);
+const faqQ = (x) => WK_FAQ[x.id] || (/\?$/.test(x.title) ? x.title : x.title + '?');
+const WK_VIEWS = [['page', 'Page', 'Your team: every section and its state'], ['article', 'Article', 'Customers: published sections, with numbered sources'], ['faq', 'FAQ', 'Customers: questions and short answers, good for search engines']];
+function wkViews() {
+  const hc = WK_IS_OSLO ? '<a class="kw__hc" href="distribute.html?art=' + encodeURIComponent(wkCur) + '#hc" title="Opens this page as customers read it in your Help Center"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>View in Help Center</a>' : '';
+  return '<div class="kw__vbar">' + hc + '<div class="kw__views" role="tablist" aria-label="View of this page">' + WK_VIEWS.map(([k, l, t]) => '<button type="button" role="tab" data-wkview="' + k + '" aria-selected="' + (wkView === k) + '" title="' + t + '">' + l + '</button>').join('') + '</div></div>';
+}
+function wkFbHtml(id) {
+  const f = wkFb[id] || {};
+  if (f.sent) return '<div class="kwc__fb is-sent">Thanks. Your feedback went to the team' + (f.r ? ' as “' + esc(f.r) + '”' : '') + '.</div>';
+  if (f.no) return '<div class="kwc__fb is-no" role="group" aria-label="What was wrong?"><b>What was wrong?</b><span class="kwc__rs">' + [['Incorrect', 'The facts are wrong'], ['Misleading', 'True, but gives the wrong idea'], ['Unclear', 'Hard to understand']].map(([r, h]) => '<button type="button" data-kwrsn="' + r + '" aria-pressed="' + (f.r === r) + '" title="' + h + '">' + r + '</button>').join('') + '</span>' +
+    '<textarea id="kwFbT" rows="2" maxlength="300" placeholder="Tell us more (optional)" aria-label="Tell us more (optional)">' + esc(f.t || '') + '</textarea><span class="kwc__fba"><button type="button" class="kwc__ghost" data-kwfbx>Cancel</button><button type="button" class="kwc__btn" data-kwfbsend' + (f.r ? '' : ' disabled title="Pick what was wrong first"') + '>Send</button></span></div>';
+  return '<div class="kwc__fb">Was this helpful? <button type="button" data-kwyes>Yes</button><button type="button" data-kwno>No</button></div>';
+}
+function wkCustomer(p) {
+  const S = p.sections.filter(x => x.state === 'ok'), held = p.sections.length - S.length, d = dsCur(), ok = dsOk(), faq = wkView === 'faq';
+  const srcs = []; S.forEach(x => (x.src || []).forEach(n => { if (!srcs.includes(n)) srcs.push(n); }));
+  const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const co = d ? d.name : (WK_IS_OSLO ? 'Oslo' : 'Drapewell');
+  let h = '<div class="kw__cnote">' + EYE + '<span><b>' + (faq ? 'FAQ' : 'Article') + ' view: what customers read.</b> Published sections only' + (held ? '. ' + held + ' section' + (held === 1 ? ' isn’t' : 's aren’t') + ' shown: in review, waiting to publish, or not written yet' : '') + '.</span>' +
+    '<a href="' + DS_HREF + '">' + (!d ? 'Plain look until lojo reads your website →' : ok ? 'In your brand' : 'Your brand, waiting for approval →') + '</a></div>';
+  const words = S.reduce((n, x) => n + String(x.text).replace(/<[^>]+>/g, '').split(/\s+/).length, 0), mins = Math.max(1, Math.round(words / 200));
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+  const CHK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  h += '<div class="kwc' + (faq ? ' kwc--faq' : '') + '" style="' + dsVars(d) + '">' +
+    '<div class="kwc__top">' + (d ? '<img src="' + d.logo + '" alt="' + esc(co) + '">' : '<b>' + esc(co) + '</b>') + '<span>Help Center</span><i class="kwc__srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search help</i></div>';
+  const hero = (crumb, title, lede, meta) => '<header class="kwc__hero"><p class="kwc__crumb"><span>Help</span><span>' + crumb + '</span></p><h1>' + esc(title) + '</h1>' + (lede ? '<p class="kwc__lede">' + esc(lede) + '</p>' : '') + (meta ? '<p class="kwc__meta">' + meta + '</p>' : '') + '</header>';
+  const meta = '<span class="kwc__ok">' + CHK + 'Checked by ' + esc(co) + '’s team</span><span>' + mins + ' min read</span><span>Version ' + WK.v + '</span>';
+  if (!S.length) h += hero(esc(p.group), p.title, '', '') + '<div class="kwc__in"><p class="kwc__empty">Nothing on this page is published yet, so customers don’t see it.</p></div>';
+  else if (!faq) {
+    const ref = (x) => (x.src || []).map(n => '<sup><a href="#kwref-' + (srcs.indexOf(n) + 1) + '" data-kwref="' + (srcs.indexOf(n) + 1) + '">' + (srcs.indexOf(n) + 1) + '</a></sup>').join('');
+    h += hero(esc(p.group), p.title, p.sum, meta) + '<div class="kwc__in kwc__grid"><div class="kwc__body">' +
+      S.map((x, i) => '<section class="kwc__sec"><h2><span class="kwc__num">' + (i + 1) + '</span>' + esc(x.title) + '</h2><p>' + x.text + ref(x) + '</p>' +
+        (x.media || []).map(m => '<span class="kwc__media"><span class="kwc__play">' + PLAY + '</span><span><b>' + esc(m.kind) + '</b>' + esc(m.title) + '</span></span>').join('') + '</section>').join('') +
+      '<div class="kwc__srcs"><h3>Sources</h3><ol>' + srcs.map((n, i) => '<li id="kwref-' + (i + 1) + '"><span>' + (i + 1) + '</span>' + esc(n) + ' <small>' + esc((WK_SRC[n] || {}).kind || '') + '</small></li>').join('') + '</ol></div>' + wkFbHtml(p.id) +
+      '</div><aside class="kwc__toc"><b>On this page</b>' + S.map((x, i) => '<span' + (i === 0 ? ' class="on"' : '') + '>' + esc(x.title) + '</span>').join('') + '</aside></div>';
+  } else {
+    h += hero('FAQ · ' + esc(p.group), 'Questions about ' + p.title.charAt(0).toLowerCase() + p.title.slice(1), S.length + ' answer' + (S.length === 1 ? '' : 's') + ', checked by ' + co + '’s team.', '') +
+      '<div class="kwc__in"><div class="kwc__faq ' + dsFaqCls(d || (typeof dsCur === 'function' && dsCur())) + '">' + S.map((x, i) => '<details' + (i === 0 ? ' open' : '') + '><summary><span class="kwc__q">Q</span><span class="kwc__qt">' + esc(faqQ(x)) + '</span><i aria-hidden="true"></i></summary><div>' + x.text + '</div></details>').join('') + '</div>' +
+      '<div class="kwc__cta"><div><b>Still have a question?</b><span>Our team answers within one working day.</span></div><button type="button" class="kwc__btn" tabindex="-1">Contact us</button></div>' +
+      '<p class="kwc__seo">Search engines and AI assistants read these as questions and answers (FAQ markup), so they can quote them.</p>' + wkFbHtml(p.id) + '</div>';
+  }
+  return h + '</div>';
+}
 function wkPage() {
   const p = WK.pages.find(x => x.id === wkCur), S = p.sections, done = S.filter(x => x.state === 'ok' || x.state === 'next').length;
   const par = p.parent ? WK.pages.find(x => x.id === p.parent) : null;
   const links = WK.pages.filter(x => x.links.includes(p.id));
-  $('kwPage').innerHTML = '<span class="kw__crumb">' + esc(p.group) + (par ? ' › ' + esc(par.title) : '') + '</span><h2>' + esc(p.title) + '</h2><p class="kw__sum">' + esc(p.sum) + '</p>' +
+  if (wkView !== 'page') { $('kwPage').innerHTML = wkViews() + wkCustomer(p); return; }
+  $('kwPage').innerHTML = wkViews() + '<span class="kw__crumb">' + esc(p.group) + (par ? ' › ' + esc(par.title) : '') + '</span><h2>' + esc(p.title) + '</h2><p class="kw__sum">' + esc(p.sum) + '</p>' +
     '<div class="kw__meta"><span class="kw__prog" aria-hidden="true"><i style="width:' + Math.round(done / S.length * 100) + '%"></i></span><span><b style="color:var(--ink)">' + done + ' of ' + S.length + '</b> sections approved · asked ' + p.demand + ' times in 90 days</span></div>' +
     S.map(x => wkSecHtml(Object.assign({}, x))).join('') +
-    '<div class="kw__foot">' + (links.length ? '<span>Linked from</span>' + links.map(x => '<button type="button" data-wkp="' + x.id + '">' + esc(x.title) + '</button>').join('') : '') + '<span class="spacer"></span><a href="distribute.html#hc">Preview as customers see it →</a></div>';
+    '<div class="kw__foot">' + (links.length ? '<span>Linked from</span>' + links.map(x => '<button type="button" data-wkp="' + x.id + '">' + esc(x.title) + '</button>').join('') : '') + '<span class="spacer"></span><button type="button" class="kw__see" data-wkview="article">See it as customers do →</button></div>';
 }
 function wkRender() { wkBar(); wkTree(); wkPage(); }
 function wkGo(id) { wkCur = id; wkMode = {}; wkRender(); $('kwPage').scrollIntoView({ block: 'nearest' }); }
@@ -13339,10 +14434,15 @@ $('kwiki').addEventListener('click', (e) => {
   const t = e.target, d = (k) => { const el = t.closest('[data-' + k + ']'); return el ? el.getAttribute('data-' + k) : null; };
   const pg = t.closest('[data-wkp]') || t.closest('a.wl[data-page]'); if (pg) { wkGo(pg.dataset.wkp || pg.dataset.page); return; }
   if (t.closest('[data-wkhist]')) { const h = $('kwHist'); h.hidden = !h.hidden; t.closest('[data-wkhist]').setAttribute('aria-expanded', String(!h.hidden)); return; }
-  if (t.closest('[data-wkpub]')) { const next = wkAll().filter(x => x.state === 'next');
-    WK.v++; WK.hist.unshift({ v: WK.v, date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), by: 'you', notes: next.map(x => x.page.title + ': ' + x.title) });
-    next.forEach(x => { wkSec(x.id).state = 'ok'; }); save(); wkRender(); toast('Version ' + WK.v + ' is live. Ask lojo and the Help Center now use it.'); return; }
+  if (t.closest('[data-wkpub]')) { e.stopPropagation(); wpOpen(t.closest('[data-wkpub]').dataset.wkpub); return; }
   let id;
+  const vw = t.closest('[data-wkview]'); if (vw) { wkView = vw.dataset.wkview; ST.wkView = wkView; save(); wkPage(); const n = $('kwPage').querySelector('[data-wkview="' + wkView + '"]'); if (n) n.focus(); return; }
+  const fb = (patch) => { wkFb[wkCur] = Object.assign(wkFb[wkCur] || {}, patch); wkPage(); };
+  if (t.closest('[data-kwyes]')) { fb({ sent: true }); toast('Thanks for the feedback.'); return; }
+  if (t.closest('[data-kwno]')) { fb({ no: true }); const r = $('kwPage').querySelector('[data-kwrsn]'); if (r) r.focus(); return; }
+  if (t.closest('[data-kwfbx]')) { delete wkFb[wkCur]; wkPage(); return; }
+  const rs = t.closest('[data-kwrsn]'); if (rs) { const tx = $('kwFbT'); fb({ r: rs.dataset.kwrsn, t: tx ? tx.value : '' }); const n = $('kwPage').querySelector('[data-kwrsn="' + rs.dataset.kwrsn + '"]'); if (n) n.focus(); return; }
+  if (t.closest('[data-kwfbsend]')) { const f = wkFb[wkCur], tx = $('kwFbT'); fb({ sent: true, t: tx ? tx.value : '' }); toast('Sent to Review as “' + f.r + '”. One report doesn’t change the page; the team decides.'); return; }
   if ((id = d('wksrc'))) { wkOpen[id] = !wkOpen[id]; wkPage(); return; }
   if ((id = d('wklock'))) { const x = wkSec(id); x.fixed = !x.fixed; save(); wkPage(); toast(x.fixed ? 'Quoted exactly. The chat uses these words as they are.' : 'The chat can word this in its own way again.'); return; }
   if ((id = d('wkrev'))) { wkMode = { [id]: 'review' }; wkPage(); return; }
@@ -13356,7 +14456,8 @@ $('kwiki').addEventListener('click', (e) => {
     const x = wkSec(id); x.text = esc(v); x.state = 'next'; x.src = x.src && x.src.length ? x.src : []; delete x.old; delete wkMode[id]; save(); wkRender(); toast('Saved and approved. It goes live when you publish.'); }
 });
 document.addEventListener('click', (e) => { const h = $('kwHist'); if (h && !h.hidden && !e.target.closest('.kw__hist')) { h.hidden = true; } });
-kView(location.hash === '#wiki' ? 'wiki' : (ST.kView || 'answers'));
+{ const m = location.hash.match(/^#wiki\/([\w-]+)/); if (m && WK.pages.some(p => p.id === m[1])) wkCur = m[1]; }
+kView(/^#wiki(\/|$)/.test(location.hash) ? 'wiki' : (ST.kView || 'answers'));
 """)
 
 
@@ -13394,6 +14495,7 @@ const GROUPS = [
     ['G27', 'Set your password', 'From an invite or a reset email. Live rules: length, a number, both match.', [L('auth.html?s=set&from=invite', 'From invite'), L('auth.html?s=set&from=reset', 'From reset')]],
     ['G24', 'Your details', 'First sign-in with a missing last name (e.g. Microsoft didn’t share it).', [L('auth.html?s=details', 'Open')]],
     ['G28', 'Error, notice, expired', 'Sign-in error with a reference, signed-out notice, expired link.', [L('auth.html?s=error', 'Error'), L('auth.html?s=notice', 'Notice'), L('auth.html?s=expired', 'Expired')]],
+    ['G30', 'Your website changed', 'lojo read the website again; the new look waits in the Inbox: update, change something, or keep the current one.', [L('build.html?brandchk=1', 'Open')]],
     ['G15', 'Choose a region', 'For people in more than one region, plus “can’t reach it” and “no access”.', [L('auth.html?s=region', 'Choose'), L('auth.html?s=unreachable', 'Can’t reach'), L('auth.html?s=noaccess', 'No access')]],
     ['G16', 'Loading and failed start', 'Signing-in progress, and “lojo couldn’t start”.', [L('auth.html?s=loading&next=states.html', 'Loading'), L('auth.html?s=failed', 'Couldn’t start')]],
   ]],
@@ -13914,6 +15016,7 @@ SUPER = dict(
           <div class="fld"><label for="cName">Company name</label><input class="text" id="cName" autocomplete="off" placeholder="Skagen Maritime"><span class="ferr"></span></div>
           <div class="fld"><label for="oName">Admin name</label><input class="text" id="oName" autocomplete="off" placeholder="Tone Skagen"><span class="ferr"></span></div>
           <div class="fld"><label for="oEmail">Admin email</label><input class="text" id="oEmail" type="email" autocomplete="off" placeholder="tone@skagenmaritime.no"><span class="ferr"></span></div>
+          <div class="fld" style="grid-column:1/-1"><label for="cSite">Company website <span style="font-weight:400;color:var(--muted)">· optional</span></label><input class="text" id="cSite" autocomplete="off" placeholder="skagenmaritime.no"><span class="fhint">lojo reads it for the logo, colours, fonts and tone of voice. The admin approves them when they first sign in.</span><span class="ferr"></span></div>
         </div>
       </div>
       <div class="dlg__f"><button class="btn btn--secondary" type="button" data-close>Cancel</button><button class="btn btn--primary" type="submit">Create invitation</button></div>
@@ -13972,7 +15075,7 @@ $('cList').addEventListener('click', (e) => {
 $('cList').addEventListener('keydown', (e) => { const o = e.target.closest('[data-open]'); if (o && e.target === o && (e.key === 'Enter' || e.key === ' ') && e.target === o) { e.preventDefault(); location.href = 'company.html?id=' + o.dataset.open; } });
 
 // ---------- invite a company admin
-const dlg = $('invDlg'), F = ['cName', 'oName', 'oEmail'];
+const dlg = $('invDlg'), F = ['cName', 'oName', 'oEmail', 'cSite'];
 const openInv = () => { $('invForm').reset(); F.forEach(id => fieldErr($(id), '')); dlg.showModal(); $('cName').focus(); };
 $('inviteBtn').addEventListener('click', openInv);
 if (new URLSearchParams(location.search).get('invite')) openInv();
@@ -13985,9 +15088,12 @@ $('invForm').addEventListener('submit', (e) => {
   let ok = fieldErr($('cName'), !v.cName ? 'Enter the company name.' : ST.companies.some(c => c.name.toLowerCase() === v.cName.toLowerCase()) ? v.cName + ' is already on the list.' : '');
   ok = fieldErr($('oName'), v.oName ? '' : 'Enter the admin’s name.') && ok;
   ok = fieldErr($('oEmail'), !em ? 'Enter the admin’s email.' : !validEmail(em) ? 'That doesn’t look like an email address.' : '') && ok;
+  const site = v.cSite.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+  ok = fieldErr($('cSite'), site && !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(site) ? 'That doesn’t look like a website. Try something like skagenmaritime.no.' : '') && ok;
   if (!ok) { document.querySelector('#invForm .is-bad').focus(); return; }
-  const nc = { id: 'c' + Date.now(), name: v.cName, domain: dom, admin: v.oName, email: em, ws: [], users: 0, status: 'invited', sent: 'just now' };
+  const nc = { id: 'c' + Date.now(), name: v.cName, domain: dom, admin: v.oName, email: em, ws: [], users: 0, status: 'invited', sent: 'just now', site: site || '' };
   ST.companies.push(nc);
+  if (site) toast('lojo is reading ' + site + '. ' + v.oName + ' approves the brand when they first sign in.');
   plog('Invited ' + v.oName + ' as admin of ' + v.cName, 'invite');
   save(); dlg.close(); cTab = 'invited'; render();
   boLink(nc);
@@ -14122,22 +15228,24 @@ SETTINGS = dict(
   main.wrap:has(> .sgrid) > .head{border-bottom:0!important;box-shadow:none;padding-top:14px!important;padding-bottom:6px!important}
   main.wrap:has(> .sgrid) > .head .label,main.wrap:has(> .sgrid) > .head h1 + p{display:none}
   main.wrap:has(> .sgrid) > .head h1{font:600 1.1rem/1.3 var(--body);letter-spacing:-.01em;margin:0}
-  .sgrid{display:block}
-  .snav,.snav.card{position:relative;top:auto;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 30px;margin:-22px -36px 36px;padding:0 36px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
-  .snav h4{display:none}
-  .snav a{position:relative;height:50px;padding:0;border-radius:0;background:none!important;color:#7A7370;font-weight:500;font-size:.95rem}
-  .snav a:hover{color:var(--ink)}
-  .snav a[aria-current="true"]{background:none;color:var(--ink);font-weight:550}
-  .snav a[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
+  /* settings menu down the left, like an account page; the pane fills the rest */
+  .sgrid{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;align-items:start}
+  .snav,.snav.card{position:sticky;top:calc(var(--headH,43px) + 16px);display:flex;flex-direction:column;gap:2px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;max-height:calc(100vh - var(--headH,43px) - 32px);overflow:auto}
+  .snav h4{margin:22px 10px 8px;font-size:.84rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+  .snav h4:first-child{margin-top:4px}
+  .snav a{height:40px;padding:0 12px;border-radius:10px;color:var(--ink);font-weight:500;font-size:.95rem;background:none}
+  .snav a:hover{background:rgba(36,26,20,.04)}
+  .snav a[aria-current="true"]{background:#ECEAE6;color:var(--ink);font-weight:500}
+  :root[data-theme="dark"] .snav a[aria-current="true"]{background:rgba(255,236,222,.1)}
   .snav a em{margin-left:6px}
-  .spane,.spane.sec{max-width:900px;margin:0 auto 40px;padding:0 0 26px!important;gap:18px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:none;overflow:visible}
+  .spane,.spane.sec{max-width:900px;margin:0 0 40px;padding:0 0 26px!important;gap:18px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:none;overflow:visible}
   .spane > h2{margin:0;padding:18px 26px;font:600 1.02rem/1.3 var(--body);letter-spacing:0;border-bottom:1px solid var(--line)}
   .spane > :not(h2){margin-left:26px;margin-right:26px}
   .spane > h2 + p{margin-top:4px}
   .spane label,.spane .lbl{font-weight:550}
   .spane input.text,.spane select.text,.spane textarea.text{border-radius:12px}
   :root[data-theme="dark"] .spane{background:var(--panel)}
-  @media (max-width:900px){ .snav,.snav.card{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap} }
+  @media (max-width:900px){ .sgrid{grid-template-columns:1fr} .snav,.snav.card{position:static;max-height:none;flex-direction:row;overflow-x:auto} .snav h4{display:none} }
 """,
   body=r"""
     <div class="head">
@@ -14154,12 +15262,13 @@ const ROLE = window.LOJO_ROLE;
 const ME = ST.people.find(p => p.id === ({ admin: 'p1', editor: 'p2', viewer: 'p4' })[ROLE]);
 // [id, label, group, later?]
 const NAVS = [
-  ['YOU', [['profile', 'Profile'], ['shortcuts', 'Keyboard shortcuts']]],
+  ['You', [['profile', 'Profile'], ['shortcuts', 'Keyboard shortcuts']]],
 ];
 // Workspace → Tags: the Inbox reads the same saved tags (session storage, inboxKey)
 const KWS = curWs();
 // workspace settings are for Admins; Editors and Viewers keep their own Profile and shortcuts
-if (ROLE === 'admin') NAVS.push(['WORKSPACE', [['audience', 'Who uses this knowledge?'], ['priority', 'Priority'], ['timelimits', 'Time-limited answers'], ['languages', 'Translations'], ['tags', 'Tags']]]);
+if (ROLE === 'admin') NAVS.push(['Company', [['design', 'Design system']]]);
+if (ROLE === 'admin') NAVS.push(['Workspace', [['audience', 'Who uses this knowledge?'], ['priority', 'Priority'], ['timelimits', 'Time-limited answers'], ['languages', 'Translations'], ['tags', 'Tags']]]);
 ST.audience = ST.audience || 'both';
 ST.langs = ST.langs || ['en'];
 const KSK = inboxKey(KWS);
@@ -14235,6 +15344,8 @@ const PANES = {
     '<div><button class="btn btn--primary" type="button" data-save="profile">Save</button></div>',
 };
 PANES.tags = kTagsPane;
+// Company → Design system: one for every workspace, read from the website the company was invited with
+PANES.design = () => '<div id="dsPane"></div>';
 // Workspace → Priority: by how often customers asked. Two numbers; everything below Medium is Low
 PANES.priority = () => {
   const { H, M } = prioCuts();
@@ -14309,6 +15420,7 @@ PANES.shortcuts = () => '<h2>Keyboard shortcuts</h2><p>Single-letter keys work w
 function render() {
   if (!PANES[cur] || (ROLE !== 'admin' && !['profile', 'shortcuts'].includes(cur))) cur = 'profile';
   nav(); $('spane').innerHTML = PANES[cur]();
+  if (cur === 'design') dsMount($('dsPane'));
   if (cur === 'profile') prov();
 }
 {
@@ -15551,6 +16663,17 @@ import hashlib
 # version stamp for the Drapewell data files: changes whenever they are regenerated
 DWV = hashlib.md5(b''.join(open(os.path.join(OUT, 'assets', f), 'rb').read() for f in ('drapewell-review.js', 'drapewell-questions.js'))).hexdigest()[:8]
 PAGES = {'readout': RO_PAGE, 'emails': EMAILS_PAGE, 'platform': PLATFORM, 'superadmin': SUPER, 'users': CUSERS, 'roles': CROLES, 'company': COMPANY, 'auditlog': AUDIT, 'account': ACCOUNT, 'people': PEOPLE, 'settings': SETTINGS, 'states': STATES, 'dashboard': OVERVIEW, 'sources': DOCUMENTS, 'insights': QUESTIONS_PAGE, 'build': REVIEW, 'distribute': APPROVED, 'chat': CHAT, 'knowledge': READOUT, 'sops': SOPS, 'activity': ACTIVITY}
+# the design system is edited in Settings and read by the Help Center and the wiki
+PAGES['settings'] = dict(PAGES['settings'], css=PAGES['settings']['css'] + DS_CSS + DS_FAQ_CSS, js=DS_JS + DS_UI_JS + PAGES['settings']['js'])
+with open(os.path.join(OUT, 'assets', 'lojo-ds-seed.js'), 'w') as f:
+    f.write('// what lojo read from the invited company\'s website; generated by _src/design_system.py\n' + DS_DATA)
+# the Help Center and the wiki read the design system too
+for _k in ('distribute', 'knowledge'):
+    PAGES[_k] = dict(PAGES[_k], js=DS_JS + WIKI_OSLO_JS + PAGES[_k]['js'])
+PAGES['distribute'] = dict(PAGES['distribute'], css=PAGES['distribute']['css'] + VE_BRAND_CSS + HC_DS_CSS + DS_FAQ_CSS)
+PAGES['knowledge'] = dict(PAGES['knowledge'], css=PAGES['knowledge']['css'] + DS_FAQ_CSS)
+# the Inbox shows "Your website changed" when lojo finds a new look on the company website
+PAGES['build'] = dict(PAGES['build'], css=PAGES['build']['css'] + KBC_CSS, js=DS_JS + PAGES['build']['js'])
 for name, p in PAGES.items():
     html = page(p['active'], p['title'], p['css'], p['body'], p['js'], p.get('desc', ''), p.get('persona', 'admin')).replace('__DWV__', DWV)
     with open(os.path.join(OUT, name + '.html'), 'w') as f:
