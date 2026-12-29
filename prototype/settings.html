@@ -64,6 +64,7 @@
 :root[data-theme="dark"] .ws-add:hover{color:#EE8FA0}
 :root[data-theme="dark"] .ws-item .ws-dot{color:#EE8FA0}
 :root[data-theme="dark"] .toast.is-err{background:#1C1D1F}
+:root[data-theme="dark"] button.sw[role="switch"],:root[data-theme="dark"] button.tgl[role="switch"]{background:var(--color-bg-surface,#0F1011)}
 :root[data-theme="dark"] .who .av{color:#EE8FA0}
 :root[data-theme="dark"] .wso.is-on{background:#1C1D1F}
 :root[data-theme="dark"] .sw::after{background:#0F1011}
@@ -147,6 +148,22 @@
 :root[data-theme="dark"] .bkcard__q{background:#0F1011}
 :root[data-theme="dark"] .bkcard__ft{background:#0F1011}
 :root[data-theme="dark"] .bkcopy__b{background:#0F1011}
+:root[data-theme="dark"] .bk__ic{background:#232427}
+:root[data-theme="dark"] .bkcs__add{background:#0F1011}
+:root[data-theme="dark"] .bkcs__pop{background:#0F1011}
+:root[data-theme="dark"] .bklg__t.is-on,:root[data-theme="dark"] .bkrad__i.is-on .bkrad__sw{background:#0F1011}
+:root[data-theme="dark"] .bklg__t.is-on{background:#1C1D1F}
+:root[data-theme="dark"] .bksp__r{border-top:1px solid #23252A}
+:root[data-theme="dark"] .bksp__hd + .bksp__r{border-top:1px solid #23252A}
+:root[data-theme="dark"] .bk,:root[data-theme="dark"] .bkpv,:root[data-theme="dark"] .bkcard{border:1px solid #23252A!important}
+:root[data-theme="dark"] .pvc{border-color:#23252A!important}
+:root[data-theme="dark"] .pvg{border-bottom-color:#23252A!important}
+:root[data-theme="dark"] .bkcard__g > span{border-color:#23252A!important}
+:root[data-theme="dark"] .bkrad__in,:root[data-theme="dark"] .bkcs__hex{border-color:#23252A!important}
+:root[data-theme="dark"] .bksp__r{border-top-color:#23252A!important}
+:root[data-theme="dark"] .bksp__hd + .bksp__r{border-top-color:#23252A!important}
+:root[data-theme="dark"] .bkfq__web{background:#232427}
+:root[data-theme="dark"] .bkt--sh button[aria-pressed="true"]{background:#0F1011!important}
 :root[data-theme="dark"] .dsfaq--boxes.dsfaq.dsfaq details{background:#0F1011}
 :root[data-theme="dark"] .dsfaq--filled.dsfaq.dsfaq details{background:color-mix(in srgb,var(--fq-a,#888) 16%,#0F1011)}
 :root[data-theme="dark"] .dsfaq--filled.dsfaq.dsfaq details[open]{background:color-mix(in srgb,var(--fq-a,#888) 22%,#0F1011)}
@@ -397,6 +414,7 @@
     .main > main.wrap{max-width:none;min-height:calc(100vh - 24px);margin:12px 12px 12px 0;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -34px rgba(36,26,20,.3)}
     .main > main.wrap > .head:first-child{border-radius:17px 17px 0 0}
     body.is-fs .main > main.wrap{margin-left:12px}
+    .main > main.wrap .head{border-top-left-radius:17px;border-top-right-radius:17px}
     :root[data-theme="dark"] .main > main.wrap{background:var(--panel)}
   }
   .head{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-28px -36px 22px;padding:11px 36px 11px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid var(--line);box-shadow:0 12px 14px -16px rgba(36,26,20,.25)}
@@ -1216,6 +1234,19 @@
   .md strong{font-weight:700}
   :focus-visible{outline:2px solid var(--rose);outline-offset:2px}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* switches: the lojo switch from the design system (design-system/.../forms.css .lojo-toggle).
+     Off: outlined grey track, small grey dot. On: plum to rose track, white cloud knob with a smile. Halo on hover and focus. */
+  button.sw[role="switch"],button.tgl[role="switch"]{position:relative;isolation:isolate;box-sizing:border-box;width:42px;height:24px;flex:none;padding:0;border-radius:999px;background:var(--color-bg-surface,#fff);border:2px solid #A9A4A1;overflow:visible;cursor:pointer;transition:background .25s,border-color .25s}
+  button.sw[role="switch"]::before,button.tgl[role="switch"]::before{content:"";position:absolute;top:50%;left:10px;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(0,0,0,.09);opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.3,1.3,.5,1),left .25s cubic-bezier(.3,1.3,.5,1);z-index:-1;pointer-events:none}
+  button.sw[role="switch"]:hover:not(:disabled)::before,button.tgl[role="switch"]:hover:not(:disabled)::before,button.sw[role="switch"]:focus-visible::before,button.tgl[role="switch"]:focus-visible::before{opacity:1;transform:scale(1)}
+  button.sw[role="switch"]::after,button.tgl[role="switch"]::after{content:"";position:absolute;top:4px;left:4px;width:12px;height:12px;border-radius:50%;background:#8F8A87 center/contain no-repeat;box-shadow:none;transform:none;transition:transform .25s cubic-bezier(.3,1.3,.5,1),width .2s,height .2s,top .2s,left .2s,background-color .2s}
+  button.sw[role="switch"][aria-checked="true"],button.tgl[role="switch"][aria-checked="true"]{border-color:transparent;background:linear-gradient(90deg,#8E3570,var(--color-bg-brand,#C63C54)) border-box}
+  button.sw[role="switch"][aria-checked="true"]::before,button.tgl[role="switch"][aria-checked="true"]::before{left:29px;background:var(--color-bg-brand-soft,#FEE9E6)}
+  button.sw[role="switch"][aria-checked="true"]::after,button.tgl[role="switch"][aria-checked="true"]::after{top:1.5px;left:1px;width:20px;height:17px;border-radius:0;background-color:transparent;transform:translateX(18px);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2090.71%2073.57%27%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M82.71%2C23.68c.68-6.95-5.04-13.63-11.72-12.94-1.36%2C0-1.49-.96-2.31-3-4.36-9.54-16.35-9.81-23.3-3.27-.95.95-1.5%2C1.09-2.73.13-8.58-6.54-19.89-2.45-22.07%2C7.63-.27%2C1.23-1.09%2C1.64-2.72%2C1.5-7.36-.27-13.63%2C6.68-11.31%2C14.17.81%2C2.59.41%2C3.14-1.77%2C4.77-7.77%2C6.54-5.73%2C16.22%2C3.67%2C21.12%2C2.05.95%2C2.32.82%2C2.87%2C3.41%2C1.49%2C7.63%2C9.4%2C16.08%2C15.53%2C16.35%2C3.27.27%2C5.31-2.05%2C7.36-5.32%2C3.54-5.58%2C8.58-7.35%2C13.62-4.49%2C8.04%2C4.77%2C14.58%2C1.63%2C16.49-5.45.27-1.37.54-1.5%2C1.63-.82%2C7.22%2C5.18%2C15.67.41%2C16.76-7.77.27-2.59-.68-3.95%2C1.5-5.31%2C8.31-4.91%2C8.72-12.94.82-18.39C83.26%2C24.77%2C82.58%2C24.5%2C82.71%2C23.68Z%27%2F%3E%3Cpath%20fill%3D%27%23A8385F%27%20d%3D%27M65.47%2C37.78c-.06-1.26%2C1-2.28%2C1.81-2.52s2.36.26%2C2.75%2C1.66c1.08%2C5.03-2.17%2C10.03-7.13%2C11.79-4.56%2C1.62-9.58-.32-12.37-4.18-.41-.56-.5-.76-.7-1.62-.29-1.92%2C1.06-2.75%2C1.44-2.94s1.57-.79%2C2.84%2C1.18c1.53%2C2.74%2C4.44%2C3.88%2C7.24%2C2.92C63.94%2C43.19%2C65.56%2C40.62%2C65.47%2C37.78Z%27%2F%3E%3C%2Fsvg%3E");filter:drop-shadow(0 1px 1.5px rgba(80,10,30,.35))}
+  [dir=rtl] button.sw[role="switch"][aria-checked="true"]::after{transform:translateX(-18px)}
+  button.sw[role="switch"]:focus-visible,button.tgl[role="switch"]:focus-visible{outline:none;box-shadow:0 0 0 2px var(--color-bg-surface,#fff),0 0 0 3.5px var(--color-bg-brand,#C63C54)}
+  button.sw[role="switch"]:disabled,button.tgl[role="switch"]:disabled{opacity:.45;cursor:default}
 
   .theme-toggle{position:relative;display:inline-flex;align-items:center;justify-content:space-between;width:58px;height:30px;padding:0 7px;border-radius:999px;border:1px solid var(--line-2);background:var(--bg-soft);color:var(--muted);cursor:pointer;flex:none}
   .theme-toggle svg{position:relative;z-index:1;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:color .2s ease}
@@ -2155,6 +2186,88 @@
   .bkcopy__b small{font-size:.74rem;color:var(--muted)}
   .bkcr__or{margin:22px 0 10px!important;text-align:left}
 
+  /* panels: no borders, an icon on each */
+  .bk,.bkpv,.bkcard{border:0!important;box-shadow:none!important}
+  .bk__h{border-bottom:0!important;align-items:center!important}
+  .bk__h > div{flex:1;min-width:0}
+  .bk__ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#F4F2EF;color:var(--ink)}
+  .bk__ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .bkpv__h{border-bottom:0!important;padding:18px 22px 10px!important;background:transparent!important}
+
+  /* colour palette: swatch grid */
+  .bkcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px;padding:4px 0 2px}
+  .bkcs__t{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .bkcs__sw{position:relative;width:100%;aspect-ratio:1.45;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(16,24,40,.12);cursor:pointer;padding:0}
+  .bkcs__sw:hover{box-shadow:inset 0 0 0 1px rgba(16,24,40,.25),0 2px 8px rgba(16,24,40,.08)}
+  .bkcs__sw:focus-visible,.bkcs__t.is-open .bkcs__sw{outline:2px solid var(--ink);outline-offset:2px}
+  .bkcs__add{display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--muted)}
+  .bkcs__add:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .bkcs__add svg{width:20px;height:20px}
+  .bkcs__n{font-size:.86rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+  .bkcs__v{margin-top:-4px;font:500 .72rem ui-monospace,Menlo,monospace;color:var(--muted)}
+  .bkcs__bad{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#B42318;color:#fff;font-size:.7rem;font-weight:700}
+  .bkcs__ch{position:absolute;top:8px;left:8px;width:8px;height:8px;border-radius:50%;background:#E0A21B;box-shadow:0 0 0 2px #fff}
+  .bkcs__pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:248px;padding:14px;border-radius:14px;background:#fff;box-shadow:0 12px 32px rgba(16,24,40,.16),0 0 0 1px rgba(16,24,40,.06);display:flex;flex-direction:column;gap:12px}
+  .bkcs__t:nth-child(4n) .bkcs__pop,.bkcs__t:nth-child(4n-1) .bkcs__pop{left:auto;right:0}
+  .bkcs__ph{margin:0;display:flex;flex-direction:column;gap:2px}
+  .bkcs__ph b{font-size:.9rem}
+  .bkcs__ph small{font-size:.76rem;color:var(--muted)}
+  .bkcs__sh{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .bkcs__sh button{aspect-ratio:1;border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(16,24,40,.1);cursor:pointer;padding:0}
+  .bkcs__sh button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px}
+  .bkcs__hex{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;border:1px solid var(--line-2);border-radius:10px}
+  .bkcs__hex:focus-within{border-color:var(--ink)}
+  .bkcs__hex i{flex:none;width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(16,24,40,.12)}
+  .bkcs__hex input{flex:1;min-width:0;height:auto!important;padding:0!important;border:0!important;box-shadow:none!important;background:none;font:500 .84rem ui-monospace,Menlo,monospace;text-transform:uppercase}
+  .bkcs__rt{margin:0;font-size:.76rem;font-weight:500}
+  .bkcs__rt.ok{color:#067647}.bkcs__rt.bad{color:#B42318}
+  .bkcs__pop .dslink2{align-self:flex-start;margin:0}
+  .bkcs__pop .is-del{color:#B42318}
+  @media (max-width:1250px){.bkcs{grid-template-columns:repeat(3,minmax(0,1fr))}.bkcs__t:nth-child(4n) .bkcs__pop,.bkcs__t:nth-child(4n-1) .bkcs__pop{left:0;right:auto}.bkcs__t:nth-child(3n) .bkcs__pop{left:auto;right:0}}
+
+  /* selected tile: a thin ring set off from the tile, a check badge, the caption says so */
+  .bklg__t.is-on,.bkrad__i.is-on .bkrad__sw{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)!important;background:#fff}
+  .bklg__t.is-on{background:#FAFAF9}
+  .bksel{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff}
+  .bksel svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .bklg__n b,.bkrad__n b{font-weight:600;color:var(--ink)}
+  .bklg__t b,.bkrad__sw b{display:none}
+
+  /* spacing scale: a quiet table, bars at their real size */
+  .bksp{display:block!important;gap:0!important}
+  .bksp__r{display:grid!important;grid-template-columns:120px 1fr 92px;align-items:center;gap:16px!important;min-height:48px;border-top:1px solid #F0EFED}
+  .bksp__r:first-child{border-top:0}
+  .bksp__hd{min-height:30px!important;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .bksp__hd + .bksp__r{border-top:1px solid #ECEBE8}
+  .bksp__n{display:flex!important;flex-direction:column;gap:1px}
+  .bksp__n code{font:500 .8rem ui-monospace,Menlo,monospace;color:var(--ink);background:none;padding:0}
+  .bksp__n small{font-size:.72rem;color:var(--muted)}
+  .bksp__bar{display:flex;align-items:center;height:20px}
+  .bksp__bar i{display:block;height:16px;border-radius:3px;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--ds-p,#6B6B6B) 30%,#fff) 0 3px,color-mix(in srgb,var(--ds-p,#6B6B6B) 14%,#fff) 3px 6px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ds-p,#6B6B6B) 45%,#fff);transition:width .15s}
+  .bksp__in{flex:none!important;width:92px;height:34px!important}
+  .bksp__in input{font-size:.86rem!important}
+
+  .bkfq__t.is-on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)!important}
+  .bksel--in{position:static;display:inline-grid;width:16px;height:16px;margin-right:6px;vertical-align:-3px}
+  .bksel--in svg{width:10px;height:10px}
+
+  /* white panels: a light border; grey boxes: a lighter one */
+  .bk,.bkpv,.bkcard{border:1px solid #EAE9E6!important}
+  .pvc{border-color:#F3F2F0!important}
+  .pvg{border-bottom-color:#F1F0EE!important}
+  .bkcard__g > span{border-color:#F1F0EE!important}
+  .bkrad__in,.bkcs__hex{border-color:#E7E6E3!important}
+  .bksp__r{border-top-color:#F4F3F1!important}
+  .bksp__hd + .bksp__r{border-top-color:#EFEEEB!important}
+  #bkPv .pt-top,#bkPv .pt-art,#bkPv .pt-help > *,#bkPv .pt-rel > span{border-color:rgba(0,0,0,.06)!important}
+
+  .bkfq__web{margin-top:2px;padding:2px 8px;border-radius:999px;background:#EDEBE7;font-size:.7rem;font-weight:500;color:var(--ink);white-space:nowrap}
+  .bkseg--sm button{height:28px;padding:0 12px;font-size:.8rem}
+  .bkseg button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+
+  .bkt--sh button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)!important;border-color:transparent!important;background:#fff!important}
+  .bk__h .bk__acts{flex-wrap:wrap;justify-content:flex-end}
+
   .dsfaq.dsfaq.dsfaq{display:grid;gap:var(--sp-2,8px);border:0}
   .dsfaq.dsfaq.dsfaq details{margin:0;border:0;border-radius:var(--fq-r,12px);background:transparent;box-shadow:none;transition:background .15s,border-color .15s}
   .dsfaq.dsfaq.dsfaq summary{display:flex;align-items:center;gap:16px;min-height:0;padding:var(--sp-3,14px) var(--sp-4,18px);list-style:none;cursor:pointer;font-family:var(--fq-hf,inherit);font-weight:600;font-size:1rem;color:var(--fq-t,inherit);border-radius:inherit}
@@ -2188,7 +2301,9 @@
   .dsfaq--plus.dsfaq.dsfaq summary i{width:18px;height:18px;border-radius:0;background:none}
   .dsfaq--plus.dsfaq.dsfaq summary i::before,.dsfaq--plus.dsfaq.dsfaq summary i::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:2px;border:0;border-radius:1px;background:var(--fq-p);transform:translate(-50%,-50%)}
   .dsfaq--plus.dsfaq.dsfaq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
-  .dsfaq--plus.dsfaq.dsfaq details[open] summary i{transform:rotate(45deg)}
+  .dsfaq--plus.dsfaq.dsfaq details[open] summary i{transform:none}
+  .dsfaq--plus.dsfaq.dsfaq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0deg)}
+  .dsfaq--plus.dsfaq.dsfaq summary i::after{transition:transform .2s}
   /* where the colours come from on each page */
   .kwc .dsfaq{--fq-p:var(--ds-p);--fq-a:var(--ds-a);--fq-r:min(var(--ds-r),18px);--fq-hf:var(--ds-hf);--fq-t:var(--ds-t)}
   .pv__site .dsfaq{--fq-p:var(--hc);--fq-a:var(--hacc,var(--hc));--fq-r:min(var(--hr,12px),18px);--fq-hf:var(--hfont,inherit);--fq-t:var(--htx,#1A2626)}
@@ -4266,6 +4381,7 @@ function dsUp(d) {
   if (!d.types) d.types = [];
   if (!d.palette) d.palette = [];
   if (!d.faq) d.faq = Object.assign({}, DS_FAQ0);
+  if (!d.faqOrig) d.faqOrig = d.kind === 'curtains' ? { style: 'lines', icon: 'plus' } : Object.assign({}, DS_FAQ0);
   if (!d.logos) d.logos = [{ src: d.logo, label: d.logoFrom === 'Site header' ? 'website' : 'logo', site: d.logoFrom === 'Site header' }];
   if (!d.shadow) d.shadow = 'sm'; if (!d.headW) d.headW = '700'; if (!d.bodyW) d.bodyW = '400';
   if (d.headFam == null) d.headFam = ''; if (d.bodyFam == null) d.bodyFam = '';
@@ -4277,13 +4393,13 @@ dsUp(ST.ds.co);
 const dsWsKey = () => ((ST.workspaces || []).find(w => w.current) || {}).slug || 'oslo';
 const dsNewId = () => 'ds' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function dsDrapewell() {
-  const d = dsFrom('drapewell.co'), C = { primary: '#7A5C3E', accent: '#D9C7A7', text: '#2B2420', bg: '#FBF8F3', button: '#2B2420', buttonText: '#FFFFFF' };
+  const d = dsFrom('drapewell.co'), C = { primary: '#A85A2C', accent: '#F3E3D3', text: '#2B2B2B', bg: '#FAF6F1', button: '#A85A2C', buttonText: '#FFFFFF' };
   Object.keys(C).forEach(k => { d.colors[k] = { v: C[k], from: d.colors[k].from, orig: C[k] }; });
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 36"><path d="M6 6h4v24H6zM12 6c8 3 8 21 0 24" fill="none" stroke="#7A5C3E" stroke-width="3"/><text x="30" y="25" font-family="Georgia,serif" font-size="20" fill="#2B2420">Drapewell</text></svg>';
-  Object.assign(d, { kind: 'curtains', name: 'Drapewell', short: 'Drapewell', nPages: 24, says: [['Book a free home visit and we’ll measure every window for you.', 'Home page']], status: 'ok', okAt: dsToday(), by: 'Aisha Rahman', head: 'serif', headOrig: 'serif', headFound: 'Playfair Display', body: 'sans', bodyOrig: 'sans', bodyFound: 'DM Sans', corners: 'soft', cornersOrig: 'soft',
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 36"><rect x="4" y="5" width="22" height="26" rx="5" fill="none" stroke="#A85A2C" stroke-width="3"/><path d="M11 10v16M11 18l8-8M14 16l6 10" fill="none" stroke="#A85A2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="25" font-family="Montserrat,Arial,sans-serif" font-size="20" font-weight="700" fill="#2B2B2B">Drapewell</text></svg>';
+  Object.assign(d, { kind: 'curtains', name: 'Drapewell', short: 'Drapewell', nPages: 24, says: [['Book a free home visit and we’ll measure every window for you.', 'Home page']], status: 'ok', okAt: dsToday(), by: 'Aisha Rahman', head: 'sans', headOrig: 'sans', headFound: 'Montserrat', body: 'sans', bodyOrig: 'sans', bodyFound: 'Montserrat', corners: 'soft', cornersOrig: 'soft', v2: true,
     logo: 'data:image/svg+xml,' + encodeURIComponent(svg), overview: 'Made-to-measure curtains and blinds, fitted at home.' });
   d.sources = [{ k: 'web', name: d.site, n: d.nPages, at: dsToday(), extra: [] }];
-  dsUp(d); d.faq = { style: 'lines', icon: 'plus' }; d.logos = [{ src: d.logo, label: 'website', site: true }];
+  dsUp(d); d.faq = { style: 'lines', icon: 'plus' }; d.faqOrig = { style: 'lines', icon: 'plus' }; d.logos = [{ src: d.logo, label: 'website', site: true }];
   return d;
 }
 ST.dsLib = ST.dsLib || {};
@@ -4291,7 +4407,9 @@ function dsLibW(key) {
   const k = key || dsWsKey();
   if (!ST.dsLib[k]) { const first = k === 'drapewell' ? dsDrapewell() : k === 'oslo' ? (ST.ds.co && ST.ds.co.site === DS_SEED.site ? ST.ds.co : dsUp(dsFrom(DS_SEED.site))) : dsUp(dsFrom(k + '.com'));
     first.id = first.id || dsNewId(); ST.dsLib[k] = { items: [first], def: first.id, hc: null }; }
-  const L = ST.dsLib[k]; L.items.forEach(x => { if (!x.id) x.id = dsNewId(); dsUp(x); }); if (!L.items.some(x => x.id === L.def)) L.def = L.items[0] && L.items[0].id; if (L.hc && !L.items.some(x => x.id === L.hc)) L.hc = null;
+  const L = ST.dsLib[k];
+  L.items = L.items.map(x => x.kind === 'curtains' && !x.v2 && x.colors && x.colors.primary.v === '#7A5C3E' ? Object.assign(dsDrapewell(), { id: x.id, name: x.name, site: x.site, status: x.status, okAt: x.okAt, by: x.by }) : x);
+  L.items.forEach(x => { if (!x.id) x.id = dsNewId(); dsUp(x); }); if (!L.items.some(x => x.id === L.def)) L.def = L.items[0] && L.items[0].id; if (L.hc && !L.items.some(x => x.id === L.hc)) L.hc = null;
   return L;
 }
 // which one a page reads: the one being edited in Settings, else the Help Center's pick on the Help Center page, else the default
@@ -4313,10 +4431,27 @@ const dsRules = () => { const d = dsCur(); return d && d.rules ? d.rules.filter(
 const dsOk = () => !!(dsCur() && dsCur().status === 'ok');
 const DS_HREF = 'settings.html#design';
 // CSS variables a customer page uses; lojo's neutral look until the Admin approves the design system
+// lojo's own design system: the backup any page falls back to when a customer's can't be used
+const DS_LOJO = { id: 'lojo', name: 'lojo default', site: 'lojo.ai', head: 'sans', body: 'sans', corners: 'soft',
+  colors: { primary: { v: '#C63C54' }, accent: { v: '#FBE1EC' }, text: { v: '#1A1C1F' }, bg: { v: '#FFFFFF' }, button: { v: '#C63C54' }, buttonText: { v: '#FFFFFF' } } };
+const DS_HEX = /^#[0-9a-f]{6}$/i;
+// checks a design system before a page uses it; anything missing or broken comes from lojo's, one value at a time
+function dsSafe(d) {
+  if (!d) return { d: DS_LOJO, fb: 'all', why: 'No design system is approved yet' };
+  try {
+    const bad = [], c = {};
+    Object.keys(DS_LOJO.colors).forEach(k => { const v = d.colors && d.colors[k] && d.colors[k].v; if (DS_HEX.test(v || '')) c[k] = { v }; else { c[k] = DS_LOJO.colors[k]; bad.push(k); } });
+    const out = Object.assign({}, d, { colors: c });
+    ['head', 'body'].forEach(k => { if (!DS_FONT[out[k]]) { out[k] = 'sans'; out[k + 'Fam'] = null; bad.push(k); } });
+    if (!DS_RAD[out.corners]) { out.corners = 'soft'; bad.push('corners'); }
+    return { d: out, fb: bad.length ? 'some' : '', bad, why: bad.length ? bad.length + ' value' + (bad.length > 1 ? 's' : '') + ' could not be read' : '' };
+  } catch (e) { return { d: DS_LOJO, fb: 'all', why: 'Your design system could not be loaded' }; }
+}
 function dsVars(d) {
-  d = d || (dsOk() ? dsCur() : null); dsLoadFonts(d);
-  const c = d ? d.colors : { primary: { v: '#3A3F45' }, accent: { v: '#E6E8EB' }, text: { v: '#1E2328' }, bg: { v: '#FFFFFF' }, button: { v: '#3A3F45' }, buttonText: { v: '#FFFFFF' } };
-  return '--ds-p:' + c.primary.v + ';--ds-a:' + c.accent.v + ';--ds-t:' + c.text.v + ';--ds-bg:' + c.bg.v + ';--ds-btn:' + c.button.v + ';--ds-btnt:' + c.buttonText.v + ';--ds-r:' + DS_RAD[d ? d.corners : 'soft'] + ';--ds-hf:' + (d ? dsFam(d, 'head') : DS_FONT.sans) + ';--ds-bf:' + (d ? dsFam(d, 'body') : DS_FONT.sans);
+  d = dsSafe(d || (dsOk() ? dsCur() : null)).d;
+  try { dsLoadFonts(d); } catch (e) {}
+  const c = d.colors, fam = (k) => { try { return dsFam(d, k); } catch (e) { return DS_FONT.sans; } };
+  return '--ds-p:' + c.primary.v + ';--ds-a:' + c.accent.v + ';--ds-t:' + c.text.v + ';--ds-bg:' + c.bg.v + ';--ds-btn:' + c.button.v + ';--ds-btnt:' + c.buttonText.v + ';--ds-r:' + DS_RAD[d.corners] + ';--ds-hf:' + fam('head') + ';--ds-bf:' + fam('body');
 }
 // an approved design system fills in the Help Center's logo, colour, headings and corners
 function dsApplyHc() {
@@ -4370,8 +4505,10 @@ function dsMount(root) {
   let run = null, drop = false, urlErr = '';
   let view = 'list', menuId = '';
   DS_EDIT = null;
+  // opened from the Help Center: go straight to the design system it uses
+  try { const o = sessionStorage.getItem('lojo-ds-open'); if (o && root.id === 'dsPane') { sessionStorage.removeItem('lojo-ds-open'); if (dsById(o)) { DS_EDIT = o; view = 'edit'; } } } catch (e) {}
   // you edit a draft; nothing changes for customers until Save changes
-  let draft = null, palSug = false, ruleEd = -1, creating = false, cDesc = '', cLogo = null, cFiles = [], bkErr = {};
+  let colOpen = '', draft = null, palSug = false, ruleEd = -1, creating = false, cDesc = '', cLogo = null, cFiles = [], bkErr = {};
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const ed = () => { if (!draft) draft = clone(dsCur()); return draft; };
   const d0 = () => draft || dsCur();
@@ -4595,7 +4732,11 @@ function dsMount(root) {
     A.innerHTML = ch.length ? '<span class="bkn" role="status">' + ch.length + ' unsaved change' + (ch.length === 1 ? '' : 's') + '</span><button class="btn btn--ghost btn--sm" type="button" data-bkdiscard>Discard</button><button class="btn btn--primary btn--sm" type="button" data-bksave>' + ic(IC.check) + (dsCur().status === 'ok' ? 'Save changes' : 'Save and approve') + '</button>'
       : '<button class="btn btn--secondary btn--sm" type="button" data-bknew>' + ic(IC.plus) + 'Start again</button><button class="btn btn--secondary btn--sm" type="button" data-refetch>' + ic(IC.redo) + 'Read the website again</button>' + (dsCur().status === 'ok' ? '' : '<button class="btn btn--primary btn--sm" type="button" data-confirm>' + ic(IC.check) + 'Approve</button>');
     const warn = drop ? '<div class="dsban is-rev">' + DS_SVGI(IC.warn) + '<div><b>Read ' + esc(d.site) + ' again?</b><span>Your changes are replaced with what lojo finds on the website now.</span></div><button class="btn btn--ghost btn--sm" type="button" data-dropx>Cancel</button><button class="btn btn--primary btn--sm" type="button" data-dropgo>Read it again</button></div>' : '';
-    const sec = (k, title, sub, body, reset) => '<section class="bk" id="bk-' + k + '" aria-labelledby="bkh-' + k + '"><header class="bk__h"><div><h3 id="bkh-' + k + '">' + title + (unsaved(k) ? '<i class="bk__dot" title="Not saved yet"><span class="sr-only">, not saved yet</span></i>' : '') + '</h3>' + (sub ? '<p class="bk__sub">' + sub + '</p>' : '') + '</div>' + (reset || '') + '</header><div class="bk__b">' + body + '</div></section>';
+    const BK_IC = { logo: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>', fonts: '<path d="M4 19L9.5 5h1L16 19M6.3 14h7.4"/><path d="M17 19v-6a2.5 2.5 0 0 1 5 0v6M17 16h5"/>',
+      colors: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',
+      corners: '<path d="M4 20v-8a8 8 0 0 1 8-8h8"/>', space: '<path d="M4 4v16M20 4v16M8 12h8M10 9l-2 3 2 3M14 9l2 3-2 3"/>', faq: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+      shadow: '<rect x="3" y="3" width="13" height="13" rx="3"/><path d="M8 21h9a4 4 0 0 0 4-4V8"/>', preview: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>' };
+    const sec = (k, title, sub, body, reset) => '<section class="bk" id="bk-' + k + '" aria-labelledby="bkh-' + k + '"><header class="bk__h"><span class="bk__ic" aria-hidden="true">' + DS_SVGI(BK_IC[k] || BK_IC.logo) + '</span><div><h3 id="bkh-' + k + '">' + title + (unsaved(k) ? '<i class="bk__dot" title="Not saved yet"><span class="sr-only">, not saved yet</span></i>' : '') + '</h3>' + (sub ? '<p class="bk__sub">' + sub + '</p>' : '') + '</div>' + (reset || '') + '</header><div class="bk__b">' + body + '</div></section>';
     const back = (on, k, label) => on ? '<button type="button" class="bk__reset" data-reset="' + k + '">' + ic(IC.redo) + (label || 'Use the website’s') + '</button>' : '';
     const err = (k) => bkErr[k] ? '<p class="dserr" id="bkErr-' + k + '" role="alert">' + bkErr[k] + '</p>' : '';
     const chips = (k, list, sug, label) => '<div class="bkch" role="group" aria-label="' + label + '">' + list.map((t, i) => '<span class="bkch__c">' + esc(t) + '<button type="button" data-bkx="' + k + '" data-i="' + i + '" aria-label="Remove ' + esc(t) + '">' + ic(IC.x) + '</button></span>').join('') +
@@ -4604,8 +4745,8 @@ function dsMount(root) {
     let L = warn;
     // 2. logo
     L += sec('logo', 'Logos', '', '<div class="bklg" role="radiogroup" aria-label="Primary logo">' + d.logos.map((l, i) => { const on = l.src === d.logo;
-        return '<div class="bklg__i"><button type="button" class="bklg__t' + (on ? ' is-on' : '') + '" role="radio" aria-checked="' + on + '" data-lgp="' + i + '" title="' + (on ? 'Primary logo' : 'Make this the primary logo') + '"><img src="' + l.src + '" alt="' + esc(l.label) + '">' + (on ? '<b>Primary</b>' : '') + '</button>' +
-          (l.site || d.logos.length < 2 ? '' : '<button type="button" class="bklg__x" data-lgrm="' + i + '" aria-label="Remove ' + esc(l.label) + '">' + ic(IC.x || '<path d="M6 6l12 12M18 6L6 18"/>') + '</button>') + '<span class="bklg__n">' + esc(l.label) + '</span></div>'; }).join('') + '</div>' +
+        return '<div class="bklg__i"><button type="button" class="bklg__t' + (on ? ' is-on' : '') + '" role="radio" aria-checked="' + on + '" data-lgp="' + i + '" title="' + (on ? 'Primary logo' : 'Make this the primary logo') + '"><img src="' + l.src + '" alt="' + esc(l.label) + '">' + (on ? '<span class="bksel" aria-hidden="true">' + DS_SVGI('<path d="M5 12l5 5 9-10"/>') + '</span>' : '') + '</button>' +
+          (l.site || d.logos.length < 2 ? '' : '<button type="button" class="bklg__x" data-lgrm="' + i + '" aria-label="Remove ' + esc(l.label) + '">' + ic(IC.x || '<path d="M6 6l12 12M18 6L6 18"/>') + '</button>') + '<span class="bklg__n">' + (on ? '<b>Primary</b> · ' : '') + esc(l.label) + '</span></div>'; }).join('') + '</div>' +
       '<input type="file" id="dsLogo" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden>',
       '<span class="bk__acts">' + back(d.logoFrom !== 'Site header' || d.logos.length > 1, 'logo') + '<button class="btn btn--secondary btn--sm" type="button" data-logo>Add logo</button></span>');
     // 3. fonts, by name and weight
@@ -4617,29 +4758,40 @@ function dsMount(root) {
     const tyList = d.types.length ? [...new Set(d.types.map(x => x.set))].map(set => '<div class="bkty"><p class="bkty__set">' + esc(set) + '</p>' + d.types.map((x, i) => x.set !== set ? '' : '<div class="bkty__r"><span class="bkty__aa" style="font-family:\'' + esc(x.fam) + '\';font-weight:' + x.w + ';font-size:' + Math.min(x.size, 30) + 'px;line-height:' + x.lh + ';letter-spacing:' + x.ls + 'em">Aa</span><span class="bkty__t"><b>' + esc(x.name) + '</b><small>' + esc(x.fam) + ' · ' + WN[x.w] + ' · ' + x.size + '/' + x.lh + (x.ls ? ' · ' + x.ls + 'em' : '') + '</small>' + (x.note ? '<small class="bkty__n">' + esc(x.note) + '</small>' : '') + '</span><button type="button" class="bkty__x" data-tyrm="' + i + '" aria-label="Remove ' + esc(x.name) + '">' + ic(IC.x) + '</button></div>').join('') + '</div>').join('') : '';
     L += sec('fonts', 'Fonts', '', fRow('head', 'Headings') + fRow('body', 'Body text') + tyList, '<span class="bk__acts">' + back(!!(d.headFam || d.bodyFam) || d.head !== d.headOrig || d.body !== d.bodyOrig || d.types.length > 0, 'fonts') + '<button class="btn btn--secondary btn--sm" type="button" data-tyadd>' + ic(IC.plus) + 'Add style</button></span>');
     // 4. colours: a row each, with readability where it matters
-    L += sec('colors', 'Colours', '', '<div class="bkc">' + DS_COL.map(([k, n, use]) => { const flag = k === 'text' ? [tOnBg, 'on the background'] : k === 'buttonText' ? [wOnP, 'on buttons'] : null;
-        return '<div class="bkc__r"><label class="bkc__sw" style="background:' + C[k].v + '"><input type="color" value="' + C[k].v + '" data-col="' + k + '" aria-label="Pick the ' + n.toLowerCase() + ' colour"></label><span class="bkc__t"><b>' + n + (C[k].v !== C[k].orig ? ' <em>Changed</em>' : '') + '</b><small>' + use + '</small></span>' +
-          (flag ? '<span class="bkc__ok ' + (flag[0] >= 4.5 ? 'ok' : 'bad') + '" title="Readability ' + flag[1] + '">' + (flag[0] >= 4.5 ? '✓ ' : '! ') + flag[0].toFixed(1) + ':1</span>' : '') +
-          '<input class="text bkc__hex" value="' + C[k].v.toUpperCase() + '" data-hex="' + k + '" maxlength="7" spellcheck="false" autocomplete="off" aria-label="' + n + ' colour code"></div>'; }).join('') + '</div>' +
-      (wOnP < 4.5 || tOnBg < 4.5 ? '<p class="bt__warn">' + ic(IC.warn) + (wOnP < 4.5 ? 'Button text is hard to read (' + wOnP.toFixed(1) + ':1). Try “Easier to read” below.' : 'Text is hard to read on the background. Try a darker text colour.') + '</p>' : '') +
-      '<button type="button" class="bk__more" data-palsug aria-expanded="' + palSug + '">' + ic(IC.spark) + 'Suggest palettes</button>' +
-      (palSug ? '<div class="bkpal">' + PALS.map(([n, sub, f], i) => '<div class="bkpal__o"><span class="bkpal__dots">' + DS_COL.map(([k]) => '<i style="background:' + f(C[k].v, k) + '"></i>').join('') + '</span><span><b>' + n + '</b><small>' + sub + '</small></span><button class="btn btn--secondary btn--sm" type="button" data-paluse="' + i + '">Use</button></div>').join('') + '</div>' : '') +
-      (d.palette.length ? [...new Set(d.palette.map(x => x.group))].map(g => '<div class="bkpl"><p class="bkty__set">' + esc(g) + '</p><div class="bkpl__g">' + d.palette.map((x, i) => x.group !== g ? '' : '<div class="bkpl__c"><i style="background:' + x.v + '"></i><span><b>' + esc(x.name) + '</b><small>' + x.v.toUpperCase() + (x.note ? ' · ' + esc(x.note) : '') + '</small></span><button type="button" class="bkty__x" data-plrm="' + i + '" aria-label="Remove ' + esc(x.name) + '">' + ic(IC.x) + '</button></div>').join('') + '</div></div>').join('') : ''),
-      '<span class="bk__acts">' + back(DS_COL.some(([k]) => C[k].v !== C[k].orig) || d.palette.length > 0, 'colors') + '<button class="btn btn--secondary btn--sm" type="button" data-pladd>' + ic(IC.plus) + 'Add colour</button></span>');
+    // colours: a grid of swatches; click one for shades, its code and a readability check
+    const mix = (h, t) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(t < 0 ? v * (1 + t) : v + (255 - v) * t)); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); };
+    const COLN = { primary: ['Primary', 'Links, icons and tints'], accent: ['Accent', 'Highlights and badges'], text: ['Text', 'Headings and body text'], bg: ['Background', 'Behind the page'], button: ['Button', 'Button background'], buttonText: ['On button', 'Words on buttons'] };
+    const tile = (key, name, use, v, opts) => { const o = opts || {}, open = colOpen === key;
+      return '<div class="bkcs__t' + (open ? ' is-open' : '') + '"><button type="button" class="bkcs__sw" data-colopen="' + key + '" aria-expanded="' + open + '" aria-label="' + esc(name) + ', ' + v.toUpperCase() + '" style="background:' + v + '">' +
+        (o.bad ? '<span class="bkcs__bad" title="Hard to read">!</span>' : '') + (o.changed ? '<span class="bkcs__ch" title="Changed from the website"></span>' : '') + '</button>' +
+        '<span class="bkcs__n" title="' + esc(name) + '">' + esc(name) + '</span><span class="bkcs__v">' + v.toUpperCase() + '</span>' +
+        (open ? '<div class="bkcs__pop" role="dialog" aria-label="' + esc(name) + '"><p class="bkcs__ph"><b>' + esc(name) + '</b><small>' + esc(use) + '</small></p>' +
+          '<div class="bkcs__sh" role="group" aria-label="Shades">' + [-.5, -.32, -.16, 0, .25, .5, .75].map(t => { const c = t ? mix(v, t) : v; return '<button type="button" data-colset="' + key + '|' + c + '" style="background:' + c + '" aria-label="' + c.toUpperCase() + '"' + (t ? '' : ' aria-pressed="true"') + '></button>'; }).join('') + '</div>' +
+          '<label class="bkcs__hex"><i style="background:' + v + '"></i><input class="text" value="' + v.toUpperCase() + '" ' + o.hexAttr + ' maxlength="7" spellcheck="false" autocomplete="off" aria-label="' + esc(name) + ' colour code"></label>' +
+          (o.ratio ? '<p class="bkcs__rt ' + (o.ratio[0] >= 4.5 ? 'ok' : 'bad') + '">' + (o.ratio[0] >= 4.5 ? '✓ Easy to read ' : '! Hard to read ') + o.ratio[1] + ' · ' + o.ratio[0].toFixed(1) + ':1</p>' : '') +
+          (o.foot || '') + '</div>' : '') + '</div>'; };
+    const core = DS_COL.map(([k]) => { const r = k === 'text' ? [tOnBg, 'on the background'] : k === 'buttonText' ? [wOnP, 'on buttons'] : k === 'button' ? [wOnP, 'with its text'] : null, ch = C[k].v !== C[k].orig;
+      return tile('c:' + k, COLN[k][0], COLN[k][1] + (C[k].from ? ' · ' + C[k].from : ''), C[k].v, { bad: r && r[0] < 4.5, changed: ch, ratio: r, hexAttr: 'data-hex="' + k + '"',
+        foot: ch ? '<button type="button" class="dslink2" data-colreset="' + k + '">Use the website’s ' + C[k].orig.toUpperCase() + '</button>' : '' }); }).join('');
+    const extra = d.palette.map((x, i) => tile('p:' + i, x.name, (x.group || 'Your colours') + (x.note ? ' · ' + x.note : ''), x.v, { hexAttr: 'data-plhex="' + i + '"',
+      foot: '<button type="button" class="dslink2 is-del" data-plrm="' + i + '">Remove ' + esc(x.name) + '</button>' })).join('');
+    L += sec('colors', 'Colour palette', '', '<div class="bkcs">' + core + extra + '<div class="bkcs__t"><button type="button" class="bkcs__sw bkcs__add" data-pladd aria-label="Add colour">' + ic(IC.plus) + '</button><span class="bkcs__n">Add colour</span></div></div>' +
+      (wOnP < 4.5 || tOnBg < 4.5 ? '<p class="bt__warn">' + ic(IC.warn) + (wOnP < 4.5 ? 'Button text is hard to read (' + wOnP.toFixed(1) + ':1). Pick a darker button or a lighter text colour.' : 'Text is hard to read on the background. Try a darker text colour.') + '</p>' : '') +
+      (palSug ? '<div class="bkpal">' + PALS.map(([n, sub, f], i) => '<div class="bkpal__o"><span class="bkpal__dots">' + DS_COL.map(([k]) => '<i style="background:' + f(C[k].v, k) + '"></i>').join('') + '</span><span><b>' + n + '</b><small>' + sub + '</small></span><button class="btn btn--secondary btn--sm" type="button" data-paluse="' + i + '">Use</button></div>').join('') + '</div>' : ''),
+      '<span class="bk__acts">' + back(DS_COL.some(([k]) => C[k].v !== C[k].orig), 'colors') + '<button class="btn btn--secondary btn--sm" type="button" data-palsug aria-expanded="' + palSug + '">' + ic(IC.spark) + 'Generate palette</button></span>');
     // 8. corners and 9. shadow
     L += sec('corners', 'Corner radius', 'Click one to use it on buttons, search and cards.', '<div class="bkrad" role="radiogroup" aria-label="Corner radius used on the Help Center">' + Object.keys(d.radii).map(k => { const px = d.radii[k], on = d.rUse === k, mine = !(k in DS_RADII), note = (d.rNotes || {})[k];
-        return '<div class="bkrad__i' + (on ? ' is-on' : '') + '"><button type="button" class="bkrad__sw" role="radio" aria-checked="' + on + '" data-rad="' + k + '" aria-label="' + k + ', ' + px + ' px"><i style="border-radius:' + px + 'px"></i>' + (on ? '<b>In use</b>' : '') + '</button><span class="bkrad__n">' + k + '</span>' +
+        return '<div class="bkrad__i' + (on ? ' is-on' : '') + '"><button type="button" class="bkrad__sw" role="radio" aria-checked="' + on + '" data-rad="' + k + '" aria-label="' + k + ', ' + px + ' px"><i style="border-radius:' + px + 'px"></i>' + (on ? '<span class="bksel" aria-hidden="true">' + DS_SVGI('<path d="M5 12l5 5 9-10"/>') + '</span>' : '') + '</button><span class="bkrad__n">' + (on ? '<b>' + k + '</b> · in use' : k) + '</span>' +
           '<label class="bkrad__in"><input type="number" min="0" max="99" step="1" inputmode="numeric" value="' + px + '" data-radpx="' + k + '" aria-label="' + k + ' radius in pixels"><span>px</span></label>' + (note ? '<small class="bkrad__note">' + esc(note) + '</small>' : '') + (mine ? '<button type="button" class="bklg__x bkrad__x" data-radrm="' + esc(k) + '" aria-label="Remove ' + esc(k) + '">' + ic(IC.x) + '</button>' : '') + '</div>'; }).join('') + '</div>',
       '<span class="bk__acts">' + back(JSON.stringify(d.radii) !== JSON.stringify(DS_RADII) || d.corners !== d.cornersOrig, 'corners') + '<button class="btn btn--secondary btn--sm" type="button" data-radadd>' + ic(IC.plus) + 'Add radius</button></span>');
     const spMax = Math.max(...d.space, 1);
-    L += sec('space', 'Spacing scale', 'Space inside and between buttons, fields, questions and articles.', '<div class="bksp">' + d.space.map((px, i) => '<div class="bksp__r"><span class="bksp__n">--sp-' + (i + 1) + '</span><span class="bksp__bar"><i style="width:' + Math.max(2, px / spMax * 100) + '%"></i></span>' +
-      '<label class="bkrad__in bksp__in"><input type="number" min="0" max="128" step="1" inputmode="numeric" value="' + px + '" data-sppx="' + i + '" aria-label="--sp-' + (i + 1) + ' in pixels"><span>px</span></label></div>').join('') + '</div>',
+    L += sec('space', 'Spacing scale', 'Space inside and between buttons, fields, questions and articles.', '<div class="bksp" role="table" aria-label="Spacing scale" style="--ds-p:' + C.primary.v + '"><div class="bksp__r bksp__hd" role="row"><span role="columnheader">Token</span><span role="columnheader">Size</span><span role="columnheader">Value</span></div>' + d.space.map((px, i) => '<div class="bksp__r" role="row"><span class="bksp__n" role="cell"><code>--sp-' + (i + 1) + '</code><small>' + (px / 16) + ' rem</small></span><span class="bksp__bar" role="cell"><i style="width:' + Math.max(2, Math.min(px, 128)) + 'px"></i></span>' +
+      '<label class="bkrad__in bksp__in" role="cell"><input type="number" min="0" max="128" step="1" inputmode="numeric" value="' + px + '" data-sppx="' + i + '" aria-label="--sp-' + (i + 1) + ' in pixels"><span>px</span></label></div>').join('') + '</div>',
       back(d.space.join() !== DS_SPACE.join(), 'space', 'Use the default'));
     const fqDemo = (st, icn) => '<div class="' + dsFaqCls({ faq: { style: st, icon: icn } }) + ' bkfq__demo" aria-hidden="true"><details><summary><span></span><i></i></summary></details><details><summary><span></span><i></i></summary></details></div>';
-    L += sec('faq', 'FAQ', 'From ' + esc(d.site) + '. The Help Center and wiki use this style.', '<div class="bkfq" role="radiogroup" aria-label="FAQ style">' + DS_FAQ_ST.map(([k, l, x]) => { const on = d.faq.style === k;
-        return '<button type="button" class="bkfq__t' + (on ? ' is-on' : '') + '" role="radio" aria-checked="' + on + '" data-fqs="' + k + '">' + fqDemo(k, d.faq.icon) + '<b>' + l + (k === DS_FAQ0.style ? ' <small>Your website</small>' : '') + '</b><span>' + x + '</span></button>'; }).join('') + '</div>' +
-      '<div class="bkfq__ic"><b>Icon</b><span class="bkseg" role="radiogroup" aria-label="FAQ icon">' + DS_FAQ_IC.map(([k, l]) => '<button type="button" role="radio" aria-checked="' + (d.faq.icon === k) + '" data-fqi="' + k + '">' + l + '</button>').join('') + '</span></div>',
-      back(d.faq.style !== DS_FAQ0.style || d.faq.icon !== DS_FAQ0.icon, 'faq', 'Use the website’s'));
+    L += sec('faq', 'FAQ', 'Used on the Help Center and wiki.', '<div class="bkfq" role="radiogroup" aria-label="FAQ style">' + DS_FAQ_ST.map(([k, l, x]) => { const on = d.faq.style === k;
+        return '<button type="button" class="bkfq__t' + (on ? ' is-on' : '') + '" role="radio" aria-checked="' + on + '" data-fqs="' + k + '">' + fqDemo(k, d.faq.icon) + '<b>' + (on ? '<span class="bksel bksel--in" aria-hidden="true">' + DS_SVGI('<path d="M5 12l5 5 9-10"/>') + '</span>' : '') + l + '</b><span>' + x + '</span>' + (k === d.faqOrig.style ? '<small class="bkfq__web">On your website</small>' : '') + '</button>'; }).join('') + '</div>',
+      '<span class="bk__acts">' + back(d.faq.style !== d.faqOrig.style || d.faq.icon !== d.faqOrig.icon, 'faq', 'Use the website’s') + '<span class="bkseg bkseg--sm" role="radiogroup" aria-label="FAQ icon">' + DS_FAQ_IC.map(([k, l]) => '<button type="button" role="radio" aria-checked="' + (d.faq.icon === k) + '" data-fqi="' + k + '">' + l + '</button>').join('') + '</span></span>');
     L += sec('shadow', 'Shadow', 'How much cards lift off the page.', '<div class="bkt bkt--sh" role="group" aria-label="Shadow">' + [['none', 'None'], ['sm', 'Small'], ['md', 'Medium'], ['lg', 'Large']].map(([v, l]) => '<button type="button" data-shadow="' + v + '" aria-pressed="' + (d.shadow === v) + '"><i style="box-shadow:' + DS_SHADOW[v] + '"></i>' + l + '</button>').join('') + '</div>');
     // 10. sources and history
     const srcRow = (x, i) => { const sub = x.k === 'web' ? 'Website · ' + (x.n || d.nPages) + ' pages · read ' + esc(x.at || d.at) : x.k === 'figma' ? 'Figma · ' + x.n + ' variables and styles · read ' + esc(x.at) : x.k === 'file' ? 'Theme file · uploaded ' + esc(x.at) : 'Brand guide (PDF) · ' + x.n + ' pages · read ' + esc(x.at);
@@ -4650,7 +4802,7 @@ function dsMount(root) {
     const has = (k) => d.sources.some(x => x.k === k);
     // the live preview: real lojo parts in this brand
     const P = '<div class="bkpv__b" id="bkPv" style="' + dsVars(d) + ';--ds-r:' + d.radii[d.rUse] + 'px;' + d.space.map((v, i) => '--sp-' + (i + 1) + ':' + v + 'px').join(';') + ';--ds-sh:' + DS_SHADOW[d.shadow] + ';--ds-hw:' + d.headW + ';--ds-bw:' + d.bodyW + '">' + preview(d) + '</div>';
-    B.innerHTML = '<div class="bkw"><div class="bkl">' + L + '</div><aside class="bkpv" aria-label="Preview"><div class="bkpv__h"><span class="bkpv__t"><b>Preview</b><small>Your brand on the Help Center’s parts</small></span><small>' + (ch.length ? '<i class="bk__dot"></i>Unsaved' : '<i class="live"></i>Live') + '</small></div>' + P + '</aside></div>';
+    B.innerHTML = '<div class="bkw"><div class="bkl">' + L + '</div><aside class="bkpv" aria-label="Preview"><div class="bkpv__h"><span class="bk__ic" aria-hidden="true">' + DS_SVGI(BK_IC.preview) + '</span><span class="bkpv__t"><b>Preview</b><small>Your brand on the Help Center’s parts</small></span><small>' + (ch.length ? '<i class="bk__dot"></i>Unsaved' : '<i class="live"></i>Live') + '</small></div>' + P + '</aside></div>';
   }
   // the preview: every part the Help Center uses, in this brand, grouped like a component sheet
   const PV_GROUPS = [['header', 'Header', ''], ['search', 'Search', ''], ['topics', 'Topic cards', ''], ['articles', 'Article cards', ''], ['faq', 'FAQ', ''], ['answer', 'Answer page', ''], ['recent', 'Recently updated', ''], ['help', 'Still need help', '']];
@@ -4791,7 +4943,11 @@ function dsMount(root) {
     if (t.closest('[data-tyadd]')) { tyDlg(); return; }
     if (t.closest('[data-pladd]')) { plDlg(); return; }
     if ((q = t.closest('[data-tyrm]'))) { const d = ed(), x = d.types.splice(+q.dataset.tyrm, 1)[0]; draw(); toast('Removed ' + x.name + '.'); return; }
-    if ((q = t.closest('[data-plrm]'))) { const d = ed(), x = d.palette.splice(+q.dataset.plrm, 1)[0]; draw(); toast('Removed ' + x.name + '.'); return; }
+    if ((q = t.closest('[data-colopen]'))) { const k = q.dataset.colopen; colOpen = colOpen === k ? '' : k; draw(); keepFocus(colOpen ? '.bkcs__pop [aria-pressed="true"]' : '[data-colopen="' + k + '"]'); return; }
+    if ((q = t.closest('[data-colset]'))) { const [k, c] = q.dataset.colset.split('|'), d = ed(); if (k[0] === 'c') d.colors[k.slice(2)].v = c; else d.palette[+k.slice(2)].v = c; draw(); keepFocus('[data-colset="' + k + '|' + c + '"]'); return; }
+    if ((q = t.closest('[data-colreset]'))) { const k = q.dataset.colreset, d = ed(); d.colors[k].v = d.colors[k].orig; draw(); keepFocus('[data-colopen="c:' + k + '"]'); return; }
+    if (colOpen && !t.closest('.bkcs__pop')) { colOpen = ''; draw(); }
+    if ((q = t.closest('[data-plrm]'))) { colOpen = ''; const d = ed(), x = d.palette.splice(+q.dataset.plrm, 1)[0]; draw(); toast('Removed ' + x.name + '.'); return; }
     if ((q = t.closest('[data-radrm]'))) { const d = ed(), k = q.dataset.radrm; delete d.radii[k]; if (d.rNotes) delete d.rNotes[k]; if (d.rUse === k) { d.rUse = 'md'; d.corners = dsCornerOf(d.radii.md); } draw(); toast('Removed ' + k + '.'); return; }
     if ((q = t.closest('[data-fqs]'))) { ed().faq.style = q.dataset.fqs; draw(); keepFocus('[data-fqs="' + q.dataset.fqs + '"]'); return; }
     if ((q = t.closest('[data-fqi]'))) { ed().faq.icon = q.dataset.fqi; draw(); keepFocus('[data-fqi="' + q.dataset.fqi + '"]'); return; }
@@ -4888,7 +5044,7 @@ function dsMount(root) {
       else if (k === 'logo') { const f = dsFrom(d.site); d.logo = f.logo; d.logoFrom = 'Site header'; d.logos = [{ src: f.logo, label: 'website', site: true }]; }
       else if (k === 'fonts') { d.head = d.headOrig; d.body = d.bodyOrig; d.headFam = ''; d.bodyFam = ''; d.headW = '700'; d.bodyW = '400'; }
       else if (k === 'space') d.space = DS_SPACE.slice();
-      else if (k === 'faq') d.faq = Object.assign({}, DS_FAQ0);
+      else if (k === 'faq') d.faq = Object.assign({}, d.faqOrig || DS_FAQ0);
       if (k === 'fonts') d.types = []; if (k === 'colors') d.palette = [];
       else if (k === 'corners') { d.corners = d.cornersOrig; d.radii = Object.assign({}, DS_RADII); d.rNotes = {}; d.rUse = { square: 'none', soft: 'md', round: 'full' }[d.corners] || 'md'; }
       else d[k] = d[k + 'Orig'];
@@ -4903,14 +5059,16 @@ function dsMount(root) {
     if (t.id === 'bkDesc') { cDesc = t.value; return; }
     if (t.dataset && t.dataset.col) { const d = ed(); d.colors[t.dataset.col].v = t.value; t.parentNode.style.background = t.value; const h = root.querySelector('[data-hex="' + t.dataset.col + '"]'); if (h) h.value = t.value.toUpperCase(); livePv(); return; }
     if (t.dataset && t.dataset.sppx) { const n = Math.round(+t.value); if (t.value === '' || !(n >= 0 && n <= 128)) { t.setAttribute('aria-invalid', 'true'); return; } t.removeAttribute('aria-invalid');
-      const d = ed(); d.space[+t.dataset.sppx] = n; const mx = Math.max(...d.space, 1); root.querySelectorAll('.bksp__bar i').forEach((b, i) => { b.style.width = Math.max(2, d.space[i] / mx * 100) + '%'; }); livePv(); head(); return; }
+      const d = ed(); d.space[+t.dataset.sppx] = n; const mx = Math.max(...d.space, 1); root.querySelectorAll('.bksp__bar i').forEach((b, i) => { b.style.width = Math.max(2, Math.min(d.space[i], 128)) + 'px'; const r = b.closest('.bksp__r').querySelector('.bksp__n small'); if (r) r.textContent = (d.space[i] / 16) + ' rem'; }); livePv(); head(); return; }
     if (t.dataset && t.dataset.radpx) { const n = Math.round(+t.value); if (t.value === '' || !(n >= 0 && n <= 99)) { t.setAttribute('aria-invalid', 'true'); return; } t.removeAttribute('aria-invalid');
       const d = ed(), k = t.dataset.radpx; d.radii[k] = n; if (d.rUse === k) d.corners = dsCornerOf(n); const sw = t.closest('.bkrad__i').querySelector('.bkrad__sw i'); if (sw) sw.style.borderRadius = n + 'px'; livePv(); head(); return; }
+    if (t.dataset && t.dataset.plhex) { const v = t.value.trim(); if (!/^#?[0-9a-f]{6}$/i.test(v)) { t.setAttribute('aria-invalid', 'true'); return; } t.removeAttribute('aria-invalid'); ed().palette[+t.dataset.plhex].v = (v[0] === '#' ? v : '#' + v).toLowerCase(); livePv(); return; }
     if (t.dataset && t.dataset.hex) { const v = t.value.trim(); if (!/^#?[0-9a-f]{6}$/i.test(v)) { t.setAttribute('aria-invalid', 'true'); return; } t.removeAttribute('aria-invalid');
       const c = (v[0] === '#' ? v : '#' + v).toLowerCase(), k = t.dataset.hex; ed().colors[k].v = c; const p = root.querySelector('[data-col="' + k + '"]'); if (p) { p.value = c; p.parentNode.style.background = c; } livePv(); }
   });
   root.addEventListener('change', (e) => {
     const t = e.target;
+    if (t.dataset && t.dataset.plhex) { draw(); keepFocus('[data-plhex="' + t.dataset.plhex + '"]'); return; }
     if (t.dataset && (t.dataset.col || t.dataset.hex)) { const k = t.dataset.col || t.dataset.hex, sel = t.dataset.col ? '[data-col="' + k + '"]' : '[data-hex="' + k + '"]'; draw(); keepFocus(sel); return; }
     if (t.dataset && t.dataset.bkfam) { const d = ed(), w = t.dataset.bkfam, v = t.value; if (v === d[w + 'Found']) { d[w + 'Fam'] = ''; d[w] = d[w + 'Orig']; } else { d[w + 'Fam'] = v; d[w] = serifOf(v); } dsLoadFonts(d); draw(); keepFocus('[data-bkfam="' + w + '"]'); return; }
     if (t.dataset && t.dataset.sppx) { const i = +t.dataset.sppx, n = Math.round(+t.value); if (t.value === '' || !(n >= 0 && n <= 128)) { t.value = d0().space[i]; toastError('Use a number from 0 to 128.'); } draw(); keepFocus('[data-sppx="' + i + '"]'); return; }
@@ -4921,6 +5079,7 @@ function dsMount(root) {
     if (t.id === 'bkFiles') { const fs = [...t.files]; t.value = ''; const room = 10 - cFiles.length; if (fs.length > room) toast('Up to 10 files. Added the first ' + Math.max(0, room) + '.'); fs.slice(0, Math.max(0, room)).forEach(fl => cFiles.push({ name: fl.name, at: dsToday() })); draw(); }
   });
   root.addEventListener('keydown', (e) => {
+    if (colOpen && e.key === 'Escape') { const k = colOpen; colOpen = ''; draw(); keepFocus('[data-colopen="' + k + '"]'); return; }
     if (menuId && e.key === 'Escape') { const k = menuId; menuId = ''; draw(); keepFocus('[data-dsmenu="' + k + '"]'); return; }
     if (menuId && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && e.target.closest('.bkcard__m')) { e.preventDefault(); const it = [...root.querySelectorAll('.bkcard__m [role=menuitem]')], i = it.indexOf(e.target); it[(i + (e.key === 'ArrowDown' ? 1 : -1) + it.length) % it.length].focus(); return; }
     if (ddOpen && e.key === 'Escape') { const k = ddOpen; ddOpen = ''; draw(); keepFocus('[data-dd="' + k + '"]'); return; }
@@ -5011,7 +5170,7 @@ const NAVS = [
 // Workspace → Tags: the Inbox reads the same saved tags (session storage, inboxKey)
 const KWS = curWs();
 // workspace settings are for Admins; Editors and Viewers keep their own Profile and shortcuts
-if (ROLE === 'admin') NAVS.push(['Company', [['design', 'Design system']]]);
+if (ROLE === 'admin') NAVS.push(['Customization', [['design', 'Design system']]]);
 if (ROLE === 'admin') NAVS.push(['Workspace', [['audience', 'Who uses this knowledge?'], ['priority', 'Priority'], ['timelimits', 'Time-limited answers'], ['languages', 'Translations'], ['tags', 'Tags']]]);
 ST.audience = ST.audience || 'both';
 ST.langs = ST.langs || ['en'];
