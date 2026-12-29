@@ -1582,7 +1582,7 @@ const PEOPLE_SEED = () => [
   { id: 'p5', name: 'Erik Nilsen', email: 'erik@oslo.com', ws: { w1: 'viewer' }, status: 'invited', sent: '5 hours ago' },
 ];
 const COMPANIES_SEED = () => [
-  { id: 'c1', name: 'Oslo', domain: 'oslo.com', admin: 'Eric Ouisse', email: 'eric@oslo.com', ws: ['Oslo', 'Oslo — Sandbox'], users: 5, status: 'active', since: '9 Sep' },
+  { id: 'c1', name: 'Oslo', domain: 'oslo.com', site: 'osloinsurance.pet', admin: 'Eric Ouisse', email: 'eric@oslo.com', ws: ['Oslo', 'Oslo — Sandbox'], users: 5, status: 'active', since: '9 Sep' },
   { id: 'c2', name: 'Fjord Health', domain: 'fjordhealth.no', admin: 'Ingrid Solberg', email: 'ingrid@fjordhealth.no', ws: ['Clinics', 'Patient services'], users: 4, status: 'active', since: '21 Aug' },
   { id: 'c3', name: 'Aurora Energy', domain: 'auroraenergy.no', admin: 'Lena Berg', email: 'lena.berg@auroraenergy.no', ws: ['Customer care', 'Field', 'Billing', 'Trading', 'HR'], users: 5, status: 'active', since: '2 Jul' },
   { id: 'c4', name: 'Halvorsen Legal', domain: 'halvorsen.law', admin: 'Martin Halvorsen', email: 'martin@halvorsen.law', ws: [], users: 0, status: 'invited', sent: '20 hours ago' },
@@ -1863,6 +1863,49 @@ function load() {
   return SEED();
 }
 let ST = load();
+// the Oslo workspace is a pet insurer in the UAE: same ids, its own documents, questions and answers
+if ((ST.workspaces || []).some(w => w.current && w.slug === 'oslo')) {
+  const OD = { d1: ['Plans and prices 2026.pdf', 14], d2: ['Help Center export.md', 62], d3: ['Claims guide.pdf', 6], d4: ['Cancellation and refunds policy.docx', 4], d5: ['Sales call notes — Q3.docx', 22],
+    d6: ['Welcome pack.pdf', 9], d7: ['Policy wording 2026.pdf', 11], d8: ['Vet network list.md', 8], d9: ['Payments FAQ.docx', 5], d10: ['Pre-existing conditions guide.docx', 7] };
+  DOCS.forEach(d => { if (OD[d.id]) { d.name = OD[d.id][0]; d.pages = OD[d.id][1]; } });
+  const OQ = { q1: 'Is dental cleaning covered on the Plus plan?', q2: 'How long do I have to cancel for a full refund?', q3: 'What does the Basic plan cover?', q4: 'How do I make a claim?',
+    q5: 'Can I move from Basic to Plus in the middle of the year?', q6: 'What does a new member get in the welcome pack?', q7: 'Which payment methods can I use?', q8: 'Can I pay monthly?',
+    q9: 'Which vets can I visit?', q10: 'What if my vet is not in the network?', q11: 'Are pre-existing conditions covered?', q12: 'How long is the waiting period?',
+    q13: 'Is my pet covered when we travel outside the UAE?', q14: 'Up to what age can I insure my pet?', q15: 'Can I see my policy documents online?', q16: 'Do I get money back if I cancel an annual plan?',
+    q17: 'Is there a discount for a second pet?', q18: 'How fast are claims paid?', q19: 'How do I reset my password in the Oslo app?', q20: 'Can I change the email on my policy?',
+    q21: 'Do you cover exotic pets like rabbits?', q22: 'What is the excess on the Premium plan?', q23: 'How long do you keep my pet’s medical records?', q24: 'How do I contact Oslo?',
+    q26: 'Is there a discount for new members right now?', q27: 'Do you have a Ramadan offer?', q28: 'Do new members get a free pet ID tag?', q29: 'Is the first vet check-up free?' };
+  QUESTIONS.forEach(q => { if (OQ[q.id]) q.q = OQ[q.id]; });
+  const OG = { g1: ['The Premium plus add-on', 'Mentioned, but no document says what it adds or what it costs.'], g2: ['Premium excess', 'Both documents say an excess applies. Neither gives the amount.'],
+    g3: ['Medical records retention', 'The retention period is referred to but is not in the documents.'], g4: ['Claims team response time', 'The response time is never stated.'], g5: ['Out-of-network limit', 'The limit for vets outside the network is never given.'] };
+  GAPS.forEach(g => { if (OG[g.id]) { g.term = OG[g.id][0]; g.why = OG[g.id][1]; g.where = g.where.map(w => [w[0], w[1], g.term + ' is mentioned here without details.']); } });
+  const OR = {
+    r1: [[['d1', 'p. 4', 'Plus and Premium cover one dental cleaning a year, up to AED 500.'], ['d5', 'Call, 12 Aug', 'Told the customer Plus covers dental cleaning.'], ['d2', 'Dental · 9 months old', 'Dental cleaning is only on Premium.']],
+      'Yes. Plus and Premium cover one dental cleaning a year, up to AED 500. The Help Center still says Premium only; that page is 9 months old and conflicts with the 2026 plans.', 'Yes. Plus and Premium cover one dental cleaning a year, up to AED 500. Basic does not cover dental care.', 'No. Dental cleaning is only on the Premium plan.'],
+    r2: [[['d4', '§2', 'Members can cancel within 14 days for a full refund. After that, refunds cover the unused months.']], '14 days for a full refund. After that, you get back the unused months.', 'Cancel within 14 days of buying for a full refund. After 14 days you get back the unused months only.'],
+    r3: [[['d1', 'p. 2', 'Basic covers accidents and illness up to AED 10,000 a year. No dental or routine care.']], 'Accidents and illness, up to AED 10,000 a year.', 'Basic covers accidents and illness up to AED 10,000 a year. Routine care and dental are on Plus and Premium.'],
+    r4: [[['d3', 'pp. 2–4', 'Pay the vet, then upload a photo of the paid invoice in the Oslo app with your pet’s name and the reason for the visit.']], 'Pay the vet, then upload the paid invoice in the Oslo app.', '1. Pay the vet. 2. Open the Oslo app and tap Claim. 3. Upload a photo of the paid invoice and add your pet’s name and the reason for the visit.'],
+    r5: [[['d1', 'p. 6', 'Upgrades start straight away and are charged from that day. Downgrades apply at renewal.']], 'Yes. The upgrade starts straight away and you pay the difference from that day.', 'Yes. Moving up to Plus starts straight away and you pay the difference from that day. Moving down waits for your renewal.'],
+    r6: [[['d6', 'p. 1', 'New members get a welcome call, a pet ID tag and the Oslo app with their policy inside.']], 'A welcome call, a pet ID tag and your policy in the Oslo app.', 'Every new member gets a short welcome call, a pet ID tag and their policy in the Oslo app.'],
+    r7: [[['d9', '§1', 'We accept Visa, Mastercard, Apple Pay and bank transfer.']], 'Visa, Mastercard, Apple Pay and bank transfer.', 'You can pay by Visa, Mastercard or Apple Pay, or by bank transfer.'],
+    r8: [[['d9', '§4', 'Monthly payments are available on all plans at no extra cost.'], ['d1', 'p. 5', 'Annual payment saves 10%.']], 'Yes, on every plan. Paying for the year saves 10%.', 'Yes, every plan can be paid monthly at no extra cost. Paying for the whole year saves 10%.'],
+    r9: [[['d8', 'Network', 'Any licensed vet clinic in the UAE. 140 clinics bill Oslo directly.']], 'Any licensed vet in the UAE. 140 clinics bill Oslo directly.', 'You can visit any licensed vet in the UAE. At 140 network clinics you don’t pay at all: they bill Oslo directly.'],
+    r10: [[['d8', 'Outside the network', 'Pay the clinic yourself and claim in the app. You are paid back within 3 working days.']], 'Pay the clinic, then claim in the app. You are paid back within 3 working days.', 'You pay the clinic yourself, then claim in the Oslo app. The money is back in your account within 3 working days.'],
+    r11: [[['d10', '§2', 'Conditions that showed signs before the policy started are not covered.']], 'No. Conditions that showed signs before your policy started are not covered.', 'No. Anything that showed signs before your policy started isn’t covered. New conditions after that are.'],
+    r12: [[['d10', '§4', 'Illness cover starts after 14 days. Accidents are covered from day one.']], '14 days for illness. Accidents are covered from day one.', 'Accidents are covered from the first day. Illness is covered after a 14-day waiting period.'],
+    r13: [[['d7', 'p. 3', 'Cover applies in the GCC for trips of up to 30 days.']], 'Yes, in the GCC, for trips of up to 30 days.', 'Yes, anywhere in the GCC for trips of up to 30 days.'],
+    r14: [[['d7', 'p. 2', 'Dogs and cats can join from 8 weeks up to 8 years old, and stay covered for life.']], 'From 8 weeks to 8 years old to join. Cover then continues for life.', 'Your dog or cat can join from 8 weeks up to 8 years old. Once in, they stay covered for life.'],
+    r15: [[['d7', 'p. 8', 'Members can see and download their policy in the Oslo app under Documents.'], ['d2', 'Your policy', 'All documents are in the app.']], 'Yes. Open the Oslo app and go to Documents.', 'Yes. In the Oslo app, go to Documents to see or download your policy.'],
+    r16: [[['d4', '§3', 'Annual plans cancelled after 14 days are refunded for whole unused months.'], ['d9', '§2', 'Annual plans renew unless cancelled 14 days before.']], 'Within 14 days: a full refund. After that, whole unused months.', 'Cancel within 14 days for a full refund. Later, you get back whole unused months. Annual plans renew unless you cancel 14 days before.'],
+    r17: [[['d2', 'Contact us', 'Call 800 OSLO (800 6756), Sunday to Thursday 9:00–18:00, or email care@oslo.ae.']], 'Call 800 OSLO (800 6756), Sunday to Thursday 9:00–18:00, or email care@oslo.ae.', 'Call 800 OSLO (800 6756), Sunday to Thursday 9:00–18:00, or email care@oslo.ae. The Help Center is open all the time.'],
+    r19: [[['d1', 'p. 12', 'New members: 15% off the first year, until 31 January.']], 'Yes. New members get **15% off** the first year, until 31 January.', 'Yes: 15% off the first year for new members, until 31 January.'],
+    r20: [[['d1', 'p. 13', 'Ramadan: one month free for new annual plans bought during Ramadan.']], 'Yes. Buy an annual plan during Ramadan and get one month free.', 'Yes. Every annual plan bought during Ramadan gets one month free.'],
+    r21: [[['d6', 'p. 8', 'Send a free pet ID tag to new members while stock lasts.']], 'Yes, while stock lasts.', 'Yes, while stock lasts: every new member is sent a free pet ID tag.'],
+    r22: [[['d6', 'p. 9', 'The first check-up at a network vet is free during the current offer.']], 'Yes, at a network vet, during the current offer.', 'Yes, the first check-up at a network vet is free during the current offer.'],
+  };
+  DRAFTS.forEach(d => { const o = OR[d.id]; if (!o) return; d.src = o[0]; d.draft = o[1]; d.redraft = o[2]; if (o[3]) d.alt = o[3]; });
+  Object.assign(CONCEPTS, { claim: ['claim', 'invoice', 'paid back', 'reimburs'], vet: ['vet', 'clinic', 'network'], dental: ['dental', 'teeth', 'cleaning'], cover: ['cover', 'covered', 'policy', 'pre-existing', 'waiting'] });
+}
 // the two sample workspaces are always there; the ones you create (made) join them
 if (ST.workspaces) {
   if (!ST.workspaces.some(w => w.slug === 'drapewell')) ST.workspaces.push({ id: 'w8', name: 'Drapewell', slug: 'drapewell', region: 'Europe · Frankfurt' });

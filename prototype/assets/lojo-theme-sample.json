@@ -1,0 +1,26 @@
+{
+  "lojo_theme": 1,
+  "_read_me": "Change the values to your brand, keep the names. Upload it in lojo: Settings → Design system → Theme file. Colours are hex codes. radius is square, soft or round. style is serif or sans.",
+  "name": "Your company",
+  "website": "yourcompany.com",
+  "color": {
+    "primary": "#2F6B4F",
+    "accent": "#E8A33D",
+    "text": "#1E2328",
+    "background": "#FFFFFF",
+    "button": "#2F6B4F",
+    "button-text": "#FFFFFF"
+  },
+  "font": {
+    "heading": { "family": "Outfit", "style": "sans" },
+    "body": { "family": "Inter", "style": "sans" }
+  },
+  "radius": "soft",
+  "spacing": { "1": 4, "2": 8, "3": 12, "4": 16, "6": 24, "8": 32, "12": 48, "16": 64 },
+  "voice": {
+    "tone": ["Warm", "Plain"],
+    "we": "We talk to customers as “you” and to ourselves as “we”.",
+    "says": ["We reply within one working day.", "Here’s what to do next."],
+    "avoid": ["Legal wording outside the policy pages", "Long paragraphs"]
+  }
+}

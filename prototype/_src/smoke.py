@@ -22,9 +22,14 @@ CHECKS = [
     ('build.html', 'oslo', "document.querySelectorAll('#kItems .item[data-id]').length > 3"),
     ('settings.html', 'drapewell', "!!document.querySelector('#snav a[href=\"#priority\"]')"),
     ('settings.html', 'oslo', "!!document.querySelector('#snav a[href=\"#priority\"]')"),
+    ('knowledge.html', 'oslo', "document.body.textContent.includes('Making a claim') && wkViews().includes('distribute.html?art=claim')"),
+    ('distribute.html', 'oslo', "wkPubPages(ST.wikiOslo).length === 5"),
     ('settings.html', 'oslo', "!!document.querySelector('#snav a[href=\"#tags\"]')"),
     ('sources.html', 'drapewell', "document.querySelectorAll('.sitem').length > 0"),
     ('dashboard.html', 'drapewell', "!!document.querySelector('.side')"),
+    ('settings.html', 'drapewell', "(()=>{const r=document.createElement('div');document.body.appendChild(r);dsMount(r);const g=r.querySelectorAll('.bkcard').length>=1;r.querySelector('[data-dsedit]').click();const ok=g&&r.querySelectorAll('[data-col]').length===6;r.remove();DS_EDIT=null;return ok})()"),
+    ('knowledge.html', 'drapewell', "!!document.getElementById('kwiki')"),
+    ('distribute.html', 'oslo', "!!document.querySelector('.side')"),
 ]
 
 
