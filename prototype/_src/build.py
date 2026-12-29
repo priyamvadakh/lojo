@@ -1,6 +1,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from shell import page
+from contact_form import CF_CSS, CF_JS
 from design_system import DS_JS, DS_DATA, DS_UI_JS, DS_CSS, VE_BRAND_CSS, KBC_CSS, HC_DS_CSS, DS_FAQ_CSS
 from wiki_data import WIKI_OSLO_JS
 import drapewell
@@ -10009,6 +10010,20 @@ APPROVED = dict(
   .bgsw{display:flex;gap:8px;flex-wrap:wrap}
   .bgsw button{display:grid;gap:4px;justify-items:center;padding:0;border:0;background:none;font:inherit;font-size:.72rem;color:var(--muted);cursor:pointer}
   .bgsw button i{width:52px;height:34px;border-radius:9px;box-shadow:0 0 0 1px var(--line-2);border:2px solid var(--panel)}
+  .bgpk{display:grid;gap:8px;margin-top:14px;padding:12px;border-radius:12px;background:var(--bg-soft)}
+  .bgpk.is-on{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .bgpk__h{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600;color:var(--ink)}
+  .bgpk__h em{font:500 .74rem/1 ui-monospace,monospace;color:var(--muted);font-style:normal}
+  .bgpk__r{display:flex;align-items:center;gap:10px}
+  .bgpk__c{position:relative;width:30px;height:30px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 0 0 2px #fff;cursor:pointer}
+  .bgpk__c input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+  .bgpk__c:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+  .bgpk__s{flex:1;min-width:0;height:22px;margin:0;-webkit-appearance:none;appearance:none;background:var(--g);border-radius:999px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);cursor:pointer}
+  .bgpk__s::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:transparent;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.25)}
+  .bgpk__s::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:transparent;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+  .bgpk__s:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .bgpk__w{font-size:.74rem;font-weight:600;color:#A4361B;line-height:1.35}
+  .bgpk__v{width:30px;height:30px;flex:none;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
   .bgsw button[aria-checked="true"] i{box-shadow:0 0 0 2px var(--ink)}
   .bgsw button[aria-checked="true"]{color:var(--ink);font-weight:700}
   .lchips{display:flex;gap:6px;flex-wrap:wrap}
@@ -10121,6 +10136,23 @@ APPROVED = dict(
   .pv__search > svg{width:18px;height:18px;flex:none;fill:none;stroke:#556;stroke-width:1.8}
   .pv__mic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--hc) 12%,#fff);flex:none}
   .pv__mic svg{width:16px;height:16px;fill:none;stroke:var(--hc);stroke-width:1.8}
+  button.pv__mic{border:0;padding:0;cursor:pointer}
+  button.pv__mic:hover{background:color-mix(in srgb,var(--hc) 20%,#fff)}
+  button.pv__mic.is-on{background:var(--hc);animation:pvmic 1s ease-in-out infinite}
+  button.pv__mic.is-on svg{stroke:#fff}
+  @keyframes pvmic{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--hc) 40%,transparent)}50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--hc) 0%,transparent)}}
+  @media (prefers-reduced-motion:reduce){button.pv__mic.is-on{animation:none}}
+  form.pv__search{position:relative}
+  .pv__dd{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid #E4E1DC;border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);padding:6px;text-align:left;color:#1A1C1F}
+  .pv__dd small{display:block;padding:6px 10px 4px;font-size:.72rem;font-weight:600;color:#6B7072;text-transform:uppercase;letter-spacing:.04em}
+  .pv__dd p{margin:0;padding:10px;font-size:.86rem;color:#6B7072}
+  .pv__search .pv__dd button{min-height:0;box-shadow:none;display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 10px;border-radius:9px;font:inherit;font-size:.9rem;text-align:left;cursor:pointer;color:inherit}
+  .pv__search .pv__dd button>span{flex:1;min-width:0}
+  .pv__search .pv__dd .pv__ddt{flex:none;font-size:.76rem;color:#6B7072}
+  form.pv__search input{color:#1A1C1F}
+  .pv__search .pv__dd button:hover,.pv__search .pv__dd button:focus-visible{background:color-mix(in srgb,var(--hc) 10%,#fff);outline:none}
+  .pv__dd mark{background:none;color:inherit;font-weight:700}
+  .pv__search .pv__dd .pv__ddai{margin-top:4px;border-top:1px solid #EEEAE5;border-radius:0 0 9px 9px;color:var(--hc);font-weight:600}
   .pv__search em{font-style:normal;font-size:.8rem;font-weight:700;color:#fff;background:var(--hc);padding:9px 16px;border-radius:999px;white-space:nowrap}
   .pv__pop{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:14px;font-size:.78rem;color:#5B6767}
   .pv__pop button{padding:4px 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--hc) 14%,#fff);color:color-mix(in srgb,var(--hc) 80%,#000);font:inherit;font-weight:600;cursor:pointer;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -10160,7 +10192,9 @@ APPROVED = dict(
   .pv__fq summary i{position:relative;flex:none;width:16px;height:16px;transition:transform .2s ease}
   .pv__fq summary i::before,.pv__fq summary i::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:1.5px;border-radius:1px;background:#4A5656;transform:translate(-50%,-50%)}
   .pv__fq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
-  .pv__fq details[open] summary i{transform:rotate(45deg)}
+  .pv__fq details[open] summary i{transform:none}
+  .pv__fq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0deg)}
+  .pv__fq summary i::after{transition:transform .2s}
   .pv__fa{padding:0 4px 20px;max-width:68ch;color:#3B4747;line-height:1.65}
   .pv__fa p{margin:0 0 10px}
   .pv__fa button{border:0;background:none;padding:0;font:inherit;font-size:.86rem;font-weight:600;color:var(--hc);cursor:pointer}
@@ -10241,7 +10275,9 @@ APPROVED = dict(
   .pv__wsrc h3{font-size:.86rem;margin:0 0 4px}
   .pv__wsrc ol{margin:0;padding-left:20px;line-height:1.7;opacity:.8}
   .pv__upd{margin-left:auto;margin-right:8px;font-size:.72rem;opacity:.6;white-space:nowrap}
-  .dspk{margin:0 0 12px}.dspk__h{margin:0 0 6px;font-size:.78rem;font-weight:600;color:var(--muted)}.dspk__l{display:grid;gap:6px}.dspk__o{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);cursor:pointer;font:inherit;text-align:left;color:var(--ink)}.dspk__o b{font-size:.84rem;font-weight:500}.dspk__o small{font-size:.74rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dspk__o[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .dspk__h{display:flex;align-items:center;justify-content:space-between;gap:8px}.dspk__a{display:inline-flex;align-items:center;gap:3px;font-size:.78rem;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:2px}.dspk__a svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dspk__one{cursor:default;justify-content:flex-start!important;border-color:var(--line)!important}.dspk__one img{width:44px;height:20px;object-fit:contain}.dspk__one small{margin-left:auto}
+.ve__ds{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;margin-right:6px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--ink);font-size:.84rem;font-weight:500;text-decoration:none;white-space:nowrap}.ve__ds:hover{border-color:var(--ink)}.ve__ds svg{width:15px;height:15px}
+.dspk{margin:0 0 12px}.dspk__h{margin:0 0 6px;font-size:.78rem;font-weight:600;color:var(--muted)}.dspk__l{display:grid;gap:6px}.dspk__o{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);cursor:pointer;font:inherit;text-align:left;color:var(--ink)}.dspk__o b{font-size:.84rem;font-weight:500}.dspk__o small{font-size:.74rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dspk__o[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .dsrow2{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#FAFAFA;margin-bottom:12px}
   .dsrow2 span{flex:1;min-width:0;display:grid;gap:2px}
   .dsrow2 b{font-size:.86rem}.dsrow2 small{font-size:.78rem;color:var(--muted);line-height:1.4}
@@ -10352,7 +10388,24 @@ APPROVED = dict(
   /* ---------- Help Center visual editor */
   :root{--sel:var(--info);--sel-soft:color-mix(in srgb,var(--info) 10%,#fff);--ease-out-strong:cubic-bezier(.23,1,.32,1)}
   #tabHc{margin:-6px 0 0}
-  .ve{display:flex;min-height:560px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+  .ve{display:flex;min-height:560px;border:0;border-radius:16px;background:var(--panel);overflow:hidden}
+  .ve>.ve__main{border-radius:0 0 16px 16px;overflow:hidden} /* no outer border, so the grey stage needs even corners */
+  /* no outer border: line the toolbar up with the grey stage edges, and drop the rail's divider that ran up into empty space */
+  .ve>.ve__main>.ve__tb .ve__ds{margin-right:0}
+  .ve>.ve__rail{border-left:0}
+  /* one header row across every column: toolbar, side panel title and the first rail button share the same 56px band and line */
+  .ve .ve__tb{height:56px;box-sizing:border-box;padding:0 16px}
+  .ve .vp__b{padding-top:16px} /* same 16px as the sides, so the find box isn't jammed under the title line */
+  .ve .vp__h{height:56px;box-sizing:border-box}
+  .ve>.ve__rail{padding-top:8px}
+  .ve>.ve__rail{position:relative;z-index:6} /* its tooltips open over the side panel, not behind it */
+  .ve__rail button::after{z-index:7}
+  /* Help Center editor runs edge to edge in the page card: left, right and bottom */
+  #tabHc{margin:-22px -36px -24px} /* top touches the page header line, so the dividers join it */
+  #tabHc>.ve{border-radius:0 0 17px 17px}
+  #tabHc>.ve>.ve__main{border-radius:0}
+  #tabHc>.ve>.ve__main>.ve__tb,#tabHc>.ve>.ve__main>.vebb{padding-left:36px}
+  #tabHc>.ve>.ve__rail{border-left:1px solid var(--line)}
   .ve__out{width:256px;flex:none;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
   .ve__otabs{display:flex;gap:4px;padding:10px 10px 0;border-bottom:1px solid var(--line)}
   .ve__otabs button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-size:.84rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
@@ -10628,6 +10681,9 @@ APPROVED = dict(
   .pv__site.has-tx,.pv__site.has-tx :is(h1,h2,h3,h4){color:var(--htx)}
   .ve__chat{width:300px;flex:none;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel);position:relative}
   .ve__chat .vcsplit{left:auto;right:-6px;margin-left:0}
+  .ve__main + .ve__chat{border-right:0;border-left:1px solid var(--line);width:340px}
+  .ve__main + .ve__chat .vcsplit{display:none}
+  .ve__rail [data-verail="chat"]{margin-bottom:10px}
   .vc{flex:1;overflow:auto;padding:16px 14px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
   .vc__me{align-self:flex-end;max-width:85%;padding:9px 13px;border-radius:14px 14px 4px 14px;background:var(--bg-soft);font-size:.84rem;line-height:1.45}
   .vc__ai{display:flex;gap:10px;align-items:flex-start}
@@ -10749,6 +10805,19 @@ APPROVED = dict(
   #vePage .vp-on{outline:2px solid #2F6FEB!important;outline-offset:3px;border-radius:4px}
   #vePage .ve-flash{animation:veFlash 1.2s ease-out}
   @keyframes veFlash{0%{box-shadow:0 0 0 0 rgba(47,111,235,.6)}100%{box-shadow:0 0 0 14px rgba(47,111,235,0)}}
+  .ve__rail{width:56px;flex:none;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;background:var(--panel)}
+  .ve__rail button{position:relative;width:40px;height:40px;border:0;border-radius:12px;background:none;color:#6B6E72;display:grid;place-items:center;cursor:pointer}
+  .ve__rail button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .ve__rail button:hover{background:#F4F3F1;color:var(--ink)}
+  .ve__rail button[aria-pressed="true"]{background:#F0EFED;color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
+  .ve__rail button::after{content:attr(data-tip);position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);background:#1E2328;color:#fff;font-size:.74rem;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
+  .ve__rail button:hover::after,.ve__rail button:focus-visible::after{opacity:1}
+  .vp__dsf{position:sticky;bottom:-20px;margin:16px -16px -20px;padding:12px 16px 14px;background:var(--panel);border-top:1px solid var(--line);display:grid;gap:8px}
+  .vp__dsf .btn{width:100%;justify-content:center}
+  .vp__dsok{display:flex;gap:6px;align-items:flex-start;margin:0;font-size:.78rem;color:var(--muted)}
+  .vp__dsok svg{width:15px;height:15px;flex:none;fill:none;stroke:#1D7350;stroke-width:2;margin-top:1px}
+  .vp__dsf a{font-size:.76rem;color:var(--muted);text-align:center}
+  .vp__dsf a:hover{color:var(--ink)}
   .ve__props{width:300px;flex:none;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel)}
   .vp__h{display:flex;align-items:center;gap:6px;height:52px;padding:0 10px 0 16px;border-bottom:1px solid var(--line)}
   .vp__h b{flex:1;font-size:.9rem}
@@ -10824,7 +10893,7 @@ APPROVED = dict(
       <section class="card store" id="store"></section>
       <h2 class="sech">Channels</h2>
       <ul class="chl" id="chl"></ul>
-      <p class="chl__more">More channels are coming: an FAQ widget for your site, a smart contact form and WhatsApp.</p>
+      <p class="chl__more">More channels are coming: an FAQ widget for your site and WhatsApp.</p>
     </div>
     <div id="vSub" hidden>
       <div class="head">
@@ -10858,6 +10927,7 @@ APPROVED = dict(
       <div id="apiPane"></div>
     </div>
     <div id="tabHc" hidden></div>
+    <div id="tabCf" hidden></div>
     </div>
 """,
   js=r"""
@@ -11107,8 +11177,22 @@ const MODS = [['faq', 'FAQ pages', 'One page per answer, with steps and document
 const LANGS = [['en', 'English'], ['ar', 'Arabic'], ['fr', 'French']];
 const HC_COLS = [['#1F7A7A', 'Teal'], ['#0E7490', 'Ocean'], ['#3E6FA6', 'Blue'], ['#4F46E5', 'Indigo'], ['#7C3AED', 'Violet'], ['#C63C54', 'Rose'], ['#E0603B', 'Coral'], ['#B7791F', 'Amber'], ['#2F855A', 'Green'], ['#1A1C1F', 'Ink']];
 // the background behind the heading and search: a soft tint of the main colour, or a gradient
-const hcBg = () => (HC_BGS.find(b => b[0] === ST.hc.bg) || HC_BGS[0])[2];
-const hcAddr = () => ST.hc.addr === 'own' ? (ST.hc.domain || 'help.osloinsurance.pet') : 'oslo.help.lojo.ai';
+// any shade: one base colour, and a slider from white through the colour to dark
+const hcPickBase = () => ST.hc.bgBase || ST.hc.color;
+const hcPickT = () => typeof ST.hc.bgT === 'number' ? ST.hc.bgT : .2;
+const hcPickC = (b = hcPickBase(), t = hcPickT()) => t <= .5 ? vpMix(b, '#FFFFFF', 1 - t * 2) : vpMix(b, '#000000', (t - .5) * 1.6);
+const hcBg = () => ST.hc.bg === 'pick' ? hcPickC() : (HC_BGS.find(b => b[0] === ST.hc.bg) || HC_BGS[0])[2];
+const bgPick = () => { const b = hcPickBase(), on = ST.hc.bg === 'pick';
+  return '<div class="bgpk' + (on ? ' is-on' : '') + '"><span class="bgpk__h">Any shade' + (on ? '<em>' + hcPickC().toUpperCase() + '</em>' : '') + '</span><div class="bgpk__r">' +
+    '<label class="bgpk__c" style="background:' + b + '" title="Pick a colour"><input type="color" data-bgbase value="' + (vpHexRgb(b) ? b : '#C63C54') + '" aria-label="Colour to shade"></label>' +
+    '<input type="range" class="bgpk__s" min="0" max="100" value="' + Math.round(hcPickT() * 100) + '" data-bgt aria-label="Shade, light to dark" style="--g:linear-gradient(90deg,#FFFFFF,' + b + ',' + vpMix(b, '#000000', .8) + ')">' +
+    '<span class="bgpk__v" style="background:' + hcPickC() + '"></span></div>' + bgPickWarn(hcPickC()) + '</div>'; };
+// the heading and subtitle stay your text colour, so warn when a shade makes them hard to read
+const bgPickWarn = c => { const r = dsRatio(vpTxNow(), c); return '<span class="bgpk__w"' + (r >= 4.5 ? ' hidden' : '') + '>! Text is hard to read on this shade (' + r.toFixed(1) + ':1). Pick a lighter one.</span>'; };
+const hcSub = () => (typeof dsWsKey === 'function' ? dsWsKey() : 'oslo') + '.help.lojo.ai';
+const hcAddr = () => ST.hc.addr === 'own' ? (ST.hc.domain || 'help.' + (((typeof dsCur === 'function' && dsCur()) || {}).site || 'osloinsurance.pet')) : hcSub();
+// the logo goes to the workspace's own website; Oslo's address never shows on another workspace
+const hcLink = () => { const L = ST.hc.logoLink, site = ((typeof dsCur === 'function' && dsCur()) || {}).site; return L && !(L === 'osloinsurance.pet' && site && site !== L) ? L : (site || L || ''); };
 const hcLangs = () => LANGS.filter(([k]) => ST.hc.langs[k]).map(l => l[1]).join(' · ');
 const hcMods = () => MODS.filter(([k]) => k !== 'faq' && ST.hc.modules[k]).map(m => m[1]).join(', ');
 const hcPublic = () => approved().filter(x => ST.hc.pub[x.r.id]);
@@ -11148,8 +11232,8 @@ function keepFocus(fn) {
 // ---------- shared rows: look and modules, used in setup and after
 // the small "Still need help?" strip at the bottom: each option can be switched off and renamed
 const HELP_OPTS = [['ai', 'Ask AI', '<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>', 'ai'], ['voice', 'Leave a voice note', '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', 'voice'],
-  ['call', 'Request a callback', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'], ['email', 'Email us', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>']];
-const HELP_DEF = { ai: false, voice: false }, HELP_SUB = { ai: 'Answers from checked answers', voice: 'Record a quick message', call: 'We call you back', email: 'Reply within a few hours' };
+  ['call', 'Request a callback', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'], ['email', 'Email us', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'], ['form', 'Contact us', '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/>']];
+const HELP_DEF = { ai: false, voice: false }, HELP_SUB = { ai: 'Answers from checked answers', voice: 'Record a quick message', call: 'We call you back', email: 'Reply within a few hours', form: 'We check for an answer first' };
 const helpSet = (k) => { const v = (ST.hc.help[k] || {}).on; return v === undefined ? HELP_DEF[k] !== false : v !== false; };
 const helpOn = (k, mod) => helpSet(k) && (!mod || ST.hc.modules[mod]);
 const tName = (t) => (ST.hc.topics[t] || {}).title || t;
@@ -11170,7 +11254,11 @@ function homeRows() {
     (groups(pvList()).map(([t, xs]) => '<div class="hed__2"><label class="fld"><b>' + esc(t) + ' · ' + xs.length + '</b><input class="text" data-hf="t:' + esc(t) + ':title" value="' + esc((H.topics[t] || {}).title || '') + '" placeholder="' + esc(t) + '" maxlength="40" autocomplete="off" aria-label="Name for ' + esc(t) + '"></label>' +
       '<label class="fld"><b>Description</b><input class="text" data-hf="t:' + esc(t) + ':desc" value="' + esc((H.topics[t] || {}).desc || '') + '" placeholder="' + esc((TOPIC_UI[t] || TOPIC_UI.General)[0]) + '" maxlength="90" autocomplete="off" aria-label="Description for ' + esc(t) + '"></label></div>').join('') || '<span class="hed__meta">Make some answers public to see topics here.</span>') + '</div>';
 }
-const LOGO_H = { s: 22, m: 30, l: 40 };
+const LOGO_H = { s: 22, m: 30, l: 40, xl: 48 };
+const LOGO_SZ = [['s', 'SM'], ['m', 'MD'], ['l', 'LG'], ['xl', 'XL']];
+// logo size as a tape: a ruler with ticks, a handle that snaps to SM / MD / LG / XL
+const vpTape = () => { const k = ST.hc.logoSize || 'm', i = Math.max(0, LOGO_SZ.findIndex(x => x[0] === k));
+  return '<div class="tape" style="--i:' + i + '"><div class="tape__r"><input type="range" min="0" max="3" step="1" value="' + i + '" data-ltape aria-label="Logo size" aria-valuetext="' + LOGO_SZ[i][1] + ', ' + LOGO_H[k] + ' px tall"></div><div class="tape__l">' + LOGO_SZ.map(([z, l], j) => '<button type="button" data-lsize="' + z + '" aria-pressed="' + (j === i) + '" tabindex="-1"><b>' + l + '</b><small>' + LOGO_H[z] + ' px</small></button>').join('') + '</div></div>'; };
 const IMG_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
 const kb = (n) => n < 1024 ? n + ' B' : Math.round(n / 1024) + ' KB';
 // the header: logo, where it links, and the language switch
@@ -11198,7 +11286,7 @@ function headBtn() {
 }
 // a fold for settings people rarely change; it stays open or closed across redraws
 const VE_MORE = {};
-const vmore = (k, s) => '<details class="vi__more" data-vemore="' + k + '"' + (VE_MORE[k] ? ' open' : '') + '><summary>More options</summary><div class="rows">' + s + '</div></details>';
+const vmore = (k, s) => '<div class="rows">' + s + '</div>'; // no slide-down: extra options always show
 function lookRows(withFooter) {
   const H = ST.hc, custom = !HC_COLS.some(c => c[0] === H.color), CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>', PL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   return '<div class="srow srow--col"><div><b>Main colour</b><span>Buttons, links, icons and tints. Pick one, or choose your own.</span></div><span class="swatches" role="radiogroup" aria-label="Main colour">' + HC_COLS.map(([c, n]) => '<button type="button" role="radio" aria-checked="' + (H.color === c) + '" aria-label="' + n + '" title="' + n + '" style="background:' + c + '" data-col="' + c + '"></button>').join('') +
@@ -11253,7 +11341,7 @@ const EYE_OFF = '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a1
 const pvSearch = (H, M, mic, IC, live) => {
   const ph = M.ai ? (H.ph || PH0) : 'Search answers';
   const inner = IC('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>') + (live ? '<input name="q" placeholder="' + esc(ph) + '" aria-label="Search or ask" autocomplete="off">' : '<span>' + esc(ph) + '</span>') +
-    (M.voice ? '<i class="pv__mic">' + mic + '</i>' : '') + (live ? '<button type="submit" class="pv__go2">' + (M.ai ? '✦ Ask AI' : 'Search') + '</button>' : '<em>' + (M.ai ? '✦ Ask AI' : 'Search') + '</em>');
+    (M.voice ? (live ? '<button type="button" class="pv__mic" data-pvmic aria-label="Ask by voice">' + mic + '</button>' : '<i class="pv__mic">' + mic + '</i>') : '') + (live ? '<button type="submit" class="pv__go2">' + (M.ai ? '✦ Ask AI' : 'Search') + '</button>' : '<em>' + (M.ai ? '✦ Ask AI' : 'Search') + '</em>');
   return live ? '<form class="pv__search" data-pvask role="search">' + inner + '</form>' : '<div class="pv__search">' + inner + '</div>';
 };
 // o.edit: section chrome and inline text; o.sel: selected section; o.ask: a visitor's question (preview only)
@@ -11276,7 +11364,7 @@ function pvSite(list, art, o) {
   let b = '<div class="pv__site' + (H.font !== 'serif' ? ' is-sans' : '') + (DSL ? ' is-ds' : '') + (H.btnBg || H.btnFg ? ' has-btn' : '') + (H.headFam ? ' has-hf' : '') + (H.bodyFam ? ' has-bf' : '') + (H.txtCol ? ' has-tx' : '') + '" style="--hc:' + H.color + ';--hbg:' + hcBg() + ';--hr:' + (HC_RAD[H.corners] || HC_RAD.soft) + ';--hpill:' + (HC_PILL[H.corners] || HC_PILL.round) + ';--hfont:' + (DSL ? dsFam(DSL, 'head') : HC_FONT[H.font] || HC_FONT.sans) +
     (DSL ? ';--hc2:' + DC.button.v + ';--hbt:' + DC.buttonText.v + ';--hacc:' + DC.accent.v + ';--htx:' + DC.text.v + ';--hpage:' + DC.bg.v + ';--hbody:' + dsFam(DSL, 'body') : '') +
     (H.btnBg ? ';--hc2:' + H.btnBg : '') + (H.btnFg ? ';--hbt:' + H.btnFg : '') + (H.txtCol ? ';--htx:' + H.txtCol : '') + (H.headFam ? ';--hfont:' + veFamCss(H.headFam) : '') + (H.bodyFam ? ';--hbody:' + veFamCss(H.bodyFam) : '') + '">';
-  b += blk('header', '<header class="pv__top"><span class="pv__logo"' + (live ? ' data-pvhome role="link" tabindex="0"' : '') + ' title="Goes to ' + esc(H.logoLink ? 'https://' + H.logoLink : 'the Help Center home') + '">' + logo + '</span>' +
+  b += blk('header', '<header class="pv__top"><span class="pv__logo"' + (live ? ' data-pvhome role="link" tabindex="0"' : '') + ' title="Goes to ' + esc(hcLink() ? 'https://' + hcLink() : 'the Help Center home') + '">' + logo + '</span>' +
     (H.nav.some(n => n.t) ? '<nav class="pv__nav" aria-label="Site">' + H.nav.filter(n => n.t).map(n => '<span title="' + esc(n.u ? 'https://' + n.u : '') + '">' + esc(n.t) + '</span>').join('') + '</nav>' : '') + '<span class="spacer"></span>' +
     (H.langSwitch && ls.length > 1 ? '<span class="pv__lang">' + IC('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>') + ls.map(([k]) => ({ en: 'EN', ar: 'عربي', fr: 'FR' })[k]).join(' | ') + '</span>' : '') +
     (H.btn.t ? '<em class="pv__btn" title="' + esc(H.btn.u ? 'https://' + H.btn.u : '') + '">' + esc(H.btn.t) + '</em>' : '') + '</header>');
@@ -11374,6 +11462,40 @@ function hcLog(q, kind, answered) {
   if (kind !== 'ok') A[kind]++; else { const k = q.trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 140), r = A.qs[k] = A.qs[k] || { q: q.trim(), n: 0, ans: answered }; r.n++; r.ans = answered; r.at = Date.now(); }
   save();
 }
+// as the visitor types: answers whose title or text has every word they typed, best title matches first
+function pvLive(list, q) {
+  const ws = q.toLowerCase().split(' ').map(w => w.replace(/[^a-z0-9à-ÿ]/g, '')).filter(w => w.length > 1); if (!ws.length) return [];
+  return list.map(x => { const t = pTitle(x).toLowerCase(), b = pBody(x).toLowerCase(); let sc = 0;
+    for (const w of ws) { if (t.includes(w)) sc += 3; else if (b.includes(w)) sc += 1; else return null; } return [x, sc]; })
+    .filter(Boolean).sort((a, b) => b[1] - a[1] || asks(b[0]) - asks(a[0])).slice(0, 5).map(s => s[0]);
+}
+function pvDdDraw(inp) {
+  const f = inp.closest('.pv__search'); if (!f) return; let dd = f.querySelector('.pv__dd'); const q = inp.value.trim();
+  if (!q) { if (dd) dd.remove(); inp.setAttribute('aria-expanded', 'false'); return; }
+  const hits = pvLive(pvList(), q), M = ST.hc.modules, hi = (t) => { let h = esc(t); q.toLowerCase().split(' ').filter(w => w.length > 1).forEach(w => { h = h.replace(new RegExp('(' + esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); }); return h; };
+  if (!dd) { dd = document.createElement('div'); dd.className = 'pv__dd'; dd.id = 'pvDd' + Math.random().toString(36).slice(2, 7); dd.setAttribute('role', 'listbox'); f.appendChild(dd); inp.setAttribute('aria-controls', dd.id); }
+  dd.innerHTML = (hits.length ? '<small>Answers</small>' + hits.map(x => '<button type="button" role="option" data-pvq="' + x.r.id + '"><span>' + hi(pTitle(x)) + '</span><span class="pv__ddt">' + tName(pTopic(x)) + '</span></button>').join('') : '<p>No answer matches “' + esc(q) + '” yet.</p>') +
+    '<button type="submit" role="option" class="pv__ddai">' + (M.ai ? '✦ Ask AI: ' : 'Search for ') + '“' + esc(q.length > 60 ? q.slice(0, 60) + '…' : q) + '”</button>';
+  inp.setAttribute('aria-expanded', 'true');
+}
+document.addEventListener('input', (e) => { const i = e.target; if (i.matches && i.matches('.pv__search input[name="q"]')) pvDdDraw(i); });
+document.addEventListener('focusin', (e) => { const i = e.target; if (i.matches && i.matches('.pv__search input[name="q"]') && i.value.trim()) pvDdDraw(i); });
+document.addEventListener('click', (e) => { if (!e.target.closest('.pv__search')) document.querySelectorAll('.pv__dd').forEach(d => d.remove()); });
+document.addEventListener('keydown', (e) => {
+  const f = e.target.closest && e.target.closest('.pv__search'), dd = f && f.querySelector('.pv__dd'); if (!dd) return;
+  const opts = [...dd.querySelectorAll('[role="option"]')], i = opts.indexOf(document.activeElement);
+  if (e.key === 'Escape') { e.preventDefault(); dd.remove(); f.querySelector('input').focus(); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); (opts[i + 1] || opts[0]).focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); if (i <= 0) f.querySelector('input').focus(); else opts[i - 1].focus(); }
+});
+// mock voice: listens for a moment, writes the most asked question, then asks it
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-pvmic]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const f = b.closest('form'), i = f && f.querySelector('input[name="q"]'); if (!i || b.classList.contains('is-on')) return;
+  const top = pvList().slice().sort((a, c) => asks(c) - asks(a))[0], say = top ? pTitle(top) : 'How do I contact you?';
+  b.classList.add('is-on'); b.setAttribute('aria-label', 'Listening'); i.value = ''; i.placeholder = 'Listening…';
+  let n = 0; const tick = setInterval(() => { n += 3; i.value = say.slice(0, n); if (n >= say.length) { clearInterval(tick); b.classList.remove('is-on'); f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); } }, 45);
+}, true);
 function pvMatch(list, q) {
   const ws = (q.toLowerCase().match(/[a-zà-ÿ]{4,}/g) || []).filter(w => !HC_STOP.has(w));
   return list.map(x => { const t = (pTitle(x) + ' ' + pBody(x)).toLowerCase(); return [x, ws.filter(w => t.includes(w)).length]; }).filter(s => s[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2).map(s => s[0]);
@@ -11406,7 +11528,7 @@ function veBrandBar() {
     '<span class="vebb__sw" aria-hidden="true">' + ['primary', 'accent', 'button'].map(k => '<i style="background:' + d.colors[k].v + '"></i>').join('') + '</span>' +
     '<button class="btn btn--secondary btn--sm" type="button" data-vefix>Fix something</button>' + (no ? '' : '<button class="btn btn--primary btn--sm" type="button" data-vebok>Looks right</button>') + '</div>';
 }
-function veFixOn(on) { veEdit = on; vePick = null; veSel = null; veStyle = false; renderHc(); }
+function veFixOn(on) { veEdit = on; veRail = on ? 'design' : null; vePick = null; veSel = null; veStyle = false; renderHc(); }
 function veBrandOk(msg) { const d = dsCur(); if (!d) return; const was = d.status; d.status = 'ok'; d.okAt = dsToday(); d.by = ($('meName') || {}).textContent || 'you'; d.hcChecked = true;
   if (was !== 'ok') dsLog('approved', 'On the Help Center page'); save(); toast(msg); }
 // what a click on the page means: the logo, a heading, a button, or the page itself
@@ -11497,6 +11619,22 @@ function veCommit() {
   if (Date.now() - veLast > 900) { VE_PAST.push(veSnap); if (VE_PAST.length > 30) VE_PAST.shift(); }
   veLast = Date.now(); VE_FUT.length = 0; veSnap = cur;
 }
+// any-shade picker: live while dragging, saved when let go
+function bgPickLive(e) { const t = e.target; if (!t.matches || !t.matches('[data-bgt],[data-bgbase]')) return; const H = ST.hc;
+  if (t.matches('[data-bgbase]')) H.bgBase = t.value.toUpperCase(); else H.bgT = +t.value / 100;
+  H.bg = 'pick'; const c = hcPickC(), b = hcPickBase();
+  document.querySelectorAll('.pv__site').forEach(x => x.style.setProperty('--hbg', c));
+  const box = t.closest('.bgpk'); if (box) { box.classList.add('is-on'); const v = box.querySelector('.bgpk__v'); if (v) v.style.background = c; const cc = box.querySelector('.bgpk__c'); if (cc) cc.style.background = b; const sl = box.querySelector('.bgpk__s'); if (sl) sl.style.setProperty('--g', 'linear-gradient(90deg,#FFFFFF,' + b + ',' + vpMix(b, '#000000', .8) + ')'); const h = box.querySelector('.bgpk__h'); if (h) h.innerHTML = 'Any shade<em>' + c + '</em>'; const w = box.querySelector('.bgpk__w'); if (w) w.outerHTML = bgPickWarn(c); }
+  document.querySelectorAll('.bgsw [data-bg]').forEach(x => x.setAttribute('aria-checked', 'false'));
+  if (e.type === 'change') { hcChange(); keepFocus(renderHc); } }
+document.addEventListener('input', bgPickLive); document.addEventListener('change', bgPickLive);
+// logo tape: the preview logo grows while dragging; saved when let go
+function tapeLive(e) { const t = e.target; if (!t.matches || !t.matches('[data-ltape]')) return; const [k, l] = LOGO_SZ[+t.value]; ST.hc.logoSize = k; const h = LOGO_H[k];
+  const tp = t.closest('.tape'); if (tp) { tp.style.setProperty('--i', t.value); tp.querySelectorAll('[data-lsize]').forEach((b, j) => b.setAttribute('aria-pressed', j === +t.value)); }
+  t.setAttribute('aria-valuetext', l + ', ' + h + ' px tall');
+  document.querySelectorAll('.pv__logo img').forEach(x => x.style.height = h + 'px');
+  if (e.type === 'change') { hcChange(); keepFocus(renderHc); } }
+document.addEventListener('input', tapeLive); document.addEventListener('change', tapeLive);
 function hcChange() { if (ST.hc.status === 'live') ST.hc.dirty = true; if (dsCur()) ST.hc.dsLink = dsHcMatch(); veCommit(); save(); }
 // a single action: its own undo step, with a toast that can undo it
 function veDo(fn, msg) { veLast = 0; fn(); hcChange(); renderHc(); if (msg) veToast(msg); }
@@ -11555,15 +11693,15 @@ function colRow() {
   return '<div class="srow srow--col"><div><b>Main colour</b><span>Buttons, links, icons and tints.</span></div><span class="swatches" role="radiogroup" aria-label="Main colour">' + HC_COLS.map(([c, n]) => '<button type="button" role="radio" aria-checked="' + (H.color === c) + '" aria-label="' + n + '" title="' + n + '" style="background:' + c + '" data-col="' + c + '"></button>').join('') +
     '<label class="swcustom' + (custom ? ' is-on' : '') + '" title="Your own colour"><input type="color" data-colpick value="' + esc(H.color) + '" aria-label="Your own colour"></label></span></div>';
 }
-const bgRow = () => '<div class="srow srow--col"><div><b>Background</b><span>Behind the heading and search.</span></div><span class="bgsw" role="radiogroup" aria-label="Background">' + HC_BGS.map(([k, n, css]) => '<button type="button" role="radio" aria-checked="' + ((ST.hc.bg || 'soft') === k) + '" data-bg="' + k + '"><i style="--hc:' + ST.hc.color + ';background:' + css + '"></i>' + n + '</button>').join('') + '</span></div>';
+const bgRow = () => '<div class="srow srow--col"><div><b>Background</b><span>Behind the heading and search.</span></div><span class="bgsw" role="radiogroup" aria-label="Background">' + HC_BGS.map(([k, n, css]) => '<button type="button" role="radio" aria-checked="' + ((ST.hc.bg || 'soft') === k) + '" data-bg="' + k + '"><i style="--hc:' + ST.hc.color + ';background:' + css + '"></i>' + n + '</button>').join('') + '</span>' + bgPick() + '</div>';
 function langRow() {
   const H = ST.hc, CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>', PL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   return '<div class="srow srow--col"><div><b>Languages</b><span>Arabic pages read right to left. lojo drafts the translations.</span></div><span class="lchips" role="group" aria-label="Languages">' + LANGS.map(([k, n]) => k === 'en' ? '<span class="lchip is-main">' + n + ' <small>Main</small></span>' : '<button type="button" class="lchip" data-lang="' + k + '" aria-pressed="' + !!H.langs[k] + '">' + (H.langs[k] ? CK : PL) + n + '</button>').join('') + '</span></div>';
 }
 function addrRow() {
-  const H = ST.hc, snip = '<script src="https://hc.lojo.ai/widget.js" data-workspace="oslo" async></' + 'script>';
+  const H = ST.hc, snip = '<script src="https://hc.lojo.ai/widget.js" data-workspace="' + (typeof dsWsKey === 'function' ? dsWsKey() : 'oslo') + '" async></' + 'script>';
   return '<div class="srow srow--col"><div><b>Address</b><span>Where customers find the Help Center.</span></div><div class="opts" role="radiogroup" aria-label="Address">' +
-    '<label class="opt"><input type="radio" name="addr" value="sub"' + (H.addr !== 'own' ? ' checked' : '') + '><span><b>oslo.help.lojo.ai</b><span>Ready now. Nothing to set up.</span></span></label>' +
+    '<label class="opt"><input type="radio" name="addr" value="sub"' + (H.addr !== 'own' ? ' checked' : '') + '><span><b>' + hcSub() + '</b><span>Ready now. Nothing to set up.</span></span></label>' +
     '<label class="opt"><input type="radio" name="addr" value="own"' + (H.addr === 'own' ? ' checked' : '') + '><span><b>Your own address</b><span>Add a CNAME record that points to hc.lojo.ai. lojo adds SSL.</span>' +
       (H.addr === 'own' ? '<input class="text" id="hcDomain" value="' + esc(H.domain) + '" aria-label="Your address" placeholder="help.osloinsurance.pet" autocomplete="off">' : '') + '</span></label></div>' +
     '<span class="vi__acts"><button class="btn btn--secondary btn--sm" type="button" data-copy="https://' + esc(hcAddr()) + '">Copy link</button><button class="btn btn--ghost btn--sm" type="button" data-copy="' + esc(snip) + '" title="A small widget for your own site">Copy embed snippet</button></span></div>';
@@ -11611,9 +11749,11 @@ function veFields(k) {
 // the design system read from the website fills in the look; the editor can still change it
 // which design system the Help Center uses, when the workspace has more than one
 function dsPickRow() {
-  if (typeof dsLibW !== 'function') return ''; const L = dsLibW(); if (L.items.length < 2) return '';
+  if (typeof dsLibW !== 'function') return ''; const L = dsLibW(), cur = dsForHc(); if (!cur) return '';
+  const link = '<a class="dspk__a" href="' + DS_HREF + '" data-dsopen="' + cur.id + '">Open design system<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>';
+  if (L.items.length < 2) return '<div class="dspk"><p class="dspk__h">Design system' + link + '</p><div class="dspk__o dspk__one"><img src="' + cur.logo + '" alt=""><b>' + esc(cur.name) + '</b><small>Default</small></div></div>';
   const def = dsDefault(), opt = (id, label, sub) => '<button type="button" role="radio" class="dspk__o" aria-checked="' + ((L.hc || null) === id) + '" data-hcds="' + (id || '') + '"><b>' + label + '</b><small>' + sub + '</small></button>';
-  return '<div class="dspk"><p class="dspk__h">Design system</p><div class="dspk__l" role="radiogroup" aria-label="Design system for the Help Center">' + opt(null, 'Default', esc(def.name)) +
+  return '<div class="dspk"><p class="dspk__h">Design system' + link + '</p><div class="dspk__l" role="radiogroup" aria-label="Design system for the Help Center">' + opt(null, 'Default', esc(def.name)) +
     L.items.filter(x => x.id !== L.def).map(x => opt(x.id, esc(x.name), x.status === 'ok' ? 'Approved' : 'Waiting for approval')).join('') + '</div></div>';
 }
 function dsRow() { return dsPickRow() + dsRow0(); }
@@ -11644,15 +11784,15 @@ function drawActs() {
     (chk ? '<button class="ve__chk" type="button" data-vedrawer>' + VI('<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>') + chk + '<span> to check</span></button>' : '') +
     '<button class="btn btn--secondary ve__pvb" type="button" data-pv>Preview as visitor</button>' +
     '<span class="ve__pubw ve__shw"><button class="btn btn--secondary" type="button" data-veshare aria-haspopup="dialog" aria-expanded="' + veShare + '">' + VI('<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>') + 'Share</button>' +
-    (veShare ? '<div class="ve__pop ve__share" role="dialog" aria-label="Share as artifact"><div class="ve__shc"><span class="ve__sha">' + VI('<path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/>') + '</span><div><b>Share as artifact</b><p>A clickable copy of your Help Center on Claude: the home page, articles and FAQs. Show it to people before it goes live, or share it with people who can’t sign in to lojo.</p></div></div>' +
+    (veShare ? '<div class="ve__pop ve__share" role="dialog" aria-label="Share as artifact"><div class="ve__shc"><span class="ve__sha">' + VI('<path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/>') + '</span><div><b>Share as artifact</b><p>A clickable copy of your Help Center to show people before it goes live.</p></div></div>' +
       '<div class="ve__shb"><a class="btn btn--primary btn--sm" href="' + HC_ART + '" target="_blank" rel="noopener">Open artifact' + VI('<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>') + '</a><button class="btn btn--secondary btn--sm" type="button" data-copy="' + HC_ART + '">' + VI('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>') + 'Copy link</button></div>' +
-      '<p class="ve__shn">Only you can open it at first. Choose who sees it from the artifact’s Share menu in Claude. It’s a copy: publish changes here, then refresh the artifact.</p></div>' : '') + '</span>' +
+      '<p class="ve__shn">Private until you share it from Claude. To update it, publish here, then refresh it.</p></div>' : '') + '</span>' +
     '<span class="ve__pubw"><button class="btn btn--primary" type="button" data-vepop aria-expanded="' + vePop + '"' + (veBusy ? ' disabled' : '') + '>' + lbl + VI('<path d="M6 9l6 6 6-6"/>') + '</button>' + pop + '</span>';
 }
 
 // ---------- the editor
 // ---------- the editor, like a design tool: ask on the left, the page in the middle, Edit opens the styles on the right
-let veEdit = false, vePick = null, veSide = 'ask', vePvQ = null, vePvT = null, veThink = false;
+let veEdit = false, veRail = null, vePick = null, veSide = 'ask', vePvQ = null, vePvT = null, veThink = false;
 const VE_CHAT = [], VE_ACTS = {};
 let veActN = 0;
 const VE_OVK = ['btnBg', 'btnFg', 'txtCol', 'headFam', 'bodyFam'];
@@ -11806,15 +11946,73 @@ function vpFam(which) {
 }
 function vpLogo() {
   const H = ST.hc, L = H.logo;
-  return vpRow('Logo', vpTag('logo'), '<div class="vp__logo"><span>' + (L ? '<img src="' + L.src + '" alt="Your logo">' : '<b>Oslo</b>') + '</span><button type="button" class="btn btn--secondary btn--sm" data-vplogo>' + VI('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>') + 'Replace</button></div>') +
-    vpRow('Size', '', '<span class="seg seg--xs" role="group" aria-label="Logo size">' + [['s', 'S'], ['m', 'M'], ['l', 'L']].map(([k, l]) => '<button type="button" data-lsize="' + k + '" aria-pressed="' + ((H.logoSize || 'm') === k) + '">' + l + '</button>').join('') + '</span>') +
-    vpRow('Link', '', '<label class="lglink"><span>https://</span><input id="hcLogoLink" value="' + esc(H.logoLink || '') + '" placeholder="osloinsurance.pet" autocomplete="off" spellcheck="false" aria-label="Logo link"></label>') +
-    '<p class="vp__rule">' + VC_RULE + 'Your logo keeps its shape and stays between 22 and 40 px tall, so it’s readable and fits on phones.</p>';
+  // the logo across the panel: click, or drop an image on it, to replace; sizes and source below, centred
+  return '<button type="button" class="vlg" data-vplogo data-vlgdrop aria-label="Replace logo">' + (L ? '<img src="' + L.src + '" alt="">' : '<b>' + esc(((dsCur() || {}).name) || 'Your logo') + '</b>') +
+    '<span class="vlg__r">' + VI('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>') + 'Replace<small>or drop an image</small></span></button>' +
+    '<div class="vlg__a">' + vpTape() + '</div>' +
+    '<div class="vlg__m">' + vpTag('logo') + '<span class="vinfo" tabindex="0" role="img" aria-label="Your logo keeps its shape, 22 to 48 px tall" data-tip="Keeps its shape · 22–48 px tall">' + VI('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>') + '</span></div>' +
+    vpRow('Link', '', '<label class="lglink"><span>https://</span><input id="hcLogoLink" value="' + esc(typeof hcLink === 'function' ? hcLink() : (H.logoLink || '')) + '" placeholder="' + esc((dsCur() || {}).site || 'yourwebsite.com') + '" autocomplete="off" spellcheck="false" aria-label="Logo link"></label>') +
+    '';
 }
-function vpType() {
+document.addEventListener('dragover', (e) => { const z = e.target.closest && e.target.closest('[data-vlgdrop]'); if (!z) return; e.preventDefault(); z.classList.add('is-over'); });
+document.addEventListener('dragleave', (e) => { const z = e.target.closest && e.target.closest('[data-vlgdrop]'); if (z && !z.contains(e.relatedTarget)) z.classList.remove('is-over'); });
+document.addEventListener('drop', (e) => { const z = e.target.closest && e.target.closest('[data-vlgdrop]'); if (!z) return; e.preventDefault(); z.classList.remove('is-over');
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0], i = $('veLogoIn'); if (!f || !i) return;
+  try { const dt = new DataTransfer(); dt.items.add(f); i.files = dt.files; } catch (er) { return; } i.dispatchEvent(new Event('change', { bubbles: true })); });
+function vpTypeFams() { const H = ST.hc; return vpRow('Headings', vpTag(H.headFam ? 'headFam' : 'font'), vpFam('head')) + vpRow('Body', vpTag('bodyFam'), vpFam('body')); }
+function vpTypeCol() {
   const H = ST.hc, d = dsCur(), tx = H.txtCol || (d && dsHcMatch() ? d.colors.text.v : '#1A2626'), r = dsRatio(tx, '#FFFFFF');
-  return vpRow('Headings', vpTag(H.headFam ? 'headFam' : 'font'), vpFam('head')) + vpRow('Body', vpTag('bodyFam'), vpFam('body')) +
-    vpRow('Text colour', vpTag('txtCol'), vpCol('txtCol', tx, 'text colour') + '<span class="vp__ratio ' + (r >= 4.5 ? 'ok' : 'bad') + '">' + (r >= 4.5 ? '✓ ' : '! ') + r.toFixed(1) + ':1 on white</span>');
+  return vpRow('Text colour', vpTag('txtCol'), vpCol('txtCol', tx, 'text colour') + '<span class="vp__ratio ' + (r >= 4.5 ? 'ok' : 'bad') + '">' + (r >= 4.5 ? '✓ ' : '! ') + r.toFixed(1) + ':1 on white</span>');
+}
+function vpType() { return vpTypeFams() + vpTypeCol(); }
+// font pairs: a card shows the pair in its own fonts; it opens a list of pairs, or your own picks
+let vpFontView = false, vpFontTab = 'presets';
+const VP_PAIRS = [['Outfit', 'Poppins'], ['Playfair Display', 'Lora'], ['DM Sans', 'DM Sans'], ['Manrope', 'Inter'], ['Merriweather', 'Open Sans'], ['Crimson Pro', 'Source Serif 4'], ['Montserrat', 'Nunito'], ['Poppins', 'Roboto']];
+const vpFF = (f) => f === 'Sans' ? DS_FONT.sans : f === 'Serif' ? DS_FONT.serif : veFamCss(f);
+// a whole group that opens a view: the heading, a › and the preview are one button
+const vpSpan = h => h.replace(/^<button type="button"/, '<span').replace(/<\/button>$/, '</span>');
+const sgGo = (id, title, attr, inner, hl) => '<button type="button" class="sg sg--go" data-sg="' + id + '"' + (hl ? ' data-hl="' + esc(hl) + '"' : '') + ' ' + attr + '><span class="sg__h"><span class="sg__t">' + title + '</span>' + VI('<path d="M9 6l6 6-6 6"/>') + '</span><span class="sg__b">' + inner + '</span></button>';
+function vpPairCard(h, b, attr, on, tag) {
+  return '<button type="button" class="vfp' + (on ? ' is-on' : '') + '" ' + attr + (on ? ' aria-pressed="true"' : '') + '><b style="font-family:' + esc(vpFF(h)) + '">' + esc(h) + '</b><span style="font-family:' + esc(vpFF(b)) + '">' + esc(b) + '</span>' + (tag ? '<em>' + tag + '</em>' : '') + '</button>';
+}
+// colours: a palette strip opens a view with palettes, or each colour by what it does
+let vpColView = false, vpColTab = 'custom';
+const VP_PALS = [['Forest', '#2F6B4F', '#2F6B4F', '#FFFFFF', '#1E2A24'], ['Ocean', '#1F5F8B', '#1F5F8B', '#FFFFFF', '#16222E'], ['Plum', '#7A3B69', '#7A3B69', '#FFFFFF', '#241A22'], ['Terracotta', '#B5543A', '#B5543A', '#FFFFFF', '#2A1D18'], ['Charcoal', '#2B2B2B', '#2B2B2B', '#FFFFFF', '#1A1A1A']];
+const vpTxNow = () => { const H = ST.hc, d = dsCur(); return H.txtCol || (d && dsHcMatch() ? d.colors.text.v : '#1A2626'); };
+// main · button · button text · text · white
+const vpPalNow = () => { const H = ST.hc, bn = veBtnNow(); return [H.color, bn.fill, bn.text, vpTxNow()]; };
+// a palette strip shows a ramp of the main colour (light tints to deep shades), then the button and text colours if they differ — never the same colour twice
+const vpHexRgb = h => { h = String(h || '').replace('#', ''); if (h.length === 3) h = h.replace(/./g, x => x + x); const n = parseInt(h, 16); return isNaN(n) || h.length !== 6 ? null : [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const vpMix = (c, to, t) => { const a = vpHexRgb(c), b = vpHexRgb(to); if (!a || !b) return c; return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join('').toUpperCase(); };
+const vpNear = (x, y) => { const a = vpHexRgb(x), b = vpHexRgb(y); return !a || !b ? x === y : Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 40; };
+const vpShades = ([m, b, bt, t]) => { const out = [vpMix(m, '#FFFFFF', .88), vpMix(m, '#FFFFFF', .6), vpMix(m, '#FFFFFF', .3), m, vpMix(m, '#000000', .25), vpMix(m, '#000000', .5)]; [b, t].forEach(c => { if (c && !out.some(o => vpNear(o, c))) out.push(c); }); return out; };
+const vpStrip = (cs, attr, on, name) => '<button type="button" class="vcs' + (on ? ' is-on' : '') + '" ' + attr + (on ? ' aria-pressed="true"' : '') + ' aria-label="' + esc(name || 'Change colours') + '">' + vpShades(cs).map(c => '<i style="background:' + c + '"></i>').join('') + '</button>';
+function vpColLinked() { const H = ST.hc, d = dsCur(); return !!d && !H.btnBg && !H.btnFg && !H.txtCol && (H.color || '').toLowerCase() === d.colors.primary.v.toLowerCase(); }
+function vpColsBody() {
+  const H = ST.hc, d = dsCur(), linked = vpColLinked(), bn = veBtnNow(), tx = vpTxNow();
+  const tabs = '<span class="seg vfp__tabs" role="group" aria-label="Colours">' + [['presets', 'Presets'], ['custom', 'Custom']].map(([k, l]) => '<button type="button" data-vpctab="' + k + '" aria-pressed="' + (vpColTab === k) + '">' + l + '</button>').join('') + '</span>';
+  const LK = '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>';
+  const link = d ? '<div class="vfp__link">' + VI(LK + (linked ? '' : '<path d="M4 4l16 16"/>')) + '<b>' + (linked ? 'Linked to your brand' : 'Your own colours') + '</b><button type="button" class="btn btn--secondary btn--sm" data-vpclink="' + (linked ? 'off' : 'on') + '">' + (linked ? 'Detach' : 'Use brand colours') + '</button></div>' : '';
+  if (vpColTab === 'presets') {
+    const brand = d ? [d.colors.primary.v, d.colors.button.v, d.colors.buttonText.v, d.colors.text.v] : null;
+    return tabs + link + '<div class="vcs__list">' + (brand ? '<div class="vcs__i"><span>Your brand</span>' + vpStrip(brand, 'data-vppal="brand"', linked, 'Your brand colours') + '</div>' : '') +
+      VP_PALS.map(([n, m, b, bt, t]) => '<div class="vcs__i"><span>' + n + '</span>' + vpStrip([m, b, bt, t], 'data-vppal="' + n + '"', !linked && H.color.toLowerCase() === m.toLowerCase() && bn.fill.toLowerCase() === b.toLowerCase(), n + ' colours') + '</div>').join('') + '</div><p class="sg__n">Text and buttons are checked so they stay easy to read.</p>';
+  }
+  const row = (id, label, c, body) => '<div class="sg vcr is-flat" data-sg="' + id + '"><span class="sg__t">' + label + '</span>' + body + '</div>'; // no slide-down: the colour control sits in the row
+  const r1 = dsRatio(tx, '#FFFFFF'), r2 = dsRatio(bn.text, bn.fill);
+  return tabs + link + '<div class="vcs__big">' + vpStrip(vpPalNow(), 'tabindex="-1" aria-hidden="true"', false) + '</div>' +
+    '<h4 class="vcr__h">Text</h4>' + row('vc-tx', 'Headings and text', tx, vpCol('txtCol', tx, 'text colour') + '<span class="vp__ratio ' + (r1 >= 4.5 ? 'ok' : 'bad') + '">' + (r1 >= 4.5 ? '✓ ' : '! ') + r1.toFixed(1) + ':1 on white</span>') +
+    row('vc-main', 'Links and icons', H.color, vpMain()) +
+    '<h4 class="vcr__h">Buttons</h4>' + row('vc-bf', 'Button', bn.fill, vpCol('btnBg', bn.fill, 'button colour')) + row('vc-bt', 'Button text', bn.text, vpCol('btnFg', bn.text, 'button text colour') + '<span class="vp__ratio ' + (r2 >= 4.5 ? 'ok' : 'bad') + '">' + (r2 >= 4.5 ? '✓ Easy to read · ' : '! Hard to read · ') + r2.toFixed(1) + ':1</span>');
+}
+function vpFontsBody() {
+  const H = ST.hc, d = dsCur(), h = veHeadNow(), b = veBodyNow(), bh = d && d.headFound, bb = d && (d.bodyFound || d.headFound), linked = !H.headFam && !H.bodyFam;
+  [h, b, bh, bb].concat(...VP_PAIRS).forEach(f => veLoadFam(f));
+  const tabs = '<span class="seg vfp__tabs" role="group" aria-label="Fonts">' + [['presets', 'Presets'], ['custom', 'Custom']].map(([k, l]) => '<button type="button" data-vpftab="' + k + '" aria-pressed="' + (vpFontTab === k) + '">' + l + '</button>').join('') + '</span>';
+  const link = d ? '<div class="vfp__link">' + VI(linked ? '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>' : '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/><path d="M4 4l16 16"/>') + '<b>' + (linked ? 'Linked to your brand' : 'Your own fonts') + '</b><button type="button" class="btn btn--secondary btn--sm" data-vpflink="' + (linked ? 'off' : 'on') + '">' + (linked ? 'Detach' : 'Use brand fonts') + '</button></div>' : '';
+  const list = vpFontTab === 'custom' ? '<div class="vfp__cus">' + vpTypeFams() + '</div>'
+    : '<div class="vfp__list">' + (bh ? vpPairCard(bh, bb, 'data-vpfpair="brand"', linked, 'Your brand') : '') + VP_PAIRS.filter(([x, y]) => !(x === bh && y === bb)).map(([x, y]) => vpPairCard(x, y, 'data-vpfpair="' + esc(x + '|' + y) + '"', !linked && x === h && y === b)).join('') + '</div>';
+  return tabs + link + list;
 }
 function vpBtn() {
   const b = veBtnNow(), r = dsRatio(b.text, b.fill), H = ST.hc;
@@ -11833,14 +12031,42 @@ function vpSrc() {
   return '<div class="vp__src' + (o.length ? ' is-chg' : '') + '"><img src="' + d.logo + '" alt=""><span><b>' + (o.length ? o.length + ' change' + (o.length === 1 ? '' : 's') + ' from your brand' : 'Using your brand') + '</b><small>' + (o.length ? 'They apply to the Help Center only.' : 'From ' + esc(d.site) + '. Click anything on the page to change it.') + '</small></span>' +
     (o.length ? '<span class="vp__srca"><button type="button" class="btn btn--primary btn--sm" data-vpsave>Save to your brand</button><button type="button" class="btn btn--ghost btn--sm" data-vpbrand>Use your brand</button></span>' : '') + '</div>';
 }
+// Design panel footer: changes made here update the design system itself
+function veDsFoot() {
+  const d = dsCur(); if (!d) return '';
+  const n = veOv().length, ds = typeof dsForHc === 'function' ? dsForHc() : null;
+  return '<div class="vp__dsf">' + (n ? '<button type="button" class="btn btn--primary" data-vpsave>Update design system (' + n + ' change' + (n === 1 ? '' : 's') + ')</button>' : '<p class="vp__dsok">' + VI('<path d="M5 12l5 5 9-10"/>') + 'Matches your design system. Changes you make here can update it.</p>') +
+    '</div>';
+}
+// the bar on the right: Design, Settings, Sections
+const VE_RAIL = [['chat', 'Ask lojo', '<path d="M11 3.5l1.6 4.4 4.4 1.6-4.4 1.6L11 15.5l-1.6-4.4L5 9.5l4.4-1.6z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/>'], ['design', 'Design', '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>'],
+  ['settings', 'Settings', '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'],
+  ['sections', 'Sections', '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>']];
+function veRailBar() {
+  const cur = veSel ? 'sections' : vePick ? 'design' : veRail;
+  return '<nav class="ve__rail" aria-label="Change the Help Center">' + VE_RAIL.map(([k, l, d]) => '<button type="button" data-verail="' + k + '" aria-pressed="' + (cur === k) + '" aria-label="' + l + '" data-tip="' + l + '">' + VI(d) + '</button>').join('') + '</nav>';
+}
 function veProps() {
   const H = ST.hc; let t, b;
-  if (vePick === 'logo') { t = 'Logo'; b = vpLogo(); }
+  if (vpFontView && !vePick && !veSel && veRail !== 'settings' && veRail !== 'sections') { t = 'Fonts'; b = vpFontsBody(); }
+  else if (vpColView && !vePick && !veSel && veRail !== 'settings' && veRail !== 'sections') { t = 'Colours'; b = vpColsBody(); }
+  else if (vePick === 'logo') { t = 'Logo'; b = vpLogo(); }
   else if (vePick === 'head') { t = 'Headings and text'; b = vpType() + '<p class="vp__hint">Click the heading on the page to type in it.</p>'; }
   else if (vePick === 'btn') { t = 'Buttons'; b = vpBtn() + '<p class="vp__rule">' + VC_RULE + 'Button text stays readable: at least 4.5:1 against the button.</p>'; }
   else if (veSel) { t = VE_SEC[veSel][0]; b = veFields(veSel); }
-  else { t = 'Page styles'; b = dsPickRow() + vpSrc() + '<div class="vp__gap"></div>' + vpLogo() + '<h4 class="vp__g">Typography</h4>' + vpType() + '<h4 class="vp__g">Colours</h4>' + vpMain() + vpBtn() + '<h4 class="vp__g">Background</h4>' + bgRow().replace(/<div><b>Background<\/b><span>[^<]*<\/span><\/div>/, '') + '<h4 class="vp__g">Sections</h4>' + veSecList() + '<h4 class="vp__g">Address and languages</h4><div class="rows">' + addrRow() + langRow() + '</div>'; }
-  return '<aside class="ve__props" id="veProps" aria-label="' + esc(t) + '"><div class="vp__h">' + (vePick || veSel ? '<button type="button" class="ve__ib" data-vpback aria-label="Back to page styles">' + VI('<path d="M15 6l-6 6 6 6"/>') + '</button>' : '') + '<b>' + esc(t) + '</b><button type="button" class="ve__ib" data-veedit aria-label="Stop editing">' + VI('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div><div class="vp__b" id="vpB">' + b + '</div></aside>';
+  else if (veRail === 'settings') { t = 'Settings'; const strip = (h) => h.replace(/^<div class="srow srow--col"><div><b>[^<]*<\/b><span>[^<]*<\/span><\/div>/, '<div class="srow srow--col">');
+    b = sgFind() + sgG('hc-addr', 'Address', esc(hcAddr()), strip(addrRow()), '', true) +
+      sgG('hc-lang', 'Languages', LANGS.filter(([k]) => k === 'en' || H.langs[k]).map(l => l[1]).join(', '), strip(langRow()) + '<p class="sg__n">Arabic pages read right to left. lojo drafts the translations.</p>') +
+      sgG('hc-link', 'Logo link', esc(hcLink() || 'Not set'), '<label class="lglink"><span>https://</span><input id="hcLogoLink" value="' + esc(hcLink()) + '" placeholder="' + esc((dsCur() || {}).site || 'yourwebsite.com') + '" autocomplete="off" spellcheck="false" aria-label="Logo link"></label><p class="sg__n">Where visitors go when they click your logo.</p>', '.pv__logo'); }
+  else if (veRail === 'sections') { t = 'Sections'; b = '<p class="vp__hint" style="margin-top:0">Click a section on the page, or pick one here, to change it. Drag to change the order.</p>' + veSecList(); }
+  else { t = 'Design'; const d = dsCur(), bn = veBtnNow(), sw = (c) => '<i class="sg__dot" style="background:' + c + '"></i>', fam = (k) => H[k + 'Fam'] || (d && (d[k + 'Fam'] || d[k + 'Found'])) || (H.font === 'serif' ? 'Serif' : 'Sans');
+    b = sgFind() + sgG('hc-ds', 'Design system', esc((dsForHc() || {}).name || 'lojo default'), dsPickRow() || vpSrc(), '', !('hc-ds' in SG_OPEN) && false) +
+      sgG('hc-logo', 'Logo', 'Size ' + ((LOGO_SZ.find(x => x[0] === (H.logoSize || 'm')) || LOGO_SZ[1])[1]), vpLogo().replace(/<div class="vp__r"><div class="vp__rl"><b>Link<\/b>[\s\S]*?<\/label><\/div>/, ''), '.pv__logo', true) +
+      sgGo('hc-type', 'Typography', 'data-vpfonts aria-label="Typography: ' + esc(veHeadNow()) + ' and ' + esc(veBodyNow()) + '. Change fonts"', vpSpan(vpPairCard(veHeadNow(), veBodyNow(), '', false, '')), 'h1,h2,h3') +
+      sgGo('hc-col', 'Colours', 'data-vpcols aria-label="Colours. Change colours"', vpSpan(vpStrip(vpPalNow(), '', false)), VE_BTNS) +
+      sgG('hc-corners', 'Corners', '', '<div class="sgcr"><span class="seg seg--xs" role="group" aria-label="Corners">' + [['square', 'Square'], ['soft', 'Soft'], ['round', 'Round']].map(([k, l]) => '<button type="button" data-veset="corners" data-v="' + k + '" aria-pressed="' + ((H.corners || 'soft') === k) + '">' + l + '</button>').join('') + '</span>' + vpTag('corners') + '</div>', VE_BTNS) +
+      sgG('hc-bg', 'Background', H.bg === 'pick' ? 'Your shade' : esc((HC_BGS.find(x => x[0] === (H.bg || 'soft')) || HC_BGS[0])[1]), bgRow().replace(/<div><b>Background<\/b><span>[^<]*<\/span><\/div>/, ''), '.pv__hero') + veDsFoot(); }
+  return '<aside class="ve__props" id="veProps" aria-label="' + esc(t) + '"><div class="vp__h">' + ((vpFontView && t === 'Fonts') || (vpColView && t === 'Colours') ? '<button type="button" class="ve__ib" data-vpfontsx aria-label="Back to design">' + VI('<path d="M15 6l-6 6 6 6"/>') + '</button>' : '') + (vePick || veSel ? '<button type="button" class="ve__ib" data-vpback aria-label="Back to page styles">' + VI('<path d="M15 6l-6 6 6 6"/>') + '</button>' : '') + '<b>' + esc(t) + '</b>' + (t === 'Design' && dsCur() ? (() => { const ds = typeof dsForHc === 'function' ? dsForHc() : null; return '<a class="vinfo vinfo--wide" href="' + DS_HREF + '"' + (ds ? ' data-dsopen="' + ds.id + '"' : '') + ' aria-label="Spacing, FAQ style and more are in the full design system. Open it." data-tip="Spacing, FAQ style and more are in the full design system. Click to open it.">' + VI('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>') + '</a>'; })() : '') + '<span class="spacer" style="flex:1"></span><button type="button" class="ve__ib" data-veedit aria-label="Stop editing">' + VI('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div><div class="vp__b" id="vpB">' + b + '</div></aside>';
 }
 function veView() {
   const art = veSiteArt(), D = [['desk', 'Desktop', '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'], ['tab', 'Tablet', '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/>'], ['phone', 'Phone', '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>']];
@@ -11849,7 +12075,8 @@ function veView() {
     '<span class="ve__mid"><span class="seg seg--ic" role="group" aria-label="Screen size">' + D.map(([k, l, d]) => '<button type="button" data-vedev="' + k + '" aria-pressed="' + (veDev === k) + '" aria-label="' + l + '" title="' + l + '">' + VI(d) + '</button>').join('') + '</span>' +
     '<button type="button" class="ve__ib" data-veundo aria-label="Undo" title="Undo (⌘Z)"' + (VE_PAST.length ? '' : ' disabled') + '>' + VI('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>') + '</button><button type="button" class="ve__ib" data-veredo aria-label="Redo" title="Redo (⇧⌘Z)"' + (VE_FUT.length ? '' : ' disabled') + '>' + VI('<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>') + '</button></span>' +
     '<button type="button" class="ve__ib ve__fs" data-vefs aria-pressed="' + fs + '" aria-label="' + (fs ? 'Exit full screen' : 'Full screen') + '" title="' + (fs ? 'Exit full screen (F)' : 'Full screen (F)') + '">' + VI(fs ? '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>' : '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>') + '</button>' +
-    '<button type="button" class="ve__edit" data-veedit aria-pressed="' + veEdit + '" title="' + (veEdit ? 'Stop editing (E)' : 'Click parts of the page to change them (E)') + '">' + VI('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>') + 'Edit</button></div>';
+    (typeof dsForHc === 'function' && dsForHc() ? '<a class="ve__ds" href="' + DS_HREF + '" data-dsopen="' + dsForHc().id + '" title="Open the design system the Help Center uses">' + VI('<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>') + 'Design system</a>' : '') +
+    '</div>';
   const chk = hcCheck();
   const dr = veDrawer ? '<div class="ve__dr"><div class="ve__drbg" data-vedrawerx></div><aside class="ve__drp" role="dialog" aria-modal="true" aria-labelledby="veDrT"><header><div><h2 id="veDrT" tabindex="-1">Check new answers</h2><p>Approved in Build, waiting for you to decide who sees them. Nothing goes public until you say so.</p></div><button type="button" class="ve__ib" data-vedrawerx aria-label="Close">' + VI('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></header><div class="ve__drb">' +
     (chk.length ? chk.map(x => { const f = hcFlag(x), src = x.r.src && x.r.src[0] ? x.r.src[0][1] : '';
@@ -11857,8 +12084,8 @@ function veView() {
         '<h3>' + esc(pTitle(x)) + '</h3><div class="ve__ans ansbody">' + md(pBody(x)) + '</div>' + (src ? '<p class="ve__src">' + VI('<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/>') + 'From ' + esc(src) + '</p>' : '') +
         '<div class="ve__ca"><button class="btn btn--primary btn--sm" type="button" data-mkpub="' + x.r.id + '">' + VI('<path d="M5 12l5 5 9-10"/>') + 'Make public</button><button class="btn btn--secondary btn--sm" type="button" data-keep="' + x.r.id + '">Team only</button><span class="spacer"></span><button class="btn btn--ghost btn--sm" type="button" data-veart="' + x.r.id + '">Open page</button></div></article>'; }).join('')
       : '<div class="ve__done">' + VI('<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>') + '<b>All caught up</b><p>New answers show up here when someone approves them in Build.</p><button class="btn btn--secondary" type="button" data-vedrawerx>Back to the page</button></div>') + '</div></aside></div>' : '';
-  return '<div class="ve' + (veEdit ? ' is-edit' : '') + '" id="ve">' + veChat() + '<div class="ve__main">' + tb + veBrandBar() + '<div class="ve__stage' + (veEdit ? ' is-edit' : '') + '" id="veStage"><div class="ve__page is-' + veDev + '" id="vePage">' + pvSite(pvList(), art, veSiteOpts()) + '</div></div>' +
-    (veEdit ? '' : '<p class="ve__hint">' + VI('<path d="M4 20h4L19 9l-4-4L4 16z"/>') + 'This is how visitors see it. Turn on <b>Edit</b> to click and change any part.</p>') + '</div>' + (veEdit ? veProps() : '') +
+  return '<div class="ve' + (veEdit ? ' is-edit' : '') + '" id="ve"><div class="ve__main">' + tb + veBrandBar() + '<div class="ve__stage' + (veEdit ? ' is-edit' : '') + '" id="veStage"><div class="ve__page is-' + veDev + '" id="vePage">' + pvSite(pvList(), art, veSiteOpts()) + '</div></div>' +
+    (veEdit ? '' : '<p class="ve__hint">' + VI('<path d="M4 20h4L19 9l-4-4L4 16z"/>') + 'This is how visitors see it. Use the bar on the right to ask lojo or change the design, settings or sections.</p>') + '</div>' + (veRail === 'chat' ? veChat() : veEdit ? veProps() : '') + veRailBar() +
     '<input type="file" id="veLogoIn" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden></div>' + dr;
 }
 function veDrawProps() { const p = $('veProps'); if (!p) return; const b = $('vpB'), y = b ? b.scrollTop : 0; p.outerHTML = veProps(); if ($('vpB')) $('vpB').scrollTop = y; veMarkPick(); }
@@ -11900,9 +12127,9 @@ function veRule(text) {
   const s = text.toLowerCase(), H = ST.hc, d = dsCur();
   // logo
   if (/\blogo\b/.test(s)) {
-    const sz = ['s', 'm', 'l'], i = sz.indexOf(H.logoSize || 'm'), R = 'Your logo stays between 22 and 40 px tall, so it’s readable and fits on phones.';
-    if (/stretch|wider|taller|squash|squeeze|width/.test(s)) return i < 2 ? { t: 'I keep your logo’s shape, so it never looks stretched. I made it bigger instead.', rule: 'Your logo keeps its shape.', fn: () => { H.logoSize = sz[i + 1]; }, flash: '.pv__logo' } : { t: 'I keep your logo’s shape, so it never looks stretched. It’s already at the largest size.', rule: 'Your logo keeps its shape.' };
-    if (/bigger|larger|increase|grow|big\b/.test(s)) return i < 2 ? { t: 'Made the logo bigger.', rule: R, fn: () => { H.logoSize = sz[i + 1]; }, flash: '.pv__logo' } : { t: 'It’s already the largest size. Any bigger and the menu wouldn’t fit on phones.', rule: R };
+    const sz = ['s', 'm', 'l', 'xl'], i = sz.indexOf(H.logoSize || 'm'), R = 'Your logo stays between 22 and 48 px tall, so it’s readable and fits on phones.';
+    if (/stretch|wider|taller|squash|squeeze|width/.test(s)) return i < 3 ? { t: 'I keep your logo’s shape, so it never looks stretched. I made it bigger instead.', rule: 'Your logo keeps its shape.', fn: () => { H.logoSize = sz[i + 1]; }, flash: '.pv__logo' } : { t: 'I keep your logo’s shape, so it never looks stretched. It’s already at the largest size.', rule: 'Your logo keeps its shape.' };
+    if (/bigger|larger|increase|grow|big\b/.test(s)) return i < 3 ? { t: 'Made the logo bigger.', rule: R, fn: () => { H.logoSize = sz[i + 1]; }, flash: '.pv__logo' } : { t: 'It’s already the largest size. Any bigger and the menu wouldn’t fit on phones.', rule: R };
     if (/smaller|reduce|shrink|small\b/.test(s)) return i > 0 ? { t: 'Made the logo smaller.', rule: R, fn: () => { H.logoSize = sz[i - 1]; }, flash: '.pv__logo' } : { t: 'It’s already the smallest size. Any smaller and it gets hard to read.', rule: R };
     if (/white|light|dark|black|colou?r|recolou?r/.test(s)) return { t: 'I can’t recolour your logo, because that would change your brand mark. Upload the version you want and I’ll check it.', rule: 'Your logo is used as it is.', acts: [veAct('Upload a logo', () => ({ upload: true }))] };
     if (/\blink/.test(s)) { const u = d ? d.site : 'osloinsurance.pet'; return { t: 'The logo now links to ' + u + '.', rule: 'Visitors expect the logo to go to your main website.', fn: () => { H.logoLink = u; }, flash: '.pv__logo', kind: 'logo' }; }
@@ -11961,6 +12188,7 @@ function veReply(r) {
   renderHc(); veChatEnd(); if (r.fn) veFlash(r.flash);
 }
 function veSend(text) {
+  if (veRail !== 'chat') { veRail = 'chat'; veEdit = false; vePick = null; veSel = null; } // asking always shows the chat
   VE_CHAT.push({ who: 'me', t: text }); veThink = true; veSide = 'ask'; renderHc(); veChatEnd();
   setTimeout(() => { veThink = false; veReply(veRule(text)); const i = $('vcIn'); if (i) i.focus(); }, 650);
 }
@@ -12075,7 +12303,7 @@ function drawPane() {
 // the editor fills the screen under the header; settings sit beside the section they change
 function fitPane() {
   const v = $('ve'); if (!v) return;
-  v.style.height = Math.max(560, window.innerHeight - v.getBoundingClientRect().top - 20) + 'px';
+  v.style.height = Math.max(560, window.innerHeight - v.getBoundingClientRect().top - 12) + 'px'; // runs to the bottom of the page card
   vePlace();
 }
 function vePlace() {
@@ -12202,6 +12430,7 @@ function hcVideo(id, opener) {
 $('vSub').addEventListener('click', async (e) => {
   const t = e.target, H = ST.hc;
   const pv = t.closest('[data-pv]'); if (pv) { hcPreview(pv); return; }
+  { const q = t.closest('[data-dsopen]'); if (q) { try { sessionStorage.setItem('lojo-ds-open', q.dataset.dsopen); } catch (err) {} return; } }
   { const q = t.closest('[data-hcds]'); if (q) { const L = dsLibW(), id = q.dataset.hcds || null, x = id ? dsById(id) : dsDefault(); L.hc = id; dsApplyHc(); ST.hc.dsLink = true; hcChange(); renderHc(); toast('The Help Center now uses ' + x.name + '.' + (x.status !== 'ok' ? ' It isn’t approved yet.' : '')); return; } }
   if (t.closest('[data-dsuse]')) { dsApplyHc(); ST.hc.dsLink = true; hcChange(); renderHc(); toast('Back to your brand: logo, colour, headings and corners.'); return; }
   if (t.closest('[data-master]')) {
@@ -12279,7 +12508,7 @@ function veFs(on) {
 // publishing takes a moment; the button shows it
 function vePublish() {
   const H = ST.hc;
-  if (H.addr === 'own' && !(H.domain || '').trim()) { vePop = false; veSel = null; vePick = null; veEdit = true; renderHc(); toastError('Type your address first, such as help.osloinsurance.pet.'); if ($('hcDomain')) $('hcDomain').focus(); return; }
+  if (H.addr === 'own' && !(H.domain || '').trim()) { vePop = false; veSel = null; vePick = null; veEdit = true; veRail = 'settings'; renderHc(); toastError('Type your address first, such as help.osloinsurance.pet.'); if ($('hcDomain')) $('hcDomain').focus(); return; }
   const was = H.status; vePop = false; veBusy = true; drawActs();
   setTimeout(() => { veBusy = false; H.status = 'live'; H.dirty = false; save(); drawActs(); toast(was === 'live' ? 'Changes published' : 'Help Center is live at ' + hcAddr()); const b = document.querySelector('[data-vepop]'); if (b) b.focus(); }, 900);
 }
@@ -12310,7 +12539,8 @@ $('tabHc').addEventListener('click', (e) => {
   if ((h = t.closest('#vePage [data-pva]'))) { stop(); veOpenWart(h.dataset.pva); return; }
   if ((h = t.closest('#vePage [data-pvwback]'))) { stop(); vePage = 'home'; veWart = null; renderHc(); $('veStage').scrollTop = veWartTop; const c = document.querySelector('#vePage .pv__arts'); if (c && !veWartTop) c.scrollIntoView({ block: 'start' }); return; }
   if (t.id === 'veStage') { if (veSel || vePick) { veSel = null; vePick = null; renderHc(); } return; }
-  if (t.closest('[data-veedit]')) { stop(); veEdit = !veEdit; vePick = null; veSel = null; vePvQ = null; vePvT = null; renderHc(); const f = document.querySelector('.ve__edit'); if (f) f.focus(); return; }
+  if (t.closest('[data-veedit]')) { stop(); veEdit = false; veRail = null; vePick = null; veSel = null; vePvQ = null; vePvT = null; renderHc(); return; }
+  const rl = t.closest('[data-verail]'); if (rl) { stop(); const k = rl.dataset.verail; veRail = veRail === k && !vePick && !veSel ? null : k; veEdit = !!veRail && veRail !== 'chat'; vePick = null; veSel = null; vePvQ = null; vePvT = null; renderHc(); const f = document.querySelector('[data-verail="' + k + '"]'); if (f) f.focus(); return; }
   if ((h = t.closest('[data-veside]'))) { stop(); veSide = h.dataset.veside; renderHc(); document.querySelector('[data-veside="' + veSide + '"]').focus(); return; }
   if ((h = t.closest('[data-vcsend]'))) { stop(); veSend(h.textContent); return; }
   if ((h = t.closest('[data-vcsug]'))) { stop(); vcPick(h.dataset.vcsug); return; }
@@ -12321,6 +12551,21 @@ $('tabHc').addEventListener('click', (e) => {
   if ((h = t.closest('[data-vcact]'))) { stop(); const a = VE_ACTS[h.dataset.vcact], m = VE_CHAT.find(x => x.acts && x.acts.some(y => y.id === h.dataset.vcact)); if (!a) return; if (m) { m.chose = a.label; m.acts = null; } veReply(a.fn()); return; }
   if ((h = t.closest('[data-vcundo]'))) { stop(); const m = VE_CHAT[+h.dataset.vcundo]; veUndo(); if (m) m.undone = true; renderHc(); return; }
   if (t.closest('[data-vpback]')) { stop(); vePick = null; veSel = null; renderHc(); return; }
+  if (t.closest('[data-vpfonts]')) { stop(); vpFontView = true; veDrawProps(); const f = document.querySelector('#veProps .vfp.is-on,#veProps [data-vpftab]'); if (f) f.focus(); return; }
+  if (t.closest('[data-vpcols]')) { stop(); vpColView = true; veDrawProps(); const f = document.querySelector('#veProps [data-vpctab]'); if (f) f.focus(); return; }
+  { const ct = t.closest('[data-vpctab]'); if (ct) { stop(); vpColTab = ct.dataset.vpctab; veDrawProps(); const f = document.querySelector('#veProps [data-vpctab="' + vpColTab + '"]'); if (f) f.focus(); return; } }
+  { const cl = t.closest('[data-vpclink]'); if (cl) { stop(); const H = ST.hc, d = dsCur(), on = cl.dataset.vpclink === 'on', bn = veBtnNow(), tx = vpTxNow();
+      veDo(() => { if (on) { H.btnBg = ''; H.btnFg = ''; H.txtCol = ''; if (d) H.color = d.colors.primary.v; } else { H.btnBg = bn.fill; H.btnFg = bn.text; H.txtCol = tx; vpColTab = 'custom'; } }, on ? 'Colours follow your brand again.' : 'Detached. Change any colour; your brand stays as it is.'); return; } }
+  { const pl = t.closest('[data-vppal]'); if (pl) { stop(); const H = ST.hc, d = dsCur(), v = pl.dataset.vppal;
+      if (v === 'brand') { veDo(() => { H.btnBg = ''; H.btnFg = ''; H.txtCol = ''; if (d) H.color = d.colors.primary.v; }, 'Colours follow your brand again.'); return; }
+      const P = VP_PALS.find(x => x[0] === v); if (!P) return; veDo(() => { H.color = P[1]; H.btnBg = P[2]; H.btnFg = P[3]; H.txtCol = P[4]; }, v + ' colours on. They aren’t your brand colours.'); return; } }
+  if (t.closest('[data-vpfontsx]')) { stop(); vpFontView = false; vpColView = false; veDrawProps(); const f = document.querySelector('#veProps [data-vpfonts],#veProps [data-vpcols]'); if (f) f.focus(); return; }
+  { const ft = t.closest('[data-vpftab]'); if (ft) { stop(); vpFontTab = ft.dataset.vpftab; veDrawProps(); const f = document.querySelector('#veProps [data-vpftab="' + vpFontTab + '"]'); if (f) f.focus(); return; } }
+  { const fl = t.closest('[data-vpflink]'); if (fl) { stop(); const H = ST.hc, d = dsCur(), on = fl.dataset.vpflink === 'on';
+      veDo(() => { if (on) { H.headFam = ''; H.bodyFam = ''; if (d) H.font = d.head; } else { H.headFam = veHeadNow(); H.bodyFam = veBodyNow(); vpFontTab = 'custom'; } }, on ? 'Fonts follow your brand again.' : 'Detached. Pick any fonts; your brand stays as it is.'); return; } }
+  { const fp = t.closest('[data-vpfpair]'); if (fp) { stop(); const H = ST.hc, d = dsCur(), v = fp.dataset.vpfpair;
+      if (v === 'brand') { veDo(() => { H.headFam = ''; H.bodyFam = ''; if (d) H.font = d.head; }, 'Fonts follow your brand again.'); return; }
+      const [hf, bf] = v.split('|'); veDo(() => { H.headFam = hf; H.bodyFam = bf; H.font = veSerif(hf) ? 'serif' : 'sans'; veLoadFam(hf); veLoadFam(bf); }, 'Headings now use ' + hf + ', body text ' + bf + '. They aren’t your brand fonts.'); return; } }
   if (t.closest('[data-vplogo]')) { stop(); $('veLogoIn').click(); return; }
   if ((h = t.closest('[data-vpreset]'))) { stop(); veDo(() => veReset(h.dataset.vpreset), 'Back to your brand'); return; }
   if (t.closest('[data-vpbrand]')) { stop(); veDo(() => { veOv().forEach(veReset); }, 'Using your brand again'); return; }
@@ -12444,7 +12689,7 @@ $('tabHc').addEventListener('dragend', () => { veDrag = null; document.querySele
 document.addEventListener('keydown', (e) => {
   if ($('tabHc').hidden || document.querySelector('dialog[open]')) return;
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { const a = document.activeElement; if (a && (a.matches('input,textarea,select') || a.isContentEditable)) return; e.preventDefault(); if (e.shiftKey) veRedo(); else veUndo(); return; }
-  if (e.key.toLowerCase() === 'e' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input,textarea,select,[contenteditable]') && $('ve')) { veEdit = !veEdit; vePick = null; veSel = null; renderHc(); return; }
+  if (e.key.toLowerCase() === 'e' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input,textarea,select,[contenteditable]') && $('ve')) { veRail = veRail ? null : 'sections'; veEdit = !!veRail; vePick = null; veSel = null; renderHc(); return; }
   if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input,textarea,select,[contenteditable]')) { veFs(!document.body.classList.contains('is-fs')); return; }
   if (e.key !== 'Escape') return;
   if (vePick) { vePick = null; renderHc(); }
@@ -12503,11 +12748,13 @@ const VIEWS = {
   ask: ['Ask lojo', 'Your team asks, and lojo answers from the approved answers.'],
   api: ['API &amp; MCP', 'Let AI assistants and your own systems read the approved answers. They read only what a person approved, like the chat.'],
   hc: ['Help Center', 'A public site where customers find answers. lojo builds it from the answers you make public.'],
+  cf: ['Smart form', 'Answers the question before a ticket is made. Sends the rest to the right team, saves the lead and keeps bots out.'],
 };
 const CH_IC = {
   ask: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
   hc: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
   api: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>',
+  cf: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>',
 };
 function renderHub() {
   hcSync();
@@ -12523,13 +12770,14 @@ function renderHub() {
     ['ask', 'Ask lojo', 'Your team asks, lojo answers', 'ok', 'On', 'Uses all ' + n + ' answers'],
     ['hc', 'Help Center', 'A public site for your customers', hcSt[0], hcSt[1], hcSt[2]],
     ['api', 'API &amp; MCP', 'For AI assistants and your own systems', api.mode === 'off' ? 'muted' : 'ok', MODES[api.mode][0], api.apps.length + ' connected app' + (api.apps.length === 1 ? '' : 's') + ' · ' + api.keys.length + ' key' + (api.keys.length === 1 ? '' : 's')],
+    (() => { const S = cfS(), n = cfNums(); return ['cf', 'Smart form', 'Answers questions before they become tickets', S.on ? 'ok' : 'muted', S.on ? 'Live' : 'Off', n.rate + '% solved alone · ' + cfFmt(n.cont) + ' requests']; })(),
   ];
   $('chl').innerHTML = rows.map(([id, name, d, tone, st, m]) => '<li><a class="chrow" href="#' + id + '"><span class="chrow__ic">' + CH_IC[id] + '</span><span class="chrow__t"><b>' + name + '</b><span>' + d + '</span></span><span class="chrow__m"><span class="badge badge--' + tone + '">' + st + '</span><span>' + esc(m) + '</span></span><span class="chrow__go" aria-hidden="true">›</span></a></li>').join('');
 }
 function view(v) {
   $('vHub').hidden = !!v; $('vSub').hidden = !v;
-  $('tabAnswers').hidden = v !== 'answers'; $('tabAsk').hidden = v !== 'ask'; $('tabApi').hidden = v !== 'api'; $('tabHc').hidden = v !== 'hc';
-  $('csv').hidden = $('json').hidden = v !== 'answers'; $('hcActs').hidden = v !== 'hc';
+  $('tabAnswers').hidden = v !== 'answers'; $('tabAsk').hidden = v !== 'ask'; $('tabApi').hidden = v !== 'api'; $('tabHc').hidden = v !== 'hc'; $('tabCf').hidden = v !== 'cf';
+  $('csv').hidden = $('json').hidden = v !== 'answers'; $('hcActs').hidden = v !== 'hc' && v !== 'cf';
   if (v) {
     const info = v === 'hc';
     $('subT').innerHTML = VIEWS[v][0] + (info ? '<span class="hinfo"><button type="button" class="hinfo__b" data-hinfo aria-expanded="false" aria-controls="hinfoP" aria-label="About the Help Center"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button><span class="hinfo__p" id="hinfoP" role="note"><b>About the Help Center</b>' + VIEWS[v][1] + '</span></span>' : '');
@@ -12537,7 +12785,7 @@ function view(v) {
   }
   let fs = false; try { fs = v === 'hc' && !!sessionStorage.getItem('lojo-hc-fs'); } catch (err) {}
   document.body.classList.toggle('is-fs', fs); if (v !== 'hc') document.body.classList.remove('ve-on');
-  if (!v) renderHub(); if (v === 'answers') render(); if (v === 'api') renderApi(); if (v === 'hc') renderHc();
+  if (!v) renderHub(); if (v === 'answers') render(); if (v === 'api') renderApi(); if (v === 'hc') renderHc(); if (v === 'cf') renderCf();
 }
 function hinfoClose() { const w = document.querySelector('.hinfo.is-open'); if (w) { w.classList.remove('is-open'); w.querySelector('[data-hinfo]').setAttribute('aria-expanded', 'false'); } }
 document.addEventListener('click', (e) => {
@@ -15267,7 +15515,7 @@ const NAVS = [
 // Workspace → Tags: the Inbox reads the same saved tags (session storage, inboxKey)
 const KWS = curWs();
 // workspace settings are for Admins; Editors and Viewers keep their own Profile and shortcuts
-if (ROLE === 'admin') NAVS.push(['Company', [['design', 'Design system']]]);
+if (ROLE === 'admin') NAVS.push(['Customization', [['design', 'Design system']]]);
 if (ROLE === 'admin') NAVS.push(['Workspace', [['audience', 'Who uses this knowledge?'], ['priority', 'Priority'], ['timelimits', 'Time-limited answers'], ['languages', 'Translations'], ['tags', 'Tags']]]);
 ST.audience = ST.audience || 'both';
 ST.langs = ST.langs || ['en'];
@@ -16670,7 +16918,7 @@ with open(os.path.join(OUT, 'assets', 'lojo-ds-seed.js'), 'w') as f:
 # the Help Center and the wiki read the design system too
 for _k in ('distribute', 'knowledge'):
     PAGES[_k] = dict(PAGES[_k], js=DS_JS + WIKI_OSLO_JS + PAGES[_k]['js'])
-PAGES['distribute'] = dict(PAGES['distribute'], css=PAGES['distribute']['css'] + VE_BRAND_CSS + HC_DS_CSS + DS_FAQ_CSS)
+PAGES['distribute'] = dict(PAGES['distribute'], css=PAGES['distribute']['css'] + VE_BRAND_CSS + HC_DS_CSS + DS_FAQ_CSS + CF_CSS, js=PAGES['distribute']['js'].replace('function renderHub() {', CF_JS + '\nfunction renderHub() {', 1))
 PAGES['knowledge'] = dict(PAGES['knowledge'], css=PAGES['knowledge']['css'] + DS_FAQ_CSS)
 # the Inbox shows "Your website changed" when lojo finds a new look on the company website
 PAGES['build'] = dict(PAGES['build'], css=PAGES['build']['css'] + KBC_CSS, js=DS_JS + PAGES['build']['js'])
