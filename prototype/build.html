@@ -2176,6 +2176,21 @@
   .vchip.is-off{color:var(--muted)}
   .vmark{display:inline-flex;color:var(--muted)}
   .vmark svg{width:15px;height:15px}
+  /* a season: its own icon, on the row and in the header */
+  .seas{font-style:normal;font-size:1rem;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+  .vmark--s{align-items:center;justify-content:center;width:26px;height:24px;border-radius:999px;background:#F3EEFF}
+  .vmark--s .seas{font-size:.86rem}
+  .vchip--s{background:#F3EEFF;color:#4B2E9E}
+  .vsug > .seas{font-size:1.25rem}
+  .vpop__sg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .vpop__f .vpop__sg label{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border:1px solid var(--line-2);border-radius:10px;font-size:.8rem;font-weight:600;cursor:pointer}
+  .vpop__sg label:hover{background:var(--bg-soft)}
+  .vpop__sg input{position:absolute;opacity:0;pointer-events:none}
+  .vpop__sg label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .vpop__sg label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+  .vpop__n a{color:var(--color-text-brand);font-weight:600}
+  .lfitem .seas{margin-right:6px}
+  :root[data-theme="dark"] .vmark--s,:root[data-theme="dark"] .vchip--s{background:rgba(150,120,255,.2);color:#D3C6FF}
   .vmark.is-soon{color:#B26A00}
   .vsug{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0;padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink)}
   .vsug p{flex:1 1 240px;margin:0;font-size:.86rem;line-height:1.45}
@@ -4367,6 +4382,45 @@ const vShort = (iso) => { const [y, m, d] = iso.split('-').map(Number); return d
 const vMd = (md) => { const [m, d] = md.split('-').map(Number); return d + ' ' + VMON[m - 1]; };
 const validRules = () => Object.assign({ remind: 7, end: 'stop' }, (ST.validRules || {})[curWsId()]);
 function saveValidRules(r) { ST.validRules = ST.validRules || {}; ST.validRules[curWsId()] = r; save(); }
+// ---------- Seasons: a named, yearly time limit with an icon. ST.valid[id] = {k:'season', s}. Kept per workspace: own seasons and changed dates ----------
+// fixed: MM-DD to MM-DD. hijri: found in the Umm al-Qura calendar, so the dates move by themselves each year. bf: the Friday after the 4th Thursday of November, to Monday
+const SEASONS = [
+  { id: 'ramadan', icon: '🌙', name: 'Ramadan', re: /\bramadh?an\b|\biftar\b|رمضان/i, hijri: (m) => m === 9 },
+  { id: 'eidf', icon: '🎉', name: 'Eid al-Fitr', re: /\beid\b(?! al-?\s?adha)|عيد الفطر/i, hijri: (m, d) => m === 10 && d <= 3 },
+  { id: 'eida', icon: '🐑', name: 'Eid al-Adha', re: /\beid al-?\s?adha\b|عيد الأضحى/i, hijri: (m, d) => m === 12 && d >= 10 && d <= 13 },
+  { id: 'valentine', icon: '💝', name: 'Valentine’s', re: /\bvalentine/i, from: '02-01', to: '02-14' },
+  { id: 'summer', icon: '☀️', name: 'Summer', re: /\bsummer (sale|offer|deal|discount|promo)/i, from: '06-01', to: '08-31' },
+  { id: 'blackfriday', icon: '🛍️', name: 'Black Friday', re: /\bblack friday\b|\bcyber monday\b/i, bf: 1 },
+  { id: 'christmas', icon: '🎄', name: 'Christmas', re: /\bchristmas\b|\bxmas\b/i, from: '12-01', to: '12-25' },
+];
+const seasBox = () => { const all = ST.seasons || {}, x = all[curWsId()] || {}; return { own: x.own || [], fix: x.fix || {} }; };
+function seasSave(x) { ST.seasons = ST.seasons || {}; ST.seasons[curWsId()] = x; save(); }
+const seasAll = () => SEASONS.concat(seasBox().own);
+const seasGet = (id) => seasAll().find(s => s.id === id);
+const seasMoves = (s) => !!(s.hijri || s.bf);
+const seasMemo = {};
+function seasHijri(s, t) {
+  const key = s.id + t; if (seasMemo[key]) return seasMemo[key];
+  const f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { month: 'numeric', day: 'numeric' }); let from = null;
+  for (let i = -40; i < 420; i++) { const iso = vAdd(t, i), d = vDay(iso); d.setHours(12); const p = f.formatToParts(d), n = (k) => +p.find(x => x.type === k).value, on = s.hijri(n('month'), n('day'));
+    if (on && !from) from = iso;
+    if (!on && from) { const to = vAdd(iso, -1); if (to >= t) return (seasMemo[key] = { from, to }); from = null; } }
+  return null;
+}
+// the season's current run, or the next one: { from, to } as dates. usual: skip the workspace's own dates
+function seasRun(id, usual) {
+  const s = seasGet(id); if (!s) return null; const t = vToday(), y = +t.slice(0, 4), fx = usual ? null : seasBox().fix[id];
+  if (seasMoves(s)) {
+    const bf = (yy) => { const th = 1 + (11 - new Date(yy, 10, 1).getDay()) % 7 + 21, fr = vOn(yy, '11-' + vPad(th + 1)); return { from: fr, to: vAdd(fr, 3) }; };
+    const r = s.bf ? (bf(y).to >= t ? bf(y) : bf(y + 1)) : seasHijri(s, t);
+    // changed dates hold for that year's run only; once it is over, or for the next one, the calendar decides again
+    if (fx && Math.abs(vDiff(fx.from, fx.for)) < 60) { if (fx.to >= t) return { from: fx.from, to: fx.to }; if (r && r.from === fx.for) { const n = s.bf ? bf(y + 1) : seasHijri(s, vAdd(r.to, 1)); return n; } }
+    return r;
+  }
+  const a = (fx || s).from, z = (fx || s).to;
+  for (const yy of [y - 1, y, y + 1]) { const to = vOn(z < a ? yy + 1 : yy, z); if (to >= t) return { from: vOn(yy, a), to }; }
+}
+const seasDates = (id) => { const r = seasRun(id); return r ? vShort(r.from) + ' – ' + vShort(r.to) : ''; };
 // st: always · before (not started) · on · soon (the owner is asked) · ended · off (out of season) · due (check missed) · paused; live: may lojo use it today?
 function validInfo(id) {
   const v = (ST.valid || {})[id]; if (!v) return { st: 'always', live: true };
@@ -4376,6 +4430,7 @@ function validInfo(id) {
     if (v.from && t < v.from) return { st: 'before', live: false, next: v.from };
     return t > v.to ? { st: 'ended', live: keep && v.let !== v.to, end: v.to } : run(v.to);
   }
+  if (v.k === 'season') { const r = seasRun(v.s); return !r ? { st: 'always', live: true } : t >= r.from ? run(r.to) : { st: 'off', live: false, next: r.from }; }
   if (v.k === 'yearly') {
     const md = t.slice(5), y = +t.slice(0, 4), wrap = v.to < v.from;
     if (wrap ? md >= v.from || md <= v.to : md >= v.from && md <= v.to) return run(vOn(wrap && md >= v.from ? y + 1 : y, v.to));
@@ -6113,7 +6168,10 @@ const VAL_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" 
 const VALF = { on: false };
 const VAL_ATT = ['soon', 'ended', 'due', 'paused'];
 const valAtt = (id) => VAL_ATT.includes(validInfo(id).st);
-const valOk = (id) => !VALF.on || valAtt(id);
+const SEASF = new Set();   // seasons picked in the filter
+const seasOf = (id) => { const v = (ST.valid || {})[id]; return v && v.k === 'season' && seasGet(v.s) ? v.s : null; };
+const seasIc = (s) => '<i class="seas" aria-hidden="true">' + esc(s.icon) + '</i>';
+const valOk = (id) => (!VALF.on || valAtt(id)) && (!SEASF.size || SEASF.has(seasOf(id)));
 const vLen = (n) => n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days';
 function validLabel(id) {
   const v = (ST.valid || {})[id]; if (!v) return 'Always';
@@ -6122,18 +6180,20 @@ function validLabel(id) {
   if (n.st === 'paused') return 'Paused';
   if (v.k === 'until') return n.st === 'before' ? 'From ' + vShort(v.from) : 'Until ' + vShort(v.to);
   if (v.k === 'yearly') return 'Every year, ' + vMd(v.from) + ' – ' + vMd(v.to);
+  if (v.k === 'season') { const s = seasGet(v.s); return s ? s.name + ', ' + seasDates(s.id) : 'Always'; }
   return 'While ' + v.cond;
 }
 const vTone = (id) => { const s = validInfo(id).st; return ['soon', 'due'].includes(s) ? ' is-soon' : ['ended', 'paused', 'off', 'before'].includes(s) ? ' is-off' : ''; };
-const validMark = (id) => (ST.valid || {})[id] ? '<span class="vmark' + vTone(id) + '" data-ts="' + esc(validLabel(id)) + '" role="img" aria-label="Valid: ' + esc(validLabel(id)) + '">' + VAL_IC + '</span>' : '';
+const validMark = (id) => seasOf(id) ? '<span class="vmark vmark--s" data-ts="' + esc(validLabel(id)) + '" role="img" aria-label="Season: ' + esc(validLabel(id)) + '">' + seasIc(seasGet(seasOf(id))) + '</span>' : (ST.valid || {})[id] ? '<span class="vmark' + vTone(id) + '" data-ts="' + esc(validLabel(id)) + '" role="img" aria-label="Valid: ' + esc(validLabel(id)) + '">' + VAL_IC + '</span>' : '';
 // read a time limit in the text: a date, a yearly season or a condition. "12 consecutive months" is a rule, not a limit
-function validGuess(text) {
+function validGuess(text, q) {
   const t = String(text || '').replace(/[*_]/g, ''), M = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*', mon = (s) => vPad(VMON.findIndex(x => x.toLowerCase() === s.slice(0, 3).toLowerCase()) + 1);
   const yr = /every year|each year|valentine|christmas/i.test(t);
   let m = t.match(new RegExp('\\b(\\d{1,2})(?:\\s+' + M + ')?\\s*(?:to|until|–|-)\\s*(\\d{1,2})\\s+' + M + '\\b', 'i'));
+  // a season lojo knows, named in the question or the answer. Dates written in the answer win when they differ from the season's
+  const sn = seasAll().find(s => s.re && s.re.test(q + ' ' + t)), md = m && mon(m[2] || m[4]) + '-' + vPad(m[1]), mz = m && mon(m[4]) + '-' + vPad(m[3]);
+  if (sn && (!m || seasMoves(sn) || (md === sn.from && mz === sn.to))) return { k: 'season', s: sn.id };
   if (yr && m) return { k: 'yearly', from: mon(m[2] || m[4]) + '-' + vPad(m[1]), to: mon(m[4]) + '-' + vPad(m[3]) };
-  if (/valentine/i.test(t)) return { k: 'yearly', from: '02-01', to: '02-14' };
-  if (/christmas/i.test(t)) return { k: 'yearly', from: '12-01', to: '12-25' };
   if (/\bwhile (?:stocks?|supplies) lasts?\b|\buntil sold out\b/i.test(t)) return { k: 'while', cond: 'stock lasts', check: vAdd(vToday(), 14) };
   m = t.match(new RegExp('\\b(?:until|till|ends?(?: on)?|ending|expires?(?: on)?)\\s+(\\d{1,2})\\s+' + M + '(?:\\s+(\\d{4}))?\\b', 'i'));
   if (m) { const md = mon(m[2]) + '-' + vPad(m[1]), y = new Date().getFullYear(); let to = vOn(m[3] ? +m[3] : y, md); if (!m[3] && to < vToday()) to = vOn(y + 1, md); return to < vToday() ? null : { k: 'until', to }; }
@@ -6153,24 +6213,26 @@ function validDecor(box, it) {
   const body = box.querySelector('.kbody'); if (!body) return;
   const v = (ST.valid || {})[it.id], lab = validLabel(it.id), head = body.querySelector('.kcorner') || body.querySelector(':scope > .khead') || body.querySelector(':scope > .meta');
   if (!head) return;
-  const chip = '<button type="button" class="vchip' + (v ? vTone(it.id) : ' vchip--any') + '" data-vopen="' + esc(it.id) + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Valid: ' + esc(lab) + '. Change" data-ts="' + esc(v ? 'Valid: ' + lab : 'Valid: always. Set a time limit') + '">' + VAL_IC + (v ? '<span>' + esc(lab) + '</span>' : '') + '</button>';
+  const sea = seasOf(it.id) && seasGet(seasOf(it.id));
+  const chip = '<button type="button" class="vchip' + (sea ? ' vchip--s' : v ? vTone(it.id) : ' vchip--any') + '" data-vopen="' + esc(it.id) + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Valid: ' + esc(lab) + '. Change" data-ts="' + esc(v ? 'Valid: ' + lab : 'Valid: always. Set a time limit or a season') + '">' + (sea ? seasIc(sea) : VAL_IC) + (v ? '<span>' + esc(lab) + '</span>' : '') + '</button>';
   const lbl = head.querySelector(':scope > .meta');
   if (lbl) lbl.insertAdjacentHTML('afterend', chip); else if (head.classList.contains('kcorner')) head.insertAdjacentHTML('afterbegin', chip); else head.insertAdjacentHTML('beforeend', chip);
   const st = body.querySelector('.kstick'); if (!st || body.querySelector('textarea.kedit__ta, #editBox')) return;
   const b = (k, l, main) => '<button type="button" class="btn btn--' + (main ? 'secondary' : 'ghost') + ' btn--sm" data-v="' + k + '">' + l + '</button>';
-  const n = validInfo(it.id), say = (t, acts, tone) => st.insertAdjacentHTML('afterend', '<div class="vsug' + (tone || '') + '" role="note">' + VAL_IC + '<p>' + t + '</p><div class="vsug__a">' + acts + '</div></div>');
+  const n = validInfo(it.id), say = (t, acts, tone, ic) => st.insertAdjacentHTML('afterend', '<div class="vsug' + (tone || '') + '" role="note">' + (ic || (sea ? seasIc(sea) : VAL_IC)) + '<p>' + t + '</p><div class="vsug__a">' + acts + '</div></div>');
   if (it.status === 'open') {
-    const g = !v && !(ST.validNo || {})[it.id] && validGuess(it.text); if (!g) return;
+    const g = !v && !(ST.validNo || {})[it.id] && validGuess(it.text, it.q || ''); if (!g) return;
+    if (g.k === 'season') { const s = seasGet(g.s); say('<b>This looks like a ' + esc(s.name) + ' answer.</b> Use it only then? Next: ' + seasDates(s.id) + '.', b('set', 'Tag as ' + esc(s.name), 1) + b('change', 'Change') + b('no', 'Not seasonal'), '', seasIc(s)); return; }
     say(g.k === 'until' ? '<b>This looks like it ends on ' + vShort(g.to) + '.</b> Use it only until then?' : g.k === 'yearly' ? '<b>This looks seasonal.</b> Use it every year, ' + vMd(g.from) + ' – ' + vMd(g.to) + '?' : '<b>This depends on stock.</b> Use it only while stock lasts?',
       b('set', 'Set', 1) + b('change', 'Change') + b('no', 'Not time-limited'));
   } else if (it.status === 'approved' && v) {
     const use = n.live ? ' lojo still uses it until you decide.' : ' lojo no longer uses it.';
     if (n.st === 'soon' && v.k === 'while') say('<b>Is this still true: “while ' + esc(v.cond) + '”?</b> ' + esc(v.owner) + ' checks it ' + (n.left > 1 ? 'by ' + vShort(n.end) : vLen(n.left)) + '.', b('true', 'Still true', 1) + b('off', 'No longer true'), ' is-soon');
     else if (n.st === 'due') say('<b>The check on ' + vShort(n.end) + ' was missed.</b>' + use, b('true', 'Still true', 1) + b('off', 'No longer true'), ' is-soon');
-    else if (n.st === 'soon') say('<b>' + (n.left ? 'Ends ' + vLen(n.left) : 'Today is the last day') + '.</b> ' + (v.k === 'yearly' ? 'It comes back next season.' : validRules().end === 'keep' ? 'If nobody decides, lojo keeps using it.' : 'After that, lojo stops using it.'), b('change', v.k === 'yearly' ? 'Change dates' : 'Extend', 1) + b('let', 'Let it end'), ' is-soon');
+    else if (n.st === 'soon') say('<b>' + (n.left ? 'Ends ' + vLen(n.left) : 'Today is the last day') + '.</b> ' + (v.k === 'yearly' || sea ? 'It comes back next season.' : validRules().end === 'keep' ? 'If nobody decides, lojo keeps using it.' : 'After that, lojo stops using it.'), b('change', sea ? 'Change season' : v.k === 'yearly' ? 'Change dates' : 'Extend', 1) + b('let', 'Let it end'), ' is-soon');
     else if (n.st === 'ended') say('<b>Ended ' + vShort(n.end) + '.</b>' + use, b('change', 'Extend', 1) + (n.live ? b('let', 'Stop using it') : ''), n.live ? ' is-soon' : '');
     else if (n.st === 'paused') say('<b>Paused: no longer “while ' + esc(v.cond) + '”.</b> lojo isn’t using it.', b('true', 'Turn back on', 1));
-    else if (n.st === 'off' || n.st === 'before') say('<b>' + (n.st === 'off' ? 'Out of season' : 'Not started') + '.</b> lojo uses it from ' + vShort(n.next) + '.', b('change', 'Change dates', 1));
+    else if (n.st === 'off' || n.st === 'before') say('<b>' + (n.st === 'off' ? 'Out of season' : 'Not started') + '.</b> lojo uses it from ' + vShort(n.next) + '.', b('change', sea ? 'Change season' : 'Change dates', 1));
   }
 }
 const vPeople = () => (ST.people || []).filter(p => p.status === 'member' && (!p.ws || !Object.keys(p.ws).length || p.ws[curWsId()])).map(p => p.name);
@@ -6186,7 +6248,8 @@ function vOpen(id, init) {
   pop.innerHTML = '<form novalidate><p class="vpop__h">When is this answer valid?</p><div role="radiogroup" aria-label="Valid">' +
     opt('always', 'Always', 'No time limit') +
     opt('until', 'Until a date', 'A promotion or a one-off change', '<label><span>Starts <em>optional</em></span><input class="text" type="date" name="from" value="' + (U.from || '') + '"></label><label>Last day<input class="text" type="date" name="to" value="' + (U.to || '') + '"></label>') +
-    opt('yearly', 'Every year', 'A season, such as Valentine’s', '<div class="vpop__l">From' + md('yf', Y.from, 'From') + '</div><div class="vpop__l">To' + md('yt', Y.to, 'To') + '</div>') +
+    opt('season', 'In a season', 'Ramadan, Black Friday and more', '<div class="vpop__sg" role="radiogroup" aria-label="Season">' + seasAll().map(s => '<label><input type="radio" name="vs" value="' + esc(s.id) + '"' + (v.s === s.id ? ' checked' : '') + '>' + seasIc(s) + esc(s.name) + '</label>').join('') + '</div>') +
+    opt('yearly', 'Every year', 'The same dates each year', '<div class="vpop__l">From' + md('yf', Y.from, 'From') + '</div><div class="vpop__l">To' + md('yt', Y.to, 'To') + '</div>') +
     opt('while', 'While something is true', 'Stock, or any other condition', '<label class="is-wide">While…<input class="text" name="cond" maxlength="40" placeholder="stock lasts" value="' + esc(W.cond || '') + '"></label><label>Who checks<select class="text" name="owner">' + names.map(x => '<option' + (x === own ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select></label><label>Check by<input class="text" type="date" name="check" min="' + t + '" value="' + (W.check || vAdd(t, 14)) + '"></label>') +
     '</div><p class="vpop__e" role="alert" hidden></p><p class="vpop__n"></p><div class="vpop__a"><button class="btn btn--primary btn--sm" type="submit">Save</button><button class="btn btn--ghost btn--sm" type="button" data-vx>Cancel</button></div></form>';
   document.body.appendChild(pop);
@@ -6194,8 +6257,9 @@ function vOpen(id, init) {
   const place = () => { const r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight; pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.right - w)) + 'px'; pop.style.top = Math.max(12, Math.min(r.bottom + 8, innerHeight - h - 12)) + 'px'; };
   const sync = () => { pop.querySelectorAll('[data-vf]').forEach(x => { x.hidden = x.dataset.vf !== k(); }); E.hidden = true;
     const R = validRules(), rem = 'The owner is asked ' + R.remind + ' day' + (R.remind === 1 ? '' : 's') + ' before. ', end = R.end === 'keep' ? 'If nobody replies, lojo keeps using it.' : 'If nobody replies, lojo stops using it.';
+    if (k() === 'season') { const s = seasGet(F.elements.vs.value); pop.querySelector('.vpop__n').innerHTML = (s ? esc(s.name) + ': ' + seasDates(s.id) + '.' + (seasMoves(s) ? ' The dates move each year; lojo keeps up.' : ' Same dates every year.') : 'lojo uses the answer only in that season, and it comes back the next year.') + ' <a href="settings.html#timelimits">Edit seasons</a>'; place(); return; }
     pop.querySelector('.vpop__n').textContent = k() === 'always' ? '' : k() === 'yearly' ? 'lojo uses it only between these dates, every year.' : rem + end; place(); };
-  pop.addEventListener('change', (e) => { if (e.target.name === 'vk') sync(); });
+  pop.addEventListener('change', (e) => { if (e.target.name === 'vk' || e.target.name === 'vs') sync(); });
   // Inbox shortcuts (A, E, R…) must not fire while this is open
   pop.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); });
   F.addEventListener('submit', (e) => {
@@ -6205,6 +6269,8 @@ function vOpen(id, init) {
       if (!g('to')) return fail('Pick the last day.', 'to'); if (g('to') < t) return fail('That day has passed. Pick a later one.', 'to'); if (g('from') && g('from') > g('to')) return fail('The start is after the last day.', 'from');
       const x = { k: 'until', to: g('to') }; if (g('from')) x.from = g('from'); return validSet(id, x, 'Valid until ' + vShort(x.to) + '.');
     }
+    if (k() === 'season') { const s = seasGet(F.elements.vs.value); if (!s) { E.textContent = 'Pick a season.'; E.hidden = false; pop.querySelector('[name=vs]').focus(); place(); return; }
+      return validSet(id, { k: 'season', s: s.id }, s.icon + ' Tagged ' + s.name + '. lojo uses it ' + seasDates(s.id) + '.'); }
     if (k() === 'yearly') {
       for (const n of ['yf', 'yt']) { const d = +g(n + 'd'); if (!(d >= 1 && d <= new Date(2024, +g(n + 'm'), 0).getDate())) return fail('That month doesn’t have this day.', n + 'd'); }
       const x = { k: 'yearly', from: g('yfm') + '-' + vPad(+g('yfd')), to: g('ytm') + '-' + vPad(+g('ytd')) }; return validSet(id, x, 'Valid every year, ' + vMd(x.from) + ' – ' + vMd(x.to) + '.');
@@ -6219,11 +6285,12 @@ document.addEventListener('click', (e) => {
   if (c.closest('[data-vx]')) { vClose(true); return; }
   const o = c.closest('[data-vopen]'); if (o) { e.preventDefault(); e.stopPropagation(); if (document.querySelector('.vpop')) vClose(true); else vOpen(o.dataset.vopen); return; }
   if (c.closest('[data-unvalidf]')) { e.stopPropagation(); VALF.on = false; vRedraw(); return; }
-  if (c.closest('[data-reset],[data-kfclear]')) VALF.on = false;
+  const us = c.closest('[data-unseasf]'); if (us) { e.stopPropagation(); SEASF.delete(us.dataset.unseasf); vRedraw(); return; }
+  if (c.closest('[data-reset],[data-kfclear]')) { VALF.on = false; SEASF.clear(); }
   const s = c.closest('.vsug [data-v]');
   if (s && vCur) { e.preventDefault(); e.stopPropagation();
-    const id = vCur.id, v = (ST.valid || {})[id], g = v ? null : validGuess(vCur.text), a = s.dataset.v;
-    if (a === 'set') { if (g.k === 'while') g.owner = ME_NAME(); validSet(id, g, 'Time limit set. Approve the answer to use it.'); }
+    const id = vCur.id, v = (ST.valid || {})[id], g = v ? null : validGuess(vCur.text, vCur.q || ''), a = s.dataset.v;
+    if (a === 'set') { if (g.k === 'while') g.owner = ME_NAME(); validSet(id, g, g.k === 'season' ? seasGet(g.s).icon + ' Tagged ' + seasGet(g.s).name + '. Approve the answer to use it.' : 'Time limit set. Approve the answer to use it.'); }
     else if (a === 'change') vOpen(id, g);
     else if (a === 'no') validSet(id, null, 'Kept as always valid.');
     else if (a === 'let') { const end = validInfo(id).end, done = end < vToday(); validSet(id, Object.assign({}, v, { let: end }), done ? 'lojo stopped using it.' : 'OK. It ends on ' + vShort(end) + '.'); }
@@ -6233,6 +6300,7 @@ document.addEventListener('click', (e) => {
   if (!c.closest('.vpop')) vClose();
 }, true);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('.vpop')) { e.preventDefault(); e.stopImmediatePropagation(); vClose(true); } }, true);
+document.addEventListener('change', (e) => { const x = e.target.closest && e.target.closest('[data-seasf]'); if (!x) return; e.stopPropagation(); const k = x.dataset.seasf; if (x.checked) SEASF.add(k); else SEASF.delete(k); vRedraw(); const f = document.querySelector('[data-seasf="' + k + '"]'); if (f) f.focus(); }, true);
 document.addEventListener('change', (e) => { if (e.target.matches && e.target.matches('[data-validf]')) { e.stopPropagation(); VALF.on = e.target.checked; vRedraw(); } }, true);
 // ---- internal notes: yellow, for the team only. Never part of the answer, never shown to customers, never used by lojo ----
 const NOTE_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5V14L14 20.5H5A1.5 1.5 0 0 1 3.5 19V5.5A1.5 1.5 0 0 1 5 4z"/><path d="M20.5 14H15.5A1.5 1.5 0 0 0 14 15.5v5M8 9h8M8 13h4"/></svg>';
@@ -6696,6 +6764,8 @@ if (/[?&]brandchk=1/.test(location.search) && typeof dsCur === 'function' && dsC
       } else if (fview === 'prio') {
         const base = inTab.filter(i => match(i, ktag) && kindOk(i) && srcOk(i));
         html = back('Priority') + [3, 2, 1, 0].map(lv => '<label class="lfitem' + (base.some(i => prioOf(i).lv === lv) ? '' : ' is-zero') + '"><input type="checkbox" data-priof="' + lv + '"' + (kprio.has(lv) ? ' checked' : '') + '>' + prioIc({ lv }) + '<span>' + PRIO_NAMES[lv] + '</span><em>' + fmt(base.filter(i => prioOf(i).lv === lv).length) + '</em></label>').join('');
+      } else if (fview === 'seasons') {
+        html = back('Season') + seasAll().map(s => box('data-seasf="' + esc(s.id) + '"', s.name, inTab.filter(i => seasOf(i.id) === s.id).length, SEASF.has(s.id)).replace('<span>', '<span>' + seasIc(s))).join('') + '<a class="lfmanage" href="settings.html#timelimits">Edit seasons</a>';
       } else if (fview === 'date') {
         const base = inTab.filter(i => match(i, ktag) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i)), ds = base.map(i => (subEv(evsOf(i)) || {}).t);
         html = back('Date') + DATE_F.map(([k, l]) => box('data-datef="' + k + '"', l, k === 'custom' ? (kdate === 'custom' ? ds.filter(d => dateIn(d, 'custom', kdFrom, kdTo)).length : '') : ds.filter(d => dateIn(d, k)).length, kdate === k, 'radio', 'kDateR').replace(k === 'custom' && kdate !== 'custom' ? /( is-zero)|<em>[^<]*<\/em>/g : /$^/, '')).join('') +
@@ -6710,17 +6780,18 @@ if (/[?&]brandchk=1/.test(location.search) && typeof dsCur === 'function' && dsC
         fview = 'main';
         html = (ktab === 'approved' && !qMode() ? box('data-autof', 'Approved automatically', inTab.filter(i => i.auto).length, AUTOF.on).replace('<span>Approved', '<span class="lfstar lfstar--me">' + TRUST_IC + 'Approved') : '') + (qMode() || ktab === 'approved' ? '' : box('data-asnf="me"', 'Assigned to me', inTab.filter(i => reviewerOf(i) === ME_NAME()).length, kasn.has('me')).replace('<span>Assigned', '<span class="lfstar lfstar--me">' + ME_IC + 'Assigned')) + (qMode() ? '' : box('data-starf', 'Starred', inTab.filter(i => isStar(i.id)).length, STARF.on).replace('<span>Starred', '<span class="lfstar">' + STAR_IC + 'Starred')) + (qMode() ? '' : box('data-validf', 'Ending soon or ended', inTab.filter(i => valAtt(i.id)).length, VALF.on).replace('<span>Ending', '<span class="lfstar lfstar--val">' + VAL_IC + 'Ending')) + (open ? next('questions', 'Questions', kf.has('question') ? QF.find(x => x[0] === qf)[1] : fmt(qBase.length)) : '') +
           (S.tags.length ? next('tags', 'Tags', ktags.size === 1 ? ([...ktags][0] === 'none' ? 'No tag' : tagOf([...ktags][0]).name) : sel(ktags.size)) : '') +
+          (qMode() ? '' : next('seasons', 'Season', SEASF.size === 1 ? (seasGet([...SEASF][0]) || {}).name || '' : sel(SEASF.size))) +
           next('date', 'Date', dateLbl(kdate, kdFrom, kdTo)) +
           next('sources', 'Sources', ksrc.size === 1 ? SRC_KINDS.find(x => x[0] === [...ksrc][0])[1] : sel(ksrc.size)) +
           (ktab !== 'approved' && !qMode() ? next('asn', 'Assignee', kasn.size === 1 ? ({ me: 'Assigned to me', none: 'Unassigned' })[[...kasn][0]] || [...kasn][0] : sel(kasn.size)) + next('prio', 'Priority', kprio.size === 1 ? PRIO_NAMES[[...kprio][0]] : sel(kprio.size)) : '');
       }
     }
     const tabKinds = gapTab ? [...kf].filter(k => ['gaps', 'gap', 'conflict'].includes(k)) : [];
-    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size + (kdate !== 'any' ? 1 : 0) + (AUTOF.on && ktab === 'approved' ? 1 : 0) + (STARF.on ? 1 : 0) + (VALF.on ? 1 : 0));
+    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size + (kdate !== 'any' ? 1 : 0) + SEASF.size + (AUTOF.on && ktab === 'approved' ? 1 : 0) + (STARF.on ? 1 : 0) + (VALF.on ? 1 : 0));
     $('kfMenu').innerHTML = (html || '<p class="lfitem" style="cursor:default;color:var(--muted)">Nothing to filter here.</p>') +
       (active && fview === 'main' ? '<button type="button" class="lfclear" data-kfclear>Clear all</button>' : '');
     $('kfActive').hidden = !active;
-    $('kfActive').innerHTML = (AUTOF.on && !isN && ktab === 'approved' ? AUTO_CHIP : '') + (STARF.on && !isN ? '<span class="lfchip">Starred<button type="button" data-unstarf aria-label="Remove Starred">×</button></span>' : '') + (VALF.on && !isN ? '<span class="lfchip">Ending soon or ended<button type="button" data-unvalidf aria-label="Remove Ending soon or ended">×</button></span>' : '') + [...kf].filter(k => !tabKinds.includes(k)).map(k => '<span class="lfchip">' + esc(label(k)) + '<button type="button" data-unkind="' + k + '" aria-label="Remove ' + esc(label(k)) + '">×</button></span>').join('') +
+    $('kfActive').innerHTML = (AUTOF.on && !isN && ktab === 'approved' ? AUTO_CHIP : '') + (STARF.on && !isN ? '<span class="lfchip">Starred<button type="button" data-unstarf aria-label="Remove Starred">×</button></span>' : '') + (VALF.on && !isN ? '<span class="lfchip">Ending soon or ended<button type="button" data-unvalidf aria-label="Remove Ending soon or ended">×</button></span>' : '') + (isN ? '' : [...SEASF].map(k => { const s = seasGet(k); return s ? '<span class="lfchip">' + seasIc(s) + ' ' + esc(s.name) + '<button type="button" data-unseasf="' + esc(k) + '" aria-label="Remove ' + esc(s.name) + '">×</button></span>' : ''; }).join('')) + [...kf].filter(k => !tabKinds.includes(k)).map(k => '<span class="lfchip">' + esc(label(k)) + '<button type="button" data-unkind="' + k + '" aria-label="Remove ' + esc(label(k)) + '">×</button></span>').join('') +
       (isN ? '' : [...ktags].map(id => { const n = id === 'none' ? 'No tag' : tagOf(id).name; return '<span class="lfchip">' + esc(n) + '<button type="button" data-untag="' + id + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
         [...ksrc].map(k => { const n = SRC_KINDS.find(x => x[0] === k)[1]; return '<span class="lfchip">' + n + '<button type="button" data-unsrcf="' + k + '" aria-label="Remove ' + n + '">×</button></span>'; }).join('') +
         [...kasn].map(k => { const n = ({ me: 'Assigned to me', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
@@ -7602,7 +7673,7 @@ if (/[?&]brandchk=1/.test(location.search) && typeof dsCur === 'function' && dsC
       '<svg class="kfs__out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button>';
     $('kDetail').innerHTML = '<div class="kbody">' + (at < 0 ? html : html.slice(0, at)) + '</div>' + (at < 0 ? '' : html.slice(at));
     rvCard($('kDetail'));
-    { const i = BY[ksel]; validDecor($('kDetail'), i && i.status === ktab && !i.redrafting && ktab !== 'needs' && !QBY[ksel] ? { id: i.id, status: i.status, text: i.status === 'approved' ? i.answer : i.draft } : null); inoteDecor($('kDetail'), i && i.status === ktab && !QBY[ksel] ? i.id : null); }
+    { const i = BY[ksel]; validDecor($('kDetail'), i && i.status === ktab && !i.redrafting && ktab !== 'needs' && !QBY[ksel] ? { id: i.id, status: i.status, q: i.q, text: i.status === 'approved' ? i.answer : i.draft } : null); inoteDecor($('kDetail'), i && i.status === ktab && !QBY[ksel] ? i.id : null); }
     fitActs();
   }
   // the action row stays on one line: buttons that don't fit move, last first, into a ⋯ menu (Approve always stays)
@@ -9556,7 +9627,7 @@ function frameDetail() {
   if (body.querySelector('.is-rewriting') && cr) d.insertAdjacentHTML('beforeend', lojoWork(cr.id).fx);
   rvCard(d);
   { const on = cr && !fsel && (own || !osel) && !oAdd && tab !== 'needs' && !(oqOn() && oqSel && !draftByQ(oqSel)), dc = on && !own ? decision(cr) : {};
-    validDecor(d, on && !dc.redrafting && ['pending', 'approved'].includes(dc.status) ? { id: cr.id, status: dc.status === 'approved' ? 'approved' : 'open', text: answerOf(cr) } : null); inoteDecor(d, on ? cr.id : null); }
+    validDecor(d, on && !dc.redrafting && ['pending', 'approved'].includes(dc.status) ? { id: cr.id, status: dc.status === 'approved' ? 'approved' : 'open', q: Q(cr), text: answerOf(cr) } : null); inoteDecor(d, on ? cr.id : null); }
   { const rd = d.querySelector('#oRejDlg'); if (rd && !rd.open) { rd.showModal(); rejPlace(); $('why').focus(); } else if (keepFocus && ae.isConnected) ae.focus({ preventScroll: true }); }
 }
 if (!window.INBOX_ON) {
