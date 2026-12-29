@@ -3894,6 +3894,45 @@ const vShort = (iso) => { const [y, m, d] = iso.split('-').map(Number); return d
 const vMd = (md) => { const [m, d] = md.split('-').map(Number); return d + ' ' + VMON[m - 1]; };
 const validRules = () => Object.assign({ remind: 7, end: 'stop' }, (ST.validRules || {})[curWsId()]);
 function saveValidRules(r) { ST.validRules = ST.validRules || {}; ST.validRules[curWsId()] = r; save(); }
+// ---------- Seasons: a named, yearly time limit with an icon. ST.valid[id] = {k:'season', s}. Kept per workspace: own seasons and changed dates ----------
+// fixed: MM-DD to MM-DD. hijri: found in the Umm al-Qura calendar, so the dates move by themselves each year. bf: the Friday after the 4th Thursday of November, to Monday
+const SEASONS = [
+  { id: 'ramadan', icon: '🌙', name: 'Ramadan', re: /\bramadh?an\b|\biftar\b|رمضان/i, hijri: (m) => m === 9 },
+  { id: 'eidf', icon: '🎉', name: 'Eid al-Fitr', re: /\beid\b(?! al-?\s?adha)|عيد الفطر/i, hijri: (m, d) => m === 10 && d <= 3 },
+  { id: 'eida', icon: '🐑', name: 'Eid al-Adha', re: /\beid al-?\s?adha\b|عيد الأضحى/i, hijri: (m, d) => m === 12 && d >= 10 && d <= 13 },
+  { id: 'valentine', icon: '💝', name: 'Valentine’s', re: /\bvalentine/i, from: '02-01', to: '02-14' },
+  { id: 'summer', icon: '☀️', name: 'Summer', re: /\bsummer (sale|offer|deal|discount|promo)/i, from: '06-01', to: '08-31' },
+  { id: 'blackfriday', icon: '🛍️', name: 'Black Friday', re: /\bblack friday\b|\bcyber monday\b/i, bf: 1 },
+  { id: 'christmas', icon: '🎄', name: 'Christmas', re: /\bchristmas\b|\bxmas\b/i, from: '12-01', to: '12-25' },
+];
+const seasBox = () => { const all = ST.seasons || {}, x = all[curWsId()] || {}; return { own: x.own || [], fix: x.fix || {} }; };
+function seasSave(x) { ST.seasons = ST.seasons || {}; ST.seasons[curWsId()] = x; save(); }
+const seasAll = () => SEASONS.concat(seasBox().own);
+const seasGet = (id) => seasAll().find(s => s.id === id);
+const seasMoves = (s) => !!(s.hijri || s.bf);
+const seasMemo = {};
+function seasHijri(s, t) {
+  const key = s.id + t; if (seasMemo[key]) return seasMemo[key];
+  const f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { month: 'numeric', day: 'numeric' }); let from = null;
+  for (let i = -40; i < 420; i++) { const iso = vAdd(t, i), d = vDay(iso); d.setHours(12); const p = f.formatToParts(d), n = (k) => +p.find(x => x.type === k).value, on = s.hijri(n('month'), n('day'));
+    if (on && !from) from = iso;
+    if (!on && from) { const to = vAdd(iso, -1); if (to >= t) return (seasMemo[key] = { from, to }); from = null; } }
+  return null;
+}
+// the season's current run, or the next one: { from, to } as dates. usual: skip the workspace's own dates
+function seasRun(id, usual) {
+  const s = seasGet(id); if (!s) return null; const t = vToday(), y = +t.slice(0, 4), fx = usual ? null : seasBox().fix[id];
+  if (seasMoves(s)) {
+    const bf = (yy) => { const th = 1 + (11 - new Date(yy, 10, 1).getDay()) % 7 + 21, fr = vOn(yy, '11-' + vPad(th + 1)); return { from: fr, to: vAdd(fr, 3) }; };
+    const r = s.bf ? (bf(y).to >= t ? bf(y) : bf(y + 1)) : seasHijri(s, t);
+    // changed dates hold for that year's run only; once it is over, or for the next one, the calendar decides again
+    if (fx && Math.abs(vDiff(fx.from, fx.for)) < 60) { if (fx.to >= t) return { from: fx.from, to: fx.to }; if (r && r.from === fx.for) { const n = s.bf ? bf(y + 1) : seasHijri(s, vAdd(r.to, 1)); return n; } }
+    return r;
+  }
+  const a = (fx || s).from, z = (fx || s).to;
+  for (const yy of [y - 1, y, y + 1]) { const to = vOn(z < a ? yy + 1 : yy, z); if (to >= t) return { from: vOn(yy, a), to }; }
+}
+const seasDates = (id) => { const r = seasRun(id); return r ? vShort(r.from) + ' – ' + vShort(r.to) : ''; };
 // st: always · before (not started) · on · soon (the owner is asked) · ended · off (out of season) · due (check missed) · paused; live: may lojo use it today?
 function validInfo(id) {
   const v = (ST.valid || {})[id]; if (!v) return { st: 'always', live: true };
@@ -3903,6 +3942,7 @@ function validInfo(id) {
     if (v.from && t < v.from) return { st: 'before', live: false, next: v.from };
     return t > v.to ? { st: 'ended', live: keep && v.let !== v.to, end: v.to } : run(v.to);
   }
+  if (v.k === 'season') { const r = seasRun(v.s); return !r ? { st: 'always', live: true } : t >= r.from ? run(r.to) : { st: 'off', live: false, next: r.from }; }
   if (v.k === 'yearly') {
     const md = t.slice(5), y = +t.slice(0, 4), wrap = v.to < v.from;
     if (wrap ? md >= v.from || md <= v.to : md >= v.from && md <= v.to) return run(vOn(wrap && md >= v.from ? y + 1 : y, v.to));

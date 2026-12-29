@@ -1264,6 +1264,92 @@ DOCUMENTS = dict(
   .kcon.is-off .kcon__t b,.gm-card.is-off .gm-id b{color:var(--muted)}
   .kcon.is-off .sico,.gm-card.is-off .gm-av{opacity:.5}
   .kcon__off{margin:0 0 8px}
+  /* the goal of a source: what lojo should look for when it reads it */
+  .sgoal{padding:16px 20px;border-bottom:1px solid var(--color-border-list)}
+  .sgoal__h{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:650}
+  .sgoal__h svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--rose);stroke-width:1.8}
+  .sgoal__h .btn{margin-left:auto}
+  .sgoal__t{margin:6px 0 0;font-size:.88rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+  .sgoal small{display:block;margin-top:6px;font-size:.76rem;color:var(--muted)}
+  .sgoal__t,.sgoal > small{padding-left:25px}
+  .sgoal textarea,.sgask textarea{display:block;width:100%;height:auto;min-height:64px;margin-top:10px;padding:10px 12px;resize:vertical;line-height:1.45}
+  .sgoal__c{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .sgoal__c button{height:30px;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--ink);font:600 .78rem/1 var(--body);cursor:pointer}
+  .sgoal__c button:hover{background:var(--bg-soft)}
+  .sgoal__c button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .sgoal__a{display:flex;gap:8px;margin-top:12px}
+  .sgask label b{font-weight:600}
+  .sgask label em{font-style:normal;font-weight:400;color:var(--muted)}
+  /* the documents lojo read from a connection */
+  .sdoc{margin-top:14px;padding-top:18px;border-top:1px solid var(--color-border-list)}
+  .sdoc.is-first{margin-top:0;padding-top:0;border-top:0}
+  .sdoc__h{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 10px}
+  .srcitems .sdoc__h h3{margin:0}
+  .sdoc__h h3 span{font:500 .82rem/1 var(--body);color:var(--muted)}
+  .sdoc__h .dv__q{margin-left:auto;flex:0 1 260px;min-width:180px}
+  .sdoc__b{display:grid;grid-template-columns:36px minmax(0,1fr) 90px 90px 14px;gap:14px;align-items:center;width:100%;padding:11px 0;border:0;border-top:1px solid var(--color-border-list);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+  .sdoc__b.is-noa{grid-template-columns:36px minmax(0,1fr) 90px 14px}
+  /* files: Download and Retire sit in their own column, over the row */
+  .sdoc__b.is-file{grid-template-columns:36px minmax(0,1fr) 90px 90px 128px 14px}
+  .sdoc__b.is-file.is-noa{grid-template-columns:36px minmax(0,1fr) 90px 128px 14px}
+  .sdoc__w{position:relative}
+  .sdoc__a{position:absolute;right:28px;top:0;bottom:0;width:128px;display:flex;align-items:center;justify-content:flex-end;gap:2px;pointer-events:none}
+  .sdoc__a .btn{pointer-events:auto}
+  .sdoc__a .btn,.rd__h .btn{height:32px;padding:0 10px;font-size:.78rem}
+  .sdoc__a .btn svg,.rd__h .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .sdoc__w.is-ret .sdoc__ic,.sdoc__w.is-ret .sdoc__b > span,.sdoc__w.is-ret .sdoc__b em{opacity:.55}
+  .rd__a{display:flex;align-items:center;gap:6px;flex:none}
+  .srcitems .rd__h .rd__a{flex:none}
+  button.sdoc__b:hover,.srcitems > .rdq:hover,#rdList .rdq:hover{background:var(--color-bg-subtle);box-shadow:-10px 0 0 var(--color-bg-subtle),10px 0 0 var(--color-bg-subtle)}
+  .sdoc__c{justify-self:end;margin-right:-5px}
+  .sdoc__b:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:8px}
+  .sdoc__ic{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--color-bg-subtle);color:var(--muted)}
+  .sdoc__ic svg,.sdoc__c{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .sdoc__ic.is-a{background:#FBEEF1;color:#A82E45}
+  .sdoc__ic.is-c{background:#EAF1FA;color:#3E6FA6}
+  .sdoc__c{color:var(--muted)}
+  .sdoc__b > span b,.sdoc__b > span small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sdoc__b > span b{font-size:.9rem;font-weight:600}
+  .sdoc__b > span small{margin-top:1px;font-size:.76rem;color:var(--muted)}
+  .sdoc__b em{font-style:normal;font-size:.86rem;text-align:right;font-variant-numeric:tabular-nums}
+  .sdoc__b em.is-0{color:var(--muted)}
+  div.sdoc__b--h{padding:0 0 8px;border:0;background:none!important;cursor:default;font-size:.74rem;color:var(--muted)}
+  div.sdoc__b--h em{font-size:.74rem}
+  div.sdoc__b--h > span{grid-column:1/3}
+  /* one document, opened: what lojo quotes from it, and the questions found in it */
+  .rd__back{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;padding:4px 8px 4px 0;border:0;background:none;font:600 .82rem/1 var(--body);color:var(--muted);cursor:pointer}
+  .rd__back:hover{color:var(--ink)}
+  .rd__back:focus-visible,.rd__t button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+  .rd__back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .rd__h{display:flex;align-items:center;gap:14px}
+  .rd__h .sdoc__ic{width:44px;height:44px;flex:none}
+  .rd__h > div{flex:1;min-width:0}
+  .rd__h h3:focus,.rd__h h3:focus-visible{outline:0!important;box-shadow:none!important}
+  .srcitems .rd__h h3{display:block;margin:0;font-size:1.15rem;line-height:1.3}
+  .rd__h p{margin:2px 0 0;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+  .rd__bar{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:16px 0 0;border-bottom:1px solid var(--color-border-list)}
+  .rd__t{display:flex;gap:20px}
+  .rd__t button{padding:10px 0;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;font:600 .86rem/1.2 var(--body);color:var(--muted);cursor:pointer}
+  .rd__t button span{margin-left:4px;font-weight:500}
+  .rd__t button[aria-selected="true"]{border-bottom-color:var(--ink);color:var(--ink)}
+  .rd__bar .dv__q{margin:0 0 8px auto;flex:0 1 240px;min-width:170px}
+  .rd__f{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+  .rdp{margin:12px 0 0;padding:14px 16px;border:1px solid var(--color-border-list);border-radius:4px 16px 16px 16px;background:var(--panel)}
+  .rdp.is-hit{border-color:var(--rose);background:rgba(255,177,153,.16)}
+  .rdp__w{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px;font-size:.76rem;color:var(--muted)}
+  .rdp__w b{font-weight:600;color:var(--ink)}
+  .rdp__x{margin:0;font-size:.88rem;line-height:1.55;overflow-wrap:anywhere}
+  .rdp details{margin-top:8px;font-size:.8rem}
+  .rdp summary{width:max-content;max-width:100%;font-weight:600;color:var(--color-text-brand);cursor:pointer}
+  .rdp ul{list-style:none;margin:6px 0 0;padding:0;max-height:230px;overflow:auto}
+  .rdp li a{display:block;padding:5px 0;color:var(--ink);font-weight:400!important}
+  .rdp li a:hover{text-decoration:underline}
+  .rdq{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--color-border-list);color:var(--ink);text-decoration:none;font-size:.88rem}
+  .rdq:first-of-type{border-top:0}
+  .rdq small{font-size:.76rem;color:var(--muted);white-space:nowrap}
+  .ddetail .rd__bar{margin-top:4px}
+  .sdoc__f{margin:0;padding:14px 0 4px;border-top:1px solid var(--color-border-list);font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  @media (max-width:760px){.sdoc__b{grid-template-columns:36px minmax(0,1fr) 14px}.sdoc__b.is-noa{grid-template-columns:36px minmax(0,1fr) 14px}.sdoc__b.is-file,.sdoc__b.is-file.is-noa{grid-template-columns:36px minmax(0,1fr) 128px 14px}.rd__h{flex-wrap:wrap}.sdoc__b em,div.sdoc__b--h{display:none}.rdq{grid-template-columns:minmax(0,1fr) auto}.rdq small{display:none}.sdoc__h .dv__q{flex:1 1 100%;max-width:none}}
   #riskDlg .text{margin-top:2px}
   @media (max-width:760px){.drisk{flex-wrap:wrap}.kcon{flex-wrap:wrap}.kcon__a{flex-wrap:wrap}.kact{padding-left:0;margin-left:0;border-left:0}}
 """,
@@ -1291,6 +1377,7 @@ DOCUMENTS = dict(
 
       <section class="srcdet" id="srcDet" aria-live="polite">
         <div class="card srchead" id="srcHead"></div>
+        <div id="srcGoal"></div>
         <div id="uploadBody">
           <div class="forgap" id="forGap" hidden></div>
           <section class="scope" id="scope">
@@ -1469,11 +1556,7 @@ function render() {
     const ext = d.name.split('.').pop(), n = Math.round(d.pages * 4.6), qs = qsFor(d.id);
     let detail = '';
     if (open === d.id) {
-      const all = passagesFor(d.id), hit = typeof pinLoc === 'string' && d.id === pinDoc ? all.filter(p => p.loc === pinLoc) : [];
-      const ps = hit.concat(all.filter(p => !hit.includes(p))).slice(0, 3);
-      detail = '<div class="fdetail"><p class="sub" style="margin:6px 0 2px">Sample passages</p>' +
-        (ps.length ? ps.map(p => '<div class="passage"><em>' + esc(p.loc) + '</em>' + esc(p.text) + '</div>').join('') : '<p class="sub">No passages sampled yet.</p>') +
-        (qs.length ? '<p class="sub" style="margin:10px 0 6px">Questions found here</p><div class="chips">' + qs.map(q => '<a class="chip" href="insights.html#questions">' + esc(q.q) + '</a>').join('') + '</div>' : '') +
+      detail = '<div class="fdetail">' + rdBody(rdOslo(d, d.id === pinDoc ? pinLoc : null)) +
         // Wipe sits apart from Retire and Download: it is the one action that can't be undone
         '<div class="drisk"><span><b>Wipe this document</b>Delete it for good, with everything that came from it. Retire keeps it and can be undone.</span><span class="kact kact--doc"><button class="btn btn--danger btn--sm kact__wipe" type="button" data-wipe="' + d.id + '" aria-label="Wipe ' + esc(d.name) + '"' + ktip('wipedoc') + '>' + 'Wipe document</button></span></div></div>';
     }
@@ -1588,7 +1671,8 @@ $('cForm').addEventListener('submit', (e) => {
 });
 // after any connect: remember it, close the popup and open the source
 function connected(id, conn, msg) {
-  const tc = $(id === 'website' ? 'wForm' : id === 'ziwo' ? 'zForm' : 'cForm').querySelector('[data-trchk]');
+  const cf = $(id === 'website' ? 'wForm' : id === 'ziwo' ? 'zForm' : 'cForm'), tc = cf.querySelector('[data-trchk]'), sg = cf.querySelector('[data-sgask]');
+  if (sg && sg.value.trim() !== ((goalOf(id) || {}).text || '')) goalSet(id, sg.value);
   if (tc) { if (tc.checked !== trustOn(id)) trustSet(id, tc.checked); if (tc.checked) msg += ' Trusted: answers that come only from it are approved automatically.'; }
   // connecting a disconnected one again is a reconnect; a wiped one stays wiped
   if (gone(id, conn.name) === 'off') delete ST.kgone[id + '|' + conn.name];
@@ -1789,14 +1873,17 @@ const APPINFO = {
 };
 Object.keys(ST.synced || {}).forEach(id => { if (APPINFO[id]) APPINFO[id].items = APPINFO[id].items.map(([n, st]) => [n, /changed/.test(st) ? 'synced' : st]); });
 const DEF = { what: 'Connected just now', items: [['First sync', 'running']], state: 'ok', fresh: 'First sync in progress', supplies: 'Files and pages from this app, read like documents.' };
-let srcSel = SP0().get('src') || ST.srcSel || 'upload';
+let srcSel = SP0().get('src') || ST.srcSel || (((ST.workspaces || []).find(w => w.current) || {}).slug === 'drapewell' ? 'agents' : 'upload');
 function SP0() { return new URLSearchParams(location.search); }
 // Drapewell' connections, as set up in its live workspace
 const SRC_KURT = ((ST.workspaces || []).find(w => w.current) || {}).slug === 'drapewell';
 function kurtSources() {
   const ic = (id, color) => '<span class="sico" style="color:' + color + '"><svg viewBox="0 0 24 24" fill="currentColor">' + LOGO[id] + '</svg></span>';
   const mk = (o) => Object.assign({ state: 'ok', conn: 'Connected', freshS: 'Checked for changes every hour.', contribS: 'Imported knowledge can be reviewed in Insights and Knowledge.', next: 'Nothing to do. lojo keeps it in sync.' }, o);
+  const up = '<span class="sico doc">' + DOCICO + '</span>', nx = extra.length, sdLine = (n, kind) => { const r = Object.keys(ST.sdRet || {}).filter(k => k.includes(kind)).length; return (n - r) + ' document' + (n - r === 1 ? '' : 's') + (r ? ' · ' + r + ' retired' : ''); };
   return [
+    mk({ id: 'agents', name: 'Agents’ replies', sub: 'Replies your team already sent customers', icon: up, line: sdLine(4, 'agent-replies'), connS: 'Files you upload are read straight away.', fresh: 'All read', contrib: '4 documents', supplies: 'Replies your team sent, used to answer the same way.', items: [] }),
+    mk({ id: 'upload', name: 'Uploaded documents', sub: 'Upload · PDF, DOCX, Markdown, TXT', icon: up, line: sdLine(4 + nx, 'customer-questions'), connS: 'Files you upload are read straight away.', fresh: 'All read', contrib: (4 + nx) + ' documents', supplies: 'Customers’ messages, read to find the questions they ask.', items: [] }),
     mk({ id: 'notion', name: 'Notion', sub: 'Pages & wikis · 1 workspace connected', icon: ic('notion', 'var(--ink)'), line: 'Drapewell HQ · 103 pages · synced 13 Nov', connS: 'Connected by Manujith Wijesuriya · 11 Nov. lojo only reads.', fresh: 'Synced 13 Nov, 17:09', contrib: '103 pages', supplies: 'Pages and wikis from the Drapewell HQ workspace.', items: [],
       add: 'Connect another workspace', conns: [{ name: 'Drapewell HQ', meta: ['103 pages · 54 changed · synced 13 Nov, 17:09'], acts: ['Sync again', 'Change pages'] }] }),
     mk({ id: 'website', name: 'Website', sub: 'Web pages · 1 website connected', icon: ic('website', '#3E6FA6'), line: 'drapewell.co · 55 pages · synced 10 Nov', connS: 'Connected by Sadaf Farman · 10 Nov. lojo only reads.', fresh: 'Synced 10 Nov, 23:36', contrib: '55 pages', supplies: 'Public pages of https://drapewell.co/, read like documents.', items: [],
@@ -1838,24 +1925,26 @@ function sources() {
 }
 // what a source is and how lojo reads it
 const ABOUT = (s) => {
-  const app = { upload: ['Uploaded documents', 'Files you upload here', 'When you upload'], notion: ['Notion', 'Teamspaces: Pricing wiki, Onboarding playbook, Security docs, Policies', 'Automatic · every hour'],
+  const app = { agents: ['Agents’ replies', 'Exports of the replies your team sent', 'When you upload'], upload: ['Uploaded documents', 'Files you upload here', 'When you upload'], notion: ['Notion', 'Teamspaces: Pricing wiki, Onboarding playbook, Security docs, Policies', 'Automatic · every hour'],
     website: ['Website', 'help.oslo.com and oslo.com/pricing, oslo.com/legal', 'Automatic · daily'], gmail: ['Gmail', 'support@oslo.com inbox', 'Automatic · as emails arrive'],
     ziwo: ['ZIWO', 'Support line calls, inbound and outbound, with transcripts', 'Automatic · after each call'],
     slack: ['Slack', 'Public channels: #support, #sales-questions, #billing. Never DMs or private channels.', 'Automatic · every 15 minutes'],
     aircall: ['Aircall', 'Support line and Sales line, with transcripts', 'Automatic · after each call'] }[s.id] || [s.name, 'Everything the account can read', 'Automatic · every hour'];
-  return [['Source type', app[0]], ['Configured scope', app[1]], ['Sync mode', s.id === 'upload' ? app[2] : ST.srcPaused[s.id] ? 'Paused' : routLbl(s.id)], ['Connected by', s.id === 'upload' ? 'Anyone who uploads' : 'Eric Ouisse · eric@oslo.com'], ['Access', 'Read only. lojo never edits your files.']];
+  return [['Source type', app[0]], ['Configured scope', app[1]], ['Sync mode', kindOf(s) === 'docs' ? app[2] : ST.srcPaused[s.id] ? 'Paused' : routLbl(s.id)], ['Connected by', kindOf(s) === 'docs' ? 'Anyone who uploads' : 'Eric Ouisse · eric@oslo.com'], ['Access', 'Read only. lojo never edits your files.']];
 };
 // list filter + sort (same pattern as the Review inbox)
 let srcStatus = 'all', srcType = 'all', srcDir = 'all', srcSort = 'attention', srcAct = 'all';
 // kind of connection: documents & wikis, or conversations
 const SRC_CONV = ['gmail', 'ziwo', 'slack', 'respondio', 'maqsam', 'aircall'];
-const kindOf = (s) => s.id === 'upload' ? 'docs' : 'conv';  // documents you upload vs connectors (apps and websites)
+const kindOf = (s) => s.id === 'upload' || s.id === 'agents' ? 'docs' : 'conv';  // documents you upload vs connectors (apps and websites)
 // direction of the conversations a source brings in (knowledge sources like uploads, website and Notion have none)
 const SRC_DIR = { gmail: 'in', ziwo: 'in', slack: 'in', respondio: 'in', maqsam: 'in' };
 const dirOf = (s) => SRC_DIR[s.id] || null;
 const SRC_SORTS = [['attention', 'By kind'], ['use', 'Most used'], ['az', 'Name A–Z'], ['za', 'Name Z–A']];
 // share of last-30-day answers that quoted each source: who the top connectors are
 const SRC_USE = { notion: 46, website: 31, respondio: 23, upload: 38, gmail: 22, slack: 14, ziwo: 11, aircall: 8, maqsam: 5 };
+// Drapewell: counted from its own answers. Customers' messages and respond.io chats give questions, not answers
+if (SRC_KURT) Object.assign(SRC_USE, { notion: 45, website: 32, agents: 28, upload: 0, respondio: 0 });
 const useOf = (s) => SRC_USE[s.id] || 0;
 ST.srcPaused = ST.srcPaused || {}; ST.srcRoutine = ST.srcRoutine || {};
 const stOf = (s) => ST.srcPaused[s.id] ? 'off' : s.state === 'warn' ? 'warn' : 'on';
@@ -1885,43 +1974,227 @@ const RT_RUNS = {
   respondio: [['24 Nov, 16:00', '38 conversations · 10 new questions', 1, '35 s'], ['24 Nov, 15:45', '12 conversations · 2 new questions', 1, '14 s'], ['24 Nov, 15:30', 'Access token rejected · paused until it was replaced', 0, '2 s'], ['24 Nov, 15:15', '20 conversations · 4 new questions', 1, '17 s']],
 };
 const RT_RUNS_DEF = [['Today, 09:00', 'Checked · 2 changed', 1, '12 s'], ['Today, 08:00', 'Checked · no changes', 1, '9 s'], ['Today, 07:00', 'Checked · 1 changed', 1, '11 s']];
+// Drapewell's answers and what they quote: a big file, so it loads once and only when something needs it
+let dwWait = null;
+function dwReview(cb, fail) {
+  if (window.DRAPEWELL_REVIEW) { cb(); return; }
+  if (dwWait) { dwWait.push([cb, fail]); return; }
+  dwWait = [[cb, fail]]; const sc = document.createElement('script'); sc.src = 'assets/drapewell-review.js?v=__DWV__';
+  const done = (k) => { const w = dwWait; dwWait = null; w.forEach(x => x[k] && x[k]()); };
+  sc.onload = () => done(0); sc.onerror = () => { sc.remove(); done(1); }; document.head.appendChild(sc);
+}
+function dwQuestions(cb, fail) {
+  if (window.DRAPEWELL_QUESTIONS) { cb(); return; }
+  const sc = document.createElement('script'); sc.src = 'assets/drapewell-questions.js?v=__DWV__'; sc.onload = cb; sc.onerror = () => { sc.remove(); if (fail) fail(); }; document.head.appendChild(sc);
+}
+// Documents behind a source: each page or file, the questions found in it and the answers that quote it. total = pages lojo read
+const SD_CFG = { notion: { o: 'notion', total: 103, one: 'page' }, website: { o: 'website', total: 55, one: 'page' },
+  agents: { o: 'upload', one: 'file', kind: 'agent-replies', name: 'Agents’ replies', ic: 'a' }, upload: { o: 'upload', one: 'file', kind: 'customer-questions', name: 'Customers’ messages', ic: 'c' } };
+const SD_FIRST = 10, RD_FIRST = 12;
+const SD_ICO = { a: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4.5" height="6.5" rx="2"/><rect x="16.5" y="13" width="4.5" height="6.5" rx="2"/><path d="M19 19.5c0 1.5-2 2-4.5 2"/></svg>', c: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a1.5 1.5 0 0 0-1.5 1.5V16A1.5 1.5 0 0 0 4 17.5h3V21l4.5-3.5H20a1.5 1.5 0 0 0 1.5-1.5V5.5A1.5 1.5 0 0 0 20 4z"/></svg>' };
+const sdIco = (cfg) => '<span class="sdoc__ic' + (cfg.ic ? ' is-' + cfg.ic : '') + '">' + (SD_ICO[cfg.ic] || DOCICO) + '</span>';
+let sdIdx = null, sdErr = false, sdFor = null, sdQ = '', sdAll = false, sdOpen = null;
+let rd = { id: null, tab: null, q: '', st: '', n: RD_FIRST };   // the opened document
+// quotes come with markdown left in them: drop the marks and the outer quotation marks
+const sdClean = (t) => t.replace(/\\([{}\[\]()*_#.!-])/g, '$1').replace(/\*+/g, '').trim().replace(/^["“”\s]+|["“”\s]+$/g, '');
+// an export glues replies together ("Sent by: … Reply: … Times sent: …"): one entry per reply
+function sdReplies(quote) {
+  return sdClean(quote).split(/(?=Sent by: )/).map(x => {
+    const by = (x.match(/^Sent by:\s*(.+?)\s+Reply:/) || [])[1], n = (x.match(/Times sent:\s*(\d+)/) || [])[1], last = (x.match(/Last sent:\s*(\d{4}-\d\d-\d\d)/) || [])[1];
+    return { by, times: n && +n, last, text: sdClean(x.replace(/^Sent by:.+?Reply:\s*/, '').replace(/^Reply:\s*/, '').replace(/\s*Times sent:.*$/, '')) }; }).filter(x => x.text);
+}
+const Q_ST = { 'Draft in review': 'To review', Drafting: 'Drafting', retrying: 'Drafting', Failed: 'Couldn’t draft', Answered: 'Answered', 'Left out': 'Left out' };
+function sdBuild() {
+  const by = {}, get = (o, t) => { t = t.replace(/\.csv$/, ''); const m = by[o] = by[o] || {}; return m[t] = m[t] || { t, a: new Set(), pm: {}, qs: [] }; };
+  window.DRAPEWELL_REVIEW.review.forEach(r => r.citations.forEach(c => {
+    const d = get(c.origin, c.title); d.a.add(r.id);
+    (c.origin === 'upload' ? sdReplies(c.quote || '') : [{ text: sdClean(c.quote || '') }]).forEach(x => { if (!x.text) return;
+      const p = d.pm[x.text] = d.pm[x.text] || { h: c.heading, text: x.text, ans: [] }; ['by', 'times', 'last'].forEach(k => { if (x[k]) p[k] = x[k]; }); if (!p.ans.some(y => y.id === r.id)) p.ans.push({ id: r.id, q: r.question }); }); }));
+  window.DRAPEWELL_QUESTIONS.questions.forEach(q => q.sources.forEach(s => { const o = { Uploaded: 'upload', Website: 'website', Notion: 'notion' }[s.origin]; if (o) get(o, s.name).qs.push({ id: q.id, q: q.text, asked: q.asked, st: Q_ST[q.state] || q.state, href: 'build.html?q=' + q.id }); }));
+  sdIdx = {};
+  Object.entries(SD_CFG).forEach(([sid, cfg]) => {
+    sdIdx[sid] = Object.values(by[cfg.o] || {}).filter(d => !cfg.kind || d.t.includes(cfg.kind)).map(d => {
+      const f = cfg.kind && d.t.match(/(\d{4})-(\d\d-\d\d)-to-(?:(\d{4})-)?(\d\d-\d\d)$/), k = sid === 'notion' && d.t.match(/^(\w+) — (.+)$/), ey = f && (f[3] || f[1]);
+      const when = f && vMd(f[2]) + (ey === f[1] ? '' : ' ' + f[1]) + ' – ' + vMd(f[4]) + ' ' + ey;
+      const name = when || (k ? k[2] : sid === 'website' ? d.t.replace(/\s*[-|]\s*Drapewell\s*%?$/, '') : d.t);
+      return { key: d.t, name, title: when ? cfg.name + ', ' + when : name, sub: f ? d.t + '.csv' : k ? k[1] : '', from: f ? f[1] + f[2] : '', file: f ? d.t + '.csv' : '', cfg, n: d.a.size,
+        ps: Object.values(d.pm).map(p => p.h === d.t || p.h === name ? Object.assign(p, { h: '' }) : p).sort((a, z) => z.ans.length - a.ans.length), qs: d.qs.sort((a, z) => z.asked - a.asked) };
+    }).sort((a, z) => z.from.localeCompare(a.from) || z.n - a.n || z.qs.length - a.qs.length || a.name.localeCompare(z.name)); });
+}
+const sdLoad = (ok, bad) => dwReview(() => dwQuestions(ok, bad), bad);
+function sdHtml(s) {
+  if (sdFor !== s.id) { sdFor = s.id; sdQ = ''; sdAll = false; sdOpen = null; }
+  const cfg = SRC_KURT && SD_CFG[s.id], main = cfg && cfg.kind ? s : (s.conns || []).find(c => !c.own), wrap = (x) => '<section class="sdoc' + (cfg && cfg.kind ? ' is-first' : '') + '"><div class="sdoc__h"><h3>Documents</h3></div><p class="sdoc__f" role="status">' + x + '</p></section>';
+  if (s.id === 'respondio' && SRC_KURT && main) return wrap('lojo reads these chats as conversations, so there are no documents to list. <a href="build.html">See the questions in the Inbox</a>');
+  if (!cfg || !main) return wrap('Documents show up here once lojo has read them.');
+  if (!sdIdx && !sdErr) sdLoad(() => { if (!sdIdx) sdBuild(); renderSources(); }, () => { sdErr = true; renderSources(); });
+  if (!sdIdx) return wrap(sdErr ? 'The documents couldn’t be loaded. <button type="button" class="btn btn--secondary btn--sm" data-sdretry>Try again</button>' : 'Loading documents…');
+  const n = sdIdx[s.id].length + (s.id === 'upload' ? extra.length : 0), t = cfg.total || n;
+  return '<section class="sdoc' + (cfg.kind ? ' is-first' : '') + '" aria-labelledby="sdH"><div class="sdoc__h"><h3 id="sdH">Documents <span>' + t + ' ' + cfg.one + (t === 1 ? '' : 's') + (cfg.kind ? '' : ' from ' + esc(main.name)) + '</span></h3>' +
+    (n > SD_FIRST ? '<label class="dv__q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sdQ" type="search" value="' + esc(sdQ) + '" placeholder="Search documents" aria-label="Search documents from ' + esc(main.name) + '"></label>' : '') +
+    '</div><div class="sdoc__b sdoc__b--h' + sdNoA(s.id) + '" aria-hidden="true"><span>Document</span><em>Questions</em>' + (!sdHasA(s.id) ? '' : '<em>Answers</em>') + (cfg.kind ? '<i></i>' : '') + '<i></i></div><div id="sdRows">' + sdRows(s.id) + '</div></section>';
+}
+// no file here is quoted by an answer (customers' messages): leave the empty column out
+const sdNoA = (id) => (sdIdx[id].some(d => d.n) ? '' : ' is-noa') + (SD_CFG[id].kind ? ' is-file' : '');
+const sdHasA = (id) => sdIdx[id].some(d => d.n);
+// Retire: lojo stops using the file, nothing is deleted, and it can be restored
+ST.sdRet = ST.sdRet || {};
+const sdRet = (d) => ST.sdRet[d.key];
+const sdRetTxt = (d) => 'Retired' + (sdRet(d).by ? ' by ' + sdRet(d).by : '') + ' on ' + vShort(sdRet(d).on);
+const sdActs = (d, k) => (sdRet(d) ? '<button type="button" class="btn btn--secondary btn--sm" data-sdres="' + k + '" aria-label="Restore ' + esc(d.title) + '">Restore</button>'
+  : '<button type="button" class="btn btn--ghost btn--sm" data-sddl="' + k + '" title="Download" aria-label="Download ' + esc(d.title) + '">' + DL_ICON + '</button><button type="button" class="btn btn--ghost btn--sm" data-sdret="' + k + '" aria-label="Retire ' + esc(d.title) + '">Retire</button>');
+function sdRetire(k) {
+  const d = sdIdx[sdFor][k], cust = d.cfg.ic === 'c', n = cust ? 0 : d.n;
+  const paint = (f) => { save(); if (sdOpen !== null) $('appBody').innerHTML = ''; renderSources(); const x = document.querySelector('[data-' + f + '="' + k + '"]'); if (x) x.focus(); };
+  if (sdRet(d)) { delete ST.sdRet[d.key]; paint('sdret'); toast('Restored. lojo uses it again.'); return; }
+  riskDlg({ title: 'Retire ' + d.title + '?', go: 'Retire document',
+    body: ['Retire a document when it’s out of date. ' + (cust ? 'lojo stops looking for questions in it. Questions it already found stay in the Inbox.' : 'lojo stops using it for new answers and in Ask lojo.') + ' Nothing is deleted: it stays listed here, and you can restore it.']
+      .concat(n ? ['<b>' + n.toLocaleString('en-GB') + ' answer' + (n === 1 ? ' uses' : 's use') + ' this document.</b> Approved ones go back to the Inbox for another look.'] : []),
+    onGo: () => { ST.sdRet[d.key] = { by: ME_SRC(), on: vToday() }; paint('sdres'); toast(d.title + ' retired'); } });
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest && e.target.closest('[data-sdret],[data-sdres],[data-sddl]'); if (!t) return; const D = t.dataset;
+  if (D.sddl !== undefined) { const d = sdIdx[sdFor][+D.sddl]; downloadDoc(d.file, (d.ps.length ? d.ps.map(p => p.text) : d.qs.map(x => x.q)).join('\n\n')); }
+  else sdRetire(+(D.sdret !== undefined ? D.sdret : D.sdres));
+});
+function sdRows(id) {
+  const cfg = SD_CFG[id], all = sdIdx[id], q = sdQ.trim().toLowerCase(), hit = q ? all.filter(d => (d.name + ' ' + d.sub).toLowerCase().includes(q)) : all, list = sdAll || q ? hit : hit.slice(0, SD_FIRST), rest = cfg.total ? cfg.total - all.length : 0;
+  if (!hit.length) return '<p class="sdoc__f" role="status">No document matches “' + esc(sdQ.trim()) + '”.</p>';
+  const num = (n, l) => '<em' + (n ? '' : ' class="is-0"') + ' aria-label="' + n + ' ' + l + '">' + (n ? n.toLocaleString('en-GB') : '–') + '</em>';
+  return (id === 'upload' ? extra.map(f => '<div class="sdoc__b' + sdNoA(id) + '">' + sdIco({}) + '<span><b>' + esc(f.name) + '</b><small>' + (f.done ? 'Read just now' : 'Reading…') + '</small></span><em class="is-0">–</em>' + (!sdHasA(id) ? '' : '<em class="is-0">–</em>') + '<i></i><i></i></div>').join('') : '') +
+    list.slice().sort((a, z) => (sdRet(a) ? 1 : 0) - (sdRet(z) ? 1 : 0)).map(d => '<div class="sdoc__w' + (sdRet(d) ? ' is-ret' : '') + '"><button type="button" class="sdoc__b' + sdNoA(id) + '" data-sd="' + all.indexOf(d) + '">' + sdIco(cfg) + '<span><b title="' + esc(d.name) + '">' + esc(d.name) + '</b>' + (sdRet(d) ? '<small>' + esc(sdRetTxt(d)) + '</small>' : d.sub ? '<small>' + esc(d.sub) + '</small>' : '') + '</span>' + num(d.qs.length, 'questions found') + (!sdHasA(id) ? '' : num(d.n, 'answers use it')) + (cfg.kind ? '<i></i>' : '') + '<svg class="sdoc__c" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>' + (cfg.kind ? '<div class="sdoc__a">' + sdActs(d, all.indexOf(d)) + '</div>' : '') + '</div>').join('') +
+    (q ? '' : (hit.length > SD_FIRST || rest > 0 ? '<p class="sdoc__f">' + (hit.length > SD_FIRST ? '<button type="button" class="btn btn--secondary btn--sm" data-sdall>' + (sdAll ? 'Show fewer' : 'Show all ' + hit.length) + '</button>' : '') +
+      (rest > 0 ? '<span>' + rest + ' more ' + cfg.one + (rest === 1 ? ' was' : 's were') + ' read, but nothing uses ' + (rest === 1 ? 'it' : 'them') + ' yet.</span>' : '') + '</p>' : ''));
+}
+// the reader: tabs for what lojo quotes and for the questions, shared by every kind of document. d: { key, ps, qs, cfg }
+function rdBody(d) {
+  if (rd.id !== d.key) rd = { id: d.key, tab: d.ps.length || !d.qs.length ? 'ps' : 'qs', q: '', st: '', n: RD_FIRST };
+  const q = rd.tab === 'ps', word = d.cfg.ic === 'a' ? 'Replies lojo quotes' : 'Passages lojo quotes', tot = q ? d.ps.length : d.qs.length;
+  const tb = (k, l, n) => '<button type="button" role="tab" id="rdt-' + k + '" aria-controls="rdList" aria-selected="' + (rd.tab === k) + '" tabindex="' + (rd.tab === k ? 0 : -1) + '" data-rdt="' + k + '">' + l + ' <span>' + n.toLocaleString('en-GB') + '</span></button>';
+  return '<div class="rd__bar"><div class="rd__t" role="tablist">' + (d.ps.length || !d.qs.length ? tb('ps', word, d.ps.length) : '') + (d.qs.length ? tb('qs', 'Questions found', d.qs.length) : '') + '</div>' +
+    (tot > 8 ? '<label class="dv__q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="rdQ" type="search" value="' + esc(rd.q) + '" placeholder="Search in this document" aria-label="Search in this document"></label>' : '') + '</div><div id="rdList" role="tabpanel" aria-labelledby="rdt-' + rd.tab + '">' + rdList(d) + '</div>';
+}
+function rdList(d) {
+  const w = rd.q.trim().toLowerCase(), hit = (t) => !w || t.toLowerCase().includes(w); let h = '', L;
+  if (rd.tab === 'ps') {
+    L = d.ps.filter(p => hit(p.text));
+    h = L.slice(0, rd.n).map(p => { const n = p.ans.length, meta = [p.by && '<b>' + esc(p.by) + '</b>', p.h && esc(p.h), p.times && 'Sent ' + p.times.toLocaleString('en-GB') + ' times', p.last && 'Last sent ' + vShort(p.last)].filter(Boolean);
+      return '<article class="rdp' + (p.hit ? ' is-hit' : '') + '">' + (meta.length ? '<p class="rdp__w">' + meta.join('<span aria-hidden="true">·</span>') + '</p>' : '') + '<p class="rdp__x">' + esc(p.text) + '</p>' +
+        (n ? '<details><summary>Used in ' + n + ' answer' + (n === 1 ? '' : 's') + '</summary><ul>' + p.ans.map(a => '<li><a href="build.html?q=' + encodeURIComponent(a.id) + '">' + esc(a.q) + '</a></li>').join('') + '</ul></details>' : '') + '</article>'; }).join('');
+    if (!d.ps.length) h = '<p class="sdoc__f">lojo hasn’t quoted anything from this document yet.</p>';
+  } else {
+    const sts = [...new Set(d.qs.map(x => x.st))];
+    L = d.qs.filter(x => hit(x.q) && (!rd.st || x.st === rd.st));
+    h = (sts.length > 1 ? '<div class="rd__f" role="group" aria-label="Status">' + [''].concat(sts).map(k => '<button type="button" class="dv__chip" data-rds="' + esc(k) + '" aria-pressed="' + (rd.st === k) + '">' + (k || 'All') + ' <span>' + d.qs.filter(x => !k || x.st === k).length + '</span></button>').join('') + '</div>' : '') +
+      L.slice(0, rd.n).map(x => '<a class="rdq" href="' + esc(x.href) + '"><span>' + esc(x.q) + '</span><small>' + (x.asked > 1 ? 'Asked ' + x.asked + ' times' : '') + '</small><span class="pstage ' + ({ 'To review': 'is-wait', Approved: 'is-done', Answered: 'is-done', 'Couldn’t draft': 'is-fail' }[x.st] || '') + '">' + esc(x.st) + '</span></a>').join('');
+  }
+  if (w && !L.length) h += '<p class="sdoc__f" role="status">Nothing in this document matches “' + esc(rd.q.trim()) + '”.</p>';
+  return h + (L.length > rd.n ? '<p class="sdoc__f"><button type="button" class="btn btn--secondary btn--sm" data-rdmore>Show more</button><span>' + rd.n + ' of ' + L.length.toLocaleString('en-GB') + '</span></p>' : '');
+}
+function rdPage(s) { const d = sdIdx[s.id][sdOpen], cfg = d.cfg;
+  return '<button type="button" class="rd__back" data-rdback><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>All documents</button><div class="rd__h">' + sdIco(cfg) + '<div><h3 tabindex="-1" id="rdH">' + esc(d.title) + '</h3><p>' + [sdRet(d) ? sdRetTxt(d) : '', d.sub, d.n ? 'used in ' + d.n.toLocaleString('en-GB') + ' answer' + (d.n === 1 ? '' : 's') : cfg.ic === 'c' ? 'read for questions only' : 'not used in an answer yet'].filter(Boolean).map(esc).join(' · ') + '</p></div>' + (cfg.kind ? '<span class="rd__a">' + sdActs(d, sdOpen) + '</span>' : '') + '</div>' + rdBody(d); }
+// Oslo's uploaded files, in the same shape
+function rdOslo(d, hitLoc) {
+  const ps = passagesFor(d.id).map(p => ({ h: p.loc, text: p.text, hit: p.loc === hitLoc, ans: DRAFTS.filter(r => r.src.some(x => x[0] === d.id && x[2] === p.text)).map(r => ({ id: r.id, q: (allQuestions().find(q => q.id === r.qid) || {}).q || '' })) })).sort((a, z) => (z.hit ? 1 : 0) - (a.hit ? 1 : 0) || z.ans.length - a.ans.length);
+  return { key: d.id, cfg: {}, ps, qs: qsFor(d.id).map(q => { const r = DRAFTS.find(x => x.qid === q.id), st = r && decision(r).status; return { q: q.q, asked: q.asked || 1, st: st === 'approved' || st === 'final' ? 'Approved' : r ? 'To review' : 'No draft yet', href: r ? 'build.html?q=' + r.id : 'insights.html#questions' }; }) };
+}
+const rdCur = () => sdOpen !== null && sdIdx && sdIdx[sdFor] ? sdIdx[sdFor][sdOpen] : open && docById(open) ? rdOslo(docById(open), open === pinDoc ? pinLoc : null) : null;
+const rdBox = (el) => el.closest('#dvDlg') || document;   // the same row can be open in the full log
+function rdRedraw(el, sel) { const d = rdCur(), bar = el.closest('.rd__bar') || (el.closest('[role=tabpanel]') || {}).previousElementSibling, list = bar && bar.nextElementSibling; if (!d || !list) return;
+  const t = document.createElement('div'); t.innerHTML = rdBody(d); const box = list.parentNode; bar.replaceWith(t.children[0]); list.replaceWith(t.children[0]); const f = sel && box.querySelector(sel); if (f) f.focus(); }
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'sdQ') { sdQ = e.target.value; $('sdRows').innerHTML = sdRows(sdFor); }
+  if (e.target.id === 'rdQ') { rd.q = e.target.value; rd.n = RD_FIRST; const d = rdCur(); if (d) e.target.closest('.rd__bar').nextElementSibling.innerHTML = rdList(d); }
+});
+const sdBack = () => { const k = sdOpen; sdOpen = null; renderSources(); const f = document.querySelector('[data-sd="' + k + '"]'); if (f) { f.scrollIntoView({ block: 'center' }); f.focus({ preventScroll: true }); } };
+document.addEventListener('click', (e) => {
+  const t = e.target.closest && e.target.closest('[data-sd],[data-sdall],[data-sdretry],[data-rdback],[data-rdt],[data-rds],[data-rdmore]'); if (!t) return; const D = t.dataset;
+  if ('sdretry' in D) { sdErr = false; renderSources(); }
+  else if ('sdall' in D) { sdAll = !sdAll; $('sdRows').innerHTML = sdRows(sdFor); $('sdRows').querySelector('[data-sdall]').focus(); }
+  else if (D.sd !== undefined) { sdOpen = +D.sd; rd.id = null; renderSources(); $('srcHead').scrollIntoView({ block: 'nearest' }); $('rdH').focus({ preventScroll: true }); }
+  else if ('rdback' in D) sdBack();
+  else if (D.rdt) { rd.tab = D.rdt; rd.q = ''; rd.st = ''; rd.n = RD_FIRST; rdRedraw(t, '[data-rdt="' + D.rdt + '"]'); }
+  else if (D.rds !== undefined) { rd.st = D.rds; rd.n = RD_FIRST; rdRedraw(t, '[data-rds="' + D.rds + '"]'); }
+  else { const n = rd.n; rd.n += 24; const p = t.closest('[role=tabpanel]'); p.innerHTML = rdList(rdCur()); const f = p.querySelectorAll('.rdq, .rdp summary')[n]; if (f) f.focus({ preventScroll: true }); }
+});
+document.addEventListener('keydown', (e) => {
+  const tb = e.target.closest && e.target.closest('[data-rdt]'); if (tb && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const o = tb.nextElementSibling || tb.previousElementSibling; if (o) { e.preventDefault(); o.click(); } }
+  if (e.key === 'Escape' && sdOpen !== null && !srcPop && !document.querySelector('dialog[open]') && !(e.target.matches && e.target.matches('input,textarea'))) sdBack();
+});
+// Drapewell's uploads answer from agents' replies only, and its answers record them as "upload": trust is kept under that name
+const trKey = (id) => !SRC_KURT ? id : id === 'agents' ? 'upload' : id === 'upload' ? 'messages' : id;
+const trName = (id) => SRC_KURT && id === 'upload' ? 'Agents’ replies' : (SRC_META[id] || [id])[0];
 // drafts waiting in review that cite only trusted sources, this one included
 let trustData = null;
 function trustWaiting(id) {
   const T = trustBox(), ok = Object.assign({}, T.on, { [id]: 1 });
   if (!SRC_KURT) return id !== 'upload' ? 0 : DRAFTS.filter(r => decision(r).status === 'pending' && !ST.decisions[r.id] && trustOsloOk(r)).length;
-  if (!trustData) { if (trustData === null) { trustData = false; const sc = document.createElement('script'); sc.src = 'assets/drapewell-review.js?v=__DWV__';
-      sc.onload = () => { trustData = window.DRAPEWELL_REVIEW.review.map(r => ({ id: r.id, o: [...new Set(r.citations.map(c => c.origin))], gap: DRAFT_GAP_RE.test(r.answerMd || '') })); renderSources(); }; document.head.appendChild(sc); } return 0; }
+  if (!trustData) { if (trustData === null) { trustData = false; dwReview(() => {
+      trustData = window.DRAPEWELL_REVIEW.review.map(r => ({ id: r.id, o: [...new Set(r.citations.map(c => c.origin))], gap: DRAFT_GAP_RE.test(r.answerMd || '') })); renderSources(); }); } return 0; }
   let ov = {}; try { ov = (JSON.parse(sessionStorage.getItem('lojo-drapewell-v4')) || {}).ov || {}; } catch (e) {}
   return trustData.filter(r => !r.gap && r.o.includes(id) && trustAll(r.o, ok) && !trustAll(r.o, T.fill) && !(ov[r.id] || {}).status && !(ov[r.id] || {}).rejects && !(ov[r.id] || {}).conflict).length;
 }
 function trustHtml(s) {
-  const id = s.id, on = trustOn(id), nm = id === 'upload' ? 'uploaded files' : esc((SRC_META[id] || [s.name])[0]), n = on ? trustWaiting(id) : 0, filled = trustBox().fill[id], adm = (window.LOJO_ROLE || 'admin') === 'admin';
+  const id = s.id === 'agents' ? trKey(s.id) : s.id, on = trustOn(id), nm = id === 'upload' && !SRC_KURT ? 'uploaded files' : esc(trName(id)), n = on ? trustWaiting(id) : 0, filled = trustBox().fill[id], adm = (window.LOJO_ROLE || 'admin') === 'admin';
   return '<section class="strow' + (on ? ' is-on' : '') + '" data-trid="' + id + '"><span class="strow__ic">' + TRUST_IC + '</span><div><b>Trusted source</b><span>' +
     (on ? 'New answers that come only from ' + nm + ' are approved automatically.' : 'Turn on to approve answers that come only from ' + nm + ' automatically.') + '</span></div>' +
     (n && adm ? '<button type="button" class="btn btn--secondary btn--sm" data-trfill>Approve ' + n.toLocaleString('en-GB') + ' waiting</button>' : on && filled ? '<a class="strow__a" href="build.html?tab=approved&auto=1">See approved</a>' : '') +
     '<button type="button" class="srsw" role="switch" aria-checked="' + on + '" aria-label="Trusted source" data-trust' + (adm ? '' : ' disabled title="Only an admin can change this"') + '><i></i></button></section>';
 }
 document.addEventListener('click', (e) => {
-  const c = e.target.closest && e.target.closest('[data-trid]'); if (!c) return; const id = c.dataset.trid, nm = (SRC_META[id] || [id])[0];
+  const c = e.target.closest && e.target.closest('[data-trid]'); if (!c) return; const id = c.dataset.trid, nm = trName(id);
   if (e.target.closest('[data-trust]')) { const on = !trustOn(id); trustSet(id, on); renderSources(); const f = [...document.querySelectorAll('[data-trid="' + id + '"] [data-trust]')].find(x => x.offsetParent); if (f) f.focus();
     toast(on ? nm + ' is trusted. New answers that come only from it skip review.' : 'New answers from ' + nm + ' need review again. Approved ones stay approved.'); return; }
   if (e.target.closest('[data-trfill]')) { const T = trustBox(), n = trustWaiting(id), was = Object.assign({}, T.fill), t = Date.now(); Object.keys(T.on).forEach(k => { T.fill[k] = T.fill[k] || t; }); save(); renderSources();
     toastUndo(n.toLocaleString('en-GB') + ' answer' + (n === 1 ? '' : 's') + ' approved', () => { trustBox().fill = was; save(); renderSources(); toast('Back in review'); }); }
 });
+// Goal: what the team wants from a source, in its own words. lojo follows it when it reads the source. Kept per workspace
+const SG_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>', SG_MAX = 400;
+const SG_PH = { notion: 'Use it for booking and installation rules. Ignore internal meeting notes.', website: 'Use it for products and prices. Ignore old blog posts.', upload: 'Use these for policies. The newest file wins.' };
+const SG_PHD = 'Find what customers ask most and how we solved it. Ignore small talk.';
+const SG_CHIPS = [['Answer customer questions', 'Use it to answer customer questions.'], ['Prices and offers', 'Look for prices and offers.'], ['Policies', 'Look for policies and rules.'], ['Ignore old content', 'Ignore content older than a year.']];
+const goalBox = () => { const all = ST.srcGoals = ST.srcGoals || {}, w = curWsId(); return all[w] = all[w] || {}; };
+const goalOf = (id) => goalBox()[id];
+function goalSet(id, text) { const t = text.trim().slice(0, SG_MAX); if (t) goalBox()[id] = { text: t, by: ME_SRC(), at: Date.now() }; else delete goalBox()[id]; save(); }
+const ME_SRC = () => { const p = (ST.people || []).find(x => x.id === ({ admin: 'p1', editor: 'p2', viewer: 'p4' })[window.LOJO_ROLE || 'admin']); return p ? p.name : ''; };
+const goalChips = () => '<div class="sgoal__c" role="group" aria-label="Suggestions">' + SG_CHIPS.map(([l], k) => '<button type="button" data-sgc="' + k + '">+ ' + l + '</button>').join('') + '</div>';
+const goalAsk = (id) => '<div class="fld sgask"><label for="sgAsk-' + id + '"><b>What should lojo get from this?</b> <em>optional</em></label><textarea class="text" id="sgAsk-' + id + '" data-sgask maxlength="' + SG_MAX + '" rows="2" placeholder="' + esc(SG_PH[id] || SG_PHD) + '">' + esc((goalOf(id) || {}).text || '') + '</textarea>' + goalChips() + '</div>';
+let sgEd = null;   // { id, text }: the goal being written
+function goalDraw(s) {
+  const g = goalOf(s.id), can = window.LOJO_ROLE !== 'viewer', nm = esc(s.id === 'upload' ? 'these documents' : s.id === 'agents' ? 'your agents’ replies' : s.name);
+  if (sgEd && sgEd.id !== s.id) sgEd = null;
+  // the page redraws when data arrives: leave the box alone while someone types in it
+  if (sgEd && document.activeElement && document.activeElement.id === 'sgT') return;
+  const head = '<div class="sgoal__h">' + SG_IC + '<label' + (sgEd ? ' for="sgT"' : '') + '>What should lojo get from ' + nm + '?</label>';
+  $('srcGoal').innerHTML = !g && !can ? '' : '<section class="sgoal">' + head + (sgEd ? '</div><textarea class="text" id="sgT" maxlength="' + SG_MAX + '" rows="2" placeholder="' + esc(SG_PH[s.id] || SG_PHD) + '">' + esc(sgEd.text) + '</textarea>' + goalChips() +
+      '<div class="sgoal__a"><button type="button" class="btn btn--primary btn--sm" data-sg="save">Save</button><button type="button" class="btn btn--ghost btn--sm" data-sg="cancel">Cancel</button></div>'
+    : (can ? '<button type="button" class="btn btn--secondary btn--sm" data-sg="edit">' + (g ? 'Edit' : '+ Add a goal') + '</button>' : '') + '</div>' +
+      (g ? '<p class="sgoal__t">' + esc(g.text) + '</p><small>' + (g.by ? 'By ' + esc(g.by) + ' · ' : '') + 'lojo follows this each time it reads ' + nm + '.</small>' : '<small>Tell lojo what to look for and what to ignore.</small>')) + '</section>';
+}
+document.addEventListener('input', (e) => { if (e.target.id === 'sgT' && sgEd) sgEd.text = e.target.value; });
+document.addEventListener('keydown', (e) => { if (e.target.id !== 'sgT') return; if (e.key === 'Escape') { e.stopPropagation(); document.querySelector('[data-sg="cancel"]').click(); } else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); document.querySelector('[data-sg="save"]').click(); } });
+document.addEventListener('click', (e) => {
+  const c = e.target.closest && e.target.closest('[data-sgc]'), a = e.target.closest && e.target.closest('[data-sg]');
+  if (c) { const ta = c.closest('.sgoal,.sgask').querySelector('textarea'), add = SG_CHIPS[+c.dataset.sgc][1], v = ta.value.trim();
+    if (!v.includes(add) && (v + ' ' + add).length <= SG_MAX) ta.value = v ? v + ' ' + add : add; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); ta.dispatchEvent(new Event('input', { bubbles: true })); return; }
+  if (!a) return; const s = sources().find(x => x.id === srcSel), k = a.dataset.sg;
+  if (k === 'edit') { sgEd = { id: s.id, text: (goalOf(s.id) || {}).text || '' }; goalDraw(s); const t = $('sgT'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); return; }
+  if (k === 'save') { const had = goalOf(s.id); goalSet(s.id, sgEd.text); toast(goalOf(s.id) ? 'Goal saved. lojo follows it the next time it reads ' + (s.id === 'upload' ? 'your documents' : s.name) + '.' : had ? 'Goal removed.' : 'No goal set.'); }
+  sgEd = null; goalDraw(s); const f = document.querySelector('[data-sg="edit"]'); if (f) f.focus();
+});
 // in every connect form: trust it from the start
-const trustAsk = (id) => '<label class="zok ztrust"><input type="checkbox" data-trchk' + (trustOn(id) ? ' checked' : '') + '><span><b>Trust this source</b><small>Answers that come only from ' + esc((SRC_META[id] || [id])[0]) + ' are approved automatically. Leave it off to review them first.</small></span></label>';
+const trustAsk = (id) => goalAsk(id) + '<label class="zok ztrust"><input type="checkbox" data-trchk' + (trustOn(id) ? ' checked' : '') + '><span><b>Trust this source</b><small>Answers that come only from ' + esc((SRC_META[id] || [id])[0]) + ' are approved automatically. Leave it off to review them first.</small></span></label>';
 // Source header actions: trust, routine and details each sit behind a small button, like the actions on a Review draft
 let srcPop = null, srcPopFor = null;
 const SA_IC = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
 function routShort(id) { const r = routOf(id); return ST.srcPaused[id] ? 'Paused' : r.f === 'manual' ? 'Manual' : r.f === 'daily' ? 'Daily, ' + r.at : r.f === 'weekly' ? 'Weekly, ' + r.at : 'Every ' + RT_EVERY.find(x => x[0] === r.every)[1]; }
 function srcActs(s) {
-  const id = s.id, on = trustOn(id), off = !!ST.srcPaused[id]; if (srcPopFor !== id) { srcPop = null; srcPopFor = id; }
+  const id = s.id, on = trustOn(trKey(id)), off = !!ST.srcPaused[id]; if (srcPopFor !== id) { srcPop = null; srcPopFor = id; }
   const one = (k, cls, ic, txt, lab, body) => '<div class="sact"><button type="button" class="sact__b' + cls + '" data-sact="' + k + '" aria-haspopup="dialog" aria-expanded="' + (srcPop === k) + '" aria-label="' + esc(lab) + '" title="' + esc(lab) + '">' + ic + (txt ? '<span>' + esc(txt) + '</span>' : '') + '</button>' +
     '<div class="sact__p sact__p--' + k + '" role="dialog" aria-label="' + esc(lab) + '"' + (srcPop === k ? '' : ' hidden') + '>' + body + '</div></div>';
   const last = (RT_RUNS[id] || RT_RUNS_DEF)[0], bad = !off && last[2] !== 1;
-  return one('trust', on ? ' is-ok' : '', TRUST_IC, on ? 'Trusted' : 'Trust source', on ? 'Trusted source: answers are approved automatically' : 'Trusted source: off', trustHtml(s)) +
-    (id === 'upload' ? '' : one('rout', off ? ' is-off' : bad ? ' is-warn' : '', off ? SA_IC('<path d="M9 5v14M15 5v14"/>') : SA_IC('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), routShort(id), 'Routine: ' + (off ? 'Paused' : routLbl(id)) + (bad ? '. The last run had a problem' : ''), schedHtml(s))) +
+  return (SRC_KURT && id === 'upload' ? '' : one('trust', on ? ' is-ok' : '', TRUST_IC, on ? 'Trusted' : 'Trust source', on ? 'Trusted source: answers are approved automatically' : 'Trusted source: off', trustHtml(s))) +
+    (id === 'upload' || id === 'agents' ? '' : one('rout', off ? ' is-off' : bad ? ' is-warn' : '', off ? SA_IC('<path d="M9 5v14M15 5v14"/>') : SA_IC('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), routShort(id), 'Routine: ' + (off ? 'Paused' : routLbl(id)) + (bad ? '. The last run had a problem' : ''), schedHtml(s))) +
     one('about', ' sact__b--ic', SA_IC('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'), '', 'About this source', '<dl>' + ABOUT(s).map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl>');
 }
 function srcPopSet(k) { srcPop = k; document.querySelectorAll('#srcHead [data-sact]').forEach(b => { const o = b.dataset.sact === k; b.setAttribute('aria-expanded', o); b.nextElementSibling.hidden = !o; }); }
@@ -1975,7 +2248,7 @@ function renderSources() {
   const S = sourceSummary();
   $('srcN').textContent = all.length;
   $('srcSum').innerHTML = '<b>' + S.sources + ' connected sources</b> · ' + S.warn + ' need' + (S.warn === 1 ? 's' : '') + ' attention · ' + S.passages.toLocaleString('en-GB') + ' passages';
-  const row = (s) => '<button type="button" class="sitem' + (s.id === srcSel ? ' is-sel' : '') + (stOf(s) === 'off' ? ' is-off' : '') + '" data-src="' + s.id + '">' + s.icon + '<span><b>' + esc(s.name) + (trustOn(s.id) ? '<i class="sitem__tr" title="Trusted source">' + TRUST_IC + '</i>' : '') + (rk(s.id) >= 0 ? '<em class="strust" title="Source priority: ranked ' + ordn(rk(s.id) + 1) + '">' + ordn(rk(s.id) + 1) + '</em>' : '') + '</b><span><span class="suse" title="Share of answers in the last 30 days that used ' + esc(s.name) + '">' + useOf(s) + '% of answers</span> · ' + esc(s.line) + '</span></span><em class="sst' + (stOf(s) === 'on' ? '' : ' is-' + stOf(s)) + '">' + ST_LBL[stOf(s)] + '</em></button>';
+  const row = (s) => '<button type="button" class="sitem' + (s.id === srcSel ? ' is-sel' : '') + (stOf(s) === 'off' ? ' is-off' : '') + '" data-src="' + s.id + '">' + s.icon + '<span><b>' + esc(s.name) + (trustOn(trKey(s.id)) ? '<i class="sitem__tr" title="Trusted source">' + TRUST_IC + '</i>' : '') + (rk(s.id) >= 0 ? '<em class="strust" title="Source priority: ranked ' + ordn(rk(s.id) + 1) + '">' + ordn(rk(s.id) + 1) + '</em>' : '') + '</b><span><span class="suse" title="Share of answers in the last 30 days that used ' + esc(s.name) + '">' + useOf(s) + '% of answers</span> · ' + esc(s.line) + '</span></span><em class="sst' + (stOf(s) === 'on' ? '' : ' is-' + stOf(s)) + '">' + ST_LBL[stOf(s)] + '</em></button>';
   const w = list.filter(s => s.state === 'warn'), ok = list.filter(s => s.state !== 'warn');
   const ADM = (window.LOJO_ROLE || 'admin') === 'admin';
   $('srcOrdBar').innerHTML = '<span class="sordbar__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="sordbar__t"><b>Source priority<button type="button" class="sordbar__i" id="spInfoBtn" aria-label="Why source priority matters" aria-describedby="spInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></b><span>' +
@@ -1987,16 +2260,20 @@ function renderSources() {
   const s = all.find(x => x.id === srcSel);
   $('srcHead').innerHTML = '<div class="sh__top">' + s.icon + '<div><h2>' + esc(s.name) + '</h2><p>' + esc(s.sub) + '</p></div><span class="spacer"></span>' +
     '<div class="sh__acts">' + srcActs(s) +
-    (s.id === 'upload' ? '<button class="btn btn--grad" type="button" data-upload>Upload documents</button>' : '<button class="btn btn--grad" type="button" data-sync>Sync now</button>') + '</div></div>';
+    (kindOf(s) === 'docs' ? '<button class="btn btn--grad" type="button" data-upload>Upload documents</button>' : '<button class="btn btn--grad" type="button" data-sync>Sync now</button>') + '</div></div>';
+  goalDraw(s);
   $('trustDlg').innerHTML = trustHtml({ id: 'upload', name: 'Uploaded files' });
-  $('uploadBody').hidden = s.id !== 'upload'; $('appBody').hidden = s.id === 'upload';
+  const osUp = s.id === 'upload' && !SRC_KURT; $('uploadBody').hidden = !osUp; $('appBody').hidden = osUp;
+  if (sdFor !== s.id) sdOpen = null;
+  if (sdOpen !== null && sdIdx && sdIdx[s.id]) { $('srcGoal').innerHTML = ''; if (!$('rdH') || rd.id !== sdIdx[s.id][sdOpen].key) $('appBody').innerHTML = rdPage(s); return; }
+  if (SRC_KURT && SD_CFG[s.id] && SD_CFG[s.id].kind) { $('appBody').innerHTML = sdHtml(s); return; }
   if (s.id === 'gmail' && !isKurt()) { renderGmail(); return; }
   if (s.conns) {
     $('appBody').innerHTML = '<div class="kcon__h"><h3>' + esc(s.id === 'website' ? 'Websites' : s.name) + '</h3><button class="btn btn--secondary btn--sm" type="button" data-kcon-add="' + esc(s.add) + '">+ ' + esc(s.add) + '</button></div>' +
       s.conns.map(c => { const off = gone(s.id, c.name) === 'off', kb = (a, cls) => '<button class="btn ' + cls + ' btn--sm" type="button" data-kcon-act="' + esc(a) + '" data-kcon-n="' + esc(c.name) + '">' + esc(a) + '</button>';
         return '<div class="kcon' + (off ? ' is-off' : '') + '">' + s.icon + '<div class="kcon__t"><b>' + (c.href ? '<a href="' + esc(c.href) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>' : esc(c.name)) + (off ? ' <span class="pstage is-wait">Disconnected</span>' : '') + '</b>' +
           (off ? '<span>' + OFF_NOTE + '</span>' : c.meta.map(m => '<span>' + esc(m) + '</span>').join('')) + '</div><div class="kcon__a">' +
-          (off ? '' : c.acts.map(a => kb(a, 'btn--secondary')).join('')) + riskBtns(s.id, c.name, off) + '</div></div>'; }).join('');
+          (off ? '' : c.acts.map(a => kb(a, 'btn--secondary')).join('')) + riskBtns(s.id, c.name, off) + '</div></div>'; }).join('') + sdHtml(s);
     return;
   }
   if (s.id !== 'upload') { const off = gone(s.id, s.name) === 'off';
@@ -3924,6 +4201,21 @@ REVIEW = dict(
   .vchip.is-off{color:var(--muted)}
   .vmark{display:inline-flex;color:var(--muted)}
   .vmark svg{width:15px;height:15px}
+  /* a season: its own icon, on the row and in the header */
+  .seas{font-style:normal;font-size:1rem;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+  .vmark--s{align-items:center;justify-content:center;width:26px;height:24px;border-radius:999px;background:#F3EEFF}
+  .vmark--s .seas{font-size:.86rem}
+  .vchip--s{background:#F3EEFF;color:#4B2E9E}
+  .vsug > .seas{font-size:1.25rem}
+  .vpop__sg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .vpop__f .vpop__sg label{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border:1px solid var(--line-2);border-radius:10px;font-size:.8rem;font-weight:600;cursor:pointer}
+  .vpop__sg label:hover{background:var(--bg-soft)}
+  .vpop__sg input{position:absolute;opacity:0;pointer-events:none}
+  .vpop__sg label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .vpop__sg label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+  .vpop__n a{color:var(--color-text-brand);font-weight:600}
+  .lfitem .seas{margin-right:6px}
+  :root[data-theme="dark"] .vmark--s,:root[data-theme="dark"] .vchip--s{background:rgba(150,120,255,.2);color:#D3C6FF}
   .vmark.is-soon{color:#B26A00}
   .vsug{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0;padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink)}
   .vsug p{flex:1 1 240px;margin:0;font-size:.86rem;line-height:1.45}
@@ -5667,7 +5959,10 @@ const VAL_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" 
 const VALF = { on: false };
 const VAL_ATT = ['soon', 'ended', 'due', 'paused'];
 const valAtt = (id) => VAL_ATT.includes(validInfo(id).st);
-const valOk = (id) => !VALF.on || valAtt(id);
+const SEASF = new Set();   // seasons picked in the filter
+const seasOf = (id) => { const v = (ST.valid || {})[id]; return v && v.k === 'season' && seasGet(v.s) ? v.s : null; };
+const seasIc = (s) => '<i class="seas" aria-hidden="true">' + esc(s.icon) + '</i>';
+const valOk = (id) => (!VALF.on || valAtt(id)) && (!SEASF.size || SEASF.has(seasOf(id)));
 const vLen = (n) => n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days';
 function validLabel(id) {
   const v = (ST.valid || {})[id]; if (!v) return 'Always';
@@ -5676,18 +5971,20 @@ function validLabel(id) {
   if (n.st === 'paused') return 'Paused';
   if (v.k === 'until') return n.st === 'before' ? 'From ' + vShort(v.from) : 'Until ' + vShort(v.to);
   if (v.k === 'yearly') return 'Every year, ' + vMd(v.from) + ' – ' + vMd(v.to);
+  if (v.k === 'season') { const s = seasGet(v.s); return s ? s.name + ', ' + seasDates(s.id) : 'Always'; }
   return 'While ' + v.cond;
 }
 const vTone = (id) => { const s = validInfo(id).st; return ['soon', 'due'].includes(s) ? ' is-soon' : ['ended', 'paused', 'off', 'before'].includes(s) ? ' is-off' : ''; };
-const validMark = (id) => (ST.valid || {})[id] ? '<span class="vmark' + vTone(id) + '" data-ts="' + esc(validLabel(id)) + '" role="img" aria-label="Valid: ' + esc(validLabel(id)) + '">' + VAL_IC + '</span>' : '';
+const validMark = (id) => seasOf(id) ? '<span class="vmark vmark--s" data-ts="' + esc(validLabel(id)) + '" role="img" aria-label="Season: ' + esc(validLabel(id)) + '">' + seasIc(seasGet(seasOf(id))) + '</span>' : (ST.valid || {})[id] ? '<span class="vmark' + vTone(id) + '" data-ts="' + esc(validLabel(id)) + '" role="img" aria-label="Valid: ' + esc(validLabel(id)) + '">' + VAL_IC + '</span>' : '';
 // read a time limit in the text: a date, a yearly season or a condition. "12 consecutive months" is a rule, not a limit
-function validGuess(text) {
+function validGuess(text, q) {
   const t = String(text || '').replace(/[*_]/g, ''), M = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*', mon = (s) => vPad(VMON.findIndex(x => x.toLowerCase() === s.slice(0, 3).toLowerCase()) + 1);
   const yr = /every year|each year|valentine|christmas/i.test(t);
   let m = t.match(new RegExp('\\b(\\d{1,2})(?:\\s+' + M + ')?\\s*(?:to|until|–|-)\\s*(\\d{1,2})\\s+' + M + '\\b', 'i'));
+  // a season lojo knows, named in the question or the answer. Dates written in the answer win when they differ from the season's
+  const sn = seasAll().find(s => s.re && s.re.test(q + ' ' + t)), md = m && mon(m[2] || m[4]) + '-' + vPad(m[1]), mz = m && mon(m[4]) + '-' + vPad(m[3]);
+  if (sn && (!m || seasMoves(sn) || (md === sn.from && mz === sn.to))) return { k: 'season', s: sn.id };
   if (yr && m) return { k: 'yearly', from: mon(m[2] || m[4]) + '-' + vPad(m[1]), to: mon(m[4]) + '-' + vPad(m[3]) };
-  if (/valentine/i.test(t)) return { k: 'yearly', from: '02-01', to: '02-14' };
-  if (/christmas/i.test(t)) return { k: 'yearly', from: '12-01', to: '12-25' };
   if (/\bwhile (?:stocks?|supplies) lasts?\b|\buntil sold out\b/i.test(t)) return { k: 'while', cond: 'stock lasts', check: vAdd(vToday(), 14) };
   m = t.match(new RegExp('\\b(?:until|till|ends?(?: on)?|ending|expires?(?: on)?)\\s+(\\d{1,2})\\s+' + M + '(?:\\s+(\\d{4}))?\\b', 'i'));
   if (m) { const md = mon(m[2]) + '-' + vPad(m[1]), y = new Date().getFullYear(); let to = vOn(m[3] ? +m[3] : y, md); if (!m[3] && to < vToday()) to = vOn(y + 1, md); return to < vToday() ? null : { k: 'until', to }; }
@@ -5707,24 +6004,26 @@ function validDecor(box, it) {
   const body = box.querySelector('.kbody'); if (!body) return;
   const v = (ST.valid || {})[it.id], lab = validLabel(it.id), head = body.querySelector('.kcorner') || body.querySelector(':scope > .khead') || body.querySelector(':scope > .meta');
   if (!head) return;
-  const chip = '<button type="button" class="vchip' + (v ? vTone(it.id) : ' vchip--any') + '" data-vopen="' + esc(it.id) + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Valid: ' + esc(lab) + '. Change" data-ts="' + esc(v ? 'Valid: ' + lab : 'Valid: always. Set a time limit') + '">' + VAL_IC + (v ? '<span>' + esc(lab) + '</span>' : '') + '</button>';
+  const sea = seasOf(it.id) && seasGet(seasOf(it.id));
+  const chip = '<button type="button" class="vchip' + (sea ? ' vchip--s' : v ? vTone(it.id) : ' vchip--any') + '" data-vopen="' + esc(it.id) + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Valid: ' + esc(lab) + '. Change" data-ts="' + esc(v ? 'Valid: ' + lab : 'Valid: always. Set a time limit or a season') + '">' + (sea ? seasIc(sea) : VAL_IC) + (v ? '<span>' + esc(lab) + '</span>' : '') + '</button>';
   const lbl = head.querySelector(':scope > .meta');
   if (lbl) lbl.insertAdjacentHTML('afterend', chip); else if (head.classList.contains('kcorner')) head.insertAdjacentHTML('afterbegin', chip); else head.insertAdjacentHTML('beforeend', chip);
   const st = body.querySelector('.kstick'); if (!st || body.querySelector('textarea.kedit__ta, #editBox')) return;
   const b = (k, l, main) => '<button type="button" class="btn btn--' + (main ? 'secondary' : 'ghost') + ' btn--sm" data-v="' + k + '">' + l + '</button>';
-  const n = validInfo(it.id), say = (t, acts, tone) => st.insertAdjacentHTML('afterend', '<div class="vsug' + (tone || '') + '" role="note">' + VAL_IC + '<p>' + t + '</p><div class="vsug__a">' + acts + '</div></div>');
+  const n = validInfo(it.id), say = (t, acts, tone, ic) => st.insertAdjacentHTML('afterend', '<div class="vsug' + (tone || '') + '" role="note">' + (ic || (sea ? seasIc(sea) : VAL_IC)) + '<p>' + t + '</p><div class="vsug__a">' + acts + '</div></div>');
   if (it.status === 'open') {
-    const g = !v && !(ST.validNo || {})[it.id] && validGuess(it.text); if (!g) return;
+    const g = !v && !(ST.validNo || {})[it.id] && validGuess(it.text, it.q || ''); if (!g) return;
+    if (g.k === 'season') { const s = seasGet(g.s); say('<b>This looks like a ' + esc(s.name) + ' answer.</b> Use it only then? Next: ' + seasDates(s.id) + '.', b('set', 'Tag as ' + esc(s.name), 1) + b('change', 'Change') + b('no', 'Not seasonal'), '', seasIc(s)); return; }
     say(g.k === 'until' ? '<b>This looks like it ends on ' + vShort(g.to) + '.</b> Use it only until then?' : g.k === 'yearly' ? '<b>This looks seasonal.</b> Use it every year, ' + vMd(g.from) + ' – ' + vMd(g.to) + '?' : '<b>This depends on stock.</b> Use it only while stock lasts?',
       b('set', 'Set', 1) + b('change', 'Change') + b('no', 'Not time-limited'));
   } else if (it.status === 'approved' && v) {
     const use = n.live ? ' lojo still uses it until you decide.' : ' lojo no longer uses it.';
     if (n.st === 'soon' && v.k === 'while') say('<b>Is this still true: “while ' + esc(v.cond) + '”?</b> ' + esc(v.owner) + ' checks it ' + (n.left > 1 ? 'by ' + vShort(n.end) : vLen(n.left)) + '.', b('true', 'Still true', 1) + b('off', 'No longer true'), ' is-soon');
     else if (n.st === 'due') say('<b>The check on ' + vShort(n.end) + ' was missed.</b>' + use, b('true', 'Still true', 1) + b('off', 'No longer true'), ' is-soon');
-    else if (n.st === 'soon') say('<b>' + (n.left ? 'Ends ' + vLen(n.left) : 'Today is the last day') + '.</b> ' + (v.k === 'yearly' ? 'It comes back next season.' : validRules().end === 'keep' ? 'If nobody decides, lojo keeps using it.' : 'After that, lojo stops using it.'), b('change', v.k === 'yearly' ? 'Change dates' : 'Extend', 1) + b('let', 'Let it end'), ' is-soon');
+    else if (n.st === 'soon') say('<b>' + (n.left ? 'Ends ' + vLen(n.left) : 'Today is the last day') + '.</b> ' + (v.k === 'yearly' || sea ? 'It comes back next season.' : validRules().end === 'keep' ? 'If nobody decides, lojo keeps using it.' : 'After that, lojo stops using it.'), b('change', sea ? 'Change season' : v.k === 'yearly' ? 'Change dates' : 'Extend', 1) + b('let', 'Let it end'), ' is-soon');
     else if (n.st === 'ended') say('<b>Ended ' + vShort(n.end) + '.</b>' + use, b('change', 'Extend', 1) + (n.live ? b('let', 'Stop using it') : ''), n.live ? ' is-soon' : '');
     else if (n.st === 'paused') say('<b>Paused: no longer “while ' + esc(v.cond) + '”.</b> lojo isn’t using it.', b('true', 'Turn back on', 1));
-    else if (n.st === 'off' || n.st === 'before') say('<b>' + (n.st === 'off' ? 'Out of season' : 'Not started') + '.</b> lojo uses it from ' + vShort(n.next) + '.', b('change', 'Change dates', 1));
+    else if (n.st === 'off' || n.st === 'before') say('<b>' + (n.st === 'off' ? 'Out of season' : 'Not started') + '.</b> lojo uses it from ' + vShort(n.next) + '.', b('change', sea ? 'Change season' : 'Change dates', 1));
   }
 }
 const vPeople = () => (ST.people || []).filter(p => p.status === 'member' && (!p.ws || !Object.keys(p.ws).length || p.ws[curWsId()])).map(p => p.name);
@@ -5740,7 +6039,8 @@ function vOpen(id, init) {
   pop.innerHTML = '<form novalidate><p class="vpop__h">When is this answer valid?</p><div role="radiogroup" aria-label="Valid">' +
     opt('always', 'Always', 'No time limit') +
     opt('until', 'Until a date', 'A promotion or a one-off change', '<label><span>Starts <em>optional</em></span><input class="text" type="date" name="from" value="' + (U.from || '') + '"></label><label>Last day<input class="text" type="date" name="to" value="' + (U.to || '') + '"></label>') +
-    opt('yearly', 'Every year', 'A season, such as Valentine’s', '<div class="vpop__l">From' + md('yf', Y.from, 'From') + '</div><div class="vpop__l">To' + md('yt', Y.to, 'To') + '</div>') +
+    opt('season', 'In a season', 'Ramadan, Black Friday and more', '<div class="vpop__sg" role="radiogroup" aria-label="Season">' + seasAll().map(s => '<label><input type="radio" name="vs" value="' + esc(s.id) + '"' + (v.s === s.id ? ' checked' : '') + '>' + seasIc(s) + esc(s.name) + '</label>').join('') + '</div>') +
+    opt('yearly', 'Every year', 'The same dates each year', '<div class="vpop__l">From' + md('yf', Y.from, 'From') + '</div><div class="vpop__l">To' + md('yt', Y.to, 'To') + '</div>') +
     opt('while', 'While something is true', 'Stock, or any other condition', '<label class="is-wide">While…<input class="text" name="cond" maxlength="40" placeholder="stock lasts" value="' + esc(W.cond || '') + '"></label><label>Who checks<select class="text" name="owner">' + names.map(x => '<option' + (x === own ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select></label><label>Check by<input class="text" type="date" name="check" min="' + t + '" value="' + (W.check || vAdd(t, 14)) + '"></label>') +
     '</div><p class="vpop__e" role="alert" hidden></p><p class="vpop__n"></p><div class="vpop__a"><button class="btn btn--primary btn--sm" type="submit">Save</button><button class="btn btn--ghost btn--sm" type="button" data-vx>Cancel</button></div></form>';
   document.body.appendChild(pop);
@@ -5748,8 +6048,9 @@ function vOpen(id, init) {
   const place = () => { const r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight; pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.right - w)) + 'px'; pop.style.top = Math.max(12, Math.min(r.bottom + 8, innerHeight - h - 12)) + 'px'; };
   const sync = () => { pop.querySelectorAll('[data-vf]').forEach(x => { x.hidden = x.dataset.vf !== k(); }); E.hidden = true;
     const R = validRules(), rem = 'The owner is asked ' + R.remind + ' day' + (R.remind === 1 ? '' : 's') + ' before. ', end = R.end === 'keep' ? 'If nobody replies, lojo keeps using it.' : 'If nobody replies, lojo stops using it.';
+    if (k() === 'season') { const s = seasGet(F.elements.vs.value); pop.querySelector('.vpop__n').innerHTML = (s ? esc(s.name) + ': ' + seasDates(s.id) + '.' + (seasMoves(s) ? ' The dates move each year; lojo keeps up.' : ' Same dates every year.') : 'lojo uses the answer only in that season, and it comes back the next year.') + ' <a href="settings.html#timelimits">Edit seasons</a>'; place(); return; }
     pop.querySelector('.vpop__n').textContent = k() === 'always' ? '' : k() === 'yearly' ? 'lojo uses it only between these dates, every year.' : rem + end; place(); };
-  pop.addEventListener('change', (e) => { if (e.target.name === 'vk') sync(); });
+  pop.addEventListener('change', (e) => { if (e.target.name === 'vk' || e.target.name === 'vs') sync(); });
   // Inbox shortcuts (A, E, R…) must not fire while this is open
   pop.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); });
   F.addEventListener('submit', (e) => {
@@ -5759,6 +6060,8 @@ function vOpen(id, init) {
       if (!g('to')) return fail('Pick the last day.', 'to'); if (g('to') < t) return fail('That day has passed. Pick a later one.', 'to'); if (g('from') && g('from') > g('to')) return fail('The start is after the last day.', 'from');
       const x = { k: 'until', to: g('to') }; if (g('from')) x.from = g('from'); return validSet(id, x, 'Valid until ' + vShort(x.to) + '.');
     }
+    if (k() === 'season') { const s = seasGet(F.elements.vs.value); if (!s) { E.textContent = 'Pick a season.'; E.hidden = false; pop.querySelector('[name=vs]').focus(); place(); return; }
+      return validSet(id, { k: 'season', s: s.id }, s.icon + ' Tagged ' + s.name + '. lojo uses it ' + seasDates(s.id) + '.'); }
     if (k() === 'yearly') {
       for (const n of ['yf', 'yt']) { const d = +g(n + 'd'); if (!(d >= 1 && d <= new Date(2024, +g(n + 'm'), 0).getDate())) return fail('That month doesn’t have this day.', n + 'd'); }
       const x = { k: 'yearly', from: g('yfm') + '-' + vPad(+g('yfd')), to: g('ytm') + '-' + vPad(+g('ytd')) }; return validSet(id, x, 'Valid every year, ' + vMd(x.from) + ' – ' + vMd(x.to) + '.');
@@ -5773,11 +6076,12 @@ document.addEventListener('click', (e) => {
   if (c.closest('[data-vx]')) { vClose(true); return; }
   const o = c.closest('[data-vopen]'); if (o) { e.preventDefault(); e.stopPropagation(); if (document.querySelector('.vpop')) vClose(true); else vOpen(o.dataset.vopen); return; }
   if (c.closest('[data-unvalidf]')) { e.stopPropagation(); VALF.on = false; vRedraw(); return; }
-  if (c.closest('[data-reset],[data-kfclear]')) VALF.on = false;
+  const us = c.closest('[data-unseasf]'); if (us) { e.stopPropagation(); SEASF.delete(us.dataset.unseasf); vRedraw(); return; }
+  if (c.closest('[data-reset],[data-kfclear]')) { VALF.on = false; SEASF.clear(); }
   const s = c.closest('.vsug [data-v]');
   if (s && vCur) { e.preventDefault(); e.stopPropagation();
-    const id = vCur.id, v = (ST.valid || {})[id], g = v ? null : validGuess(vCur.text), a = s.dataset.v;
-    if (a === 'set') { if (g.k === 'while') g.owner = ME_NAME(); validSet(id, g, 'Time limit set. Approve the answer to use it.'); }
+    const id = vCur.id, v = (ST.valid || {})[id], g = v ? null : validGuess(vCur.text, vCur.q || ''), a = s.dataset.v;
+    if (a === 'set') { if (g.k === 'while') g.owner = ME_NAME(); validSet(id, g, g.k === 'season' ? seasGet(g.s).icon + ' Tagged ' + seasGet(g.s).name + '. Approve the answer to use it.' : 'Time limit set. Approve the answer to use it.'); }
     else if (a === 'change') vOpen(id, g);
     else if (a === 'no') validSet(id, null, 'Kept as always valid.');
     else if (a === 'let') { const end = validInfo(id).end, done = end < vToday(); validSet(id, Object.assign({}, v, { let: end }), done ? 'lojo stopped using it.' : 'OK. It ends on ' + vShort(end) + '.'); }
@@ -5787,6 +6091,7 @@ document.addEventListener('click', (e) => {
   if (!c.closest('.vpop')) vClose();
 }, true);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('.vpop')) { e.preventDefault(); e.stopImmediatePropagation(); vClose(true); } }, true);
+document.addEventListener('change', (e) => { const x = e.target.closest && e.target.closest('[data-seasf]'); if (!x) return; e.stopPropagation(); const k = x.dataset.seasf; if (x.checked) SEASF.add(k); else SEASF.delete(k); vRedraw(); const f = document.querySelector('[data-seasf="' + k + '"]'); if (f) f.focus(); }, true);
 document.addEventListener('change', (e) => { if (e.target.matches && e.target.matches('[data-validf]')) { e.stopPropagation(); VALF.on = e.target.checked; vRedraw(); } }, true);
 // ---- internal notes: yellow, for the team only. Never part of the answer, never shown to customers, never used by lojo ----
 const NOTE_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5V14L14 20.5H5A1.5 1.5 0 0 1 3.5 19V5.5A1.5 1.5 0 0 1 5 4z"/><path d="M20.5 14H15.5A1.5 1.5 0 0 0 14 15.5v5M8 9h8M8 13h4"/></svg>';
@@ -6250,6 +6555,8 @@ if (/[?&]brandchk=1/.test(location.search) && typeof dsCur === 'function' && dsC
       } else if (fview === 'prio') {
         const base = inTab.filter(i => match(i, ktag) && kindOk(i) && srcOk(i));
         html = back('Priority') + [3, 2, 1, 0].map(lv => '<label class="lfitem' + (base.some(i => prioOf(i).lv === lv) ? '' : ' is-zero') + '"><input type="checkbox" data-priof="' + lv + '"' + (kprio.has(lv) ? ' checked' : '') + '>' + prioIc({ lv }) + '<span>' + PRIO_NAMES[lv] + '</span><em>' + fmt(base.filter(i => prioOf(i).lv === lv).length) + '</em></label>').join('');
+      } else if (fview === 'seasons') {
+        html = back('Season') + seasAll().map(s => box('data-seasf="' + esc(s.id) + '"', s.name, inTab.filter(i => seasOf(i.id) === s.id).length, SEASF.has(s.id)).replace('<span>', '<span>' + seasIc(s))).join('') + '<a class="lfmanage" href="settings.html#timelimits">Edit seasons</a>';
       } else if (fview === 'date') {
         const base = inTab.filter(i => match(i, ktag) && kindOk(i) && srcOk(i) && prioOk(i) && asnOk(i)), ds = base.map(i => (subEv(evsOf(i)) || {}).t);
         html = back('Date') + DATE_F.map(([k, l]) => box('data-datef="' + k + '"', l, k === 'custom' ? (kdate === 'custom' ? ds.filter(d => dateIn(d, 'custom', kdFrom, kdTo)).length : '') : ds.filter(d => dateIn(d, k)).length, kdate === k, 'radio', 'kDateR').replace(k === 'custom' && kdate !== 'custom' ? /( is-zero)|<em>[^<]*<\/em>/g : /$^/, '')).join('') +
@@ -6264,17 +6571,18 @@ if (/[?&]brandchk=1/.test(location.search) && typeof dsCur === 'function' && dsC
         fview = 'main';
         html = (ktab === 'approved' && !qMode() ? box('data-autof', 'Approved automatically', inTab.filter(i => i.auto).length, AUTOF.on).replace('<span>Approved', '<span class="lfstar lfstar--me">' + TRUST_IC + 'Approved') : '') + (qMode() || ktab === 'approved' ? '' : box('data-asnf="me"', 'Assigned to me', inTab.filter(i => reviewerOf(i) === ME_NAME()).length, kasn.has('me')).replace('<span>Assigned', '<span class="lfstar lfstar--me">' + ME_IC + 'Assigned')) + (qMode() ? '' : box('data-starf', 'Starred', inTab.filter(i => isStar(i.id)).length, STARF.on).replace('<span>Starred', '<span class="lfstar">' + STAR_IC + 'Starred')) + (qMode() ? '' : box('data-validf', 'Ending soon or ended', inTab.filter(i => valAtt(i.id)).length, VALF.on).replace('<span>Ending', '<span class="lfstar lfstar--val">' + VAL_IC + 'Ending')) + (open ? next('questions', 'Questions', kf.has('question') ? QF.find(x => x[0] === qf)[1] : fmt(qBase.length)) : '') +
           (S.tags.length ? next('tags', 'Tags', ktags.size === 1 ? ([...ktags][0] === 'none' ? 'No tag' : tagOf([...ktags][0]).name) : sel(ktags.size)) : '') +
+          (qMode() ? '' : next('seasons', 'Season', SEASF.size === 1 ? (seasGet([...SEASF][0]) || {}).name || '' : sel(SEASF.size))) +
           next('date', 'Date', dateLbl(kdate, kdFrom, kdTo)) +
           next('sources', 'Sources', ksrc.size === 1 ? SRC_KINDS.find(x => x[0] === [...ksrc][0])[1] : sel(ksrc.size)) +
           (ktab !== 'approved' && !qMode() ? next('asn', 'Assignee', kasn.size === 1 ? ({ me: 'Assigned to me', none: 'Unassigned' })[[...kasn][0]] || [...kasn][0] : sel(kasn.size)) + next('prio', 'Priority', kprio.size === 1 ? PRIO_NAMES[[...kprio][0]] : sel(kprio.size)) : '');
       }
     }
     const tabKinds = gapTab ? [...kf].filter(k => ['gaps', 'gap', 'conflict'].includes(k)) : [];
-    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size + (kdate !== 'any' ? 1 : 0) + (AUTOF.on && ktab === 'approved' ? 1 : 0) + (STARF.on ? 1 : 0) + (VALF.on ? 1 : 0));
+    const active = kf.size - tabKinds.length + (isN ? 0 : ktags.size + ksrc.size + kprio.size + kasn.size + (kdate !== 'any' ? 1 : 0) + SEASF.size + (AUTOF.on && ktab === 'approved' ? 1 : 0) + (STARF.on ? 1 : 0) + (VALF.on ? 1 : 0));
     $('kfMenu').innerHTML = (html || '<p class="lfitem" style="cursor:default;color:var(--muted)">Nothing to filter here.</p>') +
       (active && fview === 'main' ? '<button type="button" class="lfclear" data-kfclear>Clear all</button>' : '');
     $('kfActive').hidden = !active;
-    $('kfActive').innerHTML = (AUTOF.on && !isN && ktab === 'approved' ? AUTO_CHIP : '') + (STARF.on && !isN ? '<span class="lfchip">Starred<button type="button" data-unstarf aria-label="Remove Starred">×</button></span>' : '') + (VALF.on && !isN ? '<span class="lfchip">Ending soon or ended<button type="button" data-unvalidf aria-label="Remove Ending soon or ended">×</button></span>' : '') + [...kf].filter(k => !tabKinds.includes(k)).map(k => '<span class="lfchip">' + esc(label(k)) + '<button type="button" data-unkind="' + k + '" aria-label="Remove ' + esc(label(k)) + '">×</button></span>').join('') +
+    $('kfActive').innerHTML = (AUTOF.on && !isN && ktab === 'approved' ? AUTO_CHIP : '') + (STARF.on && !isN ? '<span class="lfchip">Starred<button type="button" data-unstarf aria-label="Remove Starred">×</button></span>' : '') + (VALF.on && !isN ? '<span class="lfchip">Ending soon or ended<button type="button" data-unvalidf aria-label="Remove Ending soon or ended">×</button></span>' : '') + (isN ? '' : [...SEASF].map(k => { const s = seasGet(k); return s ? '<span class="lfchip">' + seasIc(s) + ' ' + esc(s.name) + '<button type="button" data-unseasf="' + esc(k) + '" aria-label="Remove ' + esc(s.name) + '">×</button></span>' : ''; }).join('')) + [...kf].filter(k => !tabKinds.includes(k)).map(k => '<span class="lfchip">' + esc(label(k)) + '<button type="button" data-unkind="' + k + '" aria-label="Remove ' + esc(label(k)) + '">×</button></span>').join('') +
       (isN ? '' : [...ktags].map(id => { const n = id === 'none' ? 'No tag' : tagOf(id).name; return '<span class="lfchip">' + esc(n) + '<button type="button" data-untag="' + id + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
         [...ksrc].map(k => { const n = SRC_KINDS.find(x => x[0] === k)[1]; return '<span class="lfchip">' + n + '<button type="button" data-unsrcf="' + k + '" aria-label="Remove ' + n + '">×</button></span>'; }).join('') +
         [...kasn].map(k => { const n = ({ me: 'Assigned to me', none: 'Unassigned' })[k] || k; return '<span class="lfchip">' + esc(n) + '<button type="button" data-unasnf="' + esc(k) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
@@ -7156,7 +7464,7 @@ if (/[?&]brandchk=1/.test(location.search) && typeof dsCur === 'function' && dsC
       '<svg class="kfs__out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button>';
     $('kDetail').innerHTML = '<div class="kbody">' + (at < 0 ? html : html.slice(0, at)) + '</div>' + (at < 0 ? '' : html.slice(at));
     rvCard($('kDetail'));
-    { const i = BY[ksel]; validDecor($('kDetail'), i && i.status === ktab && !i.redrafting && ktab !== 'needs' && !QBY[ksel] ? { id: i.id, status: i.status, text: i.status === 'approved' ? i.answer : i.draft } : null); inoteDecor($('kDetail'), i && i.status === ktab && !QBY[ksel] ? i.id : null); }
+    { const i = BY[ksel]; validDecor($('kDetail'), i && i.status === ktab && !i.redrafting && ktab !== 'needs' && !QBY[ksel] ? { id: i.id, status: i.status, q: i.q, text: i.status === 'approved' ? i.answer : i.draft } : null); inoteDecor($('kDetail'), i && i.status === ktab && !QBY[ksel] ? i.id : null); }
     fitActs();
   }
   // the action row stays on one line: buttons that don't fit move, last first, into a ⋯ menu (Approve always stays)
@@ -9110,7 +9418,7 @@ function frameDetail() {
   if (body.querySelector('.is-rewriting') && cr) d.insertAdjacentHTML('beforeend', lojoWork(cr.id).fx);
   rvCard(d);
   { const on = cr && !fsel && (own || !osel) && !oAdd && tab !== 'needs' && !(oqOn() && oqSel && !draftByQ(oqSel)), dc = on && !own ? decision(cr) : {};
-    validDecor(d, on && !dc.redrafting && ['pending', 'approved'].includes(dc.status) ? { id: cr.id, status: dc.status === 'approved' ? 'approved' : 'open', text: answerOf(cr) } : null); inoteDecor(d, on ? cr.id : null); }
+    validDecor(d, on && !dc.redrafting && ['pending', 'approved'].includes(dc.status) ? { id: cr.id, status: dc.status === 'approved' ? 'approved' : 'open', q: Q(cr), text: answerOf(cr) } : null); inoteDecor(d, on ? cr.id : null); }
   { const rd = d.querySelector('#oRejDlg'); if (rd && !rd.open) { rd.showModal(); rejPlace(); $('why').focus(); } else if (keepFocus && ae.isConnected) ae.focus({ preventScroll: true }); }
 }
 if (!window.INBOX_ON) {
@@ -15461,6 +15769,25 @@ SETTINGS = dict(
   .ktrow.is-rm{background:rgba(198,69,69,.05);align-items:center}
   .ktrow.is-edit{display:block}
   .ktbtns{display:flex;gap:14px;flex:none}
+  .seas{font-style:normal;font-size:1.15rem;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+  .se__t{margin:28px 0 4px}
+  .se{list-style:none;margin:12px 0;padding:0}
+  .se li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+  .se li > div{flex:1;min-width:0}
+  .se li b{display:block;font-size:.9rem}
+  .se li span{font-size:.8rem;color:var(--muted)}
+  .se__f{display:grid;grid-template-columns:1fr 1fr;gap:12px;box-sizing:border-box;width:100%;padding:14px;border-radius:12px;background:var(--bg-soft)}
+  .se__f--new{width:auto}
+  .btn[data-se="add"]{justify-self:start;align-self:flex-start}
+  .se__f > b,.se__f .is-wide,.se__f fieldset,.se__f .kterr,.se__f .ktact{grid-column:1/-1}
+  .se li .se__f > b{display:flex;gap:8px;align-items:center}
+  .se__f > label{display:grid;gap:4px;font-size:.8rem;font-weight:600}
+  .se__ic{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0}
+  .se__ic legend{margin-bottom:4px;padding:0;font-size:.8rem;font-weight:600}
+  .se__ic label{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line-2);border-radius:10px;background:var(--panel);cursor:pointer}
+  .se__ic input{position:absolute;opacity:0;pointer-events:none}
+  .se__ic label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .se__ic label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
   .ktlink{border:0;background:none;padding:2px 0;font:inherit;font-size:.82rem;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   .ktlink[data-tx="rm"]{color:var(--error)}
   .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -15627,13 +15954,53 @@ PANES.priority = () => {
   });
   document.addEventListener('keydown', (e) => { if (cur === 'priority' && e.key === 'Enter' && e.target.matches && e.target.matches('#prHigh, #prMed')) { const b = pane().querySelector('[data-pr-save]'); if (!b.disabled) b.click(); } });
 }
+// Seasons: the icons and dates behind the season tags in the Inbox
+let seEd = null;
+const SE_ICONS = ['🥐', '🎈', '🌸', '🍂', '❄️', '🎃', '🎓', '🏖️', '🪔', '🧧', '⚽', '🎁'];
+const seasUsed = (id) => Object.values(ST.valid || {}).filter(v => v.k === 'season' && v.s === id).length;
+function seasPane() {
+  const own = (s) => seasBox().own.includes(s), adm = (window.LOJO_ROLE || 'admin') === 'admin';
+  const dates = (r) => '<label>First day<input class="text" type="date" name="from" value="' + (r ? r.from : '') + '"></label><label>Last day<input class="text" type="date" name="to" value="' + (r ? r.to : '') + '"></label>';
+  return '<h3 class="se__t">Seasons</h3><p>Tag an answer with a season in the Inbox and lojo uses it only then. Ramadan and Eid move each year: lojo follows the Umm al-Qura calendar, and you can change the dates once they are announced.</p><ul class="se">' +
+    seasAll().map(s => { const n = seasUsed(s.id), fx = !!seasBox().fix[s.id];
+      if (seEd === s.id) return '<li><form class="se__f" data-seed="' + esc(s.id) + '"><b><i class="seas">' + esc(s.icon) + '</i>' + esc(s.name) + '</b>' + dates(seasRun(s.id)) + '<p class="kterr" role="alert" hidden></p><div class="ktact"><button class="btn btn--primary btn--sm" type="submit">Save</button>' + (fx ? '<button class="btn btn--ghost btn--sm" type="button" data-se="usual" data-id="' + esc(s.id) + '">Use the usual dates</button>' : '') + '<button class="btn btn--ghost btn--sm" type="button" data-se="cancel">Cancel</button></div></form></li>';
+      return '<li><i class="seas" aria-hidden="true">' + esc(s.icon) + '</i><div><b>' + esc(s.name) + '</b><span>Next: ' + seasDates(s.id) + (fx ? ' · dates changed by you' : seasMoves(s) ? ' · moves each year' : ' · every year') + (n ? ' · ' + n + ' answer' + (n === 1 ? '' : 's') : '') + '</span></div>' +
+        (adm ? '<button type="button" class="ktlink" data-se="edit" data-id="' + esc(s.id) + '" aria-label="Change dates of ' + esc(s.name) + '">Change dates</button>' + (own(s) ? '<button type="button" class="ktlink" data-se="rm" data-id="' + esc(s.id) + '" aria-label="Remove ' + esc(s.name) + '">Remove</button>' : '') : '') + '</li>'; }).join('') + '</ul>' +
+    (!adm ? '' : seEd === '+' ? '<form class="se__f se__f--new" data-seed="+"><b>Add a season</b><fieldset class="se__ic"><legend>Icon</legend>' + SE_ICONS.map((x, k) => '<label><input type="radio" name="icon" value="' + x + '"' + (k ? '' : ' checked') + ' aria-label="' + x + '"><i class="seas">' + x + '</i></label>').join('') + '</fieldset><label class="is-wide">Name<input class="text" name="name" maxlength="30" placeholder="Back to school" autocomplete="off"></label>' + dates() + '<p class="kterr" role="alert" hidden></p><div class="ktact"><button class="btn btn--primary btn--sm" type="submit">Add season</button><button class="btn btn--ghost btn--sm" type="button" data-se="cancel">Cancel</button></div></form>'
+      : '<button type="button" class="btn btn--secondary btn--sm" data-se="add">+ Add a season</button>');
+}
+document.addEventListener('click', (e) => {
+  const x = cur === 'timelimits' && e.target.closest && e.target.closest('[data-se]'); if (!x) return; const id = x.dataset.id, a = x.dataset.se, B = seasBox(), was = seEd;
+  if (a === 'edit') seEd = id; else if (a === 'add') seEd = '+'; else if (a === 'cancel') seEd = null;
+  else if (a === 'usual') { delete B.fix[id]; seasSave(B); seEd = null; toast(seasGet(id).name + ' uses its usual dates again.'); }
+  else if (a === 'rm') { // answers keep their dates, as a plain yearly limit
+    const s = seasGet(id), d = B.fix[id] || s, n = seasUsed(id), old = JSON.stringify([ST.seasons, ST.valid]);
+    Object.keys(ST.valid || {}).forEach(k => { const v = ST.valid[k]; if (v.k === 'season' && v.s === id) ST.valid[k] = { k: 'yearly', from: d.from, to: d.to }; });
+    seasSave({ own: B.own.filter(o => o.id !== id), fix: Object.fromEntries(Object.entries(B.fix).filter(([k]) => k !== id)) });
+    toastUndo(s.name + ' removed.' + (n ? ' Its answers keep the same dates.' : ''), () => { [ST.seasons, ST.valid] = JSON.parse(old); save(); render(); }); }
+  render(); const f = seEd ? document.querySelector('.se__f input.text') : document.querySelector(was === '+' || a === 'rm' ? '[data-se="add"]' : '[data-se="edit"][data-id="' + (id || was) + '"]'); if (f) f.focus();
+});
+document.addEventListener('submit', (e) => {
+  const f = e.target.closest && e.target.closest('[data-seed]'); if (!f) return; e.preventDefault();
+  const id = f.dataset.seed, from = f.elements.from.value, to = f.elements.to.value, err = f.querySelector('.kterr'), B = seasBox(), fail = (m, n) => { err.textContent = m; err.hidden = false; f.elements[n].focus(); };
+  const nm = id === '+' ? f.elements.name.value.trim() : '';
+  if (id === '+' && !nm) return fail('Give the season a name.', 'name');
+  if (id === '+' && seasAll().some(s => s.name.toLowerCase() === nm.toLowerCase())) return fail('There is already a season with this name.', 'name');
+  if (!from) return fail('Pick the first day.', 'from'); if (!to) return fail('Pick the last day.', 'to');
+  if (to < from) return fail('The last day is before the first.', 'to'); if (vDiff(from, to) > 330) return fail('A season has to be shorter than a year.', 'to');
+  if (id === '+') B.own = B.own.concat({ id: 'own' + Date.now(), icon: f.elements.icon.value, name: nm, from: from.slice(5), to: to.slice(5) });
+  else { const s = seasGet(id);
+    if (seasMoves(s)) { const u = seasRun(id, true); if (to < vToday()) return fail('That has passed. Pick later dates.', 'to'); if (Math.abs(vDiff(from, u.from)) >= 60) return fail('That is far from the usual ' + vShort(u.from) + '. Pick closer dates.', 'from'); B.fix[id] = { from, to, for: u.from }; }
+    else B.fix[id] = { from: from.slice(5), to: to.slice(5) }; }
+  seasSave(B); seEd = null; render(); toast(id === '+' ? nm + ' added. You can tag answers with it in the Inbox.' : seasGet(id).name + ': ' + seasDates(id) + '.');
+});
 // Workspace → Time-limited answers: the two defaults behind "Valid" in Review. Both apply at once
 PANES.timelimits = () => {
   const R = validRules(), o = (v, l, cur) => '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + l + '</option>';
   return '<h2>Time-limited answers</h2><p>Some answers are only true for a while: a promotion, a season, or while stock lasts. Reviewers set the dates on each answer in Review. These defaults apply to all of them, at once.</p>' +
     '<div class="fld"><label for="vrRemind">Ask the owner before it ends</label><select class="text" id="vrRemind">' + [1, 3, 7, 14, 30].map(n => o(n, n + ' day' + (n === 1 ? '' : 's') + ' before', R.remind)).join('') + '</select></div>' +
     '<div class="fld"><label for="vrEnd">If nobody replies by the end</label><select class="text" id="vrEnd">' + o('stop', 'Stop using the answer', R.end) + o('keep', 'Keep using it, and flag it in Review', R.end) + '</select></div>' +
-    '<p class="pr-note">Seasonal answers always stop after their last day, and come back the next year.</p>' +
+    '<p class="pr-note">Seasonal answers always stop after their last day, and come back the next year.</p>' + seasPane() +
     '<a class="ktback" href="build.html">← Back to Review</a>';
 };
 document.addEventListener('change', (e) => {

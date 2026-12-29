@@ -1438,6 +1438,25 @@
   .ktrow.is-rm{background:rgba(198,69,69,.05);align-items:center}
   .ktrow.is-edit{display:block}
   .ktbtns{display:flex;gap:14px;flex:none}
+  .seas{font-style:normal;font-size:1.15rem;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+  .se__t{margin:28px 0 4px}
+  .se{list-style:none;margin:12px 0;padding:0}
+  .se li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+  .se li > div{flex:1;min-width:0}
+  .se li b{display:block;font-size:.9rem}
+  .se li span{font-size:.8rem;color:var(--muted)}
+  .se__f{display:grid;grid-template-columns:1fr 1fr;gap:12px;box-sizing:border-box;width:100%;padding:14px;border-radius:12px;background:var(--bg-soft)}
+  .se__f--new{width:auto}
+  .btn[data-se="add"]{justify-self:start;align-self:flex-start}
+  .se__f > b,.se__f .is-wide,.se__f fieldset,.se__f .kterr,.se__f .ktact{grid-column:1/-1}
+  .se li .se__f > b{display:flex;gap:8px;align-items:center}
+  .se__f > label{display:grid;gap:4px;font-size:.8rem;font-weight:600}
+  .se__ic{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0}
+  .se__ic legend{margin-bottom:4px;padding:0;font-size:.8rem;font-weight:600}
+  .se__ic label{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line-2);border-radius:10px;background:var(--panel);cursor:pointer}
+  .se__ic input{position:absolute;opacity:0;pointer-events:none}
+  .se__ic label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .se__ic label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
   .ktlink{border:0;background:none;padding:2px 0;font:inherit;font-size:.82rem;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   .ktlink[data-tx="rm"]{color:var(--error)}
   .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -3112,6 +3131,45 @@ const vShort = (iso) => { const [y, m, d] = iso.split('-').map(Number); return d
 const vMd = (md) => { const [m, d] = md.split('-').map(Number); return d + ' ' + VMON[m - 1]; };
 const validRules = () => Object.assign({ remind: 7, end: 'stop' }, (ST.validRules || {})[curWsId()]);
 function saveValidRules(r) { ST.validRules = ST.validRules || {}; ST.validRules[curWsId()] = r; save(); }
+// ---------- Seasons: a named, yearly time limit with an icon. ST.valid[id] = {k:'season', s}. Kept per workspace: own seasons and changed dates ----------
+// fixed: MM-DD to MM-DD. hijri: found in the Umm al-Qura calendar, so the dates move by themselves each year. bf: the Friday after the 4th Thursday of November, to Monday
+const SEASONS = [
+  { id: 'ramadan', icon: '🌙', name: 'Ramadan', re: /\bramadh?an\b|\biftar\b|رمضان/i, hijri: (m) => m === 9 },
+  { id: 'eidf', icon: '🎉', name: 'Eid al-Fitr', re: /\beid\b(?! al-?\s?adha)|عيد الفطر/i, hijri: (m, d) => m === 10 && d <= 3 },
+  { id: 'eida', icon: '🐑', name: 'Eid al-Adha', re: /\beid al-?\s?adha\b|عيد الأضحى/i, hijri: (m, d) => m === 12 && d >= 10 && d <= 13 },
+  { id: 'valentine', icon: '💝', name: 'Valentine’s', re: /\bvalentine/i, from: '02-01', to: '02-14' },
+  { id: 'summer', icon: '☀️', name: 'Summer', re: /\bsummer (sale|offer|deal|discount|promo)/i, from: '06-01', to: '08-31' },
+  { id: 'blackfriday', icon: '🛍️', name: 'Black Friday', re: /\bblack friday\b|\bcyber monday\b/i, bf: 1 },
+  { id: 'christmas', icon: '🎄', name: 'Christmas', re: /\bchristmas\b|\bxmas\b/i, from: '12-01', to: '12-25' },
+];
+const seasBox = () => { const all = ST.seasons || {}, x = all[curWsId()] || {}; return { own: x.own || [], fix: x.fix || {} }; };
+function seasSave(x) { ST.seasons = ST.seasons || {}; ST.seasons[curWsId()] = x; save(); }
+const seasAll = () => SEASONS.concat(seasBox().own);
+const seasGet = (id) => seasAll().find(s => s.id === id);
+const seasMoves = (s) => !!(s.hijri || s.bf);
+const seasMemo = {};
+function seasHijri(s, t) {
+  const key = s.id + t; if (seasMemo[key]) return seasMemo[key];
+  const f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { month: 'numeric', day: 'numeric' }); let from = null;
+  for (let i = -40; i < 420; i++) { const iso = vAdd(t, i), d = vDay(iso); d.setHours(12); const p = f.formatToParts(d), n = (k) => +p.find(x => x.type === k).value, on = s.hijri(n('month'), n('day'));
+    if (on && !from) from = iso;
+    if (!on && from) { const to = vAdd(iso, -1); if (to >= t) return (seasMemo[key] = { from, to }); from = null; } }
+  return null;
+}
+// the season's current run, or the next one: { from, to } as dates. usual: skip the workspace's own dates
+function seasRun(id, usual) {
+  const s = seasGet(id); if (!s) return null; const t = vToday(), y = +t.slice(0, 4), fx = usual ? null : seasBox().fix[id];
+  if (seasMoves(s)) {
+    const bf = (yy) => { const th = 1 + (11 - new Date(yy, 10, 1).getDay()) % 7 + 21, fr = vOn(yy, '11-' + vPad(th + 1)); return { from: fr, to: vAdd(fr, 3) }; };
+    const r = s.bf ? (bf(y).to >= t ? bf(y) : bf(y + 1)) : seasHijri(s, t);
+    // changed dates hold for that year's run only; once it is over, or for the next one, the calendar decides again
+    if (fx && Math.abs(vDiff(fx.from, fx.for)) < 60) { if (fx.to >= t) return { from: fx.from, to: fx.to }; if (r && r.from === fx.for) { const n = s.bf ? bf(y + 1) : seasHijri(s, vAdd(r.to, 1)); return n; } }
+    return r;
+  }
+  const a = (fx || s).from, z = (fx || s).to;
+  for (const yy of [y - 1, y, y + 1]) { const to = vOn(z < a ? yy + 1 : yy, z); if (to >= t) return { from: vOn(yy, a), to }; }
+}
+const seasDates = (id) => { const r = seasRun(id); return r ? vShort(r.from) + ' – ' + vShort(r.to) : ''; };
 // st: always · before (not started) · on · soon (the owner is asked) · ended · off (out of season) · due (check missed) · paused; live: may lojo use it today?
 function validInfo(id) {
   const v = (ST.valid || {})[id]; if (!v) return { st: 'always', live: true };
@@ -3121,6 +3179,7 @@ function validInfo(id) {
     if (v.from && t < v.from) return { st: 'before', live: false, next: v.from };
     return t > v.to ? { st: 'ended', live: keep && v.let !== v.to, end: v.to } : run(v.to);
   }
+  if (v.k === 'season') { const r = seasRun(v.s); return !r ? { st: 'always', live: true } : t >= r.from ? run(r.to) : { st: 'off', live: false, next: r.from }; }
   if (v.k === 'yearly') {
     const md = t.slice(5), y = +t.slice(0, 4), wrap = v.to < v.from;
     if (wrap ? md >= v.from || md <= v.to : md >= v.from && md <= v.to) return run(vOn(wrap && md >= v.from ? y + 1 : y, v.to));
@@ -5282,13 +5341,53 @@ PANES.priority = () => {
   });
   document.addEventListener('keydown', (e) => { if (cur === 'priority' && e.key === 'Enter' && e.target.matches && e.target.matches('#prHigh, #prMed')) { const b = pane().querySelector('[data-pr-save]'); if (!b.disabled) b.click(); } });
 }
+// Seasons: the icons and dates behind the season tags in the Inbox
+let seEd = null;
+const SE_ICONS = ['🥐', '🎈', '🌸', '🍂', '❄️', '🎃', '🎓', '🏖️', '🪔', '🧧', '⚽', '🎁'];
+const seasUsed = (id) => Object.values(ST.valid || {}).filter(v => v.k === 'season' && v.s === id).length;
+function seasPane() {
+  const own = (s) => seasBox().own.includes(s), adm = (window.LOJO_ROLE || 'admin') === 'admin';
+  const dates = (r) => '<label>First day<input class="text" type="date" name="from" value="' + (r ? r.from : '') + '"></label><label>Last day<input class="text" type="date" name="to" value="' + (r ? r.to : '') + '"></label>';
+  return '<h3 class="se__t">Seasons</h3><p>Tag an answer with a season in the Inbox and lojo uses it only then. Ramadan and Eid move each year: lojo follows the Umm al-Qura calendar, and you can change the dates once they are announced.</p><ul class="se">' +
+    seasAll().map(s => { const n = seasUsed(s.id), fx = !!seasBox().fix[s.id];
+      if (seEd === s.id) return '<li><form class="se__f" data-seed="' + esc(s.id) + '"><b><i class="seas">' + esc(s.icon) + '</i>' + esc(s.name) + '</b>' + dates(seasRun(s.id)) + '<p class="kterr" role="alert" hidden></p><div class="ktact"><button class="btn btn--primary btn--sm" type="submit">Save</button>' + (fx ? '<button class="btn btn--ghost btn--sm" type="button" data-se="usual" data-id="' + esc(s.id) + '">Use the usual dates</button>' : '') + '<button class="btn btn--ghost btn--sm" type="button" data-se="cancel">Cancel</button></div></form></li>';
+      return '<li><i class="seas" aria-hidden="true">' + esc(s.icon) + '</i><div><b>' + esc(s.name) + '</b><span>Next: ' + seasDates(s.id) + (fx ? ' · dates changed by you' : seasMoves(s) ? ' · moves each year' : ' · every year') + (n ? ' · ' + n + ' answer' + (n === 1 ? '' : 's') : '') + '</span></div>' +
+        (adm ? '<button type="button" class="ktlink" data-se="edit" data-id="' + esc(s.id) + '" aria-label="Change dates of ' + esc(s.name) + '">Change dates</button>' + (own(s) ? '<button type="button" class="ktlink" data-se="rm" data-id="' + esc(s.id) + '" aria-label="Remove ' + esc(s.name) + '">Remove</button>' : '') : '') + '</li>'; }).join('') + '</ul>' +
+    (!adm ? '' : seEd === '+' ? '<form class="se__f se__f--new" data-seed="+"><b>Add a season</b><fieldset class="se__ic"><legend>Icon</legend>' + SE_ICONS.map((x, k) => '<label><input type="radio" name="icon" value="' + x + '"' + (k ? '' : ' checked') + ' aria-label="' + x + '"><i class="seas">' + x + '</i></label>').join('') + '</fieldset><label class="is-wide">Name<input class="text" name="name" maxlength="30" placeholder="Back to school" autocomplete="off"></label>' + dates() + '<p class="kterr" role="alert" hidden></p><div class="ktact"><button class="btn btn--primary btn--sm" type="submit">Add season</button><button class="btn btn--ghost btn--sm" type="button" data-se="cancel">Cancel</button></div></form>'
+      : '<button type="button" class="btn btn--secondary btn--sm" data-se="add">+ Add a season</button>');
+}
+document.addEventListener('click', (e) => {
+  const x = cur === 'timelimits' && e.target.closest && e.target.closest('[data-se]'); if (!x) return; const id = x.dataset.id, a = x.dataset.se, B = seasBox(), was = seEd;
+  if (a === 'edit') seEd = id; else if (a === 'add') seEd = '+'; else if (a === 'cancel') seEd = null;
+  else if (a === 'usual') { delete B.fix[id]; seasSave(B); seEd = null; toast(seasGet(id).name + ' uses its usual dates again.'); }
+  else if (a === 'rm') { // answers keep their dates, as a plain yearly limit
+    const s = seasGet(id), d = B.fix[id] || s, n = seasUsed(id), old = JSON.stringify([ST.seasons, ST.valid]);
+    Object.keys(ST.valid || {}).forEach(k => { const v = ST.valid[k]; if (v.k === 'season' && v.s === id) ST.valid[k] = { k: 'yearly', from: d.from, to: d.to }; });
+    seasSave({ own: B.own.filter(o => o.id !== id), fix: Object.fromEntries(Object.entries(B.fix).filter(([k]) => k !== id)) });
+    toastUndo(s.name + ' removed.' + (n ? ' Its answers keep the same dates.' : ''), () => { [ST.seasons, ST.valid] = JSON.parse(old); save(); render(); }); }
+  render(); const f = seEd ? document.querySelector('.se__f input.text') : document.querySelector(was === '+' || a === 'rm' ? '[data-se="add"]' : '[data-se="edit"][data-id="' + (id || was) + '"]'); if (f) f.focus();
+});
+document.addEventListener('submit', (e) => {
+  const f = e.target.closest && e.target.closest('[data-seed]'); if (!f) return; e.preventDefault();
+  const id = f.dataset.seed, from = f.elements.from.value, to = f.elements.to.value, err = f.querySelector('.kterr'), B = seasBox(), fail = (m, n) => { err.textContent = m; err.hidden = false; f.elements[n].focus(); };
+  const nm = id === '+' ? f.elements.name.value.trim() : '';
+  if (id === '+' && !nm) return fail('Give the season a name.', 'name');
+  if (id === '+' && seasAll().some(s => s.name.toLowerCase() === nm.toLowerCase())) return fail('There is already a season with this name.', 'name');
+  if (!from) return fail('Pick the first day.', 'from'); if (!to) return fail('Pick the last day.', 'to');
+  if (to < from) return fail('The last day is before the first.', 'to'); if (vDiff(from, to) > 330) return fail('A season has to be shorter than a year.', 'to');
+  if (id === '+') B.own = B.own.concat({ id: 'own' + Date.now(), icon: f.elements.icon.value, name: nm, from: from.slice(5), to: to.slice(5) });
+  else { const s = seasGet(id);
+    if (seasMoves(s)) { const u = seasRun(id, true); if (to < vToday()) return fail('That has passed. Pick later dates.', 'to'); if (Math.abs(vDiff(from, u.from)) >= 60) return fail('That is far from the usual ' + vShort(u.from) + '. Pick closer dates.', 'from'); B.fix[id] = { from, to, for: u.from }; }
+    else B.fix[id] = { from: from.slice(5), to: to.slice(5) }; }
+  seasSave(B); seEd = null; render(); toast(id === '+' ? nm + ' added. You can tag answers with it in the Inbox.' : seasGet(id).name + ': ' + seasDates(id) + '.');
+});
 // Workspace → Time-limited answers: the two defaults behind "Valid" in Review. Both apply at once
 PANES.timelimits = () => {
   const R = validRules(), o = (v, l, cur) => '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + l + '</option>';
   return '<h2>Time-limited answers</h2><p>Some answers are only true for a while: a promotion, a season, or while stock lasts. Reviewers set the dates on each answer in Review. These defaults apply to all of them, at once.</p>' +
     '<div class="fld"><label for="vrRemind">Ask the owner before it ends</label><select class="text" id="vrRemind">' + [1, 3, 7, 14, 30].map(n => o(n, n + ' day' + (n === 1 ? '' : 's') + ' before', R.remind)).join('') + '</select></div>' +
     '<div class="fld"><label for="vrEnd">If nobody replies by the end</label><select class="text" id="vrEnd">' + o('stop', 'Stop using the answer', R.end) + o('keep', 'Keep using it, and flag it in Review', R.end) + '</select></div>' +
-    '<p class="pr-note">Seasonal answers always stop after their last day, and come back the next year.</p>' +
+    '<p class="pr-note">Seasonal answers always stop after their last day, and come back the next year.</p>' + seasPane() +
     '<a class="ktback" href="build.html">← Back to Review</a>';
 };
 document.addEventListener('change', (e) => {
